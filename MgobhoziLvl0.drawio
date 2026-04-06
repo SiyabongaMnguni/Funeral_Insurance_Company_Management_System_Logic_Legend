@@ -1,0 +1,292 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="EHZVVKCvnq9YNjJ94Z4m">
+    <mxGraphModel dx="1306" dy="376" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-1" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="1.0" vertex="1">
+          <mxGeometry height="99" width="200" x="44" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-3" parent="NMpvxf1JyHu1jXhG5V_3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Manage Member and Beneficiary profiles" vertex="1">
+          <mxGeometry height="70" width="161" x="17" y="27" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="MEMBER" vertex="1">
+          <mxGeometry height="60" width="120" x="-182" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-4" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0.828;entryY=0.98;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="NMpvxf1JyHu1jXhG5V_3-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="43" y="280" as="sourcePoint" />
+            <mxPoint x="-22" y="185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-6" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];" value="D1" vertex="1">
+          <mxGeometry height="30" width="151" x="71" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Members and Beneficiaries" vertex="1">
+          <mxGeometry height="30" width="109" x="99" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-8" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="462" as="sourcePoint" />
+            <mxPoint x="140" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-9" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-3" style="endArrow=classic;html=1;rounded=0;exitX=0.127;exitY=1.051;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.074;entryY=-0.027;entryDx=0;entryDy=0;entryPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="80" y="424" as="sourcePoint" />
+            <mxPoint x="130" y="374" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-10" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="2.0" vertex="1">
+          <mxGeometry height="93" width="216" x="19" y="647" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-11" parent="NMpvxf1JyHu1jXhG5V_3-10" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Process Monthly Payment" vertex="1">
+          <mxGeometry height="30" width="128" x="47" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-12" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-10" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-209" y="185" as="sourcePoint" />
+            <mxPoint x="-159" y="131" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-13" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];" value="D2" vertex="1">
+          <mxGeometry height="30" width="100" x="71" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Payments" vertex="1">
+          <mxGeometry height="30" width="60" x="106" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-15" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="NMpvxf1JyHu1jXhG5V_3-14" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="739" as="sourcePoint" />
+            <mxPoint x="170" y="779" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="STAFF" vertex="1">
+          <mxGeometry height="60" width="120" x="444" y="597" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-17" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;exitX=0.127;exitY=1.051;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="155" y="492" as="sourcePoint" />
+            <mxPoint x="156" y="651" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-18" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="89" y="645" as="sourcePoint" />
+            <mxPoint x="89" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-19" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-16" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="NMpvxf1JyHu1jXhG5V_3-10" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="434" y="540" as="sourcePoint" />
+            <mxPoint x="484" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-20" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];" value="D3" vertex="1">
+          <mxGeometry height="30" width="100" x="667" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Claims" vertex="1">
+          <mxGeometry height="30" width="60" x="697" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-22" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="4.0" vertex="1">
+          <mxGeometry height="96" width="200" x="878" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-25" parent="NMpvxf1JyHu1jXhG5V_3-22" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Generate management reports" vertex="1">
+          <mxGeometry height="30" width="152" x="24" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-23" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="3.0" vertex="1">
+          <mxGeometry height="130" width="200" x="825" y="657" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Handle Claim Request" vertex="1">
+          <mxGeometry height="30" width="125" x="859" y="709" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-26" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="NMpvxf1JyHu1jXhG5V_3-22" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="337" />
+              <mxPoint x="978" y="337" />
+            </Array>
+            <mxPoint x="750" y="412" as="sourcePoint" />
+            <mxPoint x="800" y="362" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-27" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="NMpvxf1JyHu1jXhG5V_3-22" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="421" />
+              <mxPoint x="532" y="421" />
+              <mxPoint x="532" y="214" />
+            </Array>
+            <mxPoint x="185" y="461" as="sourcePoint" />
+            <mxPoint x="238" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="MANAGE" vertex="1">
+          <mxGeometry height="60" width="120" x="1313" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="BENEFICIARY" vertex="1">
+          <mxGeometry height="72" width="120" x="1343" y="676" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-30" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="-280" y="892" />
+              <mxPoint x="-280" y="18" />
+              <mxPoint x="969" y="18" />
+            </Array>
+            <mxPoint x="70" y="892" as="sourcePoint" />
+            <mxPoint x="969" y="143" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-31" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-23" style="endArrow=classic;html=1;rounded=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=0;exitDx=0;exitDy=0;" target="NMpvxf1JyHu1jXhG5V_3-7" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="254" y="565" as="sourcePoint" />
+            <mxPoint x="304" y="515" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-32" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-7" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.546;entryY=0.015;entryDx=0;entryDy=0;entryPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-23" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="208" y="524" />
+              <mxPoint x="934" y="524" />
+              <mxPoint x="934" y="657" />
+            </Array>
+            <mxPoint x="230" y="510" as="sourcePoint" />
+            <mxPoint x="992" y="657" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-33" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-16" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=0.84;exitY=1.005;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;exitPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-23" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="254" y="565" as="sourcePoint" />
+            <mxPoint x="304" y="515" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-34" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="NMpvxf1JyHu1jXhG5V_3-16" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="825" y="735" as="sourcePoint" />
+            <mxPoint x="446" y="703" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-35" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1341" y="741" as="sourcePoint" />
+            <mxPoint x="1026" y="741" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-36" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.347;entryDx=0;entryDy=0;entryPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-29" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1025" y="704" as="sourcePoint" />
+            <mxPoint x="1075" y="671" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-37" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1393" y="664" />
+            </Array>
+            <mxPoint x="1026" y="664" as="sourcePoint" />
+            <mxPoint x="1393" y="676" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-38" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0.845;entryY=1.029;entryDx=0;entryDy=0;entryPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="987" y="459" />
+              <mxPoint x="748" y="459" />
+            </Array>
+            <mxPoint x="987" y="656" as="sourcePoint" />
+            <mxPoint x="1037" y="606" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-39" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;entryPerimeter=0;" target="NMpvxf1JyHu1jXhG5V_3-28" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1078" y="156" as="sourcePoint" />
+            <mxPoint x="1128" y="106" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-40" edge="1" parent="1" source="NMpvxf1JyHu1jXhG5V_3-28" style="endArrow=classic;html=1;rounded=0;exitX=0.406;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1362" y="199" />
+              <mxPoint x="1362" y="225" />
+            </Array>
+            <mxPoint x="1200" y="257" as="sourcePoint" />
+            <mxPoint x="1079" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-41" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="NMpvxf1JyHu1jXhG5V_3-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-61" y="99" as="sourcePoint" />
+            <mxPoint x="-11" y="49" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-42" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Member application details and Beneficiary nominations" vertex="1">
+          <mxGeometry height="30" width="131" x="143" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-43" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Digital Receipt" vertex="1">
+          <mxGeometry height="30" width="60" x="-163" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Existing profile data" vertex="1">
+          <mxGeometry height="30" width="60" x="135" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Policy Status Querry" vertex="1">
+          <mxGeometry height="30" width="60" x="30" y="559" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Policy Verification results" vertex="1">
+          <mxGeometry height="30" width="60" x="162" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-47" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Login details and Payment entry details" vertex="1">
+          <mxGeometry height="30" width="110" x="274" y="702" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-49" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Staff Login details Verification Documents&amp;nbsp;" vertex="1">
+          <mxGeometry height="30" width="189" x="589" y="661" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Validation results" vertex="1">
+          <mxGeometry height="30" width="105" x="578" y="711" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-52" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Raw Payment data" vertex="1">
+          <mxGeometry height="30" width="93" x="966" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-53" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Authorized Profile Data" vertex="1">
+          <mxGeometry height="30" width="162" x="544" y="496" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-54" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Membership Statistics" vertex="1">
+          <mxGeometry height="30" width="126" x="370" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-55" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Policy and Beneficiary Querry" vertex="1">
+          <mxGeometry height="30" width="179" x="433" y="543" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-56" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="New Beneficiary/Member record" vertex="1">
+          <mxGeometry height="30" width="101" x="-25" y="368" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Application Approval and Policy Document" vertex="1">
+          <mxGeometry height="30" width="120" x="-80" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-58" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Financial Performance Report and Organizational Analytics&amp;nbsp;" vertex="1">
+          <mxGeometry height="30" width="175" x="1112" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-59" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Report Querry" vertex="1">
+          <mxGeometry height="30" width="95" x="1210" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-60" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Raw Claim Data" vertex="1">
+          <mxGeometry height="30" width="107" x="830" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-61" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Store Claim Record" vertex="1">
+          <mxGeometry height="30" width="114" x="988" y="509" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-62" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Funeral Arrangement details" vertex="1">
+          <mxGeometry height="30" width="153" x="1112" y="638" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-63" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Claim Status update" vertex="1">
+          <mxGeometry height="30" width="127" x="1101" y="677" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-64" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Claim Request and Death Certificate" vertex="1">
+          <mxGeometry height="30" width="203" x="1084" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="NMpvxf1JyHu1jXhG5V_3-65" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Capture Transaction Record" vertex="1">
+          <mxGeometry height="30" width="60" x="123.5" y="787" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
