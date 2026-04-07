@@ -16,5 +16,10 @@ namespace Mgobhozi_Funeral_Services_Mangement__System
         {
             InitializeComponent();
         }
+
+        private void MemberRegistrationForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
