@@ -21,5 +21,20 @@ namespace Mgobhozi_Funeral_Services_Mangement__System
         {
 
         }
+
+        private void MemberRegistrationForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox4_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

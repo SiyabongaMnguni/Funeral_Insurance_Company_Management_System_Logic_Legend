@@ -46,11 +46,35 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CapturePaymentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CapturePaymentForm.Designer.cs">
+      <DependentUpon>CapturePaymentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClaimSubmissionFormcs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClaimSubmissionFormcs.Designer.cs">
+      <DependentUpon>ClaimSubmissionFormcs.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FuneralArrangementform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FuneralArrangementform.Designer.cs">
+      <DependentUpon>FuneralArrangementform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManagementReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManagementReportForm.Designer.cs">
+      <DependentUpon>ManagementReportForm.cs</DependentUpon>
     </Compile>
     <Compile Include="PolicyDependencyForm.cs">
       <SubType>Form</SubType>
@@ -70,10 +94,28 @@
     <Compile Include="Menu.Designer.cs">
       <DependentUpon>Menu.cs</DependentUpon>
     </Compile>
+    <Compile Include="PolicydependentFormcs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PolicydependentFormcs.Designer.cs">
+      <DependentUpon>PolicydependentFormcs.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="CapturePaymentForm.resx">
+      <DependentUpon>CapturePaymentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClaimSubmissionFormcs.resx">
+      <DependentUpon>ClaimSubmissionFormcs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FuneralArrangementform.resx">
+      <DependentUpon>FuneralArrangementform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManagementReportForm.resx">
+      <DependentUpon>ManagementReportForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="PolicyDependencyForm.resx">
       <DependentUpon>PolicyDependencyForm.cs</DependentUpon>
@@ -83,6 +125,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PolicydependentFormcs.resx">
+      <DependentUpon>PolicydependentFormcs.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
