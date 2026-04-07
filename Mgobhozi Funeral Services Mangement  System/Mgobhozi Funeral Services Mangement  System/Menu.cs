@@ -16,5 +16,15 @@ namespace Mgobhozi_Funeral_Services_Mangement__System
         {
             InitializeComponent();
         }
+
+        private void memberManagementToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Menu_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

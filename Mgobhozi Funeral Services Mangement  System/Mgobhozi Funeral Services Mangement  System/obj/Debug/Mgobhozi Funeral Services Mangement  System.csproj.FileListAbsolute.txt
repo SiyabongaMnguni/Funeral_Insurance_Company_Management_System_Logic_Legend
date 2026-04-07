@@ -9,3 +9,7 @@ C:\Users\Student\source\repos\Mgobhozi Funeral Services Mangement  System\Mgobho
 C:\Users\Student\source\repos\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.csproj.CoreCompileInputs.cache
 C:\Users\Student\source\repos\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.exe
 C:\Users\Student\source\repos\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.pdb
+H:\Mgobhozi  Funeral Services management System\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.csproj.AssemblyReference.cache
+H:\Mgobhozi  Funeral Services management System\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.exe.config
+H:\Mgobhozi  Funeral Services management System\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.exe
+H:\Mgobhozi  Funeral Services management System\Mgobhozi Funeral Services Mangement  System\Mgobhozi Funeral Services Mangement  System\obj\Debug\Mgobhozi Funeral Services Mangement  System.pdb
