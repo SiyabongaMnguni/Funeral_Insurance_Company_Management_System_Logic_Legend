@@ -40,26 +40,29 @@
             // 
             // maskedTextBox1
             // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(448, 782);
+            this.maskedTextBox1.Location = new System.Drawing.Point(234, 424);
+            this.maskedTextBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(323, 22);
+            this.maskedTextBox1.Size = new System.Drawing.Size(243, 20);
             this.maskedTextBox1.TabIndex = 0;
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(448, 849);
+            this.textBox1.Location = new System.Drawing.Point(234, 479);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(323, 22);
+            this.textBox1.Size = new System.Drawing.Size(243, 19);
             this.textBox1.TabIndex = 1;
             // 
             // lblStaffID
             // 
             this.lblStaffID.AutoSize = true;
             this.lblStaffID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStaffID.Location = new System.Drawing.Point(322, 782);
+            this.lblStaffID.Location = new System.Drawing.Point(140, 424);
+            this.lblStaffID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStaffID.Name = "lblStaffID";
-            this.lblStaffID.Size = new System.Drawing.Size(74, 20);
+            this.lblStaffID.Size = new System.Drawing.Size(62, 17);
             this.lblStaffID.TabIndex = 2;
             this.lblStaffID.Text = "StaffID:";
             // 
@@ -67,9 +70,10 @@
             // 
             this.lblPasword.AutoSize = true;
             this.lblPasword.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPasword.Location = new System.Drawing.Point(331, 849);
+            this.lblPasword.Location = new System.Drawing.Point(146, 479);
+            this.lblPasword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPasword.Name = "lblPasword";
-            this.lblPasword.Size = new System.Drawing.Size(91, 20);
+            this.lblPasword.Size = new System.Drawing.Size(77, 17);
             this.lblPasword.TabIndex = 3;
             this.lblPasword.Text = "Password";
             // 
@@ -77,18 +81,20 @@
             // 
             this.Login.AutoSize = true;
             this.Login.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Login.Location = new System.Drawing.Point(453, 33);
+            this.Login.Location = new System.Drawing.Point(248, 44);
+            this.Login.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.Login.Name = "Login";
-            this.Login.Size = new System.Drawing.Size(264, 25);
+            this.Login.Size = new System.Drawing.Size(220, 20);
             this.Login.TabIndex = 4;
             this.Login.Text = "Please enter Login Details";
             // 
             // btnLogin
             // 
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogin.Location = new System.Drawing.Point(858, 782);
+            this.btnLogin.Location = new System.Drawing.Point(542, 424);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(91, 41);
+            this.btnLogin.Size = new System.Drawing.Size(68, 33);
             this.btnLogin.TabIndex = 5;
             this.btnLogin.Text = "LOGIN";
             this.btnLogin.UseVisualStyleBackColor = true;
@@ -97,19 +103,20 @@
             // btnExit
             // 
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExit.Location = new System.Drawing.Point(858, 849);
+            this.btnExit.Location = new System.Drawing.Point(542, 479);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(91, 41);
+            this.btnExit.Size = new System.Drawing.Size(68, 33);
             this.btnExit.TabIndex = 6;
             this.btnExit.Text = "EXIT";
             this.btnExit.UseVisualStyleBackColor = true;
             // 
             // Login_Form
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.ClientSize = new System.Drawing.Size(1035, 914);
+            this.ClientSize = new System.Drawing.Size(710, 546);
             this.Controls.Add(this.btnExit);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.Login);
@@ -117,6 +124,7 @@
             this.Controls.Add(this.lblStaffID);
             this.Controls.Add(this.maskedTextBox1);
             this.Controls.Add(this.textBox1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "Login_Form";
             this.Text = "Login_Form";
             this.Load += new System.EventHandler(this.Form1_Load);

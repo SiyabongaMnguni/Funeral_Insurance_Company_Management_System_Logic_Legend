@@ -26,5 +26,10 @@ namespace Mgobhozi_Funeral_Services_Mangement__System
         {
 
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
