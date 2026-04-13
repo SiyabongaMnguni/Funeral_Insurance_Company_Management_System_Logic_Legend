@@ -33,5 +33,15 @@ namespace Mgobhozi_Funeral_Services_Mangement__System
             Menu menu = new Menu();
             menu.Show();
         }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void maskedTextBox2_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
+        }
     }
 }
