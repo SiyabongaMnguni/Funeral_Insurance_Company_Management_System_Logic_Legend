@@ -140,5 +140,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             DisplayPayments displayPayments = new DisplayPayments("Delete");
             displayPayments.Show();
         }
+
+        private void aDDSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AddStaff addStaff = new AddStaff();
+            PrepareForm(addStaff);
+        }
+
+        private void dISPLAYSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StaffDetails addStaffDetails = new StaffDetails();
+            PrepareForm(addStaffDetails);
+        }
     }
 }

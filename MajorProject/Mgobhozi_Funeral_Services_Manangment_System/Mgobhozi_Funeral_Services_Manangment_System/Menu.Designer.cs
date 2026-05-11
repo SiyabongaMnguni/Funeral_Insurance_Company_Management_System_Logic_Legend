@@ -47,6 +47,8 @@
             this.rEPORTSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button1 = new System.Windows.Forms.Button();
             this.aRCHIVEToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.aDDSTAFFToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dISPLAYSTAFFToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -165,6 +167,9 @@
             // 
             // sTAFFMANAGEMENTToolStripMenuItem
             // 
+            this.sTAFFMANAGEMENTToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.aDDSTAFFToolStripMenuItem,
+            this.dISPLAYSTAFFToolStripMenuItem});
             this.sTAFFMANAGEMENTToolStripMenuItem.Name = "sTAFFMANAGEMENTToolStripMenuItem";
             this.sTAFFMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(139, 20);
             this.sTAFFMANAGEMENTToolStripMenuItem.Text = "STAFF MANAGEMENT";
@@ -200,6 +205,20 @@
             this.aRCHIVEToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             this.aRCHIVEToolStripMenuItem1.Text = "ARCHIVE";
             this.aRCHIVEToolStripMenuItem1.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem1_Click);
+            // 
+            // aDDSTAFFToolStripMenuItem
+            // 
+            this.aDDSTAFFToolStripMenuItem.Name = "aDDSTAFFToolStripMenuItem";
+            this.aDDSTAFFToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.aDDSTAFFToolStripMenuItem.Text = "ADD STAFF";
+            this.aDDSTAFFToolStripMenuItem.Click += new System.EventHandler(this.aDDSTAFFToolStripMenuItem_Click);
+            // 
+            // dISPLAYSTAFFToolStripMenuItem
+            // 
+            this.dISPLAYSTAFFToolStripMenuItem.Name = "dISPLAYSTAFFToolStripMenuItem";
+            this.dISPLAYSTAFFToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dISPLAYSTAFFToolStripMenuItem.Text = "DISPLAY STAFF";
+            this.dISPLAYSTAFFToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYSTAFFToolStripMenuItem_Click);
             // 
             // Menu
             // 
@@ -241,5 +260,7 @@
         private System.Windows.Forms.ToolStripMenuItem aRCHIVEToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem aDDCLAIMToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem aRCHIVEToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem aDDSTAFFToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dISPLAYSTAFFToolStripMenuItem;
     }
 }
