@@ -89,6 +89,11 @@
     <Compile Include="DisplayPayments.Designer.cs">
       <DependentUpon>DisplayPayments.cs</DependentUpon>
     </Compile>
+    <Compile Include="DSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="MemberDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -160,6 +165,17 @@
     <EmbeddedResource Include="WelcomePage.resx">
       <DependentUpon>WelcomePage.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="DSet.xsc">
+      <DependentUpon>DSet.xsd</DependentUpon>
+    </None>
+    <None Include="DSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DSet.xss">
+      <DependentUpon>DSet.xsd</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
