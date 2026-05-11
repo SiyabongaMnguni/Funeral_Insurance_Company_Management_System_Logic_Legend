@@ -43,6 +43,8 @@
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
+            this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.panelSearch.SuspendLayout();
@@ -53,6 +55,7 @@
             this.panelLeft.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panelFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // panelHeader
@@ -61,25 +64,29 @@
             this.panelHeader.Controls.Add(this.picLogo);
             this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelHeader.Location = new System.Drawing.Point(0, 0);
+            this.panelHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelHeader.Name = "panelHeader";
-            this.panelHeader.Size = new System.Drawing.Size(1400, 88);
+            this.panelHeader.Size = new System.Drawing.Size(1050, 72);
             this.panelHeader.TabIndex = 0;
             // 
             // lblTitle
             // 
             this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1400, 88);
+            this.lblTitle.Size = new System.Drawing.Size(1050, 72);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Members Information Display";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // picLogo
             // 
-            this.picLogo.Location = new System.Drawing.Point(12, 9);
+            this.picLogo.Location = new System.Drawing.Point(9, 7);
+            this.picLogo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(200, 70);
+            this.picLogo.Size = new System.Drawing.Size(150, 57);
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picLogo.TabIndex = 2;
             this.picLogo.TabStop = false;
@@ -91,33 +98,37 @@
             this.panelSearch.Controls.Add(this.btnSearch);
             this.panelSearch.Controls.Add(this.btnClear);
             this.panelSearch.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelSearch.Location = new System.Drawing.Point(0, 88);
+            this.panelSearch.Location = new System.Drawing.Point(0, 72);
+            this.panelSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelSearch.Name = "panelSearch";
-            this.panelSearch.Size = new System.Drawing.Size(1400, 68);
+            this.panelSearch.Size = new System.Drawing.Size(1050, 55);
             this.panelSearch.TabIndex = 1;
             // 
             // lblSearch
             // 
             this.lblSearch.AutoSize = true;
-            this.lblSearch.Location = new System.Drawing.Point(16, 8);
+            this.lblSearch.Location = new System.Drawing.Point(12, 6);
+            this.lblSearch.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(189, 16);
+            this.lblSearch.Size = new System.Drawing.Size(151, 13);
             this.lblSearch.TabIndex = 0;
             this.lblSearch.Text = "Search Member By ID Number";
             // 
             // txtSearch
             // 
-            this.txtSearch.Location = new System.Drawing.Point(16, 30);
+            this.txtSearch.Location = new System.Drawing.Point(12, 24);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(400, 22);
+            this.txtSearch.Size = new System.Drawing.Size(301, 20);
             this.txtSearch.TabIndex = 1;
             this.txtSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSearch_KeyDown);
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(424, 29);
+            this.btnSearch.Location = new System.Drawing.Point(318, 24);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(90, 26);
+            this.btnSearch.Size = new System.Drawing.Size(68, 21);
             this.btnSearch.TabIndex = 2;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
@@ -125,9 +136,10 @@
             // 
             // btnClear
             // 
-            this.btnClear.Location = new System.Drawing.Point(522, 29);
+            this.btnClear.Location = new System.Drawing.Point(392, 24);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(80, 26);
+            this.btnClear.Size = new System.Drawing.Size(60, 21);
             this.btnClear.TabIndex = 3;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
@@ -138,9 +150,10 @@
             this.panelBody.Controls.Add(this.panelRight);
             this.panelBody.Controls.Add(this.panelLeft);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 156);
+            this.panelBody.Location = new System.Drawing.Point(0, 127);
+            this.panelBody.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1400, 552);
+            this.panelBody.Size = new System.Drawing.Size(1050, 449);
             this.panelBody.TabIndex = 2;
             // 
             // panelRight
@@ -151,25 +164,28 @@
             this.panelRight.Controls.Add(this.lblDependents);
             this.panelRight.Controls.Add(this.dataGridView3);
             this.panelRight.Controls.Add(this.lblBeneficiary);
-            this.panelRight.Location = new System.Drawing.Point(1966, 14);
+            this.panelRight.Location = new System.Drawing.Point(1474, 11);
+            this.panelRight.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelRight.Name = "panelRight";
-            this.panelRight.Size = new System.Drawing.Size(598, 982);
+            this.panelRight.Size = new System.Drawing.Size(448, 799);
             this.panelRight.TabIndex = 1;
             // 
             // dataGridView2
             // 
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Location = new System.Drawing.Point(0, 242);
+            this.dataGridView2.Location = new System.Drawing.Point(0, 197);
+            this.dataGridView2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.RowHeadersWidth = 51;
-            this.dataGridView2.Size = new System.Drawing.Size(598, 280);
+            this.dataGridView2.Size = new System.Drawing.Size(448, 228);
             this.dataGridView2.TabIndex = 3;
             // 
             // lblDependents
             // 
-            this.lblDependents.Location = new System.Drawing.Point(0, 210);
+            this.lblDependents.Location = new System.Drawing.Point(0, 171);
+            this.lblDependents.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblDependents.Name = "lblDependents";
-            this.lblDependents.Size = new System.Drawing.Size(598, 30);
+            this.lblDependents.Size = new System.Drawing.Size(448, 24);
             this.lblDependents.TabIndex = 2;
             this.lblDependents.Text = "  Dependents";
             this.lblDependents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -177,17 +193,19 @@
             // dataGridView3
             // 
             this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView3.Location = new System.Drawing.Point(0, 32);
+            this.dataGridView3.Location = new System.Drawing.Point(0, 26);
+            this.dataGridView3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridView3.Name = "dataGridView3";
             this.dataGridView3.RowHeadersWidth = 51;
-            this.dataGridView3.Size = new System.Drawing.Size(598, 160);
+            this.dataGridView3.Size = new System.Drawing.Size(448, 130);
             this.dataGridView3.TabIndex = 1;
             // 
             // lblBeneficiary
             // 
             this.lblBeneficiary.Location = new System.Drawing.Point(0, 0);
+            this.lblBeneficiary.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblBeneficiary.Name = "lblBeneficiary";
-            this.lblBeneficiary.Size = new System.Drawing.Size(598, 30);
+            this.lblBeneficiary.Size = new System.Drawing.Size(448, 24);
             this.lblBeneficiary.TabIndex = 0;
             this.lblBeneficiary.Text = "  Beneficiary";
             this.lblBeneficiary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -198,27 +216,30 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.panelLeft.Controls.Add(this.dataGridView1);
             this.panelLeft.Controls.Add(this.lblActiveMembers);
-            this.panelLeft.Location = new System.Drawing.Point(14, 14);
+            this.panelLeft.Location = new System.Drawing.Point(10, 11);
+            this.panelLeft.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(738, 982);
+            this.panelLeft.Size = new System.Drawing.Size(554, 799);
             this.panelLeft.TabIndex = 0;
             // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 30);
+            this.dataGridView1.Location = new System.Drawing.Point(0, 24);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(738, 952);
+            this.dataGridView1.Size = new System.Drawing.Size(554, 775);
             this.dataGridView1.TabIndex = 1;
             // 
             // lblActiveMembers
             // 
             this.lblActiveMembers.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblActiveMembers.Location = new System.Drawing.Point(0, 0);
+            this.lblActiveMembers.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblActiveMembers.Name = "lblActiveMembers";
-            this.lblActiveMembers.Size = new System.Drawing.Size(738, 30);
+            this.lblActiveMembers.Size = new System.Drawing.Size(554, 24);
             this.lblActiveMembers.TabIndex = 0;
             this.lblActiveMembers.Text = "  Active Members";
             this.lblActiveMembers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -230,16 +251,18 @@
             this.panelFooter.Controls.Add(this.btnDelete);
             this.panelFooter.Controls.Add(this.btnBack);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 708);
+            this.panelFooter.Location = new System.Drawing.Point(0, 576);
+            this.panelFooter.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1400, 52);
+            this.panelFooter.Size = new System.Drawing.Size(1050, 42);
             this.panelFooter.TabIndex = 3;
             // 
             // btnReturn
             // 
-            this.btnReturn.Location = new System.Drawing.Point(716, 11);
+            this.btnReturn.Location = new System.Drawing.Point(537, 9);
+            this.btnReturn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Size = new System.Drawing.Size(110, 30);
+            this.btnReturn.Size = new System.Drawing.Size(82, 24);
             this.btnReturn.TabIndex = 3;
             this.btnReturn.Text = "Return";
             this.btnReturn.UseVisualStyleBackColor = false;
@@ -247,9 +270,10 @@
             // 
             // btnEdit
             // 
-            this.btnEdit.Location = new System.Drawing.Point(716, 11);
+            this.btnEdit.Location = new System.Drawing.Point(537, 9);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(110, 30);
+            this.btnEdit.Size = new System.Drawing.Size(82, 24);
             this.btnEdit.TabIndex = 2;
             this.btnEdit.Text = "Edit";
             this.btnEdit.UseVisualStyleBackColor = false;
@@ -257,9 +281,10 @@
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(596, 11);
+            this.btnDelete.Location = new System.Drawing.Point(447, 9);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(110, 30);
+            this.btnDelete.Size = new System.Drawing.Size(82, 24);
             this.btnDelete.TabIndex = 1;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = false;
@@ -267,24 +292,35 @@
             // 
             // btnBack
             // 
-            this.btnBack.Location = new System.Drawing.Point(14, 11);
+            this.btnBack.Location = new System.Drawing.Point(10, 9);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(90, 30);
+            this.btnBack.Size = new System.Drawing.Size(68, 24);
             this.btnBack.TabIndex = 0;
             this.btnBack.Text = "< Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
+            // memberTableAdapter1
+            // 
+            this.memberTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // DisplayMemberDetails
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1400, 760);
+            this.ClientSize = new System.Drawing.Size(1050, 618);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelSearch);
             this.Controls.Add(this.panelHeader);
             this.Controls.Add(this.panelFooter);
-            this.MinimumSize = new System.Drawing.Size(1100, 680);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.MinimumSize = new System.Drawing.Size(829, 560);
             this.Name = "DisplayMemberDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mgobhozi Funeral Services - Member Details";
@@ -300,6 +336,7 @@
             this.panelLeft.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panelFooter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -332,5 +369,7 @@
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnEdit;
         private System.Windows.Forms.Button btnReturn;
+        private DSetTableAdapters.MEMBERTableAdapter memberTableAdapter1;
+        private DSet dSet1;
     }
 }

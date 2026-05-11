@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -160,6 +161,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             LoadLogo();
             ConfigureMode();
+            LoadDataGrid();
+
+        }
+        private void LoadDataGrid()
+        {
+            memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+            dataGridView1.DataSource = dSet1.MEMBER;
+
         }
 
         // ─────────────────────────────────────────────────────────────
@@ -320,6 +329,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnReturn_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

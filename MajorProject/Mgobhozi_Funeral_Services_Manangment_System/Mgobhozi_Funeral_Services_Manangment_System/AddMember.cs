@@ -17,7 +17,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
       
         private void AddMember_Load(object sender, EventArgs e)
         {
-            // Set today's date as default for DateJoined and DateUpdated
+            
             txtDateJoined.Text = DateTime.Now.ToString("yyyy-MM-dd");
             txtDateUpdated.Text = DateTime.Now.ToString("yyyy-MM-dd");
 
@@ -40,7 +40,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
 
            
-            ToggleDeathCertField();
+            //ToggleDeathCertField();
         }
 
         
@@ -133,22 +133,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Life Status → Toggle Death Certificate field ──────────────
-        private void cmbLifeStatus_SelectedIndexChanged(object sender, EventArgs e)
-            => ToggleDeathCertField();
+       
+        //private void cmbLifeStatus_SelectedIndexChanged(object sender, EventArgs e)
+        //    => ToggleDeathCertField();
 
-        private void ToggleDeathCertField()
-        {
-            bool isDeceased = cmbLifeStatus.SelectedItem?.ToString() == "Deceased";
-            txtDeathCertNo.Enabled = isDeceased;
-            lblDeathCertNo.ForeColor = isDeceased
-                ? Color.FromArgb(255, 180, 0)
-                : Color.FromArgb(110, 150, 190);
+        //private void ToggleDeathCertField()
+        //{
+        //    bool isDeceased = cmbLifeStatus.SelectedItem?.ToString() == "Deceased";
+        //    txtDeathCertNo.Enabled = isDeceased;
+        //    lblDeathCertNo.ForeColor = isDeceased
+        //        ? Color.FromArgb(255, 180, 0)
+        //        : Color.FromArgb(110, 150, 190);
 
-            if (!isDeceased) txtDeathCertNo.Clear();
-        }
+        //    if (!isDeceased) txtDeathCertNo.Clear();
+        //}
 
-        // ── Validation ────────────────────────────────────────────────
+    
         private bool ValidateForm()
         {
             // Required personal fields
@@ -183,28 +183,72 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (cmbLifeStatus.SelectedIndex < 0)
             { ShowError("Please select a Life Status."); cmbLifeStatus.Focus(); return false; }
 
-            if (cmbLifeStatus.SelectedItem?.ToString() == "Deceased"
-                && string.IsNullOrWhiteSpace(txtDeathCertNo.Text))
-            { ShowError("Death Certificate Number is required for deceased members."); txtDeathCertNo.Focus(); return false; }
-
+           
             // Address
             if (comboProvince.SelectedIndex < 0)
             { ShowError("Please select a Province."); comboProvince.Focus(); return false; }
 
             return true;
         }
+        private bool Addmember()
+        {
+            try
+            {
+
+                memberTableAdapter1.InsertMember(
+                   txtFirstName.Text.Trim(),
+                    txtLastName.Text.Trim(),
+                    maskAltPhone.Text.Trim(),
+                    txtEmail.Text.Trim(),
+                    txtDateJoined.Text.Trim(),
+                    decimal.Parse(txtIncome.Text.Trim()),
+                    decimal.Parse(txtCredit.Text.Trim()),
+                    comboProvince.SelectedItem.ToString(),
+                    cmbSuburb.SelectedItem.ToString(),
+                    int.Parse(txtStreetNumber.Text.Trim()),
+                    int.Parse(txtHouseNo.Text.Trim()),
+                    maskID.Text.Trim(),
+                    bool.Parse(cmbLifeStatus.SelectedItem.ToString() == "Alive" ? "false" : "true"),
+                    txtDOB.Text.Trim(),
+                    txtStreetName.Text.Trim(),
+                    cmbGender.Text.Trim(),
+                    cmbMaritalStatus.Text.Trim(),
+                    cmbEmploymentStatus.SelectedItem.ToString(),
+                    txtCity.Text.Trim(),
+                    txtPostalCode.Text.Trim(),
+                    cmbMembershipStatus.SelectedItem.ToString(),
+                    maskAltPhone.Text.Trim()
+
+                );
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error adding member: " + ex.Message, "Database Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            }
 
         private void ShowError(string message)
             => MessageBox.Show(message, "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-        // ── NEXT (Registration Mode) ───────────────────────────────────
+       
         private void btnNext_Click(object sender, EventArgs e)
         {
-            //if (!ValidateForm()) return;
-            AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary");
-            addBeneficiary.Show();
+            if (!ValidateForm()) return;
+
+            if (Addmember())
+            {
+                MessageBox.Show("Member registered successfully.", "Success",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary");
+                addBeneficiary.Show();
+            }
         }
+
 
         // ── SAVE (Edit Mode) ──────────────────────────────────────────
         private void btnSave_Click(object sender, EventArgs e)
@@ -235,6 +279,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             => this.Close();
 
         private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grpContact_Enter(object sender, EventArgs e)
         {
 
         }

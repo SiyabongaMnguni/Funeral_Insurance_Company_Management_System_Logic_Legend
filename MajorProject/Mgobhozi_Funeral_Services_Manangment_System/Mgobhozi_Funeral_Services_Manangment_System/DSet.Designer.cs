@@ -2611,7 +2611,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             private global::System.Data.DataColumn columnPhoneNumber;
             
-            private global::System.Data.DataColumn columnemailAddress;
+            private global::System.Data.DataColumn columnEmailAddress;
             
             private global::System.Data.DataColumn columnDateJoined;
             
@@ -2629,11 +2629,29 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             private global::System.Data.DataColumn columnIDNumber;
             
-            private global::System.Data.DataColumn columnLifeState;
+            private global::System.Data.DataColumn columnLifeStatus;
             
             private global::System.Data.DataColumn columnDateOfBirth;
             
             private global::System.Data.DataColumn columnDeathCertificateNumber;
+            
+            private global::System.Data.DataColumn columnStreetName;
+            
+            private global::System.Data.DataColumn columnGender;
+            
+            private global::System.Data.DataColumn columnMaritalStatus;
+            
+            private global::System.Data.DataColumn columnOccupation;
+            
+            private global::System.Data.DataColumn columnCity;
+            
+            private global::System.Data.DataColumn columnPostalCode;
+            
+            private global::System.Data.DataColumn columnMembershipStatus;
+            
+            private global::System.Data.DataColumn columnAlternativePhoneNumber;
+            
+            private global::System.Data.DataColumn columnDateUpdated;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -2702,9 +2720,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn emailAddressColumn {
+            public global::System.Data.DataColumn EmailAddressColumn {
                 get {
-                    return this.columnemailAddress;
+                    return this.columnEmailAddress;
                 }
             }
             
@@ -2774,9 +2792,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn LifeStateColumn {
+            public global::System.Data.DataColumn LifeStatusColumn {
                 get {
-                    return this.columnLifeState;
+                    return this.columnLifeStatus;
                 }
             }
             
@@ -2793,6 +2811,78 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             public global::System.Data.DataColumn DeathCertificateNumberColumn {
                 get {
                     return this.columnDeathCertificateNumber;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn StreetNameColumn {
+                get {
+                    return this.columnStreetName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn GenderColumn {
+                get {
+                    return this.columnGender;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn MaritalStatusColumn {
+                get {
+                    return this.columnMaritalStatus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn OccupationColumn {
+                get {
+                    return this.columnOccupation;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn CityColumn {
+                get {
+                    return this.columnCity;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PostalCodeColumn {
+                get {
+                    return this.columnPostalCode;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn MembershipStatusColumn {
+                get {
+                    return this.columnMembershipStatus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn AlternativePhoneNumberColumn {
+                get {
+                    return this.columnAlternativePhoneNumber;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn DateUpdatedColumn {
+                get {
+                    return this.columnDateUpdated;
                 }
             }
             
@@ -2833,14 +2923,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public MEMBERRow AddMEMBERRow(string FirstName, string LastName, string PhoneNumber, string emailAddress, System.DateTime DateJoined, decimal Income, decimal CreditScore, string Province, string Surburb, int StreetNumber, int HouseNumber, string IDNumber, string LifeState, System.DateTime DateOfBirth, string DeathCertificateNumber) {
+            public MEMBERRow AddMEMBERRow(
+                        string FirstName, 
+                        string LastName, 
+                        string PhoneNumber, 
+                        string EmailAddress, 
+                        System.DateTime DateJoined, 
+                        decimal Income, 
+                        decimal CreditScore, 
+                        string Province, 
+                        string Surburb, 
+                        int StreetNumber, 
+                        int HouseNumber, 
+                        string IDNumber, 
+                        bool LifeStatus, 
+                        System.DateTime DateOfBirth, 
+                        string DeathCertificateNumber, 
+                        string StreetName, 
+                        string Gender, 
+                        string MaritalStatus, 
+                        string Occupation, 
+                        string City, 
+                        string PostalCode, 
+                        string MembershipStatus, 
+                        string AlternativePhoneNumber, 
+                        System.DateTime DateUpdated) {
                 MEMBERRow rowMEMBERRow = ((MEMBERRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
                         FirstName,
                         LastName,
                         PhoneNumber,
-                        emailAddress,
+                        EmailAddress,
                         DateJoined,
                         Income,
                         CreditScore,
@@ -2849,9 +2963,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                         StreetNumber,
                         HouseNumber,
                         IDNumber,
-                        LifeState,
+                        LifeStatus,
                         DateOfBirth,
-                        DeathCertificateNumber};
+                        DeathCertificateNumber,
+                        StreetName,
+                        Gender,
+                        MaritalStatus,
+                        Occupation,
+                        City,
+                        PostalCode,
+                        MembershipStatus,
+                        AlternativePhoneNumber,
+                        DateUpdated};
                 rowMEMBERRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowMEMBERRow);
                 return rowMEMBERRow;
@@ -2885,7 +3008,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                 this.columnFirstName = base.Columns["FirstName"];
                 this.columnLastName = base.Columns["LastName"];
                 this.columnPhoneNumber = base.Columns["PhoneNumber"];
-                this.columnemailAddress = base.Columns["emailAddress"];
+                this.columnEmailAddress = base.Columns["EmailAddress"];
                 this.columnDateJoined = base.Columns["DateJoined"];
                 this.columnIncome = base.Columns["Income"];
                 this.columnCreditScore = base.Columns["CreditScore"];
@@ -2894,9 +3017,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                 this.columnStreetNumber = base.Columns["StreetNumber"];
                 this.columnHouseNumber = base.Columns["HouseNumber"];
                 this.columnIDNumber = base.Columns["IDNumber"];
-                this.columnLifeState = base.Columns["LifeState"];
+                this.columnLifeStatus = base.Columns["LifeStatus"];
                 this.columnDateOfBirth = base.Columns["DateOfBirth"];
                 this.columnDeathCertificateNumber = base.Columns["DeathCertificateNumber"];
+                this.columnStreetName = base.Columns["StreetName"];
+                this.columnGender = base.Columns["Gender"];
+                this.columnMaritalStatus = base.Columns["MaritalStatus"];
+                this.columnOccupation = base.Columns["Occupation"];
+                this.columnCity = base.Columns["City"];
+                this.columnPostalCode = base.Columns["PostalCode"];
+                this.columnMembershipStatus = base.Columns["MembershipStatus"];
+                this.columnAlternativePhoneNumber = base.Columns["AlternativePhoneNumber"];
+                this.columnDateUpdated = base.Columns["DateUpdated"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2910,8 +3042,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                 base.Columns.Add(this.columnLastName);
                 this.columnPhoneNumber = new global::System.Data.DataColumn("PhoneNumber", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPhoneNumber);
-                this.columnemailAddress = new global::System.Data.DataColumn("emailAddress", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnemailAddress);
+                this.columnEmailAddress = new global::System.Data.DataColumn("EmailAddress", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEmailAddress);
                 this.columnDateJoined = new global::System.Data.DataColumn("DateJoined", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDateJoined);
                 this.columnIncome = new global::System.Data.DataColumn("Income", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -2928,12 +3060,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                 base.Columns.Add(this.columnHouseNumber);
                 this.columnIDNumber = new global::System.Data.DataColumn("IDNumber", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnIDNumber);
-                this.columnLifeState = new global::System.Data.DataColumn("LifeState", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnLifeState);
+                this.columnLifeStatus = new global::System.Data.DataColumn("LifeStatus", typeof(bool), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLifeStatus);
                 this.columnDateOfBirth = new global::System.Data.DataColumn("DateOfBirth", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDateOfBirth);
                 this.columnDeathCertificateNumber = new global::System.Data.DataColumn("DeathCertificateNumber", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDeathCertificateNumber);
+                this.columnStreetName = new global::System.Data.DataColumn("StreetName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnStreetName);
+                this.columnGender = new global::System.Data.DataColumn("Gender", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGender);
+                this.columnMaritalStatus = new global::System.Data.DataColumn("MaritalStatus", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnMaritalStatus);
+                this.columnOccupation = new global::System.Data.DataColumn("Occupation", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOccupation);
+                this.columnCity = new global::System.Data.DataColumn("City", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCity);
+                this.columnPostalCode = new global::System.Data.DataColumn("PostalCode", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPostalCode);
+                this.columnMembershipStatus = new global::System.Data.DataColumn("MembershipStatus", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnMembershipStatus);
+                this.columnAlternativePhoneNumber = new global::System.Data.DataColumn("AlternativePhoneNumber", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAlternativePhoneNumber);
+                this.columnDateUpdated = new global::System.Data.DataColumn("DateUpdated", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDateUpdated);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnMemberID}, true));
                 this.columnMemberID.AutoIncrement = true;
@@ -2948,18 +3098,29 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
                 this.columnLastName.MaxLength = 50;
                 this.columnPhoneNumber.AllowDBNull = false;
                 this.columnPhoneNumber.MaxLength = 50;
-                this.columnemailAddress.MaxLength = 50;
+                this.columnEmailAddress.MaxLength = 50;
                 this.columnDateJoined.AllowDBNull = false;
                 this.columnIncome.AllowDBNull = false;
                 this.columnCreditScore.AllowDBNull = false;
                 this.columnProvince.AllowDBNull = false;
                 this.columnProvince.MaxLength = 50;
+                this.columnSurburb.AllowDBNull = false;
                 this.columnSurburb.MaxLength = 50;
                 this.columnIDNumber.AllowDBNull = false;
                 this.columnIDNumber.MaxLength = 13;
-                this.columnLifeState.MaxLength = 50;
+                this.columnLifeStatus.AllowDBNull = false;
                 this.columnDateOfBirth.AllowDBNull = false;
                 this.columnDeathCertificateNumber.MaxLength = 50;
+                this.columnStreetName.MaxLength = 50;
+                this.columnGender.MaxLength = 50;
+                this.columnMaritalStatus.MaxLength = 50;
+                this.columnOccupation.AllowDBNull = false;
+                this.columnOccupation.MaxLength = 50;
+                this.columnCity.MaxLength = 50;
+                this.columnPostalCode.AllowDBNull = false;
+                this.columnPostalCode.MaxLength = 50;
+                this.columnMembershipStatus.MaxLength = 50;
+                this.columnAlternativePhoneNumber.MaxLength = 50;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7099,17 +7260,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string emailAddress {
+            public string EmailAddress {
                 get {
                     try {
-                        return ((string)(this[this.tableMEMBER.emailAddressColumn]));
+                        return ((string)(this[this.tableMEMBER.EmailAddressColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'emailAddress\' in table \'MEMBER\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EmailAddress\' in table \'MEMBER\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMEMBER.emailAddressColumn] = value;
+                    this[this.tableMEMBER.EmailAddressColumn] = value;
                 }
             }
             
@@ -7161,12 +7322,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string Surburb {
                 get {
-                    try {
-                        return ((string)(this[this.tableMEMBER.SurburbColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Surburb\' in table \'MEMBER\' is DBNull.", e);
-                    }
+                    return ((string)(this[this.tableMEMBER.SurburbColumn]));
                 }
                 set {
                     this[this.tableMEMBER.SurburbColumn] = value;
@@ -7218,17 +7374,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string LifeState {
+            public bool LifeStatus {
                 get {
-                    try {
-                        return ((string)(this[this.tableMEMBER.LifeStateColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'LifeState\' in table \'MEMBER\' is DBNull.", e);
-                    }
+                    return ((bool)(this[this.tableMEMBER.LifeStatusColumn]));
                 }
                 set {
-                    this[this.tableMEMBER.LifeStateColumn] = value;
+                    this[this.tableMEMBER.LifeStatusColumn] = value;
                 }
             }
             
@@ -7261,26 +7412,148 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsemailAddressNull() {
-                return this.IsNull(this.tableMEMBER.emailAddressColumn);
+            public string StreetName {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.StreetNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'StreetName\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.StreetNameColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetemailAddressNull() {
-                this[this.tableMEMBER.emailAddressColumn] = global::System.Convert.DBNull;
+            public string Gender {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.GenderColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Gender\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.GenderColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsSurburbNull() {
-                return this.IsNull(this.tableMEMBER.SurburbColumn);
+            public string MaritalStatus {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.MaritalStatusColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'MaritalStatus\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.MaritalStatusColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetSurburbNull() {
-                this[this.tableMEMBER.SurburbColumn] = global::System.Convert.DBNull;
+            public string Occupation {
+                get {
+                    return ((string)(this[this.tableMEMBER.OccupationColumn]));
+                }
+                set {
+                    this[this.tableMEMBER.OccupationColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string City {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.CityColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'City\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.CityColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string PostalCode {
+                get {
+                    return ((string)(this[this.tableMEMBER.PostalCodeColumn]));
+                }
+                set {
+                    this[this.tableMEMBER.PostalCodeColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string MembershipStatus {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.MembershipStatusColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'MembershipStatus\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.MembershipStatusColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string AlternativePhoneNumber {
+                get {
+                    try {
+                        return ((string)(this[this.tableMEMBER.AlternativePhoneNumberColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'AlternativePhoneNumber\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.AlternativePhoneNumberColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public System.DateTime DateUpdated {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tableMEMBER.DateUpdatedColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DateUpdated\' in table \'MEMBER\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableMEMBER.DateUpdatedColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsEmailAddressNull() {
+                return this.IsNull(this.tableMEMBER.EmailAddressColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetEmailAddressNull() {
+                this[this.tableMEMBER.EmailAddressColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7309,18 +7582,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsLifeStateNull() {
-                return this.IsNull(this.tableMEMBER.LifeStateColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetLifeStateNull() {
-                this[this.tableMEMBER.LifeStateColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsDeathCertificateNumberNull() {
                 return this.IsNull(this.tableMEMBER.DeathCertificateNumberColumn);
             }
@@ -7329,6 +7590,90 @@ namespace Mgobhozi_Funeral_Services_Manangment_System {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetDeathCertificateNumberNull() {
                 this[this.tableMEMBER.DeathCertificateNumberColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsStreetNameNull() {
+                return this.IsNull(this.tableMEMBER.StreetNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetStreetNameNull() {
+                this[this.tableMEMBER.StreetNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsGenderNull() {
+                return this.IsNull(this.tableMEMBER.GenderColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetGenderNull() {
+                this[this.tableMEMBER.GenderColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsMaritalStatusNull() {
+                return this.IsNull(this.tableMEMBER.MaritalStatusColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetMaritalStatusNull() {
+                this[this.tableMEMBER.MaritalStatusColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsCityNull() {
+                return this.IsNull(this.tableMEMBER.CityColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetCityNull() {
+                this[this.tableMEMBER.CityColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsMembershipStatusNull() {
+                return this.IsNull(this.tableMEMBER.MembershipStatusColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetMembershipStatusNull() {
+                this[this.tableMEMBER.MembershipStatusColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsAlternativePhoneNumberNull() {
+                return this.IsNull(this.tableMEMBER.AlternativePhoneNumberColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetAlternativePhoneNumberNull() {
+                this[this.tableMEMBER.AlternativePhoneNumberColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsDateUpdatedNull() {
+                return this.IsNull(this.tableMEMBER.DateUpdatedColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetDateUpdatedNull() {
+                this[this.tableMEMBER.DateUpdatedColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -12044,7 +12389,7 @@ SELECT DependentID, FirstName, LastName, RelationshipToMember, DateOfBirth, IDNu
             tableMapping.ColumnMappings.Add("FirstName", "FirstName");
             tableMapping.ColumnMappings.Add("LastName", "LastName");
             tableMapping.ColumnMappings.Add("PhoneNumber", "PhoneNumber");
-            tableMapping.ColumnMappings.Add("emailAddress", "emailAddress");
+            tableMapping.ColumnMappings.Add("EmailAddress", "EmailAddress");
             tableMapping.ColumnMappings.Add("DateJoined", "DateJoined");
             tableMapping.ColumnMappings.Add("Income", "Income");
             tableMapping.ColumnMappings.Add("CreditScore", "CreditScore");
@@ -12053,45 +12398,90 @@ SELECT DependentID, FirstName, LastName, RelationshipToMember, DateOfBirth, IDNu
             tableMapping.ColumnMappings.Add("StreetNumber", "StreetNumber");
             tableMapping.ColumnMappings.Add("HouseNumber", "HouseNumber");
             tableMapping.ColumnMappings.Add("IDNumber", "IDNumber");
-            tableMapping.ColumnMappings.Add("LifeState", "LifeState");
+            tableMapping.ColumnMappings.Add("LifeStatus", "LifeStatus");
             tableMapping.ColumnMappings.Add("DateOfBirth", "DateOfBirth");
             tableMapping.ColumnMappings.Add("DeathCertificateNumber", "DeathCertificateNumber");
+            tableMapping.ColumnMappings.Add("StreetName", "StreetName");
+            tableMapping.ColumnMappings.Add("Gender", "Gender");
+            tableMapping.ColumnMappings.Add("MaritalStatus", "MaritalStatus");
+            tableMapping.ColumnMappings.Add("Occupation", "Occupation");
+            tableMapping.ColumnMappings.Add("City", "City");
+            tableMapping.ColumnMappings.Add("PostalCode", "PostalCode");
+            tableMapping.ColumnMappings.Add("MembershipStatus", "MembershipStatus");
+            tableMapping.ColumnMappings.Add("AlternativePhoneNumber", "AlternativePhoneNumber");
+            tableMapping.ColumnMappings.Add("DateUpdated", "DateUpdated");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[MEMBER] WHERE (([MemberID] = @Original_MemberID) AND ([FirstName] = @Original_FirstName) AND ([LastName] = @Original_LastName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ((@IsNull_emailAddress = 1 AND [emailAddress] IS NULL) OR ([emailAddress] = @Original_emailAddress)) AND ([DateJoined] = @Original_DateJoined) AND ([Income] = @Original_Income) AND ([CreditScore] = @Original_CreditScore) AND ([Province] = @Original_Province) AND ((@IsNull_Surburb = 1 AND [Surburb] IS NULL) OR ([Surburb] = @Original_Surburb)) AND ((@IsNull_StreetNumber = 1 AND [StreetNumber] IS NULL) OR ([StreetNumber] = @Original_StreetNumber)) AND ((@IsNull_HouseNumber = 1 AND [HouseNumber] IS NULL) OR ([HouseNumber] = @Original_HouseNumber)) AND ([IDNumber] = @Original_IDNumber) AND ((@IsNull_LifeState = 1 AND [LifeState] IS NULL) OR ([LifeState] = @Original_LifeState)) AND ([DateOfBirth] = @Original_DateOfBirth) AND ((@IsNull_DeathCertificateNumber = 1 AND [DeathCertificateNumber] IS NULL) OR ([DeathCertificateNumber] = @Original_DeathCertificateNumber)))";
+            this._adapter.DeleteCommand.CommandText = "DELETE FROM [dbo].[MEMBER] WHERE (([MemberID] = @Original_MemberID) AND ([FirstNa" +
+                "me] = @Original_FirstName) AND ([LastName] = @Original_LastName) AND ([PhoneNumb" +
+                "er] = @Original_PhoneNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] I" +
+                "S NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([DateJoined] = @Origi" +
+                "nal_DateJoined) AND ([Income] = @Original_Income) AND ([CreditScore] = @Original" +
+                "_CreditScore) AND ([Province] = @Original_Province) AND ([Surburb] = @Original_S" +
+                "urburb) AND ((@IsNull_StreetNumber = 1 AND [StreetNumber] IS NULL) OR ([StreetNu" +
+                "mber] = @Original_StreetNumber)) AND ((@IsNull_HouseNumber = 1 AND [HouseNumber]" +
+                " IS NULL) OR ([HouseNumber] = @Original_HouseNumber)) AND ([IDNumber] = @Origina" +
+                "l_IDNumber) AND ([LifeStatus] = @Original_LifeStatus) AND ([DateOfBirth] = @Orig" +
+                "inal_DateOfBirth) AND ((@IsNull_DeathCertificateNumber = 1 AND [DeathCertificate" +
+                "Number] IS NULL) OR ([DeathCertificateNumber] = @Original_DeathCertificateNumber" +
+                ")) AND ((@IsNull_StreetName = 1 AND [StreetName] IS NULL) OR ([StreetName] = @Or" +
+                "iginal_StreetName)) AND ((@IsNull_Gender = 1 AND [Gender] IS NULL) OR ([Gender] " +
+                "= @Original_Gender)) AND ((@IsNull_MaritalStatus = 1 AND [MaritalStatus] IS NULL" +
+                ") OR ([MaritalStatus] = @Original_MaritalStatus)) AND ([Occupation] = @Original_" +
+                "Occupation) AND ((@IsNull_City = 1 AND [City] IS NULL) OR ([City] = @Original_Ci" +
+                "ty)) AND ([PostalCode] = @Original_PostalCode) AND ((@IsNull_MembershipStatus = " +
+                "1 AND [MembershipStatus] IS NULL) OR ([MembershipStatus] = @Original_MembershipS" +
+                "tatus)) AND ((@IsNull_AlternativePhoneNumber = 1 AND [AlternativePhoneNumber] IS" +
+                " NULL) OR ([AlternativePhoneNumber] = @Original_AlternativePhoneNumber)) AND ((@" +
+                "IsNull_DateUpdated = 1 AND [DateUpdated] IS NULL) OR ([DateUpdated] = @Original_" +
+                "DateUpdated)))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MemberID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FirstName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LastName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_emailAddress", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_emailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_EmailAddress", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_EmailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateJoined", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateJoined", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Income", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "Income", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_CreditScore", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "CreditScore", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Province", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Province", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_Surburb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Surburb", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Surburb", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Surburb", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_LifeState", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LifeState", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LifeStatus", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateOfBirth", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfBirth", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DeathCertificateNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DeathCertificateNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_StreetName", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StreetName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_Gender", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Gender", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MaritalStatus", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MaritalStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Occupation", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Occupation", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_City", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_City", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PostalCode", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PostalCode", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MembershipStatus", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MembershipStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_AlternativePhoneNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DateUpdated", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateUpdated", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[MEMBER] ([FirstName], [LastName], [PhoneNumber], [emailAddress], [DateJoined], [Income], [CreditScore], [Province], [Surburb], [StreetNumber], [HouseNumber], [IDNumber], [LifeState], [DateOfBirth], [DeathCertificateNumber]) VALUES (@FirstName, @LastName, @PhoneNumber, @emailAddress, @DateJoined, @Income, @CreditScore, @Province, @Surburb, @StreetNumber, @HouseNumber, @IDNumber, @LifeState, @DateOfBirth, @DeathCertificateNumber);
-SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeState, DateOfBirth, DeathCertificateNumber FROM MEMBER WHERE (MemberID = SCOPE_IDENTITY())";
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[MEMBER] ([FirstName], [LastName], [PhoneNumber], [EmailAddress], [DateJoined], [Income], [CreditScore], [Province], [Surburb], [StreetNumber], [HouseNumber], [IDNumber], [LifeStatus], [DateOfBirth], [DeathCertificateNumber], [StreetName], [Gender], [MaritalStatus], [Occupation], [City], [PostalCode], [MembershipStatus], [AlternativePhoneNumber], [DateUpdated]) VALUES (@FirstName, @LastName, @PhoneNumber, @EmailAddress, @DateJoined, @Income, @CreditScore, @Province, @Surburb, @StreetNumber, @HouseNumber, @IDNumber, @LifeStatus, @DateOfBirth, @DeathCertificateNumber, @StreetName, @Gender, @MaritalStatus, @Occupation, @City, @PostalCode, @MembershipStatus, @AlternativePhoneNumber, @DateUpdated);
+SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated FROM MEMBER WHERE (MemberID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FirstName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@emailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateJoined", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateJoined", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Income", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "Income", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreditScore", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "CreditScore", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -12100,38 +12490,61 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeState", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeStatus", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateOfBirth", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfBirth", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DeathCertificateNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Gender", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MaritalStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Occupation", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Occupation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@City", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PostalCode", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PostalCode", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MembershipStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateUpdated", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
             this._adapter.UpdateCommand.CommandText = "UPDATE [dbo].[MEMBER] SET [FirstName] = @FirstName, [LastName] = @LastName, [Phon" +
-                "eNumber] = @PhoneNumber, [emailAddress] = @emailAddress, [DateJoined] = @DateJoi" +
+                "eNumber] = @PhoneNumber, [EmailAddress] = @EmailAddress, [DateJoined] = @DateJoi" +
                 "ned, [Income] = @Income, [CreditScore] = @CreditScore, [Province] = @Province, [" +
                 "Surburb] = @Surburb, [StreetNumber] = @StreetNumber, [HouseNumber] = @HouseNumbe" +
-                "r, [IDNumber] = @IDNumber, [LifeState] = @LifeState, [DateOfBirth] = @DateOfBirt" +
-                "h, [DeathCertificateNumber] = @DeathCertificateNumber WHERE (([MemberID] = @Orig" +
-                "inal_MemberID) AND ([FirstName] = @Original_FirstName) AND ([LastName] = @Origin" +
-                "al_LastName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ((@IsNull_emailAddr" +
-                "ess = 1 AND [emailAddress] IS NULL) OR ([emailAddress] = @Original_emailAddress)" +
-                ") AND ([DateJoined] = @Original_DateJoined) AND ([Income] = @Original_Income) AN" +
-                "D ([CreditScore] = @Original_CreditScore) AND ([Province] = @Original_Province) " +
-                "AND ((@IsNull_Surburb = 1 AND [Surburb] IS NULL) OR ([Surburb] = @Original_Surbu" +
-                "rb)) AND ((@IsNull_StreetNumber = 1 AND [StreetNumber] IS NULL) OR ([StreetNumbe" +
-                "r] = @Original_StreetNumber)) AND ((@IsNull_HouseNumber = 1 AND [HouseNumber] IS" +
-                " NULL) OR ([HouseNumber] = @Original_HouseNumber)) AND ([IDNumber] = @Original_I" +
-                "DNumber) AND ((@IsNull_LifeState = 1 AND [LifeState] IS NULL) OR ([LifeState] = " +
-                "@Original_LifeState)) AND ([DateOfBirth] = @Original_DateOfBirth) AND ((@IsNull_" +
-                "DeathCertificateNumber = 1 AND [DeathCertificateNumber] IS NULL) OR ([DeathCerti" +
-                "ficateNumber] = @Original_DeathCertificateNumber)));\r\nSELECT MemberID, FirstName" +
-                ", LastName, PhoneNumber, emailAddress, DateJoined, Income, CreditScore, Province" +
-                ", Surburb, StreetNumber, HouseNumber, IDNumber, LifeState, DateOfBirth, DeathCer" +
-                "tificateNumber FROM MEMBER WHERE (MemberID = @MemberID)";
+                "r, [IDNumber] = @IDNumber, [LifeStatus] = @LifeStatus, [DateOfBirth] = @DateOfBi" +
+                "rth, [DeathCertificateNumber] = @DeathCertificateNumber, [StreetName] = @StreetN" +
+                "ame, [Gender] = @Gender, [MaritalStatus] = @MaritalStatus, [Occupation] = @Occup" +
+                "ation, [City] = @City, [PostalCode] = @PostalCode, [MembershipStatus] = @Members" +
+                "hipStatus, [AlternativePhoneNumber] = @AlternativePhoneNumber, [DateUpdated] = @" +
+                "DateUpdated WHERE (([MemberID] = @Original_MemberID) AND ([FirstName] = @Origina" +
+                "l_FirstName) AND ([LastName] = @Original_LastName) AND ([PhoneNumber] = @Origina" +
+                "l_PhoneNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([E" +
+                "mailAddress] = @Original_EmailAddress)) AND ([DateJoined] = @Original_DateJoined" +
+                ") AND ([Income] = @Original_Income) AND ([CreditScore] = @Original_CreditScore) " +
+                "AND ([Province] = @Original_Province) AND ([Surburb] = @Original_Surburb) AND ((" +
+                "@IsNull_StreetNumber = 1 AND [StreetNumber] IS NULL) OR ([StreetNumber] = @Origi" +
+                "nal_StreetNumber)) AND ((@IsNull_HouseNumber = 1 AND [HouseNumber] IS NULL) OR (" +
+                "[HouseNumber] = @Original_HouseNumber)) AND ([IDNumber] = @Original_IDNumber) AN" +
+                "D ([LifeStatus] = @Original_LifeStatus) AND ([DateOfBirth] = @Original_DateOfBir" +
+                "th) AND ((@IsNull_DeathCertificateNumber = 1 AND [DeathCertificateNumber] IS NUL" +
+                "L) OR ([DeathCertificateNumber] = @Original_DeathCertificateNumber)) AND ((@IsNu" +
+                "ll_StreetName = 1 AND [StreetName] IS NULL) OR ([StreetName] = @Original_StreetN" +
+                "ame)) AND ((@IsNull_Gender = 1 AND [Gender] IS NULL) OR ([Gender] = @Original_Ge" +
+                "nder)) AND ((@IsNull_MaritalStatus = 1 AND [MaritalStatus] IS NULL) OR ([Marital" +
+                "Status] = @Original_MaritalStatus)) AND ([Occupation] = @Original_Occupation) AN" +
+                "D ((@IsNull_City = 1 AND [City] IS NULL) OR ([City] = @Original_City)) AND ([Pos" +
+                "talCode] = @Original_PostalCode) AND ((@IsNull_MembershipStatus = 1 AND [Members" +
+                "hipStatus] IS NULL) OR ([MembershipStatus] = @Original_MembershipStatus)) AND ((" +
+                "@IsNull_AlternativePhoneNumber = 1 AND [AlternativePhoneNumber] IS NULL) OR ([Al" +
+                "ternativePhoneNumber] = @Original_AlternativePhoneNumber)) AND ((@IsNull_DateUpd" +
+                "ated = 1 AND [DateUpdated] IS NULL) OR ([DateUpdated] = @Original_DateUpdated)))" +
+                ";\r\nSELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, " +
+                "Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, Lif" +
+                "eStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus," +
+                " Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpd" +
+                "ated FROM MEMBER WHERE (MemberID = @MemberID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FirstName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@emailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateJoined", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateJoined", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Income", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "Income", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreditScore", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "CreditScore", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -12140,31 +12553,54 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeState", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeStatus", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateOfBirth", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfBirth", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DeathCertificateNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Gender", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MaritalStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Occupation", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Occupation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@City", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PostalCode", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PostalCode", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MembershipStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateUpdated", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MemberID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FirstName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LastName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_emailAddress", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_emailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "emailAddress", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_EmailAddress", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_EmailAddress", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateJoined", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateJoined", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Income", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "Income", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_CreditScore", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 0, "CreditScore", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Province", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Province", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_Surburb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Surburb", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Surburb", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Surburb", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StreetNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_HouseNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_LifeState", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LifeState", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeState", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_LifeStatus", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateOfBirth", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfBirth", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DeathCertificateNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DeathCertificateNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DeathCertificateNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_StreetName", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StreetName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_Gender", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Gender", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MaritalStatus", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MaritalStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Occupation", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Occupation", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_City", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_City", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PostalCode", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PostalCode", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MembershipStatus", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MembershipStatus", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_AlternativePhoneNumber", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DateUpdated", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DateUpdated", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DateUpdated", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
@@ -12178,13 +12614,46 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[3];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inco" +
-                "me, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeSta" +
-                "te, DateOfBirth, DeathCertificateNumber FROM dbo.MEMBER";
+            this._commandCollection[0].CommandText = @"SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated FROM dbo.MEMBER";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = @"SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated FROM dbo.MEMBER";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[2].Connection = this.Connection;
+            this._commandCollection[2].CommandText = @"INSERT INTO MEMBER
+                         (FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, 
+                         MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated)
+VALUES        (@FirstName,@LastName,@PhoneNumber,@EmailAddress,@DateJoined,@Income,@CreditScore,@Province,@Surburb,@StreetNumber,@HouseNumber,@IDNumber,@LifeStatus,@DateOfBirth, NULL,@StreetName,@Gender,@MaritalStatus,@Occupation,@City,@PostalCode,@MembershipStatus,@AlternativePhoneNumber,
+                          NULL); 
+SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated FROM MEMBER WHERE (MemberID = SCOPE_IDENTITY())";
+            this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FirstName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PhoneNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateJoined", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateJoined", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Income", global::System.Data.SqlDbType.Decimal, 5, global::System.Data.ParameterDirection.Input, 8, 0, "Income", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreditScore", global::System.Data.SqlDbType.Decimal, 5, global::System.Data.ParameterDirection.Input, 8, 0, "CreditScore", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Province", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Province", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Surburb", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Surburb", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetNumber", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StreetNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@HouseNumber", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "HouseNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 13, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeStatus", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateOfBirth", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfBirth", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StreetName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Gender", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MaritalStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "MaritalStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Occupation", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Occupation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@City", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "City", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PostalCode", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "PostalCode", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MembershipStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "MembershipStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -12206,6 +12675,30 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, true)]
         public virtual DSet.MEMBERDataTable GetData() {
             this.Adapter.SelectCommand = this.CommandCollection[0];
+            DSet.MEMBERDataTable dataTable = new DSet.MEMBERDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillMemberData(DSet.MEMBERDataTable dataTable) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.MEMBERDataTable GetDataBy1() {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
             DSet.MEMBERDataTable dataTable = new DSet.MEMBERDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;
@@ -12249,7 +12742,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     string Original_FirstName, 
                     string Original_LastName, 
                     string Original_PhoneNumber, 
-                    string Original_emailAddress, 
+                    string Original_EmailAddress, 
                     System.DateTime Original_DateJoined, 
                     decimal Original_Income, 
                     decimal Original_CreditScore, 
@@ -12258,9 +12751,18 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     global::System.Nullable<int> Original_StreetNumber, 
                     global::System.Nullable<int> Original_HouseNumber, 
                     string Original_IDNumber, 
-                    string Original_LifeState, 
+                    bool Original_LifeStatus, 
                     System.DateTime Original_DateOfBirth, 
-                    string Original_DeathCertificateNumber) {
+                    string Original_DeathCertificateNumber, 
+                    string Original_StreetName, 
+                    string Original_Gender, 
+                    string Original_MaritalStatus, 
+                    string Original_Occupation, 
+                    string Original_City, 
+                    string Original_PostalCode, 
+                    string Original_MembershipStatus, 
+                    string Original_AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> Original_DateUpdated) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_MemberID));
             if ((Original_FirstName == null)) {
                 throw new global::System.ArgumentNullException("Original_FirstName");
@@ -12280,13 +12782,13 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.DeleteCommand.Parameters[3].Value = ((string)(Original_PhoneNumber));
             }
-            if ((Original_emailAddress == null)) {
+            if ((Original_EmailAddress == null)) {
                 this.Adapter.DeleteCommand.Parameters[4].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[5].Value = global::System.DBNull.Value;
             }
             else {
                 this.Adapter.DeleteCommand.Parameters[4].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[5].Value = ((string)(Original_emailAddress));
+                this.Adapter.DeleteCommand.Parameters[5].Value = ((string)(Original_EmailAddress));
             }
             this.Adapter.DeleteCommand.Parameters[6].Value = ((System.DateTime)(Original_DateJoined));
             this.Adapter.DeleteCommand.Parameters[7].Value = ((decimal)(Original_Income));
@@ -12298,51 +12800,110 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                 this.Adapter.DeleteCommand.Parameters[9].Value = ((string)(Original_Province));
             }
             if ((Original_Surburb == null)) {
-                this.Adapter.DeleteCommand.Parameters[10].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[11].Value = global::System.DBNull.Value;
+                throw new global::System.ArgumentNullException("Original_Surburb");
             }
             else {
-                this.Adapter.DeleteCommand.Parameters[10].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[11].Value = ((string)(Original_Surburb));
+                this.Adapter.DeleteCommand.Parameters[10].Value = ((string)(Original_Surburb));
             }
             if ((Original_StreetNumber.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[12].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[13].Value = ((int)(Original_StreetNumber.Value));
+                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[12].Value = ((int)(Original_StreetNumber.Value));
             }
             else {
-                this.Adapter.DeleteCommand.Parameters[12].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[13].Value = global::System.DBNull.Value;
+                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[12].Value = global::System.DBNull.Value;
             }
             if ((Original_HouseNumber.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[14].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[15].Value = ((int)(Original_HouseNumber.Value));
+                this.Adapter.DeleteCommand.Parameters[13].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[14].Value = ((int)(Original_HouseNumber.Value));
             }
             else {
-                this.Adapter.DeleteCommand.Parameters[14].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[15].Value = global::System.DBNull.Value;
+                this.Adapter.DeleteCommand.Parameters[13].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[14].Value = global::System.DBNull.Value;
             }
             if ((Original_IDNumber == null)) {
                 throw new global::System.ArgumentNullException("Original_IDNumber");
             }
             else {
-                this.Adapter.DeleteCommand.Parameters[16].Value = ((string)(Original_IDNumber));
+                this.Adapter.DeleteCommand.Parameters[15].Value = ((string)(Original_IDNumber));
             }
-            if ((Original_LifeState == null)) {
-                this.Adapter.DeleteCommand.Parameters[17].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[18].Value = global::System.DBNull.Value;
+            this.Adapter.DeleteCommand.Parameters[16].Value = ((bool)(Original_LifeStatus));
+            this.Adapter.DeleteCommand.Parameters[17].Value = ((System.DateTime)(Original_DateOfBirth));
+            if ((Original_DeathCertificateNumber == null)) {
+                this.Adapter.DeleteCommand.Parameters[18].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[19].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.DeleteCommand.Parameters[17].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[18].Value = ((string)(Original_LifeState));
+                this.Adapter.DeleteCommand.Parameters[18].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[19].Value = ((string)(Original_DeathCertificateNumber));
             }
-            this.Adapter.DeleteCommand.Parameters[19].Value = ((System.DateTime)(Original_DateOfBirth));
-            if ((Original_DeathCertificateNumber == null)) {
+            if ((Original_StreetName == null)) {
                 this.Adapter.DeleteCommand.Parameters[20].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[21].Value = global::System.DBNull.Value;
             }
             else {
                 this.Adapter.DeleteCommand.Parameters[20].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[21].Value = ((string)(Original_DeathCertificateNumber));
+                this.Adapter.DeleteCommand.Parameters[21].Value = ((string)(Original_StreetName));
+            }
+            if ((Original_Gender == null)) {
+                this.Adapter.DeleteCommand.Parameters[22].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[23].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[22].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[23].Value = ((string)(Original_Gender));
+            }
+            if ((Original_MaritalStatus == null)) {
+                this.Adapter.DeleteCommand.Parameters[24].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[25].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[24].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[25].Value = ((string)(Original_MaritalStatus));
+            }
+            if ((Original_Occupation == null)) {
+                throw new global::System.ArgumentNullException("Original_Occupation");
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[26].Value = ((string)(Original_Occupation));
+            }
+            if ((Original_City == null)) {
+                this.Adapter.DeleteCommand.Parameters[27].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[28].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[27].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[28].Value = ((string)(Original_City));
+            }
+            if ((Original_PostalCode == null)) {
+                throw new global::System.ArgumentNullException("Original_PostalCode");
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[29].Value = ((string)(Original_PostalCode));
+            }
+            if ((Original_MembershipStatus == null)) {
+                this.Adapter.DeleteCommand.Parameters[30].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[31].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[30].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[31].Value = ((string)(Original_MembershipStatus));
+            }
+            if ((Original_AlternativePhoneNumber == null)) {
+                this.Adapter.DeleteCommand.Parameters[32].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[33].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[32].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[33].Value = ((string)(Original_AlternativePhoneNumber));
+            }
+            if ((Original_DateUpdated.HasValue == true)) {
+                this.Adapter.DeleteCommand.Parameters[34].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[35].Value = ((System.DateTime)(Original_DateUpdated.Value));
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[34].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[35].Value = global::System.DBNull.Value;
             }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
             if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
@@ -12364,7 +12925,31 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(string FirstName, string LastName, string PhoneNumber, string emailAddress, System.DateTime DateJoined, decimal Income, decimal CreditScore, string Province, string Surburb, global::System.Nullable<int> StreetNumber, global::System.Nullable<int> HouseNumber, string IDNumber, string LifeState, System.DateTime DateOfBirth, string DeathCertificateNumber) {
+        public virtual int Insert(
+                    string FirstName, 
+                    string LastName, 
+                    string PhoneNumber, 
+                    string EmailAddress, 
+                    System.DateTime DateJoined, 
+                    decimal Income, 
+                    decimal CreditScore, 
+                    string Province, 
+                    string Surburb, 
+                    global::System.Nullable<int> StreetNumber, 
+                    global::System.Nullable<int> HouseNumber, 
+                    string IDNumber, 
+                    bool LifeStatus, 
+                    System.DateTime DateOfBirth, 
+                    string DeathCertificateNumber, 
+                    string StreetName, 
+                    string Gender, 
+                    string MaritalStatus, 
+                    string Occupation, 
+                    string City, 
+                    string PostalCode, 
+                    string MembershipStatus, 
+                    string AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> DateUpdated) {
             if ((FirstName == null)) {
                 throw new global::System.ArgumentNullException("FirstName");
             }
@@ -12383,11 +12968,11 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.InsertCommand.Parameters[2].Value = ((string)(PhoneNumber));
             }
-            if ((emailAddress == null)) {
+            if ((EmailAddress == null)) {
                 this.Adapter.InsertCommand.Parameters[3].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.InsertCommand.Parameters[3].Value = ((string)(emailAddress));
+                this.Adapter.InsertCommand.Parameters[3].Value = ((string)(EmailAddress));
             }
             this.Adapter.InsertCommand.Parameters[4].Value = ((System.DateTime)(DateJoined));
             this.Adapter.InsertCommand.Parameters[5].Value = ((decimal)(Income));
@@ -12399,7 +12984,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                 this.Adapter.InsertCommand.Parameters[7].Value = ((string)(Province));
             }
             if ((Surburb == null)) {
-                this.Adapter.InsertCommand.Parameters[8].Value = global::System.DBNull.Value;
+                throw new global::System.ArgumentNullException("Surburb");
             }
             else {
                 this.Adapter.InsertCommand.Parameters[8].Value = ((string)(Surburb));
@@ -12422,18 +13007,67 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.InsertCommand.Parameters[11].Value = ((string)(IDNumber));
             }
-            if ((LifeState == null)) {
-                this.Adapter.InsertCommand.Parameters[12].Value = global::System.DBNull.Value;
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[12].Value = ((string)(LifeState));
-            }
+            this.Adapter.InsertCommand.Parameters[12].Value = ((bool)(LifeStatus));
             this.Adapter.InsertCommand.Parameters[13].Value = ((System.DateTime)(DateOfBirth));
             if ((DeathCertificateNumber == null)) {
                 this.Adapter.InsertCommand.Parameters[14].Value = global::System.DBNull.Value;
             }
             else {
                 this.Adapter.InsertCommand.Parameters[14].Value = ((string)(DeathCertificateNumber));
+            }
+            if ((StreetName == null)) {
+                this.Adapter.InsertCommand.Parameters[15].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[15].Value = ((string)(StreetName));
+            }
+            if ((Gender == null)) {
+                this.Adapter.InsertCommand.Parameters[16].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[16].Value = ((string)(Gender));
+            }
+            if ((MaritalStatus == null)) {
+                this.Adapter.InsertCommand.Parameters[17].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[17].Value = ((string)(MaritalStatus));
+            }
+            if ((Occupation == null)) {
+                throw new global::System.ArgumentNullException("Occupation");
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[18].Value = ((string)(Occupation));
+            }
+            if ((City == null)) {
+                this.Adapter.InsertCommand.Parameters[19].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[19].Value = ((string)(City));
+            }
+            if ((PostalCode == null)) {
+                throw new global::System.ArgumentNullException("PostalCode");
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[20].Value = ((string)(PostalCode));
+            }
+            if ((MembershipStatus == null)) {
+                this.Adapter.InsertCommand.Parameters[21].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[21].Value = ((string)(MembershipStatus));
+            }
+            if ((AlternativePhoneNumber == null)) {
+                this.Adapter.InsertCommand.Parameters[22].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[22].Value = ((string)(AlternativePhoneNumber));
+            }
+            if ((DateUpdated.HasValue == true)) {
+                this.Adapter.InsertCommand.Parameters[23].Value = ((System.DateTime)(DateUpdated.Value));
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[23].Value = global::System.DBNull.Value;
             }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
@@ -12459,7 +13093,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     string FirstName, 
                     string LastName, 
                     string PhoneNumber, 
-                    string emailAddress, 
+                    string EmailAddress, 
                     System.DateTime DateJoined, 
                     decimal Income, 
                     decimal CreditScore, 
@@ -12468,14 +13102,23 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     global::System.Nullable<int> StreetNumber, 
                     global::System.Nullable<int> HouseNumber, 
                     string IDNumber, 
-                    string LifeState, 
+                    bool LifeStatus, 
                     System.DateTime DateOfBirth, 
                     string DeathCertificateNumber, 
+                    string StreetName, 
+                    string Gender, 
+                    string MaritalStatus, 
+                    string Occupation, 
+                    string City, 
+                    string PostalCode, 
+                    string MembershipStatus, 
+                    string AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> DateUpdated, 
                     int Original_MemberID, 
                     string Original_FirstName, 
                     string Original_LastName, 
                     string Original_PhoneNumber, 
-                    string Original_emailAddress, 
+                    string Original_EmailAddress, 
                     System.DateTime Original_DateJoined, 
                     decimal Original_Income, 
                     decimal Original_CreditScore, 
@@ -12484,9 +13127,18 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     global::System.Nullable<int> Original_StreetNumber, 
                     global::System.Nullable<int> Original_HouseNumber, 
                     string Original_IDNumber, 
-                    string Original_LifeState, 
+                    bool Original_LifeStatus, 
                     System.DateTime Original_DateOfBirth, 
                     string Original_DeathCertificateNumber, 
+                    string Original_StreetName, 
+                    string Original_Gender, 
+                    string Original_MaritalStatus, 
+                    string Original_Occupation, 
+                    string Original_City, 
+                    string Original_PostalCode, 
+                    string Original_MembershipStatus, 
+                    string Original_AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> Original_DateUpdated, 
                     int MemberID) {
             if ((FirstName == null)) {
                 throw new global::System.ArgumentNullException("FirstName");
@@ -12506,11 +13158,11 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.UpdateCommand.Parameters[2].Value = ((string)(PhoneNumber));
             }
-            if ((emailAddress == null)) {
+            if ((EmailAddress == null)) {
                 this.Adapter.UpdateCommand.Parameters[3].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[3].Value = ((string)(emailAddress));
+                this.Adapter.UpdateCommand.Parameters[3].Value = ((string)(EmailAddress));
             }
             this.Adapter.UpdateCommand.Parameters[4].Value = ((System.DateTime)(DateJoined));
             this.Adapter.UpdateCommand.Parameters[5].Value = ((decimal)(Income));
@@ -12522,7 +13174,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                 this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(Province));
             }
             if ((Surburb == null)) {
-                this.Adapter.UpdateCommand.Parameters[8].Value = global::System.DBNull.Value;
+                throw new global::System.ArgumentNullException("Surburb");
             }
             else {
                 this.Adapter.UpdateCommand.Parameters[8].Value = ((string)(Surburb));
@@ -12545,12 +13197,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.UpdateCommand.Parameters[11].Value = ((string)(IDNumber));
             }
-            if ((LifeState == null)) {
-                this.Adapter.UpdateCommand.Parameters[12].Value = global::System.DBNull.Value;
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[12].Value = ((string)(LifeState));
-            }
+            this.Adapter.UpdateCommand.Parameters[12].Value = ((bool)(LifeStatus));
             this.Adapter.UpdateCommand.Parameters[13].Value = ((System.DateTime)(DateOfBirth));
             if ((DeathCertificateNumber == null)) {
                 this.Adapter.UpdateCommand.Parameters[14].Value = global::System.DBNull.Value;
@@ -12558,90 +13205,203 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
             else {
                 this.Adapter.UpdateCommand.Parameters[14].Value = ((string)(DeathCertificateNumber));
             }
-            this.Adapter.UpdateCommand.Parameters[15].Value = ((int)(Original_MemberID));
+            if ((StreetName == null)) {
+                this.Adapter.UpdateCommand.Parameters[15].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[15].Value = ((string)(StreetName));
+            }
+            if ((Gender == null)) {
+                this.Adapter.UpdateCommand.Parameters[16].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[16].Value = ((string)(Gender));
+            }
+            if ((MaritalStatus == null)) {
+                this.Adapter.UpdateCommand.Parameters[17].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[17].Value = ((string)(MaritalStatus));
+            }
+            if ((Occupation == null)) {
+                throw new global::System.ArgumentNullException("Occupation");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[18].Value = ((string)(Occupation));
+            }
+            if ((City == null)) {
+                this.Adapter.UpdateCommand.Parameters[19].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(City));
+            }
+            if ((PostalCode == null)) {
+                throw new global::System.ArgumentNullException("PostalCode");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(PostalCode));
+            }
+            if ((MembershipStatus == null)) {
+                this.Adapter.UpdateCommand.Parameters[21].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[21].Value = ((string)(MembershipStatus));
+            }
+            if ((AlternativePhoneNumber == null)) {
+                this.Adapter.UpdateCommand.Parameters[22].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[22].Value = ((string)(AlternativePhoneNumber));
+            }
+            if ((DateUpdated.HasValue == true)) {
+                this.Adapter.UpdateCommand.Parameters[23].Value = ((System.DateTime)(DateUpdated.Value));
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[23].Value = global::System.DBNull.Value;
+            }
+            this.Adapter.UpdateCommand.Parameters[24].Value = ((int)(Original_MemberID));
             if ((Original_FirstName == null)) {
                 throw new global::System.ArgumentNullException("Original_FirstName");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[16].Value = ((string)(Original_FirstName));
+                this.Adapter.UpdateCommand.Parameters[25].Value = ((string)(Original_FirstName));
             }
             if ((Original_LastName == null)) {
                 throw new global::System.ArgumentNullException("Original_LastName");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[17].Value = ((string)(Original_LastName));
+                this.Adapter.UpdateCommand.Parameters[26].Value = ((string)(Original_LastName));
             }
             if ((Original_PhoneNumber == null)) {
                 throw new global::System.ArgumentNullException("Original_PhoneNumber");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[18].Value = ((string)(Original_PhoneNumber));
+                this.Adapter.UpdateCommand.Parameters[27].Value = ((string)(Original_PhoneNumber));
             }
-            if ((Original_emailAddress == null)) {
-                this.Adapter.UpdateCommand.Parameters[19].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[20].Value = global::System.DBNull.Value;
+            if ((Original_EmailAddress == null)) {
+                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[29].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[19].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(Original_emailAddress));
+                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[29].Value = ((string)(Original_EmailAddress));
             }
-            this.Adapter.UpdateCommand.Parameters[21].Value = ((System.DateTime)(Original_DateJoined));
-            this.Adapter.UpdateCommand.Parameters[22].Value = ((decimal)(Original_Income));
-            this.Adapter.UpdateCommand.Parameters[23].Value = ((decimal)(Original_CreditScore));
+            this.Adapter.UpdateCommand.Parameters[30].Value = ((System.DateTime)(Original_DateJoined));
+            this.Adapter.UpdateCommand.Parameters[31].Value = ((decimal)(Original_Income));
+            this.Adapter.UpdateCommand.Parameters[32].Value = ((decimal)(Original_CreditScore));
             if ((Original_Province == null)) {
                 throw new global::System.ArgumentNullException("Original_Province");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[24].Value = ((string)(Original_Province));
+                this.Adapter.UpdateCommand.Parameters[33].Value = ((string)(Original_Province));
             }
             if ((Original_Surburb == null)) {
-                this.Adapter.UpdateCommand.Parameters[25].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[26].Value = global::System.DBNull.Value;
+                throw new global::System.ArgumentNullException("Original_Surburb");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[25].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[26].Value = ((string)(Original_Surburb));
+                this.Adapter.UpdateCommand.Parameters[34].Value = ((string)(Original_Surburb));
             }
             if ((Original_StreetNumber.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[27].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[28].Value = ((int)(Original_StreetNumber.Value));
+                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[36].Value = ((int)(Original_StreetNumber.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[27].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[28].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[36].Value = global::System.DBNull.Value;
             }
             if ((Original_HouseNumber.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[30].Value = ((int)(Original_HouseNumber.Value));
+                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[38].Value = ((int)(Original_HouseNumber.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[30].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[38].Value = global::System.DBNull.Value;
             }
             if ((Original_IDNumber == null)) {
                 throw new global::System.ArgumentNullException("Original_IDNumber");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[31].Value = ((string)(Original_IDNumber));
+                this.Adapter.UpdateCommand.Parameters[39].Value = ((string)(Original_IDNumber));
             }
-            if ((Original_LifeState == null)) {
-                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[33].Value = global::System.DBNull.Value;
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[33].Value = ((string)(Original_LifeState));
-            }
-            this.Adapter.UpdateCommand.Parameters[34].Value = ((System.DateTime)(Original_DateOfBirth));
+            this.Adapter.UpdateCommand.Parameters[40].Value = ((bool)(Original_LifeStatus));
+            this.Adapter.UpdateCommand.Parameters[41].Value = ((System.DateTime)(Original_DateOfBirth));
             if ((Original_DeathCertificateNumber == null)) {
-                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[36].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[42].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[43].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[36].Value = ((string)(Original_DeathCertificateNumber));
+                this.Adapter.UpdateCommand.Parameters[42].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[43].Value = ((string)(Original_DeathCertificateNumber));
             }
-            this.Adapter.UpdateCommand.Parameters[37].Value = ((int)(MemberID));
+            if ((Original_StreetName == null)) {
+                this.Adapter.UpdateCommand.Parameters[44].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[45].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[44].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[45].Value = ((string)(Original_StreetName));
+            }
+            if ((Original_Gender == null)) {
+                this.Adapter.UpdateCommand.Parameters[46].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[47].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[46].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[47].Value = ((string)(Original_Gender));
+            }
+            if ((Original_MaritalStatus == null)) {
+                this.Adapter.UpdateCommand.Parameters[48].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[49].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[48].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[49].Value = ((string)(Original_MaritalStatus));
+            }
+            if ((Original_Occupation == null)) {
+                throw new global::System.ArgumentNullException("Original_Occupation");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[50].Value = ((string)(Original_Occupation));
+            }
+            if ((Original_City == null)) {
+                this.Adapter.UpdateCommand.Parameters[51].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[52].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[51].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[52].Value = ((string)(Original_City));
+            }
+            if ((Original_PostalCode == null)) {
+                throw new global::System.ArgumentNullException("Original_PostalCode");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[53].Value = ((string)(Original_PostalCode));
+            }
+            if ((Original_MembershipStatus == null)) {
+                this.Adapter.UpdateCommand.Parameters[54].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[55].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[54].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[55].Value = ((string)(Original_MembershipStatus));
+            }
+            if ((Original_AlternativePhoneNumber == null)) {
+                this.Adapter.UpdateCommand.Parameters[56].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[57].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[56].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[57].Value = ((string)(Original_AlternativePhoneNumber));
+            }
+            if ((Original_DateUpdated.HasValue == true)) {
+                this.Adapter.UpdateCommand.Parameters[58].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[59].Value = ((System.DateTime)(Original_DateUpdated.Value));
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[58].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[59].Value = global::System.DBNull.Value;
+            }
+            this.Adapter.UpdateCommand.Parameters[60].Value = ((int)(MemberID));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -12666,7 +13426,7 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     string FirstName, 
                     string LastName, 
                     string PhoneNumber, 
-                    string emailAddress, 
+                    string EmailAddress, 
                     System.DateTime DateJoined, 
                     decimal Income, 
                     decimal CreditScore, 
@@ -12675,14 +13435,23 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     global::System.Nullable<int> StreetNumber, 
                     global::System.Nullable<int> HouseNumber, 
                     string IDNumber, 
-                    string LifeState, 
+                    bool LifeStatus, 
                     System.DateTime DateOfBirth, 
                     string DeathCertificateNumber, 
+                    string StreetName, 
+                    string Gender, 
+                    string MaritalStatus, 
+                    string Occupation, 
+                    string City, 
+                    string PostalCode, 
+                    string MembershipStatus, 
+                    string AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> DateUpdated, 
                     int Original_MemberID, 
                     string Original_FirstName, 
                     string Original_LastName, 
                     string Original_PhoneNumber, 
-                    string Original_emailAddress, 
+                    string Original_EmailAddress, 
                     System.DateTime Original_DateJoined, 
                     decimal Original_Income, 
                     decimal Original_CreditScore, 
@@ -12691,10 +13460,181 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Inc
                     global::System.Nullable<int> Original_StreetNumber, 
                     global::System.Nullable<int> Original_HouseNumber, 
                     string Original_IDNumber, 
-                    string Original_LifeState, 
+                    bool Original_LifeStatus, 
                     System.DateTime Original_DateOfBirth, 
-                    string Original_DeathCertificateNumber) {
-            return this.Update(FirstName, LastName, PhoneNumber, emailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeState, DateOfBirth, DeathCertificateNumber, Original_MemberID, Original_FirstName, Original_LastName, Original_PhoneNumber, Original_emailAddress, Original_DateJoined, Original_Income, Original_CreditScore, Original_Province, Original_Surburb, Original_StreetNumber, Original_HouseNumber, Original_IDNumber, Original_LifeState, Original_DateOfBirth, Original_DeathCertificateNumber, Original_MemberID);
+                    string Original_DeathCertificateNumber, 
+                    string Original_StreetName, 
+                    string Original_Gender, 
+                    string Original_MaritalStatus, 
+                    string Original_Occupation, 
+                    string Original_City, 
+                    string Original_PostalCode, 
+                    string Original_MembershipStatus, 
+                    string Original_AlternativePhoneNumber, 
+                    global::System.Nullable<global::System.DateTime> Original_DateUpdated) {
+            return this.Update(FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated, Original_MemberID, Original_FirstName, Original_LastName, Original_PhoneNumber, Original_EmailAddress, Original_DateJoined, Original_Income, Original_CreditScore, Original_Province, Original_Surburb, Original_StreetNumber, Original_HouseNumber, Original_IDNumber, Original_LifeStatus, Original_DateOfBirth, Original_DeathCertificateNumber, Original_StreetName, Original_Gender, Original_MaritalStatus, Original_Occupation, Original_City, Original_PostalCode, Original_MembershipStatus, Original_AlternativePhoneNumber, Original_DateUpdated, Original_MemberID);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
+        public virtual int InsertMember(
+                    string FirstName, 
+                    string LastName, 
+                    string PhoneNumber, 
+                    string EmailAddress, 
+                    string DateJoined, 
+                    decimal Income, 
+                    decimal CreditScore, 
+                    string Province, 
+                    string Surburb, 
+                    global::System.Nullable<int> StreetNumber, 
+                    global::System.Nullable<int> HouseNumber, 
+                    string IDNumber, 
+                    bool LifeStatus, 
+                    string DateOfBirth, 
+                    string StreetName, 
+                    string Gender, 
+                    string MaritalStatus, 
+                    string Occupation, 
+                    string City, 
+                    string PostalCode, 
+                    string MembershipStatus, 
+                    string AlternativePhoneNumber) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[2];
+            if ((FirstName == null)) {
+                throw new global::System.ArgumentNullException("FirstName");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(FirstName));
+            }
+            if ((LastName == null)) {
+                throw new global::System.ArgumentNullException("LastName");
+            }
+            else {
+                command.Parameters[1].Value = ((string)(LastName));
+            }
+            if ((PhoneNumber == null)) {
+                throw new global::System.ArgumentNullException("PhoneNumber");
+            }
+            else {
+                command.Parameters[2].Value = ((string)(PhoneNumber));
+            }
+            if ((EmailAddress == null)) {
+                command.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[3].Value = ((string)(EmailAddress));
+            }
+            if ((DateJoined == null)) {
+                throw new global::System.ArgumentNullException("DateJoined");
+            }
+            else {
+                command.Parameters[4].Value = ((string)(DateJoined));
+            }
+            command.Parameters[5].Value = ((decimal)(Income));
+            command.Parameters[6].Value = ((decimal)(CreditScore));
+            if ((Province == null)) {
+                throw new global::System.ArgumentNullException("Province");
+            }
+            else {
+                command.Parameters[7].Value = ((string)(Province));
+            }
+            if ((Surburb == null)) {
+                throw new global::System.ArgumentNullException("Surburb");
+            }
+            else {
+                command.Parameters[8].Value = ((string)(Surburb));
+            }
+            if ((StreetNumber.HasValue == true)) {
+                command.Parameters[9].Value = ((int)(StreetNumber.Value));
+            }
+            else {
+                command.Parameters[9].Value = global::System.DBNull.Value;
+            }
+            if ((HouseNumber.HasValue == true)) {
+                command.Parameters[10].Value = ((int)(HouseNumber.Value));
+            }
+            else {
+                command.Parameters[10].Value = global::System.DBNull.Value;
+            }
+            if ((IDNumber == null)) {
+                throw new global::System.ArgumentNullException("IDNumber");
+            }
+            else {
+                command.Parameters[11].Value = ((string)(IDNumber));
+            }
+            command.Parameters[12].Value = ((bool)(LifeStatus));
+            if ((DateOfBirth == null)) {
+                throw new global::System.ArgumentNullException("DateOfBirth");
+            }
+            else {
+                command.Parameters[13].Value = ((string)(DateOfBirth));
+            }
+            if ((StreetName == null)) {
+                command.Parameters[14].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[14].Value = ((string)(StreetName));
+            }
+            if ((Gender == null)) {
+                command.Parameters[15].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[15].Value = ((string)(Gender));
+            }
+            if ((MaritalStatus == null)) {
+                command.Parameters[16].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[16].Value = ((string)(MaritalStatus));
+            }
+            if ((Occupation == null)) {
+                throw new global::System.ArgumentNullException("Occupation");
+            }
+            else {
+                command.Parameters[17].Value = ((string)(Occupation));
+            }
+            if ((City == null)) {
+                command.Parameters[18].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[18].Value = ((string)(City));
+            }
+            if ((PostalCode == null)) {
+                throw new global::System.ArgumentNullException("PostalCode");
+            }
+            else {
+                command.Parameters[19].Value = ((string)(PostalCode));
+            }
+            if ((MembershipStatus == null)) {
+                command.Parameters[20].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[20].Value = ((string)(MembershipStatus));
+            }
+            if ((AlternativePhoneNumber == null)) {
+                command.Parameters[21].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[21].Value = ((string)(AlternativePhoneNumber));
+            }
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
         }
     }
     
