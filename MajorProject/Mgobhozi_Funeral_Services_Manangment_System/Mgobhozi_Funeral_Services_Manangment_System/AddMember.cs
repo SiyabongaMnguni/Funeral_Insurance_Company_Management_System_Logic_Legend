@@ -23,7 +23,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (_mode == "Member")
             {
-                // Registration mode
                 lblTitle.Text = "MEMBER REGISTRATION";
                 btnEditBeneficiary.Visible = false;
                 btnEditDependent.Visible = false;
@@ -44,7 +43,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ToggleDeathCertField();
         }
 
-        // ── Province → Suburb ─────────────────────────────────────────
+        
         private void comboProvince_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmbSuburb.Items.Clear();
