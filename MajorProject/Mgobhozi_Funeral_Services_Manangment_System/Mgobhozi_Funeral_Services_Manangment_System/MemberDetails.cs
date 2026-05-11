@@ -262,12 +262,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Select / Edit ──────────────────────────────────
         private void btnSelect_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtId.Text))
-            {
-                MessageBox.Show("Please click a member row first.",
-                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            //if (string.IsNullOrEmpty(txtId.Text))
+            //{
+            //    MessageBox.Show("Please click a member row first.",
+            //        "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //    return;
+            //}
 
             AddMember editMember = new AddMember("EditMember");
             editMember.Show();

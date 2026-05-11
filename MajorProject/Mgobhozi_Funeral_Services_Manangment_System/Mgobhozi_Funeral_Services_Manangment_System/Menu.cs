@@ -91,8 +91,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             MemberDetails memberDetails = new MemberDetails("UpdateMember");
             PrepareForm(memberDetails);
-
-
         }
 
         private void aRCHIVEToolStripMenuItem_Click(object sender, EventArgs e)
@@ -116,8 +114,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void aDDPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AddPayment addPayment = new AddPayment();
+            AddPayment addPayment = new AddPayment("Add");
             PrepareForm(addPayment);
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void dISPLAYPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DisplayPayments displayPayments = new DisplayPayments();
+            PrepareForm(displayPayments);
         }
     }
 }

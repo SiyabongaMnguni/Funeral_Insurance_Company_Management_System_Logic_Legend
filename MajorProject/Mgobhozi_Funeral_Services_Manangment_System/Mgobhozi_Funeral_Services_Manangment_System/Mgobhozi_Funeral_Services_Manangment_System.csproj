@@ -101,6 +101,7 @@
     <Compile Include="Menu.Designer.cs">
       <DependentUpon>Menu.cs</DependentUpon>
     </Compile>
+    <Compile Include="NavigationHelper.cs" />
     <Compile Include="Program.cs" />
     <!-- Login Form (code-behind + designer pair) -->
     <Compile Include="LoginForm.cs">

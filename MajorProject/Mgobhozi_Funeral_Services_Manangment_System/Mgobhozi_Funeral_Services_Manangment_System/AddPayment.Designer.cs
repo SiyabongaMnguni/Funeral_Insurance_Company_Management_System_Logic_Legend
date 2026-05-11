@@ -58,6 +58,7 @@
             this.lblPaymentRefNumber = new System.Windows.Forms.Label();
             this.txtPaymentReferenceNumber = new System.Windows.Forms.TextBox();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnCancelUpdate = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -76,18 +77,21 @@
             this.pnlHeader.Controls.Add(this.lblSubTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(2);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1342, 78);
+            this.pnlHeader.Size = new System.Drawing.Size(1006, 63);
             this.pnlHeader.TabIndex = 0;
+            this.pnlHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHeader_Paint);
             // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(28, 12);
+            this.lblTitle.Location = new System.Drawing.Point(21, 10);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(388, 35);
+            this.lblTitle.Size = new System.Drawing.Size(309, 28);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "MGOBHOZI FUNERAL SERVICES";
             // 
@@ -96,9 +100,10 @@
             this.lblSubTitle.AutoSize = true;
             this.lblSubTitle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Italic);
             this.lblSubTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(220)))), ((int)(((byte)(255)))));
-            this.lblSubTitle.Location = new System.Drawing.Point(31, 48);
+            this.lblSubTitle.Location = new System.Drawing.Point(23, 39);
+            this.lblSubTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSubTitle.Name = "lblSubTitle";
-            this.lblSubTitle.Size = new System.Drawing.Size(156, 21);
+            this.lblSubTitle.Size = new System.Drawing.Size(125, 17);
             this.lblSubTitle.TabIndex = 1;
             this.lblSubTitle.Text = "Add Payment Record";
             // 
@@ -107,10 +112,11 @@
             this.pnlBody.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(252)))));
             this.pnlBody.Controls.Add(this.groupBox1);
             this.pnlBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlBody.Location = new System.Drawing.Point(0, 78);
+            this.pnlBody.Location = new System.Drawing.Point(0, 63);
+            this.pnlBody.Margin = new System.Windows.Forms.Padding(2);
             this.pnlBody.Name = "pnlBody";
-            this.pnlBody.Padding = new System.Windows.Forms.Padding(20, 16, 20, 10);
-            this.pnlBody.Size = new System.Drawing.Size(1342, 584);
+            this.pnlBody.Padding = new System.Windows.Forms.Padding(15, 13, 15, 8);
+            this.pnlBody.Size = new System.Drawing.Size(1006, 475);
             this.pnlBody.TabIndex = 1;
             // 
             // groupBox1
@@ -146,9 +152,11 @@
             this.groupBox1.Controls.Add(this.txtPaymentReferenceNumber);
             this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.groupBox1.Location = new System.Drawing.Point(170, 19);
+            this.groupBox1.Location = new System.Drawing.Point(128, 15);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(960, 516);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(720, 419);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Payment Details";
@@ -158,9 +166,10 @@
             this.lblPolicyNumber.AutoSize = true;
             this.lblPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPolicyNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPolicyNumber.Location = new System.Drawing.Point(28, 42);
+            this.lblPolicyNumber.Location = new System.Drawing.Point(21, 34);
+            this.lblPolicyNumber.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPolicyNumber.Name = "lblPolicyNumber";
-            this.lblPolicyNumber.Size = new System.Drawing.Size(182, 21);
+            this.lblPolicyNumber.Size = new System.Drawing.Size(149, 17);
             this.lblPolicyNumber.TabIndex = 0;
             this.lblPolicyNumber.Text = "Customer ID Number *";
             // 
@@ -169,9 +178,10 @@
             this.txtPolicyNumber.BackColor = System.Drawing.Color.White;
             this.txtPolicyNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtPolicyNumber.Location = new System.Drawing.Point(222, 38);
+            this.txtPolicyNumber.Location = new System.Drawing.Point(166, 31);
+            this.txtPolicyNumber.Margin = new System.Windows.Forms.Padding(2);
             this.txtPolicyNumber.Name = "txtPolicyNumber";
-            this.txtPolicyNumber.Size = new System.Drawing.Size(260, 29);
+            this.txtPolicyNumber.Size = new System.Drawing.Size(196, 24);
             this.txtPolicyNumber.TabIndex = 0;
             this.txtPolicyNumber.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPolicyNumber_KeyDown);
             // 
@@ -183,9 +193,10 @@
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSearch.ForeColor = System.Drawing.Color.White;
-            this.btnSearch.Location = new System.Drawing.Point(492, 37);
+            this.btnSearch.Location = new System.Drawing.Point(369, 30);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(2);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(110, 30);
+            this.btnSearch.Size = new System.Drawing.Size(82, 24);
             this.btnSearch.TabIndex = 1;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
@@ -199,17 +210,19 @@
             this.pnlMemberCard.Controls.Add(this.lblMemberName);
             this.pnlMemberCard.Controls.Add(this.lblMemberID);
             this.pnlMemberCard.Controls.Add(this.lblPolicyStatus);
-            this.pnlMemberCard.Location = new System.Drawing.Point(28, 80);
+            this.pnlMemberCard.Location = new System.Drawing.Point(21, 65);
+            this.pnlMemberCard.Margin = new System.Windows.Forms.Padding(2);
             this.pnlMemberCard.Name = "pnlMemberCard";
-            this.pnlMemberCard.Size = new System.Drawing.Size(900, 82);
+            this.pnlMemberCard.Size = new System.Drawing.Size(676, 67);
             this.pnlMemberCard.TabIndex = 2;
             this.pnlMemberCard.Visible = false;
             // 
             // picAvatar
             // 
-            this.picAvatar.Location = new System.Drawing.Point(10, 10);
+            this.picAvatar.Location = new System.Drawing.Point(8, 8);
+            this.picAvatar.Margin = new System.Windows.Forms.Padding(2);
             this.picAvatar.Name = "picAvatar";
-            this.picAvatar.Size = new System.Drawing.Size(60, 60);
+            this.picAvatar.Size = new System.Drawing.Size(45, 49);
             this.picAvatar.TabIndex = 0;
             this.picAvatar.TabStop = false;
             this.picAvatar.Paint += new System.Windows.Forms.PaintEventHandler(this.picAvatar_Paint);
@@ -219,9 +232,10 @@
             this.lblMemberName.AutoSize = true;
             this.lblMemberName.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.lblMemberName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.lblMemberName.Location = new System.Drawing.Point(82, 10);
+            this.lblMemberName.Location = new System.Drawing.Point(62, 8);
+            this.lblMemberName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMemberName.Name = "lblMemberName";
-            this.lblMemberName.Size = new System.Drawing.Size(35, 30);
+            this.lblMemberName.Size = new System.Drawing.Size(30, 25);
             this.lblMemberName.TabIndex = 0;
             this.lblMemberName.Text = "—";
             // 
@@ -230,9 +244,10 @@
             this.lblMemberID.AutoSize = true;
             this.lblMemberID.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblMemberID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblMemberID.Location = new System.Drawing.Point(84, 40);
+            this.lblMemberID.Location = new System.Drawing.Point(63, 32);
+            this.lblMemberID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMemberID.Name = "lblMemberID";
-            this.lblMemberID.Size = new System.Drawing.Size(106, 20);
+            this.lblMemberID.Size = new System.Drawing.Size(84, 15);
             this.lblMemberID.TabIndex = 1;
             this.lblMemberID.Text = "Member ID: —";
             // 
@@ -241,18 +256,20 @@
             this.lblPolicyStatus.AutoSize = true;
             this.lblPolicyStatus.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblPolicyStatus.ForeColor = System.Drawing.Color.ForestGreen;
-            this.lblPolicyStatus.Location = new System.Drawing.Point(84, 58);
+            this.lblPolicyStatus.Location = new System.Drawing.Point(63, 47);
+            this.lblPolicyStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPolicyStatus.Name = "lblPolicyStatus";
-            this.lblPolicyStatus.Size = new System.Drawing.Size(66, 20);
+            this.lblPolicyStatus.Size = new System.Drawing.Size(53, 15);
             this.lblPolicyStatus.TabIndex = 2;
             this.lblPolicyStatus.Text = "● Active";
             // 
             // pnlDivider
             // 
             this.pnlDivider.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(220)))), ((int)(((byte)(240)))));
-            this.pnlDivider.Location = new System.Drawing.Point(28, 178);
+            this.pnlDivider.Location = new System.Drawing.Point(21, 145);
+            this.pnlDivider.Margin = new System.Windows.Forms.Padding(2);
             this.pnlDivider.Name = "pnlDivider";
-            this.pnlDivider.Size = new System.Drawing.Size(900, 1);
+            this.pnlDivider.Size = new System.Drawing.Size(675, 1);
             this.pnlDivider.TabIndex = 3;
             // 
             // lblSectionPayment
@@ -260,9 +277,10 @@
             this.lblSectionPayment.AutoSize = true;
             this.lblSectionPayment.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblSectionPayment.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(130)))), ((int)(((byte)(180)))));
-            this.lblSectionPayment.Location = new System.Drawing.Point(28, 184);
+            this.lblSectionPayment.Location = new System.Drawing.Point(21, 150);
+            this.lblSectionPayment.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSectionPayment.Name = "lblSectionPayment";
-            this.lblSectionPayment.Size = new System.Drawing.Size(190, 20);
+            this.lblSectionPayment.Size = new System.Drawing.Size(146, 15);
             this.lblSectionPayment.TabIndex = 4;
             this.lblSectionPayment.Text = "PAYMENT INFORMATION";
             // 
@@ -271,9 +289,10 @@
             this.lblAmountPaid.AutoSize = true;
             this.lblAmountPaid.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblAmountPaid.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblAmountPaid.Location = new System.Drawing.Point(28, 215);
+            this.lblAmountPaid.Location = new System.Drawing.Point(21, 175);
+            this.lblAmountPaid.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAmountPaid.Name = "lblAmountPaid";
-            this.lblAmountPaid.Size = new System.Drawing.Size(147, 21);
+            this.lblAmountPaid.Size = new System.Drawing.Size(121, 17);
             this.lblAmountPaid.TabIndex = 10;
             this.lblAmountPaid.Text = "Amount Paid (R) *";
             // 
@@ -283,9 +302,10 @@
             this.txtAmountPaid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtAmountPaid.Enabled = false;
             this.txtAmountPaid.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtAmountPaid.Location = new System.Drawing.Point(222, 212);
+            this.txtAmountPaid.Location = new System.Drawing.Point(166, 172);
+            this.txtAmountPaid.Margin = new System.Windows.Forms.Padding(2);
             this.txtAmountPaid.Name = "txtAmountPaid";
-            this.txtAmountPaid.Size = new System.Drawing.Size(200, 29);
+            this.txtAmountPaid.Size = new System.Drawing.Size(150, 24);
             this.txtAmountPaid.TabIndex = 2;
             this.txtAmountPaid.TextChanged += new System.EventHandler(this.txtAmountPaid_TextChanged);
             // 
@@ -294,9 +314,10 @@
             this.lblPaymentMethod.AutoSize = true;
             this.lblPaymentMethod.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPaymentMethod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPaymentMethod.Location = new System.Drawing.Point(452, 215);
+            this.lblPaymentMethod.Location = new System.Drawing.Point(339, 175);
+            this.lblPaymentMethod.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPaymentMethod.Name = "lblPaymentMethod";
-            this.lblPaymentMethod.Size = new System.Drawing.Size(153, 21);
+            this.lblPaymentMethod.Size = new System.Drawing.Size(124, 17);
             this.lblPaymentMethod.TabIndex = 11;
             this.lblPaymentMethod.Text = "Payment Method *";
             // 
@@ -306,9 +327,10 @@
             this.cmbPaymentMethod.Enabled = false;
             this.cmbPaymentMethod.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbPaymentMethod.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbPaymentMethod.Location = new System.Drawing.Point(684, 215);
+            this.cmbPaymentMethod.Location = new System.Drawing.Point(513, 175);
+            this.cmbPaymentMethod.Margin = new System.Windows.Forms.Padding(2);
             this.cmbPaymentMethod.Name = "cmbPaymentMethod";
-            this.cmbPaymentMethod.Size = new System.Drawing.Size(200, 29);
+            this.cmbPaymentMethod.Size = new System.Drawing.Size(151, 25);
             this.cmbPaymentMethod.TabIndex = 3;
             // 
             // lblPaymentDate
@@ -316,9 +338,10 @@
             this.lblPaymentDate.AutoSize = true;
             this.lblPaymentDate.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPaymentDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPaymentDate.Location = new System.Drawing.Point(28, 267);
+            this.lblPaymentDate.Location = new System.Drawing.Point(21, 217);
+            this.lblPaymentDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPaymentDate.Name = "lblPaymentDate";
-            this.lblPaymentDate.Size = new System.Drawing.Size(129, 21);
+            this.lblPaymentDate.Size = new System.Drawing.Size(105, 17);
             this.lblPaymentDate.TabIndex = 12;
             this.lblPaymentDate.Text = "Payment Date *";
             // 
@@ -329,9 +352,10 @@
             this.dtpPaymentDate.Enabled = false;
             this.dtpPaymentDate.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtpPaymentDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpPaymentDate.Location = new System.Drawing.Point(222, 264);
+            this.dtpPaymentDate.Location = new System.Drawing.Point(166, 214);
+            this.dtpPaymentDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpPaymentDate.Name = "dtpPaymentDate";
-            this.dtpPaymentDate.Size = new System.Drawing.Size(200, 29);
+            this.dtpPaymentDate.Size = new System.Drawing.Size(151, 24);
             this.dtpPaymentDate.TabIndex = 4;
             this.dtpPaymentDate.ValueChanged += new System.EventHandler(this.dtpPaymentDate_ValueChanged);
             // 
@@ -340,9 +364,10 @@
             this.lblDueDate.AutoSize = true;
             this.lblDueDate.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblDueDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblDueDate.Location = new System.Drawing.Point(452, 267);
+            this.lblDueDate.Location = new System.Drawing.Point(339, 217);
+            this.lblDueDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblDueDate.Name = "lblDueDate";
-            this.lblDueDate.Size = new System.Drawing.Size(81, 21);
+            this.lblDueDate.Size = new System.Drawing.Size(66, 17);
             this.lblDueDate.TabIndex = 13;
             this.lblDueDate.Text = "Due Date";
             // 
@@ -353,9 +378,10 @@
             this.dtpDueDate.Enabled = false;
             this.dtpDueDate.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtpDueDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDueDate.Location = new System.Drawing.Point(684, 267);
+            this.dtpDueDate.Location = new System.Drawing.Point(513, 217);
+            this.dtpDueDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpDueDate.Name = "dtpDueDate";
-            this.dtpDueDate.Size = new System.Drawing.Size(200, 29);
+            this.dtpDueDate.Size = new System.Drawing.Size(151, 24);
             this.dtpDueDate.TabIndex = 5;
             this.dtpDueDate.ValueChanged += new System.EventHandler(this.dtpDueDate_ValueChanged);
             // 
@@ -364,9 +390,10 @@
             this.lblPaymentPeriod.AutoSize = true;
             this.lblPaymentPeriod.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPaymentPeriod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPaymentPeriod.Location = new System.Drawing.Point(28, 319);
+            this.lblPaymentPeriod.Location = new System.Drawing.Point(21, 259);
+            this.lblPaymentPeriod.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPaymentPeriod.Name = "lblPaymentPeriod";
-            this.lblPaymentPeriod.Size = new System.Drawing.Size(143, 21);
+            this.lblPaymentPeriod.Size = new System.Drawing.Size(116, 17);
             this.lblPaymentPeriod.TabIndex = 14;
             this.lblPaymentPeriod.Text = "Payment Period *";
             // 
@@ -376,9 +403,10 @@
             this.txtPaymentPeriod.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPaymentPeriod.Enabled = false;
             this.txtPaymentPeriod.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtPaymentPeriod.Location = new System.Drawing.Point(222, 316);
+            this.txtPaymentPeriod.Location = new System.Drawing.Point(166, 257);
+            this.txtPaymentPeriod.Margin = new System.Windows.Forms.Padding(2);
             this.txtPaymentPeriod.Name = "txtPaymentPeriod";
-            this.txtPaymentPeriod.Size = new System.Drawing.Size(200, 29);
+            this.txtPaymentPeriod.Size = new System.Drawing.Size(150, 24);
             this.txtPaymentPeriod.TabIndex = 6;
             // 
             // lblPaymentStatus
@@ -386,9 +414,10 @@
             this.lblPaymentStatus.AutoSize = true;
             this.lblPaymentStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPaymentStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPaymentStatus.Location = new System.Drawing.Point(452, 319);
+            this.lblPaymentStatus.Location = new System.Drawing.Point(339, 259);
+            this.lblPaymentStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPaymentStatus.Name = "lblPaymentStatus";
-            this.lblPaymentStatus.Size = new System.Drawing.Size(129, 21);
+            this.lblPaymentStatus.Size = new System.Drawing.Size(104, 17);
             this.lblPaymentStatus.TabIndex = 15;
             this.lblPaymentStatus.Text = "Payment Status";
             // 
@@ -398,9 +427,10 @@
             this.cmbPaymentStatus.Enabled = false;
             this.cmbPaymentStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbPaymentStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbPaymentStatus.Location = new System.Drawing.Point(684, 319);
+            this.cmbPaymentStatus.Location = new System.Drawing.Point(513, 259);
+            this.cmbPaymentStatus.Margin = new System.Windows.Forms.Padding(2);
             this.cmbPaymentStatus.Name = "cmbPaymentStatus";
-            this.cmbPaymentStatus.Size = new System.Drawing.Size(200, 29);
+            this.cmbPaymentStatus.Size = new System.Drawing.Size(151, 25);
             this.cmbPaymentStatus.TabIndex = 7;
             // 
             // lblPremiumAmount
@@ -408,9 +438,10 @@
             this.lblPremiumAmount.AutoSize = true;
             this.lblPremiumAmount.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPremiumAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPremiumAmount.Location = new System.Drawing.Point(28, 371);
+            this.lblPremiumAmount.Location = new System.Drawing.Point(21, 301);
+            this.lblPremiumAmount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPremiumAmount.Name = "lblPremiumAmount";
-            this.lblPremiumAmount.Size = new System.Drawing.Size(172, 21);
+            this.lblPremiumAmount.Size = new System.Drawing.Size(140, 17);
             this.lblPremiumAmount.TabIndex = 16;
             this.lblPremiumAmount.Text = "Premium Amount (R)";
             // 
@@ -421,10 +452,11 @@
             this.txtPremiumAmount.Enabled = false;
             this.txtPremiumAmount.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.txtPremiumAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.txtPremiumAmount.Location = new System.Drawing.Point(222, 368);
+            this.txtPremiumAmount.Location = new System.Drawing.Point(166, 299);
+            this.txtPremiumAmount.Margin = new System.Windows.Forms.Padding(2);
             this.txtPremiumAmount.Name = "txtPremiumAmount";
             this.txtPremiumAmount.ReadOnly = true;
-            this.txtPremiumAmount.Size = new System.Drawing.Size(200, 29);
+            this.txtPremiumAmount.Size = new System.Drawing.Size(150, 24);
             this.txtPremiumAmount.TabIndex = 17;
             // 
             // lblLatePaymentPenalty
@@ -432,9 +464,10 @@
             this.lblLatePaymentPenalty.AutoSize = true;
             this.lblLatePaymentPenalty.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblLatePaymentPenalty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblLatePaymentPenalty.Location = new System.Drawing.Point(452, 371);
+            this.lblLatePaymentPenalty.Location = new System.Drawing.Point(339, 301);
+            this.lblLatePaymentPenalty.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblLatePaymentPenalty.Name = "lblLatePaymentPenalty";
-            this.lblLatePaymentPenalty.Size = new System.Drawing.Size(202, 21);
+            this.lblLatePaymentPenalty.Size = new System.Drawing.Size(164, 17);
             this.lblLatePaymentPenalty.TabIndex = 18;
             this.lblLatePaymentPenalty.Text = "Late Payment Penalty (R)";
             // 
@@ -444,10 +477,11 @@
             this.txtLatePaymentPenalty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtLatePaymentPenalty.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.txtLatePaymentPenalty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
-            this.txtLatePaymentPenalty.Location = new System.Drawing.Point(684, 371);
+            this.txtLatePaymentPenalty.Location = new System.Drawing.Point(513, 301);
+            this.txtLatePaymentPenalty.Margin = new System.Windows.Forms.Padding(2);
             this.txtLatePaymentPenalty.Name = "txtLatePaymentPenalty";
             this.txtLatePaymentPenalty.ReadOnly = true;
-            this.txtLatePaymentPenalty.Size = new System.Drawing.Size(200, 29);
+            this.txtLatePaymentPenalty.Size = new System.Drawing.Size(150, 24);
             this.txtLatePaymentPenalty.TabIndex = 19;
             this.txtLatePaymentPenalty.Text = "0.00";
             // 
@@ -456,9 +490,10 @@
             this.lblStaffID.AutoSize = true;
             this.lblStaffID.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblStaffID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblStaffID.Location = new System.Drawing.Point(28, 423);
+            this.lblStaffID.Location = new System.Drawing.Point(21, 344);
+            this.lblStaffID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStaffID.Name = "lblStaffID";
-            this.lblStaffID.Size = new System.Drawing.Size(78, 21);
+            this.lblStaffID.Size = new System.Drawing.Size(65, 17);
             this.lblStaffID.TabIndex = 20;
             this.lblStaffID.Text = "Staff ID *";
             // 
@@ -468,9 +503,10 @@
             this.cmbStaffID.Enabled = false;
             this.cmbStaffID.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbStaffID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbStaffID.Location = new System.Drawing.Point(222, 420);
+            this.cmbStaffID.Location = new System.Drawing.Point(166, 341);
+            this.cmbStaffID.Margin = new System.Windows.Forms.Padding(2);
             this.cmbStaffID.Name = "cmbStaffID";
-            this.cmbStaffID.Size = new System.Drawing.Size(200, 29);
+            this.cmbStaffID.Size = new System.Drawing.Size(151, 25);
             this.cmbStaffID.TabIndex = 8;
             // 
             // lblReceiptNumber
@@ -478,9 +514,10 @@
             this.lblReceiptNumber.AutoSize = true;
             this.lblReceiptNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblReceiptNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblReceiptNumber.Location = new System.Drawing.Point(452, 423);
+            this.lblReceiptNumber.Location = new System.Drawing.Point(339, 344);
+            this.lblReceiptNumber.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblReceiptNumber.Name = "lblReceiptNumber";
-            this.lblReceiptNumber.Size = new System.Drawing.Size(134, 21);
+            this.lblReceiptNumber.Size = new System.Drawing.Size(107, 17);
             this.lblReceiptNumber.TabIndex = 21;
             this.lblReceiptNumber.Text = "Receipt Number";
             // 
@@ -490,10 +527,11 @@
             this.txtReceiptNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtReceiptNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.txtReceiptNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.txtReceiptNumber.Location = new System.Drawing.Point(684, 423);
+            this.txtReceiptNumber.Location = new System.Drawing.Point(513, 344);
+            this.txtReceiptNumber.Margin = new System.Windows.Forms.Padding(2);
             this.txtReceiptNumber.Name = "txtReceiptNumber";
             this.txtReceiptNumber.ReadOnly = true;
-            this.txtReceiptNumber.Size = new System.Drawing.Size(200, 29);
+            this.txtReceiptNumber.Size = new System.Drawing.Size(150, 24);
             this.txtReceiptNumber.TabIndex = 22;
             // 
             // lblPaymentRefNumber
@@ -501,9 +539,10 @@
             this.lblPaymentRefNumber.AutoSize = true;
             this.lblPaymentRefNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPaymentRefNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.lblPaymentRefNumber.Location = new System.Drawing.Point(28, 475);
+            this.lblPaymentRefNumber.Location = new System.Drawing.Point(21, 386);
+            this.lblPaymentRefNumber.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPaymentRefNumber.Name = "lblPaymentRefNumber";
-            this.lblPaymentRefNumber.Size = new System.Drawing.Size(225, 21);
+            this.lblPaymentRefNumber.Size = new System.Drawing.Size(180, 17);
             this.lblPaymentRefNumber.TabIndex = 23;
             this.lblPaymentRefNumber.Text = "Payment Reference Number";
             // 
@@ -513,23 +552,35 @@
             this.txtPaymentReferenceNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPaymentReferenceNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.txtPaymentReferenceNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.txtPaymentReferenceNumber.Location = new System.Drawing.Point(268, 475);
+            this.txtPaymentReferenceNumber.Location = new System.Drawing.Point(201, 386);
+            this.txtPaymentReferenceNumber.Margin = new System.Windows.Forms.Padding(2);
             this.txtPaymentReferenceNumber.Name = "txtPaymentReferenceNumber";
             this.txtPaymentReferenceNumber.ReadOnly = true;
-            this.txtPaymentReferenceNumber.Size = new System.Drawing.Size(616, 29);
+            this.txtPaymentReferenceNumber.Size = new System.Drawing.Size(462, 24);
             this.txtPaymentReferenceNumber.TabIndex = 24;
             // 
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(59)))), ((int)(((byte)(130)))));
+            this.pnlFooter.Controls.Add(this.btnCancelUpdate);
             this.pnlFooter.Controls.Add(this.btnBack);
             this.pnlFooter.Controls.Add(this.btnClear);
             this.pnlFooter.Controls.Add(this.btnSave);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 662);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 538);
+            this.pnlFooter.Margin = new System.Windows.Forms.Padding(2);
             this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(1342, 58);
+            this.pnlFooter.Size = new System.Drawing.Size(1006, 47);
             this.pnlFooter.TabIndex = 2;
+            // 
+            // btnCancelUpdate
+            // 
+            this.btnCancelUpdate.Location = new System.Drawing.Point(525, 10);
+            this.btnCancelUpdate.Name = "btnCancelUpdate";
+            this.btnCancelUpdate.Size = new System.Drawing.Size(90, 28);
+            this.btnCancelUpdate.TabIndex = 3;
+            this.btnCancelUpdate.Text = "Cancel";
+            this.btnCancelUpdate.UseVisualStyleBackColor = true;
             // 
             // btnBack
             // 
@@ -539,9 +590,10 @@
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnBack.ForeColor = System.Drawing.Color.White;
-            this.btnBack.Location = new System.Drawing.Point(18, 12);
+            this.btnBack.Location = new System.Drawing.Point(14, 10);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(2);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(100, 34);
+            this.btnBack.Size = new System.Drawing.Size(75, 28);
             this.btnBack.TabIndex = 0;
             this.btnBack.Text = "< Back";
             this.btnBack.UseVisualStyleBackColor = false;
@@ -556,9 +608,10 @@
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(700, 12);
+            this.btnClear.Location = new System.Drawing.Point(525, 10);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(2);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(120, 34);
+            this.btnClear.Size = new System.Drawing.Size(90, 28);
             this.btnClear.TabIndex = 1;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
@@ -573,9 +626,10 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(59)))), ((int)(((byte)(130)))));
-            this.btnSave.Location = new System.Drawing.Point(832, 12);
+            this.btnSave.Location = new System.Drawing.Point(624, 10);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(2);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(160, 34);
+            this.btnSave.Size = new System.Drawing.Size(120, 28);
             this.btnSave.TabIndex = 2;
             this.btnSave.Text = "Save Payment";
             this.btnSave.UseVisualStyleBackColor = false;
@@ -583,14 +637,15 @@
             // 
             // AddPayment
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(252)))));
-            this.ClientSize = new System.Drawing.Size(1342, 720);
+            this.ClientSize = new System.Drawing.Size(1006, 585);
             this.Controls.Add(this.pnlBody);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
-            this.MinimumSize = new System.Drawing.Size(1020, 720);
+            this.Margin = new System.Windows.Forms.Padding(2);
+            this.MinimumSize = new System.Drawing.Size(769, 592);
             this.Name = "AddPayment";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Add Payment - Mgobhozi Funeral Services";
@@ -663,5 +718,6 @@
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnCancelUpdate;
     }
 }
