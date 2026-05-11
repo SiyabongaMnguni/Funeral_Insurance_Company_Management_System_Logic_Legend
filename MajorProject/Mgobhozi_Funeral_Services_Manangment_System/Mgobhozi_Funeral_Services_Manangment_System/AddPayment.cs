@@ -322,7 +322,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnClear_Click(object sender, EventArgs e) => ClearAll();
         private void btnCancelUpdate_Click(object sender, EventArgs e) => this.Close();
         private void btnBack_Click(object sender, EventArgs e)
-            => NavigationHelper.NavigateTo(new DisplayPayments(), currentForm: this);
+            => NavigationHelper.NavigateTo(new DisplayPayments("Display"), currentForm: this);
 
         // ─────────────────────────────────────────────────────────────────────────
         //  AUTO-GENERATED IDENTIFIERS

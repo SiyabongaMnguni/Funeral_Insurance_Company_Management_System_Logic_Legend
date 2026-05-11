@@ -1,19 +1,12 @@
-﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
-    // ══════════════════════════════════════════════════════════════════════
-    //  DisplayMemberDetails – code-behind
-    //  All colours, fonts, hover effects, and dynamic sizing live HERE,
-    //  never inside InitializeComponent() in the Designer file.
-    // ══════════════════════════════════════════════════════════════════════
     public partial class DisplayMemberDetails : Form
     {
-        // ── Brand colours (Mgobhozi: navy + royal blue) ───────────────
         private static readonly Color ColNavy = Color.FromArgb(13, 59, 130);
         private static readonly Color ColRoyal = Color.FromArgb(21, 101, 192);
         private static readonly Color ColLightBg = Color.FromArgb(230, 238, 255);
@@ -28,30 +21,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private readonly string _type;
 
-        // ── Constructor ───────────────────────────────────────────────
         public DisplayMemberDetails(string type)
         {
             _type = type;
-            InitializeComponent();      // Designer: literals only
-            ApplyBranding();            // Code: colours, fonts, styles
-            ApplyHoverEffects();        // Code: mouse-enter/leave
+            InitializeComponent();
+            ApplyBranding();
+            ApplyHoverEffects();
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  BRANDING  – called once from constructor
-        // ─────────────────────────────────────────────────────────────
+        // ── BRANDING ─────────────────────────────────────────────────
         private void ApplyBranding()
         {
-            // Form
             this.BackColor = ColBodyBg;
             this.Font = new Font("Segoe UI", 9F);
 
-            // Header panel
             panelHeader.BackColor = ColNavy;
             lblTitle.Font = new Font("Segoe UI Semibold", 17F, FontStyle.Bold);
             lblTitle.ForeColor = ColWhite;
 
-            // Search panel
             panelSearch.BackColor = ColLightBg;
             lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblSearch.ForeColor = ColNavy;
@@ -61,30 +48,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             StyleButton(btnSearch, ColRoyal, ColWhite);
             StyleButton(btnClear, ColGray, Color.FromArgb(30, 30, 30));
 
-            // Body
             panelBody.BackColor = ColBodyBg;
             panelBody.Padding = new Padding(14);
 
-            // Left panel
-            panelLeft.BackColor = ColWhite;
             StyleSectionLabel(lblActiveMembers, ColRoyal);
             StyleGrid(dataGridView1);
 
-            // Right panel
-            panelRight.BackColor = ColBodyBg;
-            StyleSectionLabel(lblBeneficiary, ColRoyal);
-            StyleGrid(dataGridView3);
-            StyleSectionLabel(lblDependents, ColRoyal);
-            StyleGrid(dataGridView2);
-
-            // Footer panel
             panelFooter.BackColor = ColNavy;
             StyleButton(btnBack, ColGray, Color.FromArgb(30, 30, 30));
             StyleButton(btnDelete, ColRed, ColWhite);
             StyleButton(btnEdit, ColRoyal, ColWhite);
             StyleButton(btnReturn, ColRoyal, ColWhite);
 
-            // Button fonts
             Font btnFont = new Font("Segoe UI", 9F, FontStyle.Bold);
             foreach (Button b in new[] { btnBack, btnDelete, btnEdit, btnReturn, btnSearch, btnClear })
             {
@@ -95,14 +70,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // Sets a solid button colour (no visual-style chrome)
         private static void StyleButton(Button btn, Color back, Color fore)
         {
             btn.BackColor = back;
             btn.ForeColor = fore;
         }
 
-        // Blue header strip on section labels
         private static void StyleSectionLabel(Label lbl, Color back)
         {
             lbl.BackColor = back;
@@ -110,34 +83,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lbl.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
         }
 
-        // Unified DataGridView style
         private void StyleGrid(DataGridView dgv)
         {
             dgv.BackgroundColor = ColWhite;
             dgv.BorderStyle = BorderStyle.None;
             dgv.GridColor = ColGridLine;
-            dgv.EnableHeadersVisualStyles = false;   // must be false to override header colours
+            dgv.EnableHeadersVisualStyles = false;
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv.RowHeadersDefaultCellStyle.BackColor = ColNavy;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
+            dgv.RowHeadersVisible = false;
 
-            // Column header style
             dgv.ColumnHeadersDefaultCellStyle.BackColor = ColGridHdr;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(4, 0, 0, 0);
 
-            // Row selection
             dgv.DefaultCellStyle.SelectionBackColor = ColRoyal;
             dgv.DefaultCellStyle.SelectionForeColor = Color.White;
 
-            // Alternating row colour
             dgv.AlternatingRowsDefaultCellStyle.BackColor = ColGridAlt;
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  HOVER EFFECTS
-        // ─────────────────────────────────────────────────────────────
+        // ── HOVER EFFECTS ─────────────────────────────────────────────
         private void ApplyHoverEffects()
         {
             AddHover(btnSearch, ColRoyal, Color.FromArgb(13, 71, 161));
@@ -154,26 +123,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btn.MouseLeave += (s, e) => btn.BackColor = normal;
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  FORM LOAD
-        // ─────────────────────────────────────────────────────────────
+        // ── FORM LOAD ─────────────────────────────────────────────────
         private void DisplayMemberDetails_Load(object sender, EventArgs e)
         {
             LoadLogo();
             ConfigureMode();
             LoadDataGrid();
-
         }
+
         private void LoadDataGrid()
         {
             memberTableAdapter1.FillMemberData(dSet1.MEMBER);
             dataGridView1.DataSource = dSet1.MEMBER;
-
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  MODE SWITCHING  (Display vs Deleted)
-        // ─────────────────────────────────────────────────────────────
+        // ── MODE SWITCHING ────────────────────────────────────────────
         private void ConfigureMode()
         {
             if (_type == "Display")
@@ -182,6 +146,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEdit.Visible = true;
                 btnDelete.Visible = true;
                 btnReturn.Visible = false;
+               
             }
             else if (_type == "Deleted")
             {
@@ -190,14 +155,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEdit.Visible = false;
                 btnDelete.Visible = false;
                 btnReturn.Visible = true;
-                // Place Return where Edit normally sits
                 btnReturn.Location = btnEdit.Location;
             }
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  LOGO LOADER
-        // ─────────────────────────────────────────────────────────────
+        // ── LOGO ──────────────────────────────────────────────────────
         private void LoadLogo()
         {
             string[] paths =
@@ -206,57 +168,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 Path.Combine(Application.StartupPath, @"..\..\logo.png"),
                 Path.Combine(Application.StartupPath, @"..\..\..\logo.png"),
             };
-
             foreach (string p in paths)
             {
-                if (File.Exists(p))
-                {
-                    try { picLogo.Image = Image.FromFile(p); }
-                    catch { /* logo missing – leave blank */ }
-                    return;
-                }
+                if (!File.Exists(p)) continue;
+                try { picLogo.Image = Image.FromFile(p); }
+                catch { }
+                return;
             }
         }
 
-        // ─────────────────────────────────────────────────────────────
-        //  RESIZE – keep right panel anchored correctly
-        // ─────────────────────────────────────────────────────────────
-        protected override void OnResize(EventArgs e)
-        {
-            base.OnResize(e);
-
-            if (panelBody == null || panelLeft == null || panelRight == null)
-                return;
-
-            int bodyW = panelBody.ClientSize.Width - 28;   // 14 px margin each side
-            int bodyH = panelBody.ClientSize.Height - 28;
-            int leftW = (int)(bodyW * 0.54);
-            int rightW = bodyW - leftW - 14;                  // 14 px gap
-
-            panelLeft.SetBounds(14, 14, leftW, bodyH);
-            panelRight.SetBounds(14 + leftW + 14, 14, rightW, bodyH);
-
-            // Right-panel internal layout (all int literals in expressions are fine in .cs)
-            int hdrH = 30;
-            int benH = (int)(bodyH * 0.32);
-            int gapH = 20;
-            int depTop = hdrH + benH + gapH;
-            int depH = bodyH - depTop - hdrH;
-
-            lblBeneficiary.SetBounds(0, 0, rightW, hdrH);
-            dataGridView3.SetBounds(0, hdrH, rightW, benH);
-            lblDependents.SetBounds(0, hdrH + benH + gapH, rightW, hdrH);
-            dataGridView2.SetBounds(0, depTop + hdrH, rightW, Math.Max(80, depH));
-
-            // Stretch beneficiary and dependents labels to new width
-            lblBeneficiary.Width = rightW;
-            lblDependents.Width = rightW;
-        }
-
-        // ─────────────────────────────────────────────────────────────
-        //  EVENT HANDLERS
-        // ─────────────────────────────────────────────────────────────
-
+        // ── EVENT HANDLERS ────────────────────────────────────────────
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string id = txtSearch.Text.Trim();
@@ -266,19 +187,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            // TODO: Replace with actual DB calls, e.g.:
-            // dataGridView1.DataSource = MemberRepository.GetByIdNumber(id);
-            // dataGridView3.DataSource = MemberRepository.GetBeneficiaries(id);
-            // dataGridView2.DataSource = MemberRepository.GetDependents(id);
+            // TODO: filter dataGridView1 by ID number
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
-            dataGridView1.DataSource = null;
-            dataGridView3.DataSource = null;
-            dataGridView2.DataSource = null;
+            LoadDataGrid();   // reload all members
             txtSearch.Focus();
         }
 
@@ -288,19 +203,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSearch_Click(sender, e);
         }
 
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+        private void btnBack_Click(object sender, EventArgs e) => this.Close();
+        private void btnReturn_Click(object sender, EventArgs e) => this.Close();
+        private void lblTitle_Click(object sender, EventArgs e) { }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            //if (dataGridView1.SelectedRows.Count == 0)
-            //{
-            //    MessageBox.Show("Please select a member to edit.", "Edit Member",
-            //        MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return;
-            //}
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to edit.", "Edit Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             AddMember editForm = new AddMember("EditMember");
             editForm.Show();
         }
@@ -322,18 +236,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (confirm == DialogResult.Yes)
             {
-                // TODO: MemberRepository.Delete(selectedId);  then refresh grids.
+                // TODO: MemberRepository.Delete(selectedId); then LoadDataGrid();
             }
-        }
-
-        private void btnReturn_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void lblTitle_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

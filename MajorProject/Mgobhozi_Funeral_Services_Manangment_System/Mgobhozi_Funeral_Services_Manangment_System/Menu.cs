@@ -108,7 +108,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void Menu_Load(object sender, EventArgs e)
         {
-            PrepreMenu("Admin");
+            PrepreMenu("Manager");
 
         }
 
@@ -125,8 +125,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void dISPLAYPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DisplayPayments displayPayments = new DisplayPayments();
+            DisplayPayments displayPayments = new DisplayPayments("Display");
             PrepareForm(displayPayments);
+        }
+
+        private void mODIFYToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DisplayPayments displayPayments = new DisplayPayments("Update");    
+            PrepareForm(displayPayments);
+        }
+
+        private void aRCHIVEToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            DisplayPayments displayPayments = new DisplayPayments("Delete");
+            displayPayments.Show();
         }
     }
 }

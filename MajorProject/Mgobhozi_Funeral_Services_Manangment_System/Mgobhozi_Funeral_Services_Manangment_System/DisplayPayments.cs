@@ -8,16 +8,42 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class DisplayPayments : Form
     {
+        string mode;
         // ── Constructor ───────────────────────────────────────────────────────────
-        public DisplayPayments()
+        public DisplayPayments(string mode)
         {
             InitializeComponent();
+            this.mode = mode;
         }
 
         // ── Form Load ─────────────────────────────────────────────────────────────
         private void DisplayPayments_Load(object sender, EventArgs e)
         {
             TryLoadLogo();
+            if (mode == "Display")
+            {
+                btnReturn.Visible = false;
+                btnUpdate.Visible = false;
+                btnDelete.Visible = true;
+                btnView.Visible = true;
+
+            }
+            else if (mode == "Update")
+            {
+                btnReturn.Visible = false;
+                btnUpdate.Visible = true;
+                btnDelete.Visible = false;
+                btnView.Visible = false;
+
+            }
+            else if (mode == "Delete")
+            {
+                btnReturn.Visible = false;
+                btnUpdate.Visible = false;
+                btnDelete.Visible = true;
+                btnView.Visible = false;
+                btnDeleted.Visible = true;
+            }
         }
 
         private void TryLoadLogo()
@@ -55,7 +81,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.Focus();
         }
 
-        // ── Grid Events ───────────────────────────────────────────────────────────
+       
         private void dgvPayments_DataBindingComplete(object sender,
             DataGridViewBindingCompleteEventArgs e)
         {
@@ -76,7 +102,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 : "Ready");
         }
 
-        // ── CRUD Navigation ───────────────────────────────────────────────────────
         private void btnAdd_Click(object sender, EventArgs e)
         {
             NavigationHelper.NavigateTo(new AddPayment("Add"), currentForm: this);
@@ -85,13 +110,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             //if (!EnsureRowSelected("Update")) return;
-            NavigationHelper.NavigateTo(new AddPayment("Update"), currentForm: this);
+            AddPayment updateForm = new AddPayment("Update");
+            updateForm.Show();
         }
 
         private void btnView_Click(object sender, EventArgs e)
         {
             //if (!EnsureRowSelected("View")) return;
-            NavigationHelper.NavigateTo(new AddPayment("View"), currentForm: this);
+            AddPayment viewForm = new AddPayment("View");
+            viewForm.Show();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -107,13 +134,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (confirm == DialogResult.Yes)
             {
-                // TODO: Wire up database delete when ready
                 MessageBox.Show("Payment deleted successfully.", "Deleted",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
-        // ── Helpers ───────────────────────────────────────────────────────────────
         private bool EnsureRowSelected(string action)
         {
             if (dgvPayments.SelectedRows.Count > 0) return true;
@@ -128,6 +153,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void SetStatus(string message)
         {
             lblStatus.Text = "  " + message;
+        }
+
+        private void btnDeleted_Click(object sender, EventArgs e)
+        {
+            btnDeleted.Visible = false;
+            btnReturn.Visible = true;
+            btnReturn.Visible = false;
+            btnUpdate.Visible = false;
+            btnDelete.Visible = false;
+            btnView.Visible = false;
+
+
         }
     }
 }
