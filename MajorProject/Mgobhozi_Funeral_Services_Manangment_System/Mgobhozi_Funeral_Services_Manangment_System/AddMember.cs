@@ -6,7 +6,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddMember : Form
     {
-        private readonly string _mode; // "Member" = registration, anything else = edit
+        private readonly string _mode;
 
         public AddMember(string type)
         {
@@ -14,7 +14,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
         }
 
-        // ── Load ──────────────────────────────────────────────────────
+      
         private void AddMember_Load(object sender, EventArgs e)
         {
             // Set today's date as default for DateJoined and DateUpdated
@@ -32,7 +32,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else
             {
-                // Edit mode
+               
                 lblTitle.Text = "EDIT MEMBER DETAILS";
                 btnEditBeneficiary.Visible = true;
                 btnEditDependent.Visible = true;
@@ -40,7 +40,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnNext.Visible = false;
             }
 
-            // Death certificate field should only be active when deceased
+           
             ToggleDeathCertField();
         }
 
