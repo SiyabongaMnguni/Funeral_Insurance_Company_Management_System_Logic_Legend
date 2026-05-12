@@ -1,2 +1,3 @@
-please do your work guys
+Umgobhozi Funeral Service Manangement System
+please do your work guys!
 
