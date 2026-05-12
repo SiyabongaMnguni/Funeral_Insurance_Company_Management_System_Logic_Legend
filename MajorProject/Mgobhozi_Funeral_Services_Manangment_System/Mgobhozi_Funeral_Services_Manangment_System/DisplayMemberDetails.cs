@@ -45,7 +45,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 10F);
 
-            StyleButton(btnSearch, ColRoyal, ColWhite);
+          
             StyleButton(btnClear, ColGray, Color.FromArgb(30, 30, 30));
 
             panelBody.BackColor = ColBodyBg;
@@ -61,7 +61,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             StyleButton(btnReturn, ColRoyal, ColWhite);
 
             Font btnFont = new Font("Segoe UI", 9F, FontStyle.Bold);
-            foreach (Button b in new[] { btnBack, btnDelete, btnEdit, btnReturn, btnSearch, btnClear })
+            foreach (Button b in new[] { btnBack, btnDelete, btnEdit, btnReturn, btnClear })
             {
                 b.Font = btnFont;
                 b.FlatStyle = FlatStyle.Flat;
@@ -109,7 +109,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── HOVER EFFECTS ─────────────────────────────────────────────
         private void ApplyHoverEffects()
         {
-            AddHover(btnSearch, ColRoyal, Color.FromArgb(13, 71, 161));
             AddHover(btnClear, ColGray, ColGrayDk);
             AddHover(btnEdit, ColRoyal, Color.FromArgb(13, 71, 161));
             AddHover(btnDelete, ColRed, Color.FromArgb(160, 28, 28));
@@ -187,6 +186,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
             // TODO: filter dataGridView1 by ID number
         }
 
@@ -236,8 +237,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (confirm == DialogResult.Yes)
             {
-                // TODO: MemberRepository.Delete(selectedId); then LoadDataGrid();
+              
             }
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
+
         }
     }
 }

@@ -254,7 +254,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ════════════════════════════════════════════════════════
         private void btnAddNew_Click(object sender, EventArgs e)
         {
-            var frm = new AddStaff();
+            var frm = new Staff();
             frm.ShowDialog(this);
             // TODO: reload from DB after add
         }

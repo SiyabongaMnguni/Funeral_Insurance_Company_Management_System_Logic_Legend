@@ -143,7 +143,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void aDDSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AddStaff addStaff = new AddStaff();
+            Staff addStaff = new Staff();
             PrepareForm(addStaff);
         }
 

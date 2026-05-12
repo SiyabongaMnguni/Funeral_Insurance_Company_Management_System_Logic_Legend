@@ -14,11 +14,13 @@
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.btnBack = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.grpPersonal = new System.Windows.Forms.GroupBox();
+            this.cmbEmploymentStatus = new System.Windows.Forms.ComboBox();
             this.cmbGender = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lblFirstName = new System.Windows.Forms.Label();
@@ -75,7 +77,7 @@
             this.btnNext = new System.Windows.Forms.Button();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
-            this.cmbEmploymentStatus = new System.Windows.Forms.ComboBox();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.grpPersonal.SuspendLayout();
@@ -84,6 +86,7 @@
             this.pnlStatusBar.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -164,6 +167,22 @@
             this.grpPersonal.TabIndex = 0;
             this.grpPersonal.TabStop = false;
             this.grpPersonal.Text = "  PERSONAL DETAILS";
+            // 
+            // cmbEmploymentStatus
+            // 
+            this.cmbEmploymentStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
+            this.cmbEmploymentStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEmploymentStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbEmploymentStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cmbEmploymentStatus.FormattingEnabled = true;
+            this.cmbEmploymentStatus.Items.AddRange(new object[] {
+            "Employed",
+            "Unemployed",
+            "Self-Employed"});
+            this.cmbEmploymentStatus.Location = new System.Drawing.Point(16, 443);
+            this.cmbEmploymentStatus.Name = "cmbEmploymentStatus";
+            this.cmbEmploymentStatus.Size = new System.Drawing.Size(344, 25);
+            this.cmbEmploymentStatus.TabIndex = 47;
             // 
             // cmbGender
             // 
@@ -851,21 +870,9 @@
             // 
             this.memberTableAdapter1.ClearBeforeFill = true;
             // 
-            // cmbEmploymentStatus
+            // errorProvider1
             // 
-            this.cmbEmploymentStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
-            this.cmbEmploymentStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbEmploymentStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbEmploymentStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbEmploymentStatus.FormattingEnabled = true;
-            this.cmbEmploymentStatus.Items.AddRange(new object[] {
-            "Employed",
-            "Unemployed",
-            "Self-Employed"});
-            this.cmbEmploymentStatus.Location = new System.Drawing.Point(16, 443);
-            this.cmbEmploymentStatus.Name = "cmbEmploymentStatus";
-            this.cmbEmploymentStatus.Size = new System.Drawing.Size(344, 25);
-            this.cmbEmploymentStatus.TabIndex = 47;
+            this.errorProvider1.ContainerControl = this;
             // 
             // AddMember
             // 
@@ -896,6 +903,7 @@
             this.pnlStatusBar.PerformLayout();
             this.pnlFooter.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -970,5 +978,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtStreetName;
         private System.Windows.Forms.ComboBox cmbEmploymentStatus;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

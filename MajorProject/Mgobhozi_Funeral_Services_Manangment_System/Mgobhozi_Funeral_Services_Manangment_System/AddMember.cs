@@ -7,6 +7,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     public partial class AddMember : Form
     {
         private readonly string _mode;
+        private int id;    
 
         public AddMember(string type)
         {
@@ -133,7 +134,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-       
+
         //private void cmbLifeStatus_SelectedIndexChanged(object sender, EventArgs e)
         //    => ToggleDeathCertField();
 
@@ -148,54 +149,167 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         //    if (!isDeceased) txtDeathCertNo.Clear();
         //}
 
-    
+
         private bool ValidateForm()
         {
+            bool isValid = true;
+            Control firstInvalidControl = null;
+
+            errorProvider1.Clear();
+
             // Required personal fields
             if (string.IsNullOrWhiteSpace(txtFirstName.Text))
-            { ShowError("First Name is required."); txtFirstName.Focus(); return false; }
+            {
+                errorProvider1.SetError(txtFirstName, "Enter first name.");
+                isValid = false;
+
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtFirstName;
+            }
 
             if (string.IsNullOrWhiteSpace(txtLastName.Text))
-            { ShowError("Last Name is required."); txtLastName.Focus(); return false; }
+            {
+                errorProvider1.SetError(txtLastName, "Enter last name.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtLastName;
+            }
+
+            // ID Number
             if (maskID.Text.Replace(" ", "").Length != 13)
-            { ShowError("ID Number must be 13 digits."); maskID.Focus(); return false; }
+            {
+                errorProvider1.SetError(maskID, "ID Number must be 13 digits.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = maskID;
+            }
+
+            // Date of Birth
             if (string.IsNullOrWhiteSpace(txtDOB.Text))
-            { ShowError("Date of Birth is required (yyyy-MM-dd)."); txtDOB.Focus(); return false; }
+            {
+                errorProvider1.SetError(txtDOB, "Date of Birth is required. Use yyyy-MM-dd format.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtDOB;
+            }
+
+            // Gender
             if (cmbGender.SelectedIndex < 0)
-            { ShowError("Please select a Gender."); cmbGender.Focus(); return false; }
+            {
+                errorProvider1.SetError(cmbGender, "Please select a Gender.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = cmbGender;
+            }
+
+            // Marital Status
             if (cmbMaritalStatus.SelectedIndex < 0)
-            { ShowError("Please select a Marital Status."); cmbMaritalStatus.Focus(); return false; }
+            {
+                errorProvider1.SetError(cmbMaritalStatus, "Please select a Marital Status.");
+                isValid = false;
 
-            // Contact
+                if (firstInvalidControl == null)
+                    firstInvalidControl = cmbMaritalStatus;
+            }
+
+            // Phone Number
             if (maskPhone.Text.Replace(" ", "").Length < 10)
-            { ShowError("Phone Number must be 10 digits."); maskPhone.Focus(); return false; }
+            {
+                errorProvider1.SetError(maskPhone, "Phone Number must be 10 digits.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = maskPhone;
+            }
+
+            // Email Address
             if (string.IsNullOrWhiteSpace(txtEmail.Text) || !txtEmail.Text.Contains("@"))
-            { ShowError("A valid Email Address is required."); txtEmail.Focus(); return false; }
+            {
+                errorProvider1.SetError(txtEmail, "A valid Email Address is required.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtEmail;
+            }
+
+            // Membership Status
             if (cmbMembershipStatus.SelectedIndex < 0)
-            { ShowError("Please select a Membership Status."); cmbMembershipStatus.Focus(); return false; }
+            {
+                errorProvider1.SetError(cmbMembershipStatus, "Please select a Membership Status.");
+                isValid = false;
 
+                if (firstInvalidControl == null)
+                    firstInvalidControl = cmbMembershipStatus;
+            }
+
+          
             if (cmbLifeStatus.SelectedIndex < 0)
-            { ShowError("Please select a Life Status."); cmbLifeStatus.Focus(); return false; }
+            {
+                errorProvider1.SetError(cmbLifeStatus, "Please select a Life Status.");
+                isValid = false;
 
-           
-            // Address
+                if (firstInvalidControl == null)
+                    firstInvalidControl = cmbLifeStatus;
+            }
+
+        
             if (comboProvince.SelectedIndex < 0)
-            { ShowError("Please select a Province."); comboProvince.Focus(); return false; }
+            {
+                errorProvider1.SetError(comboProvince, "Please select a Province.");
+                isValid = false;
 
-            return true;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = comboProvince;
+            }
+
+          
+            if (!isValid && firstInvalidControl != null)
+            {
+                firstInvalidControl.Focus();
+            }
+
+            return isValid;
         }
         private bool Addmember()
         {
+
             try
             {
+                if (maskAltPhone == null)
+                {
+                    memberTableAdapter1.InsertMember(
+                    txtFirstName.Text.Trim(),
+                     txtLastName.Text.Trim(),
+                     maskAltPhone.Text.Trim(),
+                     txtEmail.Text.Trim(),
+                     txtDateJoined.Text.Trim(),
+                     decimal.Parse(txtIncome.Text.Trim()),
+                     decimal.Parse(txtCredit.Text.Trim()),
+                     comboProvince.SelectedItem.ToString(),
+                     cmbSuburb.SelectedItem.ToString(),
+                     int.Parse(txtStreetNumber.Text.Trim()),
+                     int.Parse(txtHouseNo.Text.Trim()),
+                     maskID.Text.Trim(),
+                     bool.Parse(cmbLifeStatus.SelectedItem.ToString() == "Alive" ? "false" : "true"),
+                     txtDOB.Text.Trim(),
+                     txtStreetName.Text.Trim(),
+                     cmbGender.Text.Trim(),
+                     cmbMaritalStatus.Text.Trim(),
+                     cmbEmploymentStatus.SelectedItem.ToString(),
+                     txtCity.Text.Trim(),
+                     txtPostalCode.Text.Trim(),
+                     cmbMembershipStatus.SelectedItem.ToString(),
+                     null
 
-                memberTableAdapter1.InsertMember(
+                 );
+                }
+                else
+                {
+                    memberTableAdapter1.InsertMember(
                    txtFirstName.Text.Trim(),
                     txtLastName.Text.Trim(),
                     maskAltPhone.Text.Trim(),
@@ -220,6 +334,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     maskAltPhone.Text.Trim()
 
                 );
+                
+                }
+
+                   
                 return true;
             }
             catch (Exception ex)
@@ -244,7 +362,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("Member registered successfully.", "Success",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary");
+
+                AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary", (int)memberTableAdapter1.getID(maskID.Text));
                 addBeneficiary.Show();
             }
         }
@@ -263,15 +382,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Edit Beneficiary ─────────────────────────────────────────
         private void btnEditBeneficiary_Click(object sender, EventArgs e)
         {
-            AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary");
-            addBeneficiary.Show();
+            //AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary");
+            //addBeneficiary.Show();
         }
 
         // ── Edit Dependent ───────────────────────────────────────────
         private void btnEditDependent_Click(object sender, EventArgs e)
         {
-            AddDependent addDependent = new AddDependent("EditDependent");
-            addDependent.Show();
+            //AddDependent addDependent = new AddDependent("EditDependent");
+            //addDependent.Show();
         }
 
         // ── Back ─────────────────────────────────────────────────────
