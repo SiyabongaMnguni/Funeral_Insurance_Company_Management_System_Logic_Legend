@@ -152,5 +152,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             StaffDetails addStaffDetails = new StaffDetails();
             PrepareForm(addStaffDetails);
         }
+
+        private void aRCHIVEToolStripMenuItem2_Click(object sender, EventArgs e)
+        {
+            Archivestaff archivestaff = new Archivestaff();
+            PrepareForm(archivestaff);
+        }
     }
 }

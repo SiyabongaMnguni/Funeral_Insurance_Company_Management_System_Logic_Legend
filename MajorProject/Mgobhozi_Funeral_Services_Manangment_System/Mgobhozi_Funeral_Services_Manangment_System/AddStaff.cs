@@ -162,5 +162,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar) && e.KeyChar != ' ')
                 e.Handled = true;
         }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // AddStaff
+            // 
+            this.ClientSize = new System.Drawing.Size(1175, 656);
+            this.Name = "AddStaff";
+            this.Load += new System.EventHandler(this.AddStaff_Load_1);
+            this.ResumeLayout(false);
+
+        }
+
+        private void AddStaff_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
