@@ -58,7 +58,7 @@
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.pnlHeader.Size = new System.Drawing.Size(1020, 90);
+            this.pnlHeader.Size = new System.Drawing.Size(1360, 90);
             this.pnlHeader.TabIndex = 2;
             // 
             // lblSubTitle
@@ -68,7 +68,7 @@
             this.lblSubTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(215)))), ((int)(((byte)(255)))));
             this.lblSubTitle.Location = new System.Drawing.Point(26, 46);
             this.lblSubTitle.Name = "lblSubTitle";
-            this.lblSubTitle.Size = new System.Drawing.Size(342, 21);
+            this.lblSubTitle.Size = new System.Drawing.Size(290, 17);
             this.lblSubTitle.TabIndex = 1;
             this.lblSubTitle.Text = "Register a new dependent and link to a member";
             // 
@@ -79,7 +79,7 @@
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(23, 9);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(241, 41);
+            this.lblTitle.Size = new System.Drawing.Size(194, 32);
             this.lblTitle.TabIndex = 2;
             this.lblTitle.Text = "Add Dependent";
             // 
@@ -92,7 +92,7 @@
             this.pnlMain.Location = new System.Drawing.Point(0, 90);
             this.pnlMain.Name = "pnlMain";
             this.pnlMain.Padding = new System.Windows.Forms.Padding(30, 20, 30, 20);
-            this.pnlMain.Size = new System.Drawing.Size(1020, 450);
+            this.pnlMain.Size = new System.Drawing.Size(1360, 554);
             this.pnlMain.TabIndex = 0;
             // 
             // pnlMember
@@ -132,7 +132,7 @@
             this.lblMemberTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(82)))), ((int)(((byte)(160)))));
             this.lblMemberTitle.Location = new System.Drawing.Point(25, 18);
             this.lblMemberTitle.Name = "lblMemberTitle";
-            this.lblMemberTitle.Size = new System.Drawing.Size(152, 25);
+            this.lblMemberTitle.Size = new System.Drawing.Size(118, 20);
             this.lblMemberTitle.TabIndex = 2;
             this.lblMemberTitle.Text = "Linked Member";
             // 
@@ -181,7 +181,7 @@
             this.textBox2.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.textBox2.Location = new System.Drawing.Point(200, 253);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(295, 29);
+            this.textBox2.Size = new System.Drawing.Size(295, 24);
             this.textBox2.TabIndex = 1;
             // 
             // label3
@@ -191,7 +191,7 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label3.Location = new System.Drawing.Point(25, 256);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(115, 20);
+            this.label3.Size = new System.Drawing.Size(90, 15);
             this.label3.TabIndex = 2;
             this.label3.Text = "RELATIONSHIP";
             // 
@@ -202,7 +202,7 @@
             this.textBox4.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.textBox4.Location = new System.Drawing.Point(200, 206);
             this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(295, 29);
+            this.textBox4.Size = new System.Drawing.Size(295, 24);
             this.textBox4.TabIndex = 3;
             // 
             // label8
@@ -212,7 +212,7 @@
             this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label8.Location = new System.Drawing.Point(25, 209);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(119, 20);
+            this.label8.Size = new System.Drawing.Size(93, 15);
             this.label8.TabIndex = 4;
             this.label8.Text = "DATE OF BIRTH";
             // 
@@ -223,7 +223,7 @@
             this.maskID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.maskID.Location = new System.Drawing.Point(200, 159);
             this.maskID.Name = "maskID";
-            this.maskID.Size = new System.Drawing.Size(295, 29);
+            this.maskID.Size = new System.Drawing.Size(295, 24);
             this.maskID.TabIndex = 5;
             // 
             // label14
@@ -233,7 +233,7 @@
             this.label14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label14.Location = new System.Drawing.Point(25, 162);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(94, 20);
+            this.label14.Size = new System.Drawing.Size(74, 15);
             this.label14.TabIndex = 6;
             this.label14.Text = "ID NUMBER";
             // 
@@ -244,7 +244,7 @@
             this.textBox6.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.textBox6.Location = new System.Drawing.Point(200, 112);
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(295, 29);
+            this.textBox6.Size = new System.Drawing.Size(295, 24);
             this.textBox6.TabIndex = 7;
             // 
             // label4
@@ -254,7 +254,7 @@
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label4.Location = new System.Drawing.Point(25, 115);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(94, 20);
+            this.label4.Size = new System.Drawing.Size(72, 15);
             this.label4.TabIndex = 8;
             this.label4.Text = "LAST NAME";
             // 
@@ -265,7 +265,7 @@
             this.textBox1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.textBox1.Location = new System.Drawing.Point(200, 65);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(295, 29);
+            this.textBox1.Size = new System.Drawing.Size(295, 24);
             this.textBox1.TabIndex = 9;
             // 
             // label2
@@ -275,7 +275,7 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label2.Location = new System.Drawing.Point(25, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(98, 20);
+            this.label2.Size = new System.Drawing.Size(76, 15);
             this.label2.TabIndex = 10;
             this.label2.Text = "FIRST NAME";
             // 
@@ -294,7 +294,7 @@
             this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(82)))), ((int)(((byte)(160)))));
             this.lblFormTitle.Location = new System.Drawing.Point(25, 18);
             this.lblFormTitle.Name = "lblFormTitle";
-            this.lblFormTitle.Size = new System.Drawing.Size(224, 25);
+            this.lblFormTitle.Size = new System.Drawing.Size(175, 20);
             this.lblFormTitle.TabIndex = 12;
             this.lblFormTitle.Text = "Dependent Information";
             // 
@@ -306,10 +306,10 @@
             this.pnlFooter.Controls.Add(this.btnAddMore);
             this.pnlFooter.Controls.Add(this.btnBack);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 540);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 644);
             this.pnlFooter.Name = "pnlFooter";
             this.pnlFooter.Padding = new System.Windows.Forms.Padding(20, 10, 20, 10);
-            this.pnlFooter.Size = new System.Drawing.Size(1020, 60);
+            this.pnlFooter.Size = new System.Drawing.Size(1360, 60);
             this.pnlFooter.TabIndex = 1;
             // 
             // btnSave
@@ -374,10 +374,10 @@
             // 
             // AddDependent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(254)))));
-            this.ClientSize = new System.Drawing.Size(1020, 600);
+            this.ClientSize = new System.Drawing.Size(1360, 704);
             this.Controls.Add(this.pnlMain);
             this.Controls.Add(this.pnlFooter);
             this.Controls.Add(this.pnlHeader);

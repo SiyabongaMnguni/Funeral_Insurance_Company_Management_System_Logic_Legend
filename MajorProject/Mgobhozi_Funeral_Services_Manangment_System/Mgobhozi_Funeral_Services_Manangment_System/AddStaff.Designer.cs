@@ -157,9 +157,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             pnlHeader.Controls.AddRange(new Control[]
                 { pnlLogoBox, lblBrandName, lblBrandSub, lblPageTitle });
 
-            // ═══════════════════════════════════════════════════════
-            // FOOTER PANEL
-            // ═══════════════════════════════════════════════════════
+        
             pnlFooter = new Panel
             {
                 Dock = DockStyle.Bottom,
