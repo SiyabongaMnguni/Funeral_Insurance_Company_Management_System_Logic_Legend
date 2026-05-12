@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -39,7 +41,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblUpdate.Text = "Edit Member";
                     lblSearchTitle.Text = "Search Members By ID:";
                     lblType.Text = "Active Members";
-                    btnSelect.Visible = true;
+                    btnEdit.Visible = true;
                     btnDelete.Visible = false;
                     btnShowDependents.Visible = false;
                     btnShowMembers.Visible = false;
@@ -55,7 +57,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblUpdate.Text = "Delete Members";
                     lblSearchTitle.Text = "Search Member By ID:";
                     lblType.Text = "Active Members";
-                    btnSelect.Visible = false;
+                    btnEdit.Visible = false;
                     btnDelete.Visible = true;
                     btnShowDependents.Visible = true;
                     btnShowMembers.Visible = false;
@@ -71,36 +73,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Load members from DB ───────────────────────────
         private void LoadData()
         {
-            //try
-            //{
-            //    using (SqlConnection conn = new SqlConnection(ConnStr))
-            //    {
-            //        conn.Open();
-            //        string sql = @"
-            //            SELECT MemberID      AS [Member ID],
-            //                   FirstName     AS [First Name],
-            //                   LastName      AS [Last Name],
-            //                   PhoneNumber   AS [Phone],
-            //                   EmailAddress  AS [Email],
-            //                   Address,
-            //                   DateJoined    AS [Date Joined],
-            //                   DateOfBirth   AS [Date of Birth]
-            //            FROM   MEMBER
-            //            ORDER  BY LastName";
+            memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+            dataGridView1.DataSource = dSet1.MEMBER;
 
-            //        SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            //        _fullTable = new DataTable();
-            //        da.Fill(_fullTable);
-            //    }
-
-            //    dataGridView1.DataSource = _fullTable;
-            //    UpdateRecordCount();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("Error loading data:\n" + ex.Message,
-            //        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
         }
 
         // ── Style DataGridView ─────────────────────────────
@@ -124,7 +99,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        // ── Live search filter ─────────────────────────────
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             string keyword = txtSearch.Text.Trim().ToLower();
@@ -154,15 +128,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ── Row click: show selected member info ───────────
+        DataGridViewRow selectedRow=null;
         private void dataGridView1_CellClick(object sender,
             DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
-
-            DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-            txtId.Text = row.Cells["Member ID"].Value?.ToString();
-            txtNameSurname.Text = row.Cells["First Name"].Value + " "
-                                + row.Cells["Last Name"].Value;
+            if (e.RowIndex >= 0)
+            {
+                selectedRow = dataGridView1.Rows[e.RowIndex];
+               
+                
+            }
         }
 
         // ── Refresh ────────────────────────────────────────
@@ -259,18 +234,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Select / Edit ──────────────────────────────────
-        private void btnSelect_Click(object sender, EventArgs e)
+        private void btnEdit_Click(object sender, EventArgs e)
         {
-            //if (string.IsNullOrEmpty(txtId.Text))
-            //{
-            //    MessageBox.Show("Please click a member row first.",
-            //        "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
+            if (selectedRow != null)
+            {
+                AddMember editForm = new AddMember("EditMember");
+                editForm.LoadMemberData(selectedRow);
+                editForm.Show();
+            }
 
-            AddMember editMember = new AddMember("EditMember");
-            editMember.Show();
         }
 
         // ── Show Dependents ────────────────────────────────
@@ -286,10 +258,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblSelectedName.Visible = true;
             txtId.Visible = true;
             txtNameSurname.Visible = true;
-            // TODO: Load dependents from DB
+           
         }
 
-        // ── Show Members ───────────────────────────────────
+       
         private void btnShowMembers_Click(object sender, EventArgs e)
         {
             lblSearchTitle.Text = "Search Member By ID:";

@@ -406,5 +406,40 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+        public void LoadMemberData(DataGridViewRow selectedRow)
+        {
+            // PERSONAL DETAILS
+            id = Convert.ToInt32(selectedRow.Cells[0].Value);
+            txtFirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";
+            txtLastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";
+            maskID.Text = selectedRow.Cells[12].Value?.ToString() ?? "";
+            txtDOB.Text = selectedRow.Cells[15].Value?.ToString() ?? "";
+            cmbGender.Text = selectedRow.Cells[18].Value?.ToString() ?? "";
+            cmbMaritalStatus.Text = selectedRow.Cells[19].Value?.ToString() ?? "";
+            cmbEmploymentStatus.Text = selectedRow.Cells[20].Value?.ToString() ?? "";
+
+            // CONTACT
+            maskPhone.Text = selectedRow.Cells[3].Value?.ToString() ?? "";
+            maskAltPhone.Text = selectedRow.Cells[23].Value?.ToString() ?? "";
+            txtEmail.Text = selectedRow.Cells[4].Value?.ToString() ?? "";
+
+            // MEMBERSHIP
+            cmbMembershipStatus.Text = selectedRow.Cells[22].Value?.ToString() ?? "";
+            cmbLifeStatus.Text = selectedRow.Cells[13].Value?.ToString() ?? "";
+            txtDateJoined.Text = selectedRow.Cells[5].Value?.ToString() ?? "";
+
+            // ADDRESS
+            comboProvince.Text = selectedRow.Cells[8].Value?.ToString() ?? "";
+            txtCity.Text = selectedRow.Cells[15].Value?.ToString() ?? "";
+            cmbSuburb.Text = selectedRow.Cells[16].Value?.ToString() ?? "";
+            txtPostalCode.Text = selectedRow.Cells[17].Value?.ToString() ?? "";
+            txtStreetNumber.Text = selectedRow.Cells[18].Value?.ToString() ?? "";
+            txtStreetName.Text = selectedRow.Cells[19].Value?.ToString() ?? "";
+            txtHouseNo.Text = selectedRow.Cells[20].Value?.ToString() ?? "";
+
+            // FINANCIAL
+            txtIncome.Text = selectedRow.Cells[21].Value?.ToString() ?? "";
+            txtCredit.Text = selectedRow.Cells[22].Value?.ToString() ?? "";
+        }
     }
 }
