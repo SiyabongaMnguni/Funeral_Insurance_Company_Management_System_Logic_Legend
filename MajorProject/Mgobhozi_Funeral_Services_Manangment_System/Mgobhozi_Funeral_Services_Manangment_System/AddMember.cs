@@ -382,8 +382,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Edit Beneficiary ─────────────────────────────────────────
         private void btnEditBeneficiary_Click(object sender, EventArgs e)
         {
-            //AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary");
-            //addBeneficiary.Show();
+            AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary",id);
+            addBeneficiary.Show();
         }
 
         // ── Edit Dependent ───────────────────────────────────────────
@@ -406,40 +406,41 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
-        public void LoadMemberData(DataGridViewRow selectedRow)
-        {
-            // PERSONAL DETAILS
-            id = Convert.ToInt32(selectedRow.Cells[0].Value);
-            txtFirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";
-            txtLastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";
-            maskID.Text = selectedRow.Cells[12].Value?.ToString() ?? "";
-            txtDOB.Text = selectedRow.Cells[15].Value?.ToString() ?? "";
-            cmbGender.Text = selectedRow.Cells[18].Value?.ToString() ?? "";
-            cmbMaritalStatus.Text = selectedRow.Cells[19].Value?.ToString() ?? "";
-            cmbEmploymentStatus.Text = selectedRow.Cells[20].Value?.ToString() ?? "";
+		public void LoadMemberData(DataGridViewRow selectedRow)
+		{
+			// PERSONAL DETAILS
+			id = Convert.ToInt32(selectedRow.Cells[0].Value);                      // MemberID
+			txtFirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";      // FirstName
+			txtLastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";       // LastName
+			maskID.Text = selectedRow.Cells[12].Value?.ToString() ?? "";           // IDNumber
+			txtDOB.Text = selectedRow.Cells[14].Value?.ToString() ?? "";           // DateOfBirth ✅ was 15
+			cmbGender.Text = selectedRow.Cells[17].Value?.ToString() ?? "";        // Gender ✅ was 18
+			cmbMaritalStatus.Text = selectedRow.Cells[18].Value?.ToString() ?? ""; // MaritalStatus ✅ was 19
+			cmbEmploymentStatus.Text = selectedRow.Cells[19].Value?.ToString() ?? ""; // Occupation ✅ was 20
 
-            // CONTACT
-            maskPhone.Text = selectedRow.Cells[3].Value?.ToString() ?? "";
-            maskAltPhone.Text = selectedRow.Cells[23].Value?.ToString() ?? "";
-            txtEmail.Text = selectedRow.Cells[4].Value?.ToString() ?? "";
+			// CONTACT
+			maskPhone.Text = selectedRow.Cells[3].Value?.ToString() ?? "";         // PhoneNumber
+			maskAltPhone.Text = selectedRow.Cells[23].Value?.ToString() ?? "";     // AlternativePhoneNumber
+			txtEmail.Text = selectedRow.Cells[4].Value?.ToString() ?? "";          // EmailAddress
 
-            // MEMBERSHIP
-            cmbMembershipStatus.Text = selectedRow.Cells[22].Value?.ToString() ?? "";
-            cmbLifeStatus.Text = selectedRow.Cells[13].Value?.ToString() ?? "";
-            txtDateJoined.Text = selectedRow.Cells[5].Value?.ToString() ?? "";
+			// MEMBERSHIP
+			cmbMembershipStatus.Text = selectedRow.Cells[22].Value?.ToString() ?? ""; // MembershipStatus
+																					  // Convert bit value to Alive / Deceased
+			bool lifeStatus = Convert.ToBoolean(selectedRow.Cells[13].Value);
+			cmbLifeStatus.Text = lifeStatus ? "Alive" : "Deceased";    
+			txtDateJoined.Text = selectedRow.Cells[5].Value?.ToString() ?? "";     // DateJoined
 
-            // ADDRESS
-            comboProvince.Text = selectedRow.Cells[8].Value?.ToString() ?? "";
-            txtCity.Text = selectedRow.Cells[15].Value?.ToString() ?? "";
-            cmbSuburb.Text = selectedRow.Cells[16].Value?.ToString() ?? "";
-            txtPostalCode.Text = selectedRow.Cells[17].Value?.ToString() ?? "";
-            txtStreetNumber.Text = selectedRow.Cells[18].Value?.ToString() ?? "";
-            txtStreetName.Text = selectedRow.Cells[19].Value?.ToString() ?? "";
-            txtHouseNo.Text = selectedRow.Cells[20].Value?.ToString() ?? "";
-
-            // FINANCIAL
-            txtIncome.Text = selectedRow.Cells[21].Value?.ToString() ?? "";
-            txtCredit.Text = selectedRow.Cells[22].Value?.ToString() ?? "";
-        }
-    }
+			// ADDRESS
+			comboProvince.Text = selectedRow.Cells[8].Value?.ToString() ?? "";     // Province
+			txtCity.Text = selectedRow.Cells[20].Value?.ToString() ?? "";          // City ✅ was 15
+			cmbSuburb.Text = selectedRow.Cells[9].Value?.ToString() ?? "";         // Surburb ✅ was 16
+			txtPostalCode.Text = selectedRow.Cells[21].Value?.ToString() ?? "";    // PostalCode ✅ was 17
+			txtStreetNumber.Text = selectedRow.Cells[10].Value?.ToString() ?? "";  
+			txtStreetName.Text = selectedRow.Cells[16].Value?.ToString() ?? "";   
+			txtHouseNo.Text = selectedRow.Cells[11].Value?.ToString() ?? "";      
+			// FINANCIAL
+			txtIncome.Text = selectedRow.Cells[6].Value?.ToString() ?? "";         
+			txtCredit.Text = selectedRow.Cells[7].Value?.ToString() ?? "";         
+		}
+	}
 }

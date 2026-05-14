@@ -117,7 +117,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
               <Mapping SourceColumn="LifeStatus" DataSetColumn="LifeStatus" />
             </Mappings>
             <Sources>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.BENEFICIARY" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getBenID" Modifier="Public" Name="getBenID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy1" UserSourceName="getBenID">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.BENEFICIARY" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getBenID" Modifier="Public" Name="getBenID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="getBenID">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT        BeneficiaryID
@@ -129,7 +129,7 @@ WHERE        (IDNumber = @IDNumber)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertNewBeneficiary" Modifier="Public" Name="InsertNewBeneficiary" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="InsertNewBeneficiary">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertNewBeneficiary" Modifier="Public" Name="InsertNewBeneficiary" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy1" UserSourceName="InsertNewBeneficiary">
                 <InsertCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>INSERT INTO [dbo].[BENEFICIARY] ([FirstName], [LastName], [PhoneNumber], [EmailAddress], [Gender], [DateOfBirth], [IDNumber], [RelationshipToMember], [AlternativePhoneNumber], [BeneficiaryStatus], [ResidentialAddress], [DateAdded], [LifeStatus]) VALUES (@FirstName, @LastName, @PhoneNumber, @EmailAddress, @Gender, @DateOfBirth, @IDNumber, @RelationshipToMember, @AlternativePhoneNumber, @BeneficiaryStatus, @ResidentialAddress, @DateAdded, @LifeStatus);
@@ -748,6 +748,17 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Inc
               <Mapping SourceColumn="DateUpdated" DataSetColumn="DateUpdated" />
             </Mappings>
             <Sources>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.MEMBER" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="FillByActive" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetDataBy7" GeneratorSourceName="FillByActive" GetMethodModifier="Public" GetMethodName="GetDataBy7" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy7" UserSourceName="FillByActive">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT        MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, 
+                         Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated
+FROM            MEMBER
+WHERE        (MembershipStatus = 'Active')</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
               <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.MEMBER" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="FillBySID" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetDataBy3" GeneratorSourceName="FillBySID" GetMethodModifier="Public" GetMethodName="GetDataBy3" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy3" UserSourceName="FillBySID">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
@@ -758,6 +769,19 @@ WHERE        (MemberID = @MemberID)</CommandText>
                     <Parameters>
                       <Parameter AllowDbNull="false" AutogeneratedName="MemberID" ColumnName="MemberID" DataSourceName="GroupWst30.dbo.MEMBER" DataTypeServer="int" DbType="Int32" Direction="Input" ParameterName="@MemberID" Precision="0" ProviderType="Int" Scale="0" Size="4" SourceColumn="MemberID" SourceColumnNullMapping="false" SourceVersion="Current" />
                     </Parameters>
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.MEMBER" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="FillByStatus" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetDataBy8" GeneratorSourceName="FillByStatus" GetMethodModifier="Public" GetMethodName="GetDataBy8" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy8" UserSourceName="FillByStatus">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT        MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, 
+                         Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated
+FROM            MEMBER
+WHERE        (MembershipStatus = 'Inactive') OR
+                         (MembershipStatus = 'Suspended') OR
+                         (MembershipStatus = 'Cancelled')</CommandText>
+                    <Parameters />
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
@@ -782,7 +806,7 @@ WHERE        (IDNumber LIKE @IDNumber)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.MEMBER" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getID" Modifier="Public" Name="getID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy4" UserSourceName="getID">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.MEMBER" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getID" Modifier="Public" Name="getID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="getID">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT        MemberID
@@ -794,7 +818,7 @@ WHERE        (IDNumber = @IDNumber)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertMember" Modifier="Public" Name="InsertMember" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="InsertMember">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertMember" Modifier="Public" Name="InsertMember" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy4" UserSourceName="InsertMember">
                 <InsertCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>INSERT INTO MEMBER
@@ -920,6 +944,19 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Inc
                   </DbCommand>
                 </UpdateCommand>
               </DbSource>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="updateMembershipStatus" Modifier="Public" Name="updateMembershipStatus" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy6" UserSourceName="updateMembershipStatus">
+                <UpdateCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>UPDATE       MEMBER
+SET                MembershipStatus = @MembershipStatus, DateUpdated = GETDATE()
+WHERE        (MemberID = @Original_MemberID);  </CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="true" AutogeneratedName="MembershipStatus" ColumnName="MembershipStatus" DataSourceName="GroupWst30.dbo.MEMBER" DataTypeServer="varchar(50)" DbType="AnsiString" Direction="Input" ParameterName="@MembershipStatus" Precision="0" ProviderType="VarChar" Scale="0" Size="50" SourceColumn="MembershipStatus" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="false" AutogeneratedName="Original_MemberID" ColumnName="MemberID" DataSourceName="GroupWst30.dbo.MEMBER" DataTypeServer="int" DbType="Int32" Direction="Input" ParameterName="@Original_MemberID" Precision="0" ProviderType="Int" Scale="0" Size="4" SourceColumn="MemberID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                    </Parameters>
+                  </DbCommand>
+                </UpdateCommand>
+              </DbSource>
             </Sources>
           </TableAdapter>
           <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="MEMBERBENEFICIARYTableAdapter" GeneratorDataComponentClassName="MEMBERBENEFICIARYTableAdapter" Name="MEMBERBENEFICIARY" UserDataComponentName="MEMBERBENEFICIARYTableAdapter">
@@ -1007,6 +1044,21 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
               <Mapping SourceColumn="UpdatedAt" DataSetColumn="UpdatedAt" />
             </Mappings>
             <Sources>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="FillbeneficiaryByMemberID" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetDataBy1" GeneratorSourceName="FillbeneficiaryByMemberID" GetMethodModifier="Public" GetMethodName="GetDataBy1" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy1" UserSourceName="FillbeneficiaryByMemberID">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT DISTINCT 
+                         b.BeneficiaryID, b.FirstName, b.LastName, b.PhoneNumber, b.EmailAddress, b.Gender, b.DateOfBirth, b.IDNumber, b.RelationshipToMember, b.AlternativePhoneNumber, b.BeneficiaryStatus, b.ResidentialAddress, mb.StartDate,
+                          mb.EndDate, mb.IsPrimaryBeneficiary, mb.IsActive
+FROM            BENEFICIARY AS b INNER JOIN
+                         MEMBERBENEFICIARY AS mb ON b.BeneficiaryID = mb.BeneficiaryID
+WHERE        (mb.MemberID = @MemberID)</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="MemberID" ColumnName="MemberID" DataSourceName="GroupWst30.dbo.MEMBERBENEFICIARY" DataTypeServer="int" DbType="Int32" Direction="Input" ParameterName="@MemberID" Precision="0" ProviderType="Int" Scale="0" Size="4" SourceColumn="MemberID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                    </Parameters>
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
               <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertNewMemberLink" Modifier="Public" Name="InsertNewMemberLink" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="InsertNewMemberLink">
                 <InsertCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
@@ -1111,7 +1163,22 @@ SELECT MemberDependentID, MemberID, DependentID, RelationshipToMember, AddedDate
               <Mapping SourceColumn="IsActive" DataSetColumn="IsActive" />
               <Mapping SourceColumn="UpdatedAt" DataSetColumn="UpdatedAt" />
             </Mappings>
-            <Sources />
+            <Sources>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.DEPENDENT" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="FillDependentBymemberID" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetDataBy" GeneratorSourceName="FillDependentBymemberID" GetMethodModifier="Public" GetMethodName="GetDataBy" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="FillDependentBymemberID">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT        d.DependentID, d.FirstName, d.LastName, d.DateOfBirth, d.IDNumber, d.PhoneNumber, d.LifeStatus, d.DeathCertificateNumber, d.DateOfDeath, d.DateCovered, d.IsActive
+FROM            DEPENDENT AS d INNER JOIN
+                         MEMBERDEPENDENT AS md ON d.DependentID = md.DependentID INNER JOIN
+                         MEMBER AS m ON md.MemberID = m.MemberID
+WHERE        (m.MemberID = @MemberID)</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="MemberID" ColumnName="MemberID" DataSourceName="GroupWst30.dbo.MEMBER" DataTypeServer="int" DbType="Int32" Direction="Input" ParameterName="@MemberID" Precision="0" ProviderType="Int" Scale="0" Size="4" SourceColumn="MemberID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                    </Parameters>
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </Sources>
           </TableAdapter>
           <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="NOTIFICATIONTableAdapter" GeneratorDataComponentClassName="NOTIFICATIONTableAdapter" Name="NOTIFICATION" UserDataComponentName="NOTIFICATIONTableAdapter">
             <MainSource>
@@ -2377,20 +2444,20 @@ SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, Contuct
   </xs:element>
   <xs:annotation>
     <xs:appinfo>
-      <msdata:Relationship name="FK_CLAIM_BENEFICIARY" msdata:parent="BENEFICIARY" msdata:child="CLAIM" msdata:parentkey="BeneficiaryID" msdata:childkey="BeneficiaryID" msprop:Generator_UserParentTable="BENEFICIARY" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_BENEFICIARY" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_ParentPropName="BENEFICIARYRow" msprop:Generator_UserRelationName="FK_CLAIM_BENEFICIARY" />
-      <msdata:Relationship name="FK_CLAIM_POLICY" msdata:parent="POLICY" msdata:child="CLAIM" msdata:parentkey="PolicyNumber" msdata:childkey="PolicyNumber" msprop:Generator_UserParentTable="POLICY" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_POLICY" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_UserRelationName="FK_CLAIM_POLICY" msprop:Generator_ParentPropName="POLICYRow" />
-      <msdata:Relationship name="FK_CLAIM_STAFF" msdata:parent="STAFF" msdata:child="CLAIM" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_STAFF" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_UserRelationName="FK_CLAIM_STAFF" msprop:Generator_ParentPropName="STAFFRow" />
-      <msdata:Relationship name="FK_MEMBERBENEFICIARY_BENEFICIARY" msdata:parent="BENEFICIARY" msdata:child="MEMBERBENEFICIARY" msdata:parentkey="BeneficiaryID" msdata:childkey="BeneficiaryID" msprop:Generator_UserParentTable="BENEFICIARY" msprop:Generator_UserChildTable="MEMBERBENEFICIARY" msprop:Generator_RelationVarName="relationFK_MEMBERBENEFICIARY_BENEFICIARY" msprop:Generator_ChildPropName="GetMEMBERBENEFICIARYRows" msprop:Generator_ParentPropName="BENEFICIARYRow" msprop:Generator_UserRelationName="FK_MEMBERBENEFICIARY_BENEFICIARY" />
-      <msdata:Relationship name="FK_MEMBERBENEFICIARY_MEMBER" msdata:parent="MEMBER" msdata:child="MEMBERBENEFICIARY" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="MEMBERBENEFICIARY" msprop:Generator_RelationVarName="relationFK_MEMBERBENEFICIARY_MEMBER" msprop:Generator_ChildPropName="GetMEMBERBENEFICIARYRows" msprop:Generator_ParentPropName="MEMBERRow" msprop:Generator_UserRelationName="FK_MEMBERBENEFICIARY_MEMBER" />
-      <msdata:Relationship name="FK_MEMBERDEPENDENT_DEPENDENT" msdata:parent="DEPENDENT" msdata:child="MEMBERDEPENDENT" msdata:parentkey="DependentID" msdata:childkey="DependentID" msprop:Generator_UserParentTable="DEPENDENT" msprop:Generator_UserChildTable="MEMBERDEPENDENT" msprop:Generator_RelationVarName="relationFK_MEMBERDEPENDENT_DEPENDENT" msprop:Generator_ChildPropName="GetMEMBERDEPENDENTRows" msprop:Generator_ParentPropName="DEPENDENTRow" msprop:Generator_UserRelationName="FK_MEMBERDEPENDENT_DEPENDENT" />
-      <msdata:Relationship name="FK_MEMBERDEPENDENT_MEMBER" msdata:parent="MEMBER" msdata:child="MEMBERDEPENDENT" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="MEMBERDEPENDENT" msprop:Generator_RelationVarName="relationFK_MEMBERDEPENDENT_MEMBER" msprop:Generator_ChildPropName="GetMEMBERDEPENDENTRows" msprop:Generator_ParentPropName="MEMBERRow" msprop:Generator_UserRelationName="FK_MEMBERDEPENDENT_MEMBER" />
-      <msdata:Relationship name="FK_NOTIFICATION_MEMBER" msdata:parent="MEMBER" msdata:child="NOTIFICATION" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="NOTIFICATION" msprop:Generator_RelationVarName="relationFK_NOTIFICATION_MEMBER" msprop:Generator_ChildPropName="GetNOTIFICATIONRows" msprop:Generator_ParentPropName="MEMBERRow" msprop:Generator_UserRelationName="FK_NOTIFICATION_MEMBER" />
-      <msdata:Relationship name="FK_NOTIFICATION_STAFF" msdata:parent="STAFF" msdata:child="NOTIFICATION" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="NOTIFICATION" msprop:Generator_RelationVarName="relationFK_NOTIFICATION_STAFF" msprop:Generator_ChildPropName="GetNOTIFICATIONRows" msprop:Generator_UserRelationName="FK_NOTIFICATION_STAFF" msprop:Generator_ParentPropName="STAFFRow" />
-      <msdata:Relationship name="FK_PAYMENT_POLICY" msdata:parent="POLICY" msdata:child="PAYMENT" msdata:parentkey="PolicyNumber" msdata:childkey="PolicyNumber" msprop:Generator_UserParentTable="POLICY" msprop:Generator_UserChildTable="PAYMENT" msprop:Generator_RelationVarName="relationFK_PAYMENT_POLICY" msprop:Generator_ChildPropName="GetPAYMENTRows" msprop:Generator_UserRelationName="FK_PAYMENT_POLICY" msprop:Generator_ParentPropName="POLICYRow" />
-      <msdata:Relationship name="FK_PAYMENT_STAFF" msdata:parent="STAFF" msdata:child="PAYMENT" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="PAYMENT" msprop:Generator_RelationVarName="relationFK_PAYMENT_STAFF" msprop:Generator_ChildPropName="GetPAYMENTRows" msprop:Generator_UserRelationName="FK_PAYMENT_STAFF" msprop:Generator_ParentPropName="STAFFRow" />
-      <msdata:Relationship name="FK_POLICY_MEMBER" msdata:parent="MEMBER" msdata:child="POLICY" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="POLICY" msprop:Generator_RelationVarName="relationFK_POLICY_MEMBER" msprop:Generator_ChildPropName="GetPOLICYRows" msprop:Generator_ParentPropName="MEMBERRow" msprop:Generator_UserRelationName="FK_POLICY_MEMBER" />
-      <msdata:Relationship name="FK_POLICY_POLICYTYPE" msdata:parent="POLICYTYPE" msdata:child="POLICY" msdata:parentkey="PolicyTypeID" msdata:childkey="PolicyTypeID" msprop:Generator_UserParentTable="POLICYTYPE" msprop:Generator_UserChildTable="POLICY" msprop:Generator_RelationVarName="relationFK_POLICY_POLICYTYPE" msprop:Generator_ChildPropName="GetPOLICYRows" msprop:Generator_UserRelationName="FK_POLICY_POLICYTYPE" msprop:Generator_ParentPropName="POLICYTYPERow" />
-      <msdata:Relationship name="FK_STAFF_BRANCH" msdata:parent="BRANCH" msdata:child="STAFF" msdata:parentkey="BranchID" msdata:childkey="BranchID" msprop:Generator_UserParentTable="BRANCH" msprop:Generator_UserChildTable="STAFF" msprop:Generator_RelationVarName="relationFK_STAFF_BRANCH" msprop:Generator_ChildPropName="GetSTAFFRows" msprop:Generator_ParentPropName="BRANCHRow" msprop:Generator_UserRelationName="FK_STAFF_BRANCH" />
+      <msdata:Relationship name="FK_CLAIM_BENEFICIARY" msdata:parent="BENEFICIARY" msdata:child="CLAIM" msdata:parentkey="BeneficiaryID" msdata:childkey="BeneficiaryID" msprop:Generator_UserParentTable="BENEFICIARY" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_BENEFICIARY" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_UserRelationName="FK_CLAIM_BENEFICIARY" msprop:Generator_ParentPropName="BENEFICIARYRow" />
+      <msdata:Relationship name="FK_CLAIM_POLICY" msdata:parent="POLICY" msdata:child="CLAIM" msdata:parentkey="PolicyNumber" msdata:childkey="PolicyNumber" msprop:Generator_UserParentTable="POLICY" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_POLICY" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_ParentPropName="POLICYRow" msprop:Generator_UserRelationName="FK_CLAIM_POLICY" />
+      <msdata:Relationship name="FK_CLAIM_STAFF" msdata:parent="STAFF" msdata:child="CLAIM" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="CLAIM" msprop:Generator_RelationVarName="relationFK_CLAIM_STAFF" msprop:Generator_ChildPropName="GetCLAIMRows" msprop:Generator_ParentPropName="STAFFRow" msprop:Generator_UserRelationName="FK_CLAIM_STAFF" />
+      <msdata:Relationship name="FK_MEMBERBENEFICIARY_BENEFICIARY" msdata:parent="BENEFICIARY" msdata:child="MEMBERBENEFICIARY" msdata:parentkey="BeneficiaryID" msdata:childkey="BeneficiaryID" msprop:Generator_UserParentTable="BENEFICIARY" msprop:Generator_UserChildTable="MEMBERBENEFICIARY" msprop:Generator_RelationVarName="relationFK_MEMBERBENEFICIARY_BENEFICIARY" msprop:Generator_ChildPropName="GetMEMBERBENEFICIARYRows" msprop:Generator_UserRelationName="FK_MEMBERBENEFICIARY_BENEFICIARY" msprop:Generator_ParentPropName="BENEFICIARYRow" />
+      <msdata:Relationship name="FK_MEMBERBENEFICIARY_MEMBER" msdata:parent="MEMBER" msdata:child="MEMBERBENEFICIARY" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="MEMBERBENEFICIARY" msprop:Generator_RelationVarName="relationFK_MEMBERBENEFICIARY_MEMBER" msprop:Generator_ChildPropName="GetMEMBERBENEFICIARYRows" msprop:Generator_UserRelationName="FK_MEMBERBENEFICIARY_MEMBER" msprop:Generator_ParentPropName="MEMBERRow" />
+      <msdata:Relationship name="FK_MEMBERDEPENDENT_DEPENDENT" msdata:parent="DEPENDENT" msdata:child="MEMBERDEPENDENT" msdata:parentkey="DependentID" msdata:childkey="DependentID" msprop:Generator_UserParentTable="DEPENDENT" msprop:Generator_UserChildTable="MEMBERDEPENDENT" msprop:Generator_RelationVarName="relationFK_MEMBERDEPENDENT_DEPENDENT" msprop:Generator_ChildPropName="GetMEMBERDEPENDENTRows" msprop:Generator_UserRelationName="FK_MEMBERDEPENDENT_DEPENDENT" msprop:Generator_ParentPropName="DEPENDENTRow" />
+      <msdata:Relationship name="FK_MEMBERDEPENDENT_MEMBER" msdata:parent="MEMBER" msdata:child="MEMBERDEPENDENT" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="MEMBERDEPENDENT" msprop:Generator_RelationVarName="relationFK_MEMBERDEPENDENT_MEMBER" msprop:Generator_ChildPropName="GetMEMBERDEPENDENTRows" msprop:Generator_UserRelationName="FK_MEMBERDEPENDENT_MEMBER" msprop:Generator_ParentPropName="MEMBERRow" />
+      <msdata:Relationship name="FK_NOTIFICATION_MEMBER" msdata:parent="MEMBER" msdata:child="NOTIFICATION" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="NOTIFICATION" msprop:Generator_RelationVarName="relationFK_NOTIFICATION_MEMBER" msprop:Generator_ChildPropName="GetNOTIFICATIONRows" msprop:Generator_UserRelationName="FK_NOTIFICATION_MEMBER" msprop:Generator_ParentPropName="MEMBERRow" />
+      <msdata:Relationship name="FK_NOTIFICATION_STAFF" msdata:parent="STAFF" msdata:child="NOTIFICATION" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="NOTIFICATION" msprop:Generator_RelationVarName="relationFK_NOTIFICATION_STAFF" msprop:Generator_ChildPropName="GetNOTIFICATIONRows" msprop:Generator_ParentPropName="STAFFRow" msprop:Generator_UserRelationName="FK_NOTIFICATION_STAFF" />
+      <msdata:Relationship name="FK_PAYMENT_POLICY" msdata:parent="POLICY" msdata:child="PAYMENT" msdata:parentkey="PolicyNumber" msdata:childkey="PolicyNumber" msprop:Generator_UserParentTable="POLICY" msprop:Generator_UserChildTable="PAYMENT" msprop:Generator_RelationVarName="relationFK_PAYMENT_POLICY" msprop:Generator_ChildPropName="GetPAYMENTRows" msprop:Generator_ParentPropName="POLICYRow" msprop:Generator_UserRelationName="FK_PAYMENT_POLICY" />
+      <msdata:Relationship name="FK_PAYMENT_STAFF" msdata:parent="STAFF" msdata:child="PAYMENT" msdata:parentkey="StaffID" msdata:childkey="StaffID" msprop:Generator_UserParentTable="STAFF" msprop:Generator_UserChildTable="PAYMENT" msprop:Generator_RelationVarName="relationFK_PAYMENT_STAFF" msprop:Generator_ChildPropName="GetPAYMENTRows" msprop:Generator_ParentPropName="STAFFRow" msprop:Generator_UserRelationName="FK_PAYMENT_STAFF" />
+      <msdata:Relationship name="FK_POLICY_MEMBER" msdata:parent="MEMBER" msdata:child="POLICY" msdata:parentkey="MemberID" msdata:childkey="MemberID" msprop:Generator_UserParentTable="MEMBER" msprop:Generator_UserChildTable="POLICY" msprop:Generator_RelationVarName="relationFK_POLICY_MEMBER" msprop:Generator_ChildPropName="GetPOLICYRows" msprop:Generator_UserRelationName="FK_POLICY_MEMBER" msprop:Generator_ParentPropName="MEMBERRow" />
+      <msdata:Relationship name="FK_POLICY_POLICYTYPE" msdata:parent="POLICYTYPE" msdata:child="POLICY" msdata:parentkey="PolicyTypeID" msdata:childkey="PolicyTypeID" msprop:Generator_UserParentTable="POLICYTYPE" msprop:Generator_UserChildTable="POLICY" msprop:Generator_RelationVarName="relationFK_POLICY_POLICYTYPE" msprop:Generator_ChildPropName="GetPOLICYRows" msprop:Generator_ParentPropName="POLICYTYPERow" msprop:Generator_UserRelationName="FK_POLICY_POLICYTYPE" />
+      <msdata:Relationship name="FK_STAFF_BRANCH" msdata:parent="BRANCH" msdata:child="STAFF" msdata:parentkey="BranchID" msdata:childkey="BranchID" msprop:Generator_UserParentTable="BRANCH" msprop:Generator_UserChildTable="STAFF" msprop:Generator_RelationVarName="relationFK_STAFF_BRANCH" msprop:Generator_ChildPropName="GetSTAFFRows" msprop:Generator_UserRelationName="FK_STAFF_BRANCH" msprop:Generator_ParentPropName="BRANCHRow" />
     </xs:appinfo>
   </xs:annotation>
 </xs:schema>

@@ -23,7 +23,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
         }
 
-        // ── Load ───────────────────────────────────────────
+      
         private void MemberDetails_Load(object sender, EventArgs e)
         {
             StyleGrid();
@@ -31,7 +31,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadData();
         }
 
-        // ── Apply mode-specific UI ─────────────────────────
+       
         private void ApplyMode()
         {
             switch (_type)
@@ -50,7 +50,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     txtNameSurname.Visible = false;
                     lblSelectedID.Visible = false;
                     lblSelectedName.Visible = false;
-                    break;
+					memberTableAdapter1.FillByActive(dSet1.MEMBER);
+					dataGridView1.DataSource = dSet1.MEMBER;
+					break;
 
                 case "DeleteMember":
                     lblSubTitle.Text = "Delete Member Records";
@@ -66,19 +68,36 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     txtNameSurname.Visible = false;
                     lblSelectedID.Visible = false;
                     lblSelectedName.Visible = false;
+					memberTableAdapter1.FillByActive(dSet1.MEMBER);
+					dataGridView1.DataSource = dSet1.MEMBER;
+					break;
+
+                case "Display":
+                    lblSubTitle.Text = "View Member Records";
+                    lblUpdate.Text = "Member Details";
+                    lblSearchTitle.Text = "Search Members By ID:";
+                    lblType.Text = "Active Members";
+                    btnEdit.Visible = false;
+                    btnDelete.Visible = false;
+                    btnShowDependents.Visible = true;
+                    btnShowMembers.Visible = false;
+                    btnDeleted.Visible = false;
+                    txtId.Visible = false;
+                    txtNameSurname.Visible = false;
+                    lblSelectedID.Visible = false;
+                    lblSelectedName.Visible = false;
                     break;
-            }
+			}
         }
 
-        // ── Load members from DB ───────────────────────────
+       
         private void LoadData()
         {
-            memberTableAdapter1.FillMemberData(dSet1.MEMBER);
-            dataGridView1.DataSource = dSet1.MEMBER;
+			memberTableAdapter1.FillByActive(dSet1.MEMBER);
+			dataGridView1.DataSource = dSet1.MEMBER;
+		}
 
-        }
-
-        // ── Style DataGridView ─────────────────────────────
+      
         private void StyleGrid()
         {
             dataGridView1.EnableHeadersVisualStyles = false;
@@ -101,30 +120,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            string keyword = txtSearch.Text.Trim().ToLower();
+			if (string.IsNullOrEmpty(txtSearch.Text.Trim()))
+			{
+				LoadData();
+				lblRecordCount.Text="0";
+			}
+			else
+			{
+                
+				memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
+                int recordCount = dataGridView1.Rows.Count;
+				lblRecordCount.Text = $"Records found: {recordCount}";
+			}
 
-            if (string.IsNullOrEmpty(keyword))
-            {
-                dataGridView1.DataSource = _fullTable;
-                UpdateRecordCount();
-                return;
-            }
-
-            DataTable filtered = _fullTable.Clone();
-            foreach (DataRow row in _fullTable.Rows)
-            {
-                foreach (object val in row.ItemArray)
-                {
-                    if (val.ToString().ToLower().Contains(keyword))
-                    {
-                        filtered.ImportRow(row);
-                        break;
-                    }
-                }
-            }
-
-            dataGridView1.DataSource = filtered;
-            lblRecordCount.Text = $"Records found: {filtered.Rows.Count}";
+			
         }
 
         // ── Row click: show selected member info ───────────
@@ -245,19 +254,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
-        // ── Show Dependents ────────────────────────────────
+      
         private void btnShowDependents_Click(object sender, EventArgs e)
         {
-            lblSearchTitle.Text = "Search Dependents By ID:";
-            lblType.Text = "Active Dependents";
-            lblType.ForeColor = Color.DarkOrange;
-            lblUpdate.Text = "Dependents";
-            btnShowMembers.Visible = true;
-            btnShowDependents.Visible = false;
-            lblSelectedID.Visible = true;
-            lblSelectedName.Visible = true;
-            txtId.Visible = true;
-            txtNameSurname.Visible = true;
+            if (dataGridView1.CurrentRow != null) {
+				lblSearchTitle.Text = "Search Dependents By ID:";
+				lblType.Text = "Active Dependents";
+				lblType.ForeColor = Color.DarkOrange;
+				lblUpdate.Text = "Dependents";
+				btnShowMembers.Visible = true;
+				btnShowDependents.Visible = false;
+				lblSelectedID.Visible = true;
+				lblSelectedName.Visible = true;
+				txtId.Visible = true;
+				txtNameSurname.Visible = true;
+				memberdependentTableAdapter1.FillDependentBymemberID(dSet1.MEMBERDEPENDENT, Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
+                txtNameSurname.Text = dataGridView1.CurrentRow.Cells[1].Value.ToString() + " " + dataGridView1.CurrentRow.Cells[2].Value.ToString();
+                txtId.Text = dataGridView1.CurrentRow.Cells[12].Value.ToString();
+
+			}
+			else{
+                MessageBox.Show("Please select a member from the grid first.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			}
+             
            
         }
 

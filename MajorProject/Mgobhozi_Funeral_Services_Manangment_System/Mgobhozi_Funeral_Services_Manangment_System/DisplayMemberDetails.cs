@@ -128,11 +128,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadLogo();
             ConfigureMode();
             LoadDataGrid();
-        }
+            dateTimePicker1.Visible = false;
+		}
 
         private void LoadDataGrid()
         {
-            memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+            if(_type == "Display")
+                memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+            else if (_type == "Deleted"){
+				memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+			}
+               
             dataGridView1.DataSource = dSet1.MEMBER;
         }
 
@@ -149,6 +155,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else if (_type == "Deleted")
             {
+                
                 lblTitle.Text = "Deleted Members Information Display";
                 lblTitle.ForeColor = Color.FromArgb(255, 210, 210);
                 btnEdit.Visible = false;
@@ -158,7 +165,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── LOGO ──────────────────────────────────────────────────────
+     
         private void LoadLogo()
         {
             string[] paths =
@@ -176,7 +183,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── EVENT HANDLERS ────────────────────────────────────────────
+      
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string id = txtSearch.Text.Trim();
@@ -184,12 +191,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Please enter a valid ID number.", "Search",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+				memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+				return;
             }
 
             memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
-            // TODO: filter dataGridView1 by ID number
-        }
+			
+			// TODO: filter dataGridView1 by ID number
+		}
 
         private void btnClear_Click(object sender, EventArgs e)
         {
@@ -205,20 +214,44 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         private void btnBack_Click(object sender, EventArgs e) => this.Close();
-        private void btnReturn_Click(object sender, EventArgs e) => this.Close();
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to return.", "Return Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            else
+            {
+                DialogResult confirm = MessageBox.Show(
+                  "Are you sure you want to return the selected member?\nThis action cannot be undone.",
+                  "Confirm Return",
+                  MessageBoxButtons.YesNo,
+                  MessageBoxIcon.Question);
+                if (confirm == DialogResult.Yes)
+                {
+                    memberTableAdapter1.updateMembershipStatus("Active", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+                    memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+					MessageBox.Show("Member returned successfully.", "Return Member",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+            }
+        }
         private void lblTitle_Click(object sender, EventArgs e) { }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Please select a member to edit.", "Edit Member",
+			if (selectedRow != null)
+			{
+				AddMember editForm = new AddMember("EditMember");
+				editForm.LoadMemberData(selectedRow);
+				editForm.Show();
+			}else{
+               MessageBox.Show("Please select a member to edit.", "Edit Member",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            AddMember editForm = new AddMember("EditMember");
-            editForm.Show();
-        }
+			}
+		}
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
@@ -237,14 +270,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (confirm == DialogResult.Yes)
             {
-              
-            }
+				memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+				LoadDataGrid();
+                MessageBox.Show("Member deleted successfully.", "Delete Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+			}
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
+            if(string.IsNullOrEmpty(txtSearch.Text.Trim()))
+            {
+				LoadDataGrid();
+			}
+			else{
+				memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
+			}
+			
 
         }
-    }
+        DataGridViewRow selectedRow;
+		private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+		{
+			if (e.RowIndex >= 0)
+			{
+				selectedRow = dataGridView1.Rows[e.RowIndex];
+			}
+		}
+	}
 }
