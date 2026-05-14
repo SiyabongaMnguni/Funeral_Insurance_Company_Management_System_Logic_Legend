@@ -16,7 +16,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly Color BorderGray = Color.FromArgb(208, 217, 238);
         private readonly Color TextGray = Color.FromArgb(90, 100, 128);
 
-        public StaffDetails()
+        public StaffDetails(string type)
         {
             InitializeComponent();
         }
@@ -26,11 +26,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ════════════════════════════════════════════════════════
         private void StaffDetails_Load(object sender, EventArgs e)
         {
+            // TODO: This line of code loads data into the 'dSet.STAFF' table. You can move, or remove it, as needed.
+            this.sTAFFTableAdapter.Fill(this.dSet.STAFF);
             this.Text = "Mgobhozi Funeral Services \u2013 Staff Details";
 
             SetButtonBorders();
             cmbFilterBranch.SelectedIndex = 0;
-            LoadDummyData();
             ApplyGridStyling();
         }
 
@@ -72,37 +73,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ════════════════════════════════════════════════════════
         // DATA
         // ════════════════════════════════════════════════════════
-        private void LoadDummyData()
-        {
-            var table = new DataTable();
-            table.Columns.AddRange(new[]
-            {
-                new DataColumn("StaffID",       typeof(int)),
-                new DataColumn("BranchID",      typeof(string)),
-                new DataColumn("First Name",    typeof(string)),
-                new DataColumn("Last Name",     typeof(string)),
-                new DataColumn("Role",          typeof(string)),
-                new DataColumn("Email",         typeof(string)),
-                new DataColumn("Username",      typeof(string)),
-                new DataColumn("Last Login",    typeof(string)),
-                new DataColumn("Date Employed", typeof(string)),
-                new DataColumn("Status",        typeof(string)),
-                new DataColumn("Contact",       typeof(string)),
-                new DataColumn("ID Number",     typeof(string)),
-                new DataColumn("Updated At",    typeof(string)),
-            });
+       
 
-            // Replace these rows with your real DB query
-            table.Rows.Add(1, "Durban Central", "Thabo", "Mgobhozi", "Manager", "thabo@mgobhozi.co.za", "t.mgobhozi", "2026-05-10", "2020-01-15", "Active", "082 111 1111", "9001015800082", "2026-05-11");
-            table.Rows.Add(2, "uMlazi", "Nomsa", "Dlamini", "Funeral Director", "nomsa@mgobhozi.co.za", "n.dlamini", "2026-05-09", "2019-03-22", "Active", "083 222 2222", "9203126800083", "2026-05-11");
-            table.Rows.Add(3, "Pinetown", "Sipho", "Nkosi", "Administrator", "sipho@mgobhozi.co.za", "s.nkosi", "2026-04-30", "2021-07-01", "Probation", "084 333 3333", "9505046800084", "2026-05-10");
-            table.Rows.Add(4, "Richards Bay", "Zanele", "Mthembu", "Receptionist", "zanele@mgobhozi.co.za", "z.mthembu", "2026-05-08", "2022-11-10", "Active", "085 444 4444", "9807076800085", "2026-05-09");
-            table.Rows.Add(5, "Durban Central", "Bongani", "Zulu", "Driver", "bongani@mgobhozi.co.za", "b.zulu", "2026-03-01", "2018-06-05", "Suspended", "086 555 5555", "8910085800086", "2026-05-07");
-            table.Rows.Add(6, "Pietermaritzburg", "Lindiwe", "Hadebe", "Mortician", "lindiwe@mgobhozi.co.za", "l.hadebe", "2026-05-11", "2023-02-14", "Active", "087 666 6666", "9612106800087", "2026-05-11");
-
-            dgvStaff.DataSource = table;
-            UpdateRecordCount();
-        }
 
         private void ApplyGridStyling()
         {
@@ -248,10 +220,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             lblRecordCount.Text = $"{dgvStaff.RowCount} record(s) found";
         }
-
-        // ════════════════════════════════════════════════════════
-        // BUTTON ACTIONS
-        // ════════════════════════════════════════════════════════
         private void btnAddNew_Click(object sender, EventArgs e)
         {
             var frm = new Staff();
@@ -264,7 +232,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.Text = "Search staff...";
             txtSearch.ForeColor = TextGray;
             cmbFilterBranch.SelectedIndex = 0;
-            LoadDummyData();
             ApplyGridStyling();
         }
 

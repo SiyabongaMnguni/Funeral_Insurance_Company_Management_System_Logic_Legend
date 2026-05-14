@@ -15,6 +15,7 @@
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblPageTitle = new System.Windows.Forms.Label();
             this.lblBrandSub = new System.Windows.Forms.Label();
@@ -23,6 +24,7 @@
             this.lblDove = new System.Windows.Forms.Label();
             this.pnlToolbar = new System.Windows.Forms.Panel();
             this.pnlRightButtons = new System.Windows.Forms.Panel();
+            this.btnDeleted = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
@@ -37,7 +39,24 @@
             this.pnlFooter = new System.Windows.Forms.Panel();
             this.lblFooterBrand = new System.Windows.Forms.Label();
             this.lblRecordCount = new System.Windows.Forms.Label();
-            this.btnDeleted = new System.Windows.Forms.Button();
+            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.staffIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.branchIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.roleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.staffNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lastNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.usernameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.passwordDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contuctNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.emailAddressDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lastLoginDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dateEmployedDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.isActiveDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.employmentStatusDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.updatedAtDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.iDNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlHeader.SuspendLayout();
             this.pnlLogoBox.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
@@ -46,6 +65,8 @@
             this.pnlGrid.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).BeginInit();
             this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sTAFFBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -142,6 +163,21 @@
             this.pnlRightButtons.Size = new System.Drawing.Size(549, 64);
             this.pnlRightButtons.TabIndex = 1;
             // 
+            // btnDeleted
+            // 
+            this.btnDeleted.BackColor = System.Drawing.Color.White;
+            this.btnDeleted.Enabled = false;
+            this.btnDeleted.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
+            this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnDeleted.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            this.btnDeleted.Location = new System.Drawing.Point(24, 14);
+            this.btnDeleted.Name = "btnDeleted";
+            this.btnDeleted.Size = new System.Drawing.Size(90, 34);
+            this.btnDeleted.TabIndex = 4;
+            this.btnDeleted.Text = "✕ Deleted";
+            this.btnDeleted.UseVisualStyleBackColor = false;
+            // 
             // btnRefresh
             // 
             this.btnRefresh.BackColor = System.Drawing.Color.White;
@@ -202,7 +238,7 @@
             this.btnAddNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddNew.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.btnAddNew.ForeColor = System.Drawing.Color.White;
-            this.btnAddNew.Location = new System.Drawing.Point(427, 14);
+            this.btnAddNew.Location = new System.Drawing.Point(423, 14);
             this.btnAddNew.Name = "btnAddNew";
             this.btnAddNew.Size = new System.Drawing.Size(110, 34);
             this.btnAddNew.TabIndex = 3;
@@ -292,7 +328,25 @@
             // 
             this.dgvStaff.AllowUserToAddRows = false;
             this.dgvStaff.AllowUserToDeleteRows = false;
+            this.dgvStaff.AutoGenerateColumns = false;
             this.dgvStaff.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvStaff.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.staffIDDataGridViewTextBoxColumn,
+            this.branchIDDataGridViewTextBoxColumn,
+            this.roleDataGridViewTextBoxColumn,
+            this.staffNameDataGridViewTextBoxColumn,
+            this.lastNameDataGridViewTextBoxColumn,
+            this.usernameDataGridViewTextBoxColumn,
+            this.passwordDataGridViewTextBoxColumn,
+            this.contuctNumberDataGridViewTextBoxColumn,
+            this.emailAddressDataGridViewTextBoxColumn,
+            this.lastLoginDateDataGridViewTextBoxColumn,
+            this.dateEmployedDataGridViewTextBoxColumn,
+            this.isActiveDataGridViewTextBoxColumn,
+            this.employmentStatusDataGridViewTextBoxColumn,
+            this.updatedAtDataGridViewTextBoxColumn,
+            this.iDNumberDataGridViewTextBoxColumn});
+            this.dgvStaff.DataSource = this.sTAFFBindingSource;
             this.dgvStaff.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvStaff.Location = new System.Drawing.Point(16, 16);
             this.dgvStaff.MultiSelect = false;
@@ -340,20 +394,124 @@
             this.lblRecordCount.TabIndex = 1;
             this.lblRecordCount.Text = "0 record(s) found";
             // 
-            // btnDeleted
+            // dSet
             // 
-            this.btnDeleted.BackColor = System.Drawing.Color.White;
-            this.btnDeleted.Enabled = false;
-            this.btnDeleted.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
-            this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnDeleted.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            this.btnDeleted.Location = new System.Drawing.Point(24, 14);
-            this.btnDeleted.Name = "btnDeleted";
-            this.btnDeleted.Size = new System.Drawing.Size(90, 34);
-            this.btnDeleted.TabIndex = 4;
-            this.btnDeleted.Text = "✕ Deleted";
-            this.btnDeleted.UseVisualStyleBackColor = false;
+            this.dSet.DataSetName = "DSet";
+            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // sTAFFBindingSource
+            // 
+            this.sTAFFBindingSource.DataMember = "STAFF";
+            this.sTAFFBindingSource.DataSource = this.dSet;
+            // 
+            // sTAFFTableAdapter
+            // 
+            this.sTAFFTableAdapter.ClearBeforeFill = true;
+            // 
+            // staffIDDataGridViewTextBoxColumn
+            // 
+            this.staffIDDataGridViewTextBoxColumn.DataPropertyName = "StaffID";
+            this.staffIDDataGridViewTextBoxColumn.HeaderText = "StaffID";
+            this.staffIDDataGridViewTextBoxColumn.Name = "staffIDDataGridViewTextBoxColumn";
+            this.staffIDDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // branchIDDataGridViewTextBoxColumn
+            // 
+            this.branchIDDataGridViewTextBoxColumn.DataPropertyName = "BranchID";
+            this.branchIDDataGridViewTextBoxColumn.HeaderText = "BranchID";
+            this.branchIDDataGridViewTextBoxColumn.Name = "branchIDDataGridViewTextBoxColumn";
+            this.branchIDDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // roleDataGridViewTextBoxColumn
+            // 
+            this.roleDataGridViewTextBoxColumn.DataPropertyName = "Role";
+            this.roleDataGridViewTextBoxColumn.HeaderText = "Role";
+            this.roleDataGridViewTextBoxColumn.Name = "roleDataGridViewTextBoxColumn";
+            this.roleDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // staffNameDataGridViewTextBoxColumn
+            // 
+            this.staffNameDataGridViewTextBoxColumn.DataPropertyName = "StaffName";
+            this.staffNameDataGridViewTextBoxColumn.HeaderText = "StaffName";
+            this.staffNameDataGridViewTextBoxColumn.Name = "staffNameDataGridViewTextBoxColumn";
+            this.staffNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // lastNameDataGridViewTextBoxColumn
+            // 
+            this.lastNameDataGridViewTextBoxColumn.DataPropertyName = "LastName";
+            this.lastNameDataGridViewTextBoxColumn.HeaderText = "LastName";
+            this.lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
+            this.lastNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // usernameDataGridViewTextBoxColumn
+            // 
+            this.usernameDataGridViewTextBoxColumn.DataPropertyName = "Username";
+            this.usernameDataGridViewTextBoxColumn.HeaderText = "Username";
+            this.usernameDataGridViewTextBoxColumn.Name = "usernameDataGridViewTextBoxColumn";
+            this.usernameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // passwordDataGridViewTextBoxColumn
+            // 
+            this.passwordDataGridViewTextBoxColumn.DataPropertyName = "Password";
+            this.passwordDataGridViewTextBoxColumn.HeaderText = "Password";
+            this.passwordDataGridViewTextBoxColumn.Name = "passwordDataGridViewTextBoxColumn";
+            this.passwordDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // contuctNumberDataGridViewTextBoxColumn
+            // 
+            this.contuctNumberDataGridViewTextBoxColumn.DataPropertyName = "ContuctNumber";
+            this.contuctNumberDataGridViewTextBoxColumn.HeaderText = "ContuctNumber";
+            this.contuctNumberDataGridViewTextBoxColumn.Name = "contuctNumberDataGridViewTextBoxColumn";
+            this.contuctNumberDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // emailAddressDataGridViewTextBoxColumn
+            // 
+            this.emailAddressDataGridViewTextBoxColumn.DataPropertyName = "EmailAddress";
+            this.emailAddressDataGridViewTextBoxColumn.HeaderText = "EmailAddress";
+            this.emailAddressDataGridViewTextBoxColumn.Name = "emailAddressDataGridViewTextBoxColumn";
+            this.emailAddressDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // lastLoginDateDataGridViewTextBoxColumn
+            // 
+            this.lastLoginDateDataGridViewTextBoxColumn.DataPropertyName = "LastLoginDate";
+            this.lastLoginDateDataGridViewTextBoxColumn.HeaderText = "LastLoginDate";
+            this.lastLoginDateDataGridViewTextBoxColumn.Name = "lastLoginDateDataGridViewTextBoxColumn";
+            this.lastLoginDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // dateEmployedDataGridViewTextBoxColumn
+            // 
+            this.dateEmployedDataGridViewTextBoxColumn.DataPropertyName = "DateEmployed";
+            this.dateEmployedDataGridViewTextBoxColumn.HeaderText = "DateEmployed";
+            this.dateEmployedDataGridViewTextBoxColumn.Name = "dateEmployedDataGridViewTextBoxColumn";
+            this.dateEmployedDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // isActiveDataGridViewTextBoxColumn
+            // 
+            this.isActiveDataGridViewTextBoxColumn.DataPropertyName = "IsActive";
+            this.isActiveDataGridViewTextBoxColumn.HeaderText = "IsActive";
+            this.isActiveDataGridViewTextBoxColumn.Name = "isActiveDataGridViewTextBoxColumn";
+            this.isActiveDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // employmentStatusDataGridViewTextBoxColumn
+            // 
+            this.employmentStatusDataGridViewTextBoxColumn.DataPropertyName = "EmploymentStatus";
+            this.employmentStatusDataGridViewTextBoxColumn.HeaderText = "EmploymentStatus";
+            this.employmentStatusDataGridViewTextBoxColumn.Name = "employmentStatusDataGridViewTextBoxColumn";
+            this.employmentStatusDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // updatedAtDataGridViewTextBoxColumn
+            // 
+            this.updatedAtDataGridViewTextBoxColumn.DataPropertyName = "UpdatedAt";
+            this.updatedAtDataGridViewTextBoxColumn.HeaderText = "UpdatedAt";
+            this.updatedAtDataGridViewTextBoxColumn.Name = "updatedAtDataGridViewTextBoxColumn";
+            this.updatedAtDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // iDNumberDataGridViewTextBoxColumn
+            // 
+            this.iDNumberDataGridViewTextBoxColumn.DataPropertyName = "IDNumber";
+            this.iDNumberDataGridViewTextBoxColumn.HeaderText = "IDNumber";
+            this.iDNumberDataGridViewTextBoxColumn.Name = "iDNumberDataGridViewTextBoxColumn";
+            this.iDNumberDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // StaffDetails
             // 
@@ -380,6 +538,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).EndInit();
             this.pnlFooter.ResumeLayout(false);
             this.pnlFooter.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sTAFFBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -413,5 +573,23 @@
         private System.Windows.Forms.Label lblRecordCount;
         private System.Windows.Forms.Label lblFooterBrand;
         private System.Windows.Forms.Button btnDeleted;
+        private DSet dSet;
+        private System.Windows.Forms.BindingSource sTAFFBindingSource;
+        private DSetTableAdapters.STAFFTableAdapter sTAFFTableAdapter;
+        private System.Windows.Forms.DataGridViewTextBoxColumn staffIDDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn branchIDDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn roleDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn staffNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn usernameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn passwordDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contuctNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn emailAddressDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastLoginDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dateEmployedDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn isActiveDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn employmentStatusDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn updatedAtDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn iDNumberDataGridViewTextBoxColumn;
     }
 }
