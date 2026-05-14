@@ -15,578 +15,578 @@
 
         private void InitializeComponent()
         {
-			this.components = new System.ComponentModel.Container();
-			this.pnlHeader = new System.Windows.Forms.Panel();
-			this.btnBack = new System.Windows.Forms.Button();
-			this.lblTitle = new System.Windows.Forms.Label();
-			this.pnlContent = new System.Windows.Forms.Panel();
-			this.label7 = new System.Windows.Forms.Label();
-			this.cmbPriority = new System.Windows.Forms.ComboBox();
-			this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
-			this.label6 = new System.Windows.Forms.Label();
-			this.dtpDateAdded = new System.Windows.Forms.DateTimePicker();
-			this.label5 = new System.Windows.Forms.Label();
-			this.cmbBeneficiaryStatus = new System.Windows.Forms.ComboBox();
-			this.maskAlternativePhone = new System.Windows.Forms.MaskedTextBox();
-			this.maskPhone = new System.Windows.Forms.MaskedTextBox();
-			this.cmbGender = new System.Windows.Forms.ComboBox();
-			this.lblResidence = new System.Windows.Forms.Label();
-			this.label1 = new System.Windows.Forms.Label();
-			this.txtResidence = new System.Windows.Forms.TextBox();
-			this.label2 = new System.Windows.Forms.Label();
-			this.txtRelationship = new System.Windows.Forms.TextBox();
-			this.label3 = new System.Windows.Forms.Label();
-			this.label4 = new System.Windows.Forms.Label();
-			this.dtpDoB = new System.Windows.Forms.DateTimePicker();
-			this.lblFirstName = new System.Windows.Forms.Label();
-			this.txtFirstName = new System.Windows.Forms.TextBox();
-			this.lblLastName = new System.Windows.Forms.Label();
-			this.txtLastName = new System.Windows.Forms.TextBox();
-			this.lblIDNo = new System.Windows.Forms.Label();
-			this.maskID = new System.Windows.Forms.MaskedTextBox();
-			this.lblEmail = new System.Windows.Forms.Label();
-			this.txtEmail = new System.Windows.Forms.TextBox();
-			this.lblDOB = new System.Windows.Forms.Label();
-			this.lblPhone = new System.Windows.Forms.Label();
-			this.grpMemberLink = new System.Windows.Forms.GroupBox();
-			this.lblMemberDetails = new System.Windows.Forms.Label();
-			this.pnlFooter = new System.Windows.Forms.Panel();
-			this.btnClear = new System.Windows.Forms.Button();
-			this.btnDone = new System.Windows.Forms.Button();
-			this.btnSave = new System.Windows.Forms.Button();
-			this.memberbeneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERBENEFICIARYTableAdapter();
-			this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
-			this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-			this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
-			this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-			this.btnViewPrev = new System.Windows.Forms.Button();
-			this.btnViewNext = new System.Windows.Forms.Button();
-			this.pnlHeader.SuspendLayout();
-			this.pnlContent.SuspendLayout();
-			this.grpMemberLink.SuspendLayout();
-			this.pnlFooter.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
-			this.SuspendLayout();
-			// 
-			// pnlHeader
-			// 
-			this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
-			this.pnlHeader.Controls.Add(this.btnBack);
-			this.pnlHeader.Controls.Add(this.lblTitle);
-			this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-			this.pnlHeader.Location = new System.Drawing.Point(0, 0);
-			this.pnlHeader.Name = "pnlHeader";
-			this.pnlHeader.Size = new System.Drawing.Size(1160, 64);
-			this.pnlHeader.TabIndex = 0;
-			// 
-			// btnBack
-			// 
-			this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(80)))), ((int)(((byte)(140)))));
-			this.btnBack.FlatAppearance.BorderSize = 0;
-			this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnBack.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.btnBack.ForeColor = System.Drawing.Color.White;
-			this.btnBack.Location = new System.Drawing.Point(12, 16);
-			this.btnBack.Name = "btnBack";
-			this.btnBack.Size = new System.Drawing.Size(44, 32);
-			this.btnBack.TabIndex = 0;
-			this.btnBack.Text = "←";
-			this.btnBack.UseVisualStyleBackColor = false;
-			// 
-			// lblTitle
-			// 
-			this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold);
-			this.lblTitle.ForeColor = System.Drawing.Color.White;
-			this.lblTitle.Location = new System.Drawing.Point(0, 0);
-			this.lblTitle.Name = "lblTitle";
-			this.lblTitle.Size = new System.Drawing.Size(1160, 64);
-			this.lblTitle.TabIndex = 1;
-			this.lblTitle.Text = "BENEFICIARY DETAILS";
-			this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			// 
-			// pnlContent
-			// 
-			this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(60)))), ((int)(((byte)(110)))));
-			this.pnlContent.Controls.Add(this.label7);
-			this.pnlContent.Controls.Add(this.cmbPriority);
-			this.pnlContent.Controls.Add(this.cmbLifeStatus);
-			this.pnlContent.Controls.Add(this.label6);
-			this.pnlContent.Controls.Add(this.dtpDateAdded);
-			this.pnlContent.Controls.Add(this.label5);
-			this.pnlContent.Controls.Add(this.cmbBeneficiaryStatus);
-			this.pnlContent.Controls.Add(this.maskAlternativePhone);
-			this.pnlContent.Controls.Add(this.maskPhone);
-			this.pnlContent.Controls.Add(this.cmbGender);
-			this.pnlContent.Controls.Add(this.lblResidence);
-			this.pnlContent.Controls.Add(this.label1);
-			this.pnlContent.Controls.Add(this.txtResidence);
-			this.pnlContent.Controls.Add(this.label2);
-			this.pnlContent.Controls.Add(this.txtRelationship);
-			this.pnlContent.Controls.Add(this.label3);
-			this.pnlContent.Controls.Add(this.label4);
-			this.pnlContent.Controls.Add(this.dtpDoB);
-			this.pnlContent.Controls.Add(this.lblFirstName);
-			this.pnlContent.Controls.Add(this.txtFirstName);
-			this.pnlContent.Controls.Add(this.lblLastName);
-			this.pnlContent.Controls.Add(this.txtLastName);
-			this.pnlContent.Controls.Add(this.lblIDNo);
-			this.pnlContent.Controls.Add(this.maskID);
-			this.pnlContent.Controls.Add(this.lblEmail);
-			this.pnlContent.Controls.Add(this.txtEmail);
-			this.pnlContent.Controls.Add(this.lblDOB);
-			this.pnlContent.Controls.Add(this.lblPhone);
-			this.pnlContent.Controls.Add(this.grpMemberLink);
-			this.pnlContent.Location = new System.Drawing.Point(16, 76);
-			this.pnlContent.Name = "pnlContent";
-			this.pnlContent.Size = new System.Drawing.Size(1128, 538);
-			this.pnlContent.TabIndex = 1;
-			this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
-			// 
-			// label7
-			// 
-			this.label7.AutoSize = true;
-			this.label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label7.Location = new System.Drawing.Point(28, 486);
-			this.label7.Name = "label7";
-			this.label7.Size = new System.Drawing.Size(141, 15);
-			this.label7.TabIndex = 34;
-			this.label7.Text = "PRIMARY BENEFICIARY?";
-			// 
-			// cmbPriority
-			// 
-			this.cmbPriority.AutoCompleteCustomSource.AddRange(new string[] {
+            this.components = new System.ComponentModel.Container();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.btnBack = new System.Windows.Forms.Button();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.pnlContent = new System.Windows.Forms.Panel();
+            this.label7 = new System.Windows.Forms.Label();
+            this.cmbPriority = new System.Windows.Forms.ComboBox();
+            this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.dtpDateAdded = new System.Windows.Forms.DateTimePicker();
+            this.label5 = new System.Windows.Forms.Label();
+            this.cmbBeneficiaryStatus = new System.Windows.Forms.ComboBox();
+            this.maskAlternativePhone = new System.Windows.Forms.MaskedTextBox();
+            this.maskPhone = new System.Windows.Forms.MaskedTextBox();
+            this.cmbGender = new System.Windows.Forms.ComboBox();
+            this.lblResidence = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txtResidence = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtRelationship = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.dtpDoB = new System.Windows.Forms.DateTimePicker();
+            this.lblFirstName = new System.Windows.Forms.Label();
+            this.txtFirstName = new System.Windows.Forms.TextBox();
+            this.lblLastName = new System.Windows.Forms.Label();
+            this.txtLastName = new System.Windows.Forms.TextBox();
+            this.lblIDNo = new System.Windows.Forms.Label();
+            this.maskID = new System.Windows.Forms.MaskedTextBox();
+            this.lblEmail = new System.Windows.Forms.Label();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.lblDOB = new System.Windows.Forms.Label();
+            this.lblPhone = new System.Windows.Forms.Label();
+            this.grpMemberLink = new System.Windows.Forms.GroupBox();
+            this.lblMemberDetails = new System.Windows.Forms.Label();
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnViewNext = new System.Windows.Forms.Button();
+            this.btnViewPrev = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.btnDone = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.memberbeneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERBENEFICIARYTableAdapter();
+            this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.pnlHeader.SuspendLayout();
+            this.pnlContent.SuspendLayout();
+            this.grpMemberLink.SuspendLayout();
+            this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
+            this.pnlHeader.Controls.Add(this.btnBack);
+            this.pnlHeader.Controls.Add(this.lblTitle);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1160, 64);
+            this.pnlHeader.TabIndex = 0;
+            // 
+            // btnBack
+            // 
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(80)))), ((int)(((byte)(140)))));
+            this.btnBack.FlatAppearance.BorderSize = 0;
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnBack.ForeColor = System.Drawing.Color.White;
+            this.btnBack.Location = new System.Drawing.Point(12, 16);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(44, 32);
+            this.btnBack.TabIndex = 0;
+            this.btnBack.Text = "←";
+            this.btnBack.UseVisualStyleBackColor = false;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(1160, 64);
+            this.lblTitle.TabIndex = 1;
+            this.lblTitle.Text = "BENEFICIARY DETAILS";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnlContent
+            // 
+            this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(60)))), ((int)(((byte)(110)))));
+            this.pnlContent.Controls.Add(this.label7);
+            this.pnlContent.Controls.Add(this.cmbPriority);
+            this.pnlContent.Controls.Add(this.cmbLifeStatus);
+            this.pnlContent.Controls.Add(this.label6);
+            this.pnlContent.Controls.Add(this.dtpDateAdded);
+            this.pnlContent.Controls.Add(this.label5);
+            this.pnlContent.Controls.Add(this.cmbBeneficiaryStatus);
+            this.pnlContent.Controls.Add(this.maskAlternativePhone);
+            this.pnlContent.Controls.Add(this.maskPhone);
+            this.pnlContent.Controls.Add(this.cmbGender);
+            this.pnlContent.Controls.Add(this.lblResidence);
+            this.pnlContent.Controls.Add(this.label1);
+            this.pnlContent.Controls.Add(this.txtResidence);
+            this.pnlContent.Controls.Add(this.label2);
+            this.pnlContent.Controls.Add(this.txtRelationship);
+            this.pnlContent.Controls.Add(this.label3);
+            this.pnlContent.Controls.Add(this.label4);
+            this.pnlContent.Controls.Add(this.dtpDoB);
+            this.pnlContent.Controls.Add(this.lblFirstName);
+            this.pnlContent.Controls.Add(this.txtFirstName);
+            this.pnlContent.Controls.Add(this.lblLastName);
+            this.pnlContent.Controls.Add(this.txtLastName);
+            this.pnlContent.Controls.Add(this.lblIDNo);
+            this.pnlContent.Controls.Add(this.maskID);
+            this.pnlContent.Controls.Add(this.lblEmail);
+            this.pnlContent.Controls.Add(this.txtEmail);
+            this.pnlContent.Controls.Add(this.lblDOB);
+            this.pnlContent.Controls.Add(this.lblPhone);
+            this.pnlContent.Controls.Add(this.grpMemberLink);
+            this.pnlContent.Location = new System.Drawing.Point(16, 76);
+            this.pnlContent.Name = "pnlContent";
+            this.pnlContent.Size = new System.Drawing.Size(1128, 538);
+            this.pnlContent.TabIndex = 1;
+            this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label7.Location = new System.Drawing.Point(28, 486);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(141, 15);
+            this.label7.TabIndex = 34;
+            this.label7.Text = "PRIMARY BENEFICIARY?";
+            // 
+            // cmbPriority
+            // 
+            this.cmbPriority.AutoCompleteCustomSource.AddRange(new string[] {
             "Male",
             "Female"});
-			this.cmbPriority.FormattingEnabled = true;
-			this.cmbPriority.Items.AddRange(new object[] {
+            this.cmbPriority.FormattingEnabled = true;
+            this.cmbPriority.Items.AddRange(new object[] {
             "True",
             "False"});
-			this.cmbPriority.Location = new System.Drawing.Point(190, 483);
-			this.cmbPriority.Name = "cmbPriority";
-			this.cmbPriority.Size = new System.Drawing.Size(230, 23);
-			this.cmbPriority.TabIndex = 33;
-			// 
-			// cmbLifeStatus
-			// 
-			this.cmbLifeStatus.FormattingEnabled = true;
-			this.cmbLifeStatus.Items.AddRange(new object[] {
+            this.cmbPriority.Location = new System.Drawing.Point(190, 483);
+            this.cmbPriority.Name = "cmbPriority";
+            this.cmbPriority.Size = new System.Drawing.Size(230, 23);
+            this.cmbPriority.TabIndex = 33;
+            // 
+            // cmbLifeStatus
+            // 
+            this.cmbLifeStatus.FormattingEnabled = true;
+            this.cmbLifeStatus.Items.AddRange(new object[] {
             "Alive",
             "Deceased"});
-			this.cmbLifeStatus.Location = new System.Drawing.Point(719, 170);
-			this.cmbLifeStatus.Name = "cmbLifeStatus";
-			this.cmbLifeStatus.Size = new System.Drawing.Size(230, 23);
-			this.cmbLifeStatus.TabIndex = 32;
-			// 
-			// label6
-			// 
-			this.label6.AutoSize = true;
-			this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label6.Location = new System.Drawing.Point(557, 170);
-			this.label6.Name = "label6";
-			this.label6.Size = new System.Drawing.Size(75, 15);
-			this.label6.TabIndex = 31;
-			this.label6.Text = "LIFE STATUS";
-			// 
-			// dtpDateAdded
-			// 
-			this.dtpDateAdded.Location = new System.Drawing.Point(719, 79);
-			this.dtpDateAdded.Name = "dtpDateAdded";
-			this.dtpDateAdded.Size = new System.Drawing.Size(230, 23);
-			this.dtpDateAdded.TabIndex = 30;
-			// 
-			// label5
-			// 
-			this.label5.AutoSize = true;
-			this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label5.Location = new System.Drawing.Point(557, 79);
-			this.label5.Name = "label5";
-			this.label5.Size = new System.Drawing.Size(80, 15);
-			this.label5.TabIndex = 29;
-			this.label5.Text = "DATE ADDED";
-			// 
-			// cmbBeneficiaryStatus
-			// 
-			this.cmbBeneficiaryStatus.AutoCompleteCustomSource.AddRange(new string[] {
+            this.cmbLifeStatus.Location = new System.Drawing.Point(719, 170);
+            this.cmbLifeStatus.Name = "cmbLifeStatus";
+            this.cmbLifeStatus.Size = new System.Drawing.Size(230, 23);
+            this.cmbLifeStatus.TabIndex = 32;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label6.Location = new System.Drawing.Point(557, 170);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(75, 15);
+            this.label6.TabIndex = 31;
+            this.label6.Text = "LIFE STATUS";
+            // 
+            // dtpDateAdded
+            // 
+            this.dtpDateAdded.Location = new System.Drawing.Point(719, 79);
+            this.dtpDateAdded.Name = "dtpDateAdded";
+            this.dtpDateAdded.Size = new System.Drawing.Size(230, 23);
+            this.dtpDateAdded.TabIndex = 30;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label5.Location = new System.Drawing.Point(557, 79);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(80, 15);
+            this.label5.TabIndex = 29;
+            this.label5.Text = "DATE ADDED";
+            // 
+            // cmbBeneficiaryStatus
+            // 
+            this.cmbBeneficiaryStatus.AutoCompleteCustomSource.AddRange(new string[] {
             "True",
             "False"});
-			this.cmbBeneficiaryStatus.FormattingEnabled = true;
-			this.cmbBeneficiaryStatus.Items.AddRange(new object[] {
-            "True",
-            "False"});
-			this.cmbBeneficiaryStatus.Location = new System.Drawing.Point(719, 30);
-			this.cmbBeneficiaryStatus.Name = "cmbBeneficiaryStatus";
-			this.cmbBeneficiaryStatus.Size = new System.Drawing.Size(230, 23);
-			this.cmbBeneficiaryStatus.TabIndex = 28;
-			this.cmbBeneficiaryStatus.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
-			// 
-			// maskAlternativePhone
-			// 
-			this.maskAlternativePhone.Location = new System.Drawing.Point(190, 422);
-			this.maskAlternativePhone.Mask = "(999) 000-0000";
-			this.maskAlternativePhone.Name = "maskAlternativePhone";
-			this.maskAlternativePhone.Size = new System.Drawing.Size(230, 23);
-			this.maskAlternativePhone.TabIndex = 27;
-			// 
-			// maskPhone
-			// 
-			this.maskPhone.Location = new System.Drawing.Point(190, 284);
-			this.maskPhone.Mask = "(999) 000-0000";
-			this.maskPhone.Name = "maskPhone";
-			this.maskPhone.Size = new System.Drawing.Size(230, 23);
-			this.maskPhone.TabIndex = 26;
-			// 
-			// cmbGender
-			// 
-			this.cmbGender.AutoCompleteCustomSource.AddRange(new string[] {
+            this.cmbBeneficiaryStatus.FormattingEnabled = true;
+            this.cmbBeneficiaryStatus.Items.AddRange(new object[] {
+            "Active",
+            "Inactive"});
+            this.cmbBeneficiaryStatus.Location = new System.Drawing.Point(719, 30);
+            this.cmbBeneficiaryStatus.Name = "cmbBeneficiaryStatus";
+            this.cmbBeneficiaryStatus.Size = new System.Drawing.Size(230, 23);
+            this.cmbBeneficiaryStatus.TabIndex = 28;
+            this.cmbBeneficiaryStatus.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
+            // 
+            // maskAlternativePhone
+            // 
+            this.maskAlternativePhone.Location = new System.Drawing.Point(190, 422);
+            this.maskAlternativePhone.Mask = "(999) 000-0000";
+            this.maskAlternativePhone.Name = "maskAlternativePhone";
+            this.maskAlternativePhone.Size = new System.Drawing.Size(230, 23);
+            this.maskAlternativePhone.TabIndex = 27;
+            // 
+            // maskPhone
+            // 
+            this.maskPhone.Location = new System.Drawing.Point(190, 284);
+            this.maskPhone.Mask = "(999) 000-0000";
+            this.maskPhone.Name = "maskPhone";
+            this.maskPhone.Size = new System.Drawing.Size(230, 23);
+            this.maskPhone.TabIndex = 26;
+            // 
+            // cmbGender
+            // 
+            this.cmbGender.AutoCompleteCustomSource.AddRange(new string[] {
             "Male",
             "Female"});
-			this.cmbGender.FormattingEnabled = true;
-			this.cmbGender.Location = new System.Drawing.Point(190, 326);
-			this.cmbGender.Name = "cmbGender";
-			this.cmbGender.Size = new System.Drawing.Size(230, 23);
-			this.cmbGender.TabIndex = 25;
-			// 
-			// lblResidence
-			// 
-			this.lblResidence.AutoSize = true;
-			this.lblResidence.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-			this.lblResidence.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblResidence.Location = new System.Drawing.Point(551, 127);
-			this.lblResidence.Name = "lblResidence";
-			this.lblResidence.Size = new System.Drawing.Size(124, 15);
-			this.lblResidence.TabIndex = 14;
-			this.lblResidence.Text = "PLACE OF RESIDENCE";
-			// 
-			// label1
-			// 
-			this.label1.AutoSize = true;
-			this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label1.Location = new System.Drawing.Point(28, 326);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(54, 15);
-			this.label1.TabIndex = 17;
-			this.label1.Text = "GENDER";
-			this.label1.Click += new System.EventHandler(this.label1_Click);
-			// 
-			// txtResidence
-			// 
-			this.txtResidence.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.txtResidence.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.txtResidence.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.txtResidence.Location = new System.Drawing.Point(719, 122);
-			this.txtResidence.Name = "txtResidence";
-			this.txtResidence.Size = new System.Drawing.Size(230, 24);
-			this.txtResidence.TabIndex = 14;
-			this.txtResidence.TextChanged += new System.EventHandler(this.txtHouseNo_TextChanged);
-			// 
-			// label2
-			// 
-			this.label2.AutoSize = true;
-			this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label2.Location = new System.Drawing.Point(28, 378);
-			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(90, 15);
-			this.label2.TabIndex = 19;
-			this.label2.Text = "RELATIONSHIP";
-			// 
-			// txtRelationship
-			// 
-			this.txtRelationship.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.txtRelationship.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.txtRelationship.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.txtRelationship.Location = new System.Drawing.Point(190, 372);
-			this.txtRelationship.Name = "txtRelationship";
-			this.txtRelationship.Size = new System.Drawing.Size(230, 24);
-			this.txtRelationship.TabIndex = 20;
-			// 
-			// label3
-			// 
-			this.label3.AutoSize = true;
-			this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label3.Location = new System.Drawing.Point(28, 430);
-			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(136, 15);
-			this.label3.TabIndex = 21;
-			this.label3.Text = "ALTERNATIVE NUMBER";
-			// 
-			// label4
-			// 
-			this.label4.AutoSize = true;
-			this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.label4.Location = new System.Drawing.Point(557, 30);
-			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(126, 15);
-			this.label4.TabIndex = 23;
-			this.label4.Text = "BENEFICIARY STATUS";
-			// 
-			// dtpDoB
-			// 
-			this.dtpDoB.Location = new System.Drawing.Point(190, 232);
-			this.dtpDoB.Name = "dtpDoB";
-			this.dtpDoB.Size = new System.Drawing.Size(230, 23);
-			this.dtpDoB.TabIndex = 16;
-			// 
-			// lblFirstName
-			// 
-			this.lblFirstName.AutoSize = true;
-			this.lblFirstName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblFirstName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblFirstName.Location = new System.Drawing.Point(28, 30);
-			this.lblFirstName.Name = "lblFirstName";
-			this.lblFirstName.Size = new System.Drawing.Size(76, 15);
-			this.lblFirstName.TabIndex = 0;
-			this.lblFirstName.Text = "FIRST NAME";
-			// 
-			// txtFirstName
-			// 
-			this.txtFirstName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.txtFirstName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.txtFirstName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.txtFirstName.Location = new System.Drawing.Point(190, 24);
-			this.txtFirstName.Name = "txtFirstName";
-			this.txtFirstName.Size = new System.Drawing.Size(230, 24);
-			this.txtFirstName.TabIndex = 1;
-			// 
-			// lblLastName
-			// 
-			this.lblLastName.AutoSize = true;
-			this.lblLastName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblLastName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblLastName.Location = new System.Drawing.Point(28, 82);
-			this.lblLastName.Name = "lblLastName";
-			this.lblLastName.Size = new System.Drawing.Size(72, 15);
-			this.lblLastName.TabIndex = 2;
-			this.lblLastName.Text = "LAST NAME";
-			// 
-			// txtLastName
-			// 
-			this.txtLastName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.txtLastName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.txtLastName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.txtLastName.Location = new System.Drawing.Point(190, 76);
-			this.txtLastName.Name = "txtLastName";
-			this.txtLastName.Size = new System.Drawing.Size(230, 24);
-			this.txtLastName.TabIndex = 2;
-			// 
-			// lblIDNo
-			// 
-			this.lblIDNo.AutoSize = true;
-			this.lblIDNo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblIDNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblIDNo.Location = new System.Drawing.Point(28, 134);
-			this.lblIDNo.Name = "lblIDNo";
-			this.lblIDNo.Size = new System.Drawing.Size(74, 15);
-			this.lblIDNo.TabIndex = 3;
-			this.lblIDNo.Text = "ID NUMBER";
-			// 
-			// maskID
-			// 
-			this.maskID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.maskID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.maskID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.maskID.Location = new System.Drawing.Point(190, 128);
-			this.maskID.Name = "maskID";
-			this.maskID.Size = new System.Drawing.Size(230, 24);
-			this.maskID.TabIndex = 3;
-			// 
-			// lblEmail
-			// 
-			this.lblEmail.AutoSize = true;
-			this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblEmail.Location = new System.Drawing.Point(28, 186);
-			this.lblEmail.Name = "lblEmail";
-			this.lblEmail.Size = new System.Drawing.Size(99, 15);
-			this.lblEmail.TabIndex = 4;
-			this.lblEmail.Text = "EMAIL ADDRESS";
-			// 
-			// txtEmail
-			// 
-			this.txtEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-			this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.txtEmail.Location = new System.Drawing.Point(190, 180);
-			this.txtEmail.Name = "txtEmail";
-			this.txtEmail.Size = new System.Drawing.Size(230, 24);
-			this.txtEmail.TabIndex = 4;
-			// 
-			// lblDOB
-			// 
-			this.lblDOB.AutoSize = true;
-			this.lblDOB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblDOB.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblDOB.Location = new System.Drawing.Point(28, 238);
-			this.lblDOB.Name = "lblDOB";
-			this.lblDOB.Size = new System.Drawing.Size(93, 15);
-			this.lblDOB.TabIndex = 5;
-			this.lblDOB.Text = "DATE OF BIRTH";
-			// 
-			// lblPhone
-			// 
-			this.lblPhone.AutoSize = true;
-			this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblPhone.Location = new System.Drawing.Point(28, 290);
-			this.lblPhone.Name = "lblPhone";
-			this.lblPhone.Size = new System.Drawing.Size(101, 15);
-			this.lblPhone.TabIndex = 6;
-			this.lblPhone.Text = "PHONE NUMBER";
-			// 
-			// grpMemberLink
-			// 
-			this.grpMemberLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(50)))), ((int)(((byte)(95)))));
-			this.grpMemberLink.Controls.Add(this.lblMemberDetails);
-			this.grpMemberLink.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			this.grpMemberLink.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
-			this.grpMemberLink.Location = new System.Drawing.Point(560, 232);
-			this.grpMemberLink.Name = "grpMemberLink";
-			this.grpMemberLink.Size = new System.Drawing.Size(438, 277);
-			this.grpMemberLink.TabIndex = 15;
-			this.grpMemberLink.TabStop = false;
-			this.grpMemberLink.Text = "  LINKED MEMBER";
-			// 
-			// lblMemberDetails
-			// 
-			this.lblMemberDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.lblMemberDetails.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.lblMemberDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
-			this.lblMemberDetails.Location = new System.Drawing.Point(3, 19);
-			this.lblMemberDetails.Name = "lblMemberDetails";
-			this.lblMemberDetails.Size = new System.Drawing.Size(432, 255);
-			this.lblMemberDetails.TabIndex = 0;
-			this.lblMemberDetails.Text = "(Member info will appear here)";
-			// 
-			// pnlFooter
-			// 
-			this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
-			this.pnlFooter.Controls.Add(this.btnViewNext);
-			this.pnlFooter.Controls.Add(this.btnViewPrev);
-			this.pnlFooter.Controls.Add(this.btnClear);
-			this.pnlFooter.Controls.Add(this.btnDone);
-			this.pnlFooter.Controls.Add(this.btnSave);
-			this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.pnlFooter.Location = new System.Drawing.Point(0, 613);
-			this.pnlFooter.Name = "pnlFooter";
-			this.pnlFooter.Size = new System.Drawing.Size(1160, 62);
-			this.pnlFooter.TabIndex = 2;
-			// 
-			// btnClear
-			// 
-			this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
-			this.btnClear.FlatAppearance.BorderSize = 0;
-			this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-			this.btnClear.ForeColor = System.Drawing.Color.White;
-			this.btnClear.Location = new System.Drawing.Point(16, 10);
-			this.btnClear.Name = "btnClear";
-			this.btnClear.Size = new System.Drawing.Size(160, 40);
-			this.btnClear.TabIndex = 20;
-			this.btnClear.Text = "✕  CLEAR";
-			this.btnClear.UseVisualStyleBackColor = false;
-			// 
-			// btnDone
-			// 
-			this.btnDone.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-			this.btnDone.FlatAppearance.BorderSize = 0;
-			this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-			this.btnDone.ForeColor = System.Drawing.Color.White;
-			this.btnDone.Location = new System.Drawing.Point(980, 10);
-			this.btnDone.Name = "btnDone";
-			this.btnDone.Size = new System.Drawing.Size(160, 40);
-			this.btnDone.TabIndex = 22;
-			this.btnDone.Text = "✔  DONE";
-			this.btnDone.UseVisualStyleBackColor = false;
-			this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
-			// 
-			// btnSave
-			// 
-			this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(100)))), ((int)(((byte)(10)))));
-			this.btnSave.FlatAppearance.BorderSize = 0;
-			this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-			this.btnSave.ForeColor = System.Drawing.Color.White;
-			this.btnSave.Location = new System.Drawing.Point(980, 10);
-			this.btnSave.Name = "btnSave";
-			this.btnSave.Size = new System.Drawing.Size(160, 40);
-			this.btnSave.TabIndex = 23;
-			this.btnSave.Text = "💾  SAVE";
-			this.btnSave.UseVisualStyleBackColor = false;
-			// 
-			// memberbeneficiaryTableAdapter1
-			// 
-			this.memberbeneficiaryTableAdapter1.ClearBeforeFill = true;
-			// 
-			// memberTableAdapter1
-			// 
-			this.memberTableAdapter1.ClearBeforeFill = true;
-			// 
-			// dSet1
-			// 
-			this.dSet1.DataSetName = "DSet";
-			this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-			// 
-			// beneficiaryTableAdapter1
-			// 
-			this.beneficiaryTableAdapter1.ClearBeforeFill = true;
-			// 
-			// errorProvider1
-			// 
-			this.errorProvider1.ContainerControl = this;
-			// 
-			// btnViewPrev
-			// 
-			this.btnViewPrev.Location = new System.Drawing.Point(269, 27);
-			this.btnViewPrev.Name = "btnViewPrev";
-			this.btnViewPrev.Size = new System.Drawing.Size(75, 23);
-			this.btnViewPrev.TabIndex = 24;
-			this.btnViewPrev.Text = "<<<";
-			this.btnViewPrev.UseVisualStyleBackColor = true;
-			this.btnViewPrev.Click += new System.EventHandler(this.btnViewPrev_Click);
-			// 
-			// btnViewNext
-			// 
-			this.btnViewNext.Location = new System.Drawing.Point(395, 27);
-			this.btnViewNext.Name = "btnViewNext";
-			this.btnViewNext.Size = new System.Drawing.Size(75, 23);
-			this.btnViewNext.TabIndex = 25;
-			this.btnViewNext.Text = ">>>";
-			this.btnViewNext.UseVisualStyleBackColor = true;
-			this.btnViewNext.Click += new System.EventHandler(this.btnViewNext_Click);
-			// 
-			// AddBeneficiary
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(40)))), ((int)(((byte)(80)))));
-			this.ClientSize = new System.Drawing.Size(1160, 675);
-			this.Controls.Add(this.pnlHeader);
-			this.Controls.Add(this.pnlContent);
-			this.Controls.Add(this.pnlFooter);
-			this.Font = new System.Drawing.Font("Segoe UI", 9F);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-			this.MaximizeBox = false;
-			this.Name = "AddBeneficiary";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-			this.Text = "Mgobhozi Funeral Services – Beneficiary Details";
-			this.Load += new System.EventHandler(this.AddBeneficiary_Load);
-			this.pnlHeader.ResumeLayout(false);
-			this.pnlContent.ResumeLayout(false);
-			this.pnlContent.PerformLayout();
-			this.grpMemberLink.ResumeLayout(false);
-			this.pnlFooter.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
-			this.ResumeLayout(false);
+            this.cmbGender.FormattingEnabled = true;
+            this.cmbGender.Location = new System.Drawing.Point(190, 326);
+            this.cmbGender.Name = "cmbGender";
+            this.cmbGender.Size = new System.Drawing.Size(230, 23);
+            this.cmbGender.TabIndex = 25;
+            // 
+            // lblResidence
+            // 
+            this.lblResidence.AutoSize = true;
+            this.lblResidence.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblResidence.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblResidence.Location = new System.Drawing.Point(551, 127);
+            this.lblResidence.Name = "lblResidence";
+            this.lblResidence.Size = new System.Drawing.Size(124, 15);
+            this.lblResidence.TabIndex = 14;
+            this.lblResidence.Text = "PLACE OF RESIDENCE";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label1.Location = new System.Drawing.Point(28, 326);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(54, 15);
+            this.label1.TabIndex = 17;
+            this.label1.Text = "GENDER";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            // 
+            // txtResidence
+            // 
+            this.txtResidence.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.txtResidence.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtResidence.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtResidence.Location = new System.Drawing.Point(719, 122);
+            this.txtResidence.Name = "txtResidence";
+            this.txtResidence.Size = new System.Drawing.Size(230, 24);
+            this.txtResidence.TabIndex = 14;
+            this.txtResidence.TextChanged += new System.EventHandler(this.txtHouseNo_TextChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label2.Location = new System.Drawing.Point(28, 378);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(90, 15);
+            this.label2.TabIndex = 19;
+            this.label2.Text = "RELATIONSHIP";
+            // 
+            // txtRelationship
+            // 
+            this.txtRelationship.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.txtRelationship.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRelationship.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtRelationship.Location = new System.Drawing.Point(190, 372);
+            this.txtRelationship.Name = "txtRelationship";
+            this.txtRelationship.Size = new System.Drawing.Size(230, 24);
+            this.txtRelationship.TabIndex = 20;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label3.Location = new System.Drawing.Point(28, 430);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(136, 15);
+            this.label3.TabIndex = 21;
+            this.label3.Text = "ALTERNATIVE NUMBER";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.label4.Location = new System.Drawing.Point(557, 30);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(126, 15);
+            this.label4.TabIndex = 23;
+            this.label4.Text = "BENEFICIARY STATUS";
+            // 
+            // dtpDoB
+            // 
+            this.dtpDoB.Location = new System.Drawing.Point(190, 232);
+            this.dtpDoB.Name = "dtpDoB";
+            this.dtpDoB.Size = new System.Drawing.Size(230, 23);
+            this.dtpDoB.TabIndex = 16;
+            // 
+            // lblFirstName
+            // 
+            this.lblFirstName.AutoSize = true;
+            this.lblFirstName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblFirstName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblFirstName.Location = new System.Drawing.Point(28, 30);
+            this.lblFirstName.Name = "lblFirstName";
+            this.lblFirstName.Size = new System.Drawing.Size(76, 15);
+            this.lblFirstName.TabIndex = 0;
+            this.lblFirstName.Text = "FIRST NAME";
+            // 
+            // txtFirstName
+            // 
+            this.txtFirstName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.txtFirstName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFirstName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFirstName.Location = new System.Drawing.Point(190, 24);
+            this.txtFirstName.Name = "txtFirstName";
+            this.txtFirstName.Size = new System.Drawing.Size(230, 24);
+            this.txtFirstName.TabIndex = 1;
+            // 
+            // lblLastName
+            // 
+            this.lblLastName.AutoSize = true;
+            this.lblLastName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblLastName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblLastName.Location = new System.Drawing.Point(28, 82);
+            this.lblLastName.Name = "lblLastName";
+            this.lblLastName.Size = new System.Drawing.Size(72, 15);
+            this.lblLastName.TabIndex = 2;
+            this.lblLastName.Text = "LAST NAME";
+            // 
+            // txtLastName
+            // 
+            this.txtLastName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.txtLastName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtLastName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtLastName.Location = new System.Drawing.Point(190, 76);
+            this.txtLastName.Name = "txtLastName";
+            this.txtLastName.Size = new System.Drawing.Size(230, 24);
+            this.txtLastName.TabIndex = 2;
+            // 
+            // lblIDNo
+            // 
+            this.lblIDNo.AutoSize = true;
+            this.lblIDNo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblIDNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblIDNo.Location = new System.Drawing.Point(28, 134);
+            this.lblIDNo.Name = "lblIDNo";
+            this.lblIDNo.Size = new System.Drawing.Size(74, 15);
+            this.lblIDNo.TabIndex = 3;
+            this.lblIDNo.Text = "ID NUMBER";
+            // 
+            // maskID
+            // 
+            this.maskID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.maskID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.maskID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.maskID.Location = new System.Drawing.Point(190, 128);
+            this.maskID.Name = "maskID";
+            this.maskID.Size = new System.Drawing.Size(230, 24);
+            this.maskID.TabIndex = 3;
+            // 
+            // lblEmail
+            // 
+            this.lblEmail.AutoSize = true;
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblEmail.Location = new System.Drawing.Point(28, 186);
+            this.lblEmail.Name = "lblEmail";
+            this.lblEmail.Size = new System.Drawing.Size(99, 15);
+            this.lblEmail.TabIndex = 4;
+            this.lblEmail.Text = "EMAIL ADDRESS";
+            // 
+            // txtEmail
+            // 
+            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtEmail.Location = new System.Drawing.Point(190, 180);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(230, 24);
+            this.txtEmail.TabIndex = 4;
+            // 
+            // lblDOB
+            // 
+            this.lblDOB.AutoSize = true;
+            this.lblDOB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblDOB.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblDOB.Location = new System.Drawing.Point(28, 238);
+            this.lblDOB.Name = "lblDOB";
+            this.lblDOB.Size = new System.Drawing.Size(93, 15);
+            this.lblDOB.TabIndex = 5;
+            this.lblDOB.Text = "DATE OF BIRTH";
+            // 
+            // lblPhone
+            // 
+            this.lblPhone.AutoSize = true;
+            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblPhone.Location = new System.Drawing.Point(28, 290);
+            this.lblPhone.Name = "lblPhone";
+            this.lblPhone.Size = new System.Drawing.Size(101, 15);
+            this.lblPhone.TabIndex = 6;
+            this.lblPhone.Text = "PHONE NUMBER";
+            // 
+            // grpMemberLink
+            // 
+            this.grpMemberLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(50)))), ((int)(((byte)(95)))));
+            this.grpMemberLink.Controls.Add(this.lblMemberDetails);
+            this.grpMemberLink.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpMemberLink.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
+            this.grpMemberLink.Location = new System.Drawing.Point(560, 232);
+            this.grpMemberLink.Name = "grpMemberLink";
+            this.grpMemberLink.Size = new System.Drawing.Size(438, 277);
+            this.grpMemberLink.TabIndex = 15;
+            this.grpMemberLink.TabStop = false;
+            this.grpMemberLink.Text = "  LINKED MEMBER";
+            // 
+            // lblMemberDetails
+            // 
+            this.lblMemberDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblMemberDetails.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblMemberDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(230)))), ((int)(((byte)(255)))));
+            this.lblMemberDetails.Location = new System.Drawing.Point(3, 19);
+            this.lblMemberDetails.Name = "lblMemberDetails";
+            this.lblMemberDetails.Size = new System.Drawing.Size(432, 255);
+            this.lblMemberDetails.TabIndex = 0;
+            this.lblMemberDetails.Text = "(Member info will appear here)";
+            // 
+            // pnlFooter
+            // 
+            this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
+            this.pnlFooter.Controls.Add(this.btnViewNext);
+            this.pnlFooter.Controls.Add(this.btnViewPrev);
+            this.pnlFooter.Controls.Add(this.btnClear);
+            this.pnlFooter.Controls.Add(this.btnDone);
+            this.pnlFooter.Controls.Add(this.btnSave);
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.Location = new System.Drawing.Point(0, 613);
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.Size = new System.Drawing.Size(1160, 62);
+            this.pnlFooter.TabIndex = 2;
+            // 
+            // btnViewNext
+            // 
+            this.btnViewNext.Location = new System.Drawing.Point(395, 27);
+            this.btnViewNext.Name = "btnViewNext";
+            this.btnViewNext.Size = new System.Drawing.Size(75, 23);
+            this.btnViewNext.TabIndex = 25;
+            this.btnViewNext.Text = ">>>";
+            this.btnViewNext.UseVisualStyleBackColor = true;
+            this.btnViewNext.Click += new System.EventHandler(this.btnViewNext_Click);
+            // 
+            // btnViewPrev
+            // 
+            this.btnViewPrev.Location = new System.Drawing.Point(269, 27);
+            this.btnViewPrev.Name = "btnViewPrev";
+            this.btnViewPrev.Size = new System.Drawing.Size(75, 23);
+            this.btnViewPrev.TabIndex = 24;
+            this.btnViewPrev.Text = "<<<";
+            this.btnViewPrev.UseVisualStyleBackColor = true;
+            this.btnViewPrev.Click += new System.EventHandler(this.btnViewPrev_Click);
+            // 
+            // btnClear
+            // 
+            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+            this.btnClear.FlatAppearance.BorderSize = 0;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(16, 10);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(160, 40);
+            this.btnClear.TabIndex = 20;
+            this.btnClear.Text = "✕  CLEAR";
+            this.btnClear.UseVisualStyleBackColor = false;
+            // 
+            // btnDone
+            // 
+            this.btnDone.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
+            this.btnDone.FlatAppearance.BorderSize = 0;
+            this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnDone.ForeColor = System.Drawing.Color.White;
+            this.btnDone.Location = new System.Drawing.Point(980, 10);
+            this.btnDone.Name = "btnDone";
+            this.btnDone.Size = new System.Drawing.Size(160, 40);
+            this.btnDone.TabIndex = 22;
+            this.btnDone.Text = "✔  DONE";
+            this.btnDone.UseVisualStyleBackColor = false;
+            this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
+            // 
+            // btnSave
+            // 
+            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(100)))), ((int)(((byte)(10)))));
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSave.ForeColor = System.Drawing.Color.White;
+            this.btnSave.Location = new System.Drawing.Point(980, 10);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(160, 40);
+            this.btnSave.TabIndex = 23;
+            this.btnSave.Text = "💾  SAVE";
+            this.btnSave.UseVisualStyleBackColor = false;
+            // 
+            // memberbeneficiaryTableAdapter1
+            // 
+            this.memberbeneficiaryTableAdapter1.ClearBeforeFill = true;
+            // 
+            // memberTableAdapter1
+            // 
+            this.memberTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // beneficiaryTableAdapter1
+            // 
+            this.beneficiaryTableAdapter1.ClearBeforeFill = true;
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
+            // AddBeneficiary
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(40)))), ((int)(((byte)(80)))));
+            this.ClientSize = new System.Drawing.Size(1160, 675);
+            this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.pnlContent);
+            this.Controls.Add(this.pnlFooter);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "AddBeneficiary";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Mgobhozi Funeral Services – Beneficiary Details";
+            this.Load += new System.EventHandler(this.AddBeneficiary_Load);
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlContent.ResumeLayout(false);
+            this.pnlContent.PerformLayout();
+            this.grpMemberLink.ResumeLayout(false);
+            this.pnlFooter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            this.ResumeLayout(false);
 
         }
 

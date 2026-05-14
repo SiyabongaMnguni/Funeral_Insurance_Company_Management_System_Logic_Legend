@@ -71,6 +71,12 @@
     <Compile Include="AddPayment.Designer.cs">
       <DependentUpon>AddPayment.cs</DependentUpon>
     </Compile>
+    <Compile Include="addStaff.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="addStaff.Designer.cs">
+      <DependentUpon>addStaff.cs</DependentUpon>
+    </Compile>
     <Compile Include="Archive.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -138,12 +144,6 @@
     <Compile Include="SfaffDetails.Designer.cs">
       <DependentUpon>SfaffDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="Staff.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Staff.Designer.cs">
-      <DependentUpon>Staff.cs</DependentUpon>
-    </Compile>
     <Compile Include="WelcomePage.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -161,6 +161,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddPayment.resx">
       <DependentUpon>AddPayment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="addStaff.resx">
+      <DependentUpon>addStaff.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Archive.resx">
       <DependentUpon>Archive.cs</DependentUpon>
@@ -197,9 +200,6 @@
     </Compile>
     <EmbeddedResource Include="SfaffDetails.resx">
       <DependentUpon>SfaffDetails.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Staff.resx">
-      <DependentUpon>Staff.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="WelcomePage.resx">
       <DependentUpon>WelcomePage.cs</DependentUpon>

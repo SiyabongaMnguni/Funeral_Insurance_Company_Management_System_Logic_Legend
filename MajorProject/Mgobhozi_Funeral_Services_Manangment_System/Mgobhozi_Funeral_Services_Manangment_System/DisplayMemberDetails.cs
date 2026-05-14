@@ -56,18 +56,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             panelFooter.BackColor = ColNavy;
             StyleButton(btnBack, ColGray, Color.FromArgb(30, 30, 30));
-            StyleButton(btnDelete, ColRed, ColWhite);
+           //StyleButton(btnDelete, ColRed, ColWhite);
             StyleButton(btnEdit, ColRoyal, ColWhite);
             StyleButton(btnReturn, ColRoyal, ColWhite);
 
             Font btnFont = new Font("Segoe UI", 9F, FontStyle.Bold);
-            foreach (Button b in new[] { btnBack, btnDelete, btnEdit, btnReturn, btnClear })
-            {
-                b.Font = btnFont;
-                b.FlatStyle = FlatStyle.Flat;
-                b.FlatAppearance.BorderSize = 0;
-                b.Cursor = Cursors.Hand;
-            }
+           
         }
 
         private static void StyleButton(Button btn, Color back, Color fore)
@@ -111,7 +105,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             AddHover(btnClear, ColGray, ColGrayDk);
             AddHover(btnEdit, ColRoyal, Color.FromArgb(13, 71, 161));
-            AddHover(btnDelete, ColRed, Color.FromArgb(160, 28, 28));
+            //AddHover(btnDelete, ColRed, Color.FromArgb(160, 28, 28));
             AddHover(btnReturn, ColRoyal, Color.FromArgb(13, 71, 161));
             AddHover(btnBack, ColGray, ColGrayDk);
         }
@@ -149,7 +143,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 lblTitle.Text = "Members Information Display";
                 btnEdit.Visible = true;
-                btnDelete.Visible = true;
+                //btnDelete.Visible = true;
                 btnReturn.Visible = false;
                
             }
@@ -159,9 +153,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 lblTitle.Text = "Deleted Members Information Display";
                 lblTitle.ForeColor = Color.FromArgb(255, 210, 210);
                 btnEdit.Visible = false;
-                btnDelete.Visible = false;
+                //btnDelete.Visible = false;
                 btnReturn.Visible = true;
-                btnReturn.Location = btnEdit.Location;
+
+            }
+            else if (_type == "Edit")
+            {
+                lblTitle.Text = "Members Information Update";
+                btnEdit.Visible = true;
+                //btnDelete.Visible = true;
+                btnReturn.Visible = false;
             }
         }
 
@@ -255,26 +256,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Please select a member to delete.", "Delete Member",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                "Are you sure you want to delete the selected member?\nThis action cannot be undone.",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-
-            if (confirm == DialogResult.Yes)
-            {
-				memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
-				LoadDataGrid();
-                MessageBox.Show("Member deleted successfully.", "Delete Member",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-			}
+         
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
@@ -297,5 +279,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 				selectedRow = dataGridView1.Rows[e.RowIndex];
 			}
 		}
-	}
+
+        private void btnShowMembers_Click(object sender, EventArgs e)
+        {
+            if(dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to view beneficiaries.", "View Beneficiaries",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            {
+                int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+                AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary", id);
+                addBeneficiary.Show();
+            }
+           
+
+        }
+
+        private void panelFooter_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+    }
 }

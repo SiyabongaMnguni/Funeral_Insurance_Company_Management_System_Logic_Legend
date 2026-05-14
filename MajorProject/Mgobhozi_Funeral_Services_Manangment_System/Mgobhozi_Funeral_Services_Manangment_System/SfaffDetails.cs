@@ -15,15 +15,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly Color PageBg = Color.FromArgb(244, 246, 251);
         private readonly Color BorderGray = Color.FromArgb(208, 217, 238);
         private readonly Color TextGray = Color.FromArgb(90, 100, 128);
+     
 
-        public StaffDetails(string type)
+        public StaffDetails()
         {
-            InitializeComponent();
+              InitializeComponent();
         }
 
-        // ════════════════════════════════════════════════════════
-        // FORM LOAD
-        // ════════════════════════════════════════════════════════
+       
         private void StaffDetails_Load(object sender, EventArgs e)
         {
             // TODO: This line of code loads data into the 'dSet.STAFF' table. You can move, or remove it, as needed.
@@ -32,6 +31,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             SetButtonBorders();
             cmbFilterBranch.SelectedIndex = 0;
+            
             ApplyGridStyling();
         }
 
@@ -222,7 +222,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         private void btnAddNew_Click(object sender, EventArgs e)
         {
-            var frm = new Staff();
+            var frm = new addStaff("Add");
             frm.ShowDialog(this);
             // TODO: reload from DB after add
         }
@@ -233,14 +233,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.ForeColor = TextGray;
             cmbFilterBranch.SelectedIndex = 0;
             ApplyGridStyling();
+            this.sTAFFTableAdapter.Fill(this.dSet.STAFF);
+
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            if (dgvStaff.CurrentRow == null) return;
-            int id = Convert.ToInt32(dgvStaff.CurrentRow.Cells["StaffID"].Value);
-            MessageBox.Show($"Edit StaffID {id} \u2013 wire your Edit form here.",
-                "Edit Staff", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if(dgvStaff.CurrentRow != null)
+            {
+                int id = Convert.ToInt32(dgvStaff.CurrentRow.Cells[0].Value);
+                addStaff frm = new addStaff("Update");
+                frm.LoadStaffData(id);
+                this.WindowState = FormWindowState.Minimized;  
+                frm.ShowDialog(this);
+
+            }
+            else
+            {
+                MessageBox.Show("Please select a staff member to edit.", "No Selection",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
+
+
+
+
+
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -268,5 +286,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnDelete_MouseLeave(object sender, EventArgs e) => btnDelete.BackColor = Color.White;
         private void btnRefresh_MouseEnter(object sender, EventArgs e) => btnRefresh.BackColor = Color.FromArgb(220, 228, 245);
         private void btnRefresh_MouseLeave(object sender, EventArgs e) => btnRefresh.BackColor = Color.White;
+
+        private void btnDeleted_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

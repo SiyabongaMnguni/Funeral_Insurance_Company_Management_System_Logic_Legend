@@ -55,13 +55,35 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                
                 btnClear.Visible = true;
-
                 btnDone.Visible = false;
                 btnSave.Visible = true;
                 btnViewPrev.Visible = true;
                 btnViewNext.Visible = true;
-                memberbeneficiaryTableAdapter1.FillbeneficiaryByMemberID(dSet1.MEMBERBENEFICIARY, memberID);
-				loadSelectedMemberDetails(memberID);
+
+                try
+                {
+                    dSet1.EnforceConstraints = false; // disable before fill
+
+                    beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, memberID);
+                    beneficiaryTable = dSet1.BENEFICIARY;
+                    currentIndex = 0;
+
+                    if (beneficiaryTable.Rows.Count > 0)
+                        LoadBeneficiaryData(currentIndex);
+                    else
+                        MessageBox.Show("No beneficiaries found.", "Info",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error: {ex.Message}", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                finally
+                {
+                    dSet1.EnforceConstraints = true; 
+                }
+                loadSelectedMemberDetails(memberID);
 				beneficiaryTable = beneficiaryTableAdapter1.GetData();
 				currentIndex = 0;
 
@@ -92,21 +114,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnDone_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-               "Add Dependents?",
-               "Confirm",
-               MessageBoxButtons.YesNo,
-               MessageBoxIcon.Question
-);
-
-            if (result == DialogResult.Yes)
-            {
-
-                AddDependent addDependentForm = new AddDependent("Dependent", memberID);
-                addDependentForm.Show();
-            }
-            else
-            {
+            
+            
                 if (validateForm())
                 {
 
@@ -124,13 +133,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     int ID = (int)beneficiaryTableAdapter1.getBenID(maskID.Text);
                     memberbeneficiaryTableAdapter1.InsertNewMemberLink(memberID, ID, txtRelationship.Text, dtpDateAdded.Text, Convert.ToBoolean(cmbPriority.SelectedItem), Convert.ToBoolean(cmbBeneficiaryStatus.SelectedItem));
 
-                    MessageBox.Show("Member saved successfully without dependents.");
+                 DialogResult result = MessageBox.Show(
+                       "Add Dependents?",
+                       "Confirm",
+                       MessageBoxButtons.YesNo,
+                       MessageBoxIcon.Question
+                );
+
+                if (result == DialogResult.Yes)
+                {
+
+                    AddDependent addDependentForm = new AddDependent("Dependent", memberID);
+                    addDependentForm.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Beneficiary added successfully without dependents!", "Success",
+                       MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
                 }
                 else
                 {
                     return;
                 }
-            }
+            
 
         }
 

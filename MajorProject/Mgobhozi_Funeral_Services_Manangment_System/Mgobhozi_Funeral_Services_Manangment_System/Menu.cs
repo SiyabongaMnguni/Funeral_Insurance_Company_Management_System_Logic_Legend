@@ -15,6 +15,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         public Menu()
         {
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
         }
         public void PrepareForm(Form form)
         {
@@ -143,7 +144,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void aDDSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Staff addStaff = new Staff();
+            addStaff addStaff = new addStaff("Add");
             PrepareForm(addStaff);
         }
 

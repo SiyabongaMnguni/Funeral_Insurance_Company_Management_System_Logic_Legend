@@ -42,7 +42,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblSearchTitle.Text = "Search Members By ID:";
                     lblType.Text = "Active Members";
                     btnEdit.Visible = true;
-                    btnDelete.Visible = false;
+                    btnDel.Visible = false;
                     btnShowDependents.Visible = false;
                     btnShowMembers.Visible = false;
                     btnDeleted.Visible = false;
@@ -60,7 +60,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblSearchTitle.Text = "Search Member By ID:";
                     lblType.Text = "Active Members";
                     btnEdit.Visible = false;
-                    btnDelete.Visible = true;
+                    btnDel.Visible = true;
                     btnShowDependents.Visible = true;
                     btnShowMembers.Visible = false;
                     btnDeleted.Visible = true;
@@ -78,7 +78,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblSearchTitle.Text = "Search Members By ID:";
                     lblType.Text = "Active Members";
                     btnEdit.Visible = false;
-                    btnDelete.Visible = false;
+                    btnDel.Visible = false;
                     btnShowDependents.Visible = true;
                     btnShowMembers.Visible = false;
                     btnDeleted.Visible = false;
@@ -321,6 +321,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void pnlHeader_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void btnDel_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to delete.", "Delete Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to delete the selected member?\nThis action cannot be undone.",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+            {
+                memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+                ApplyMode();
+                MessageBox.Show("Member deleted successfully.", "Delete Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }

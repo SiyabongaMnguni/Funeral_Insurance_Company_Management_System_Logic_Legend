@@ -2,9 +2,9 @@
 {
 
 
-	partial class DSet
-	{
-	}
+    partial class DSet
+    {
+    }
 }
 
 namespace Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters {

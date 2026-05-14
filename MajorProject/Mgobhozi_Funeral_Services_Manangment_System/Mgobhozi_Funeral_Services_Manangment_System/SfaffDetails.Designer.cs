@@ -39,9 +39,6 @@
             this.pnlFooter = new System.Windows.Forms.Panel();
             this.lblFooterBrand = new System.Windows.Forms.Label();
             this.lblRecordCount = new System.Windows.Forms.Label();
-            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.staffIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.branchIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.roleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -57,6 +54,9 @@
             this.employmentStatusDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updatedAtDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.iDNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlLogoBox.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
@@ -65,8 +65,8 @@
             this.pnlGrid.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).BeginInit();
             this.pnlFooter.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.sTAFFBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -177,6 +177,7 @@
             this.btnDeleted.TabIndex = 4;
             this.btnDeleted.Text = "✕ Deleted";
             this.btnDeleted.UseVisualStyleBackColor = false;
+            this.btnDeleted.Click += new System.EventHandler(this.btnDeleted_Click);
             // 
             // btnRefresh
             // 
@@ -216,7 +217,6 @@
             // btnEdit
             // 
             this.btnEdit.BackColor = System.Drawing.Color.White;
-            this.btnEdit.Enabled = false;
             this.btnEdit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
             this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
@@ -394,20 +394,6 @@
             this.lblRecordCount.TabIndex = 1;
             this.lblRecordCount.Text = "0 record(s) found";
             // 
-            // dSet
-            // 
-            this.dSet.DataSetName = "DSet";
-            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // sTAFFBindingSource
-            // 
-            this.sTAFFBindingSource.DataMember = "STAFF";
-            this.sTAFFBindingSource.DataSource = this.dSet;
-            // 
-            // sTAFFTableAdapter
-            // 
-            this.sTAFFTableAdapter.ClearBeforeFill = true;
-            // 
             // staffIDDataGridViewTextBoxColumn
             // 
             this.staffIDDataGridViewTextBoxColumn.DataPropertyName = "StaffID";
@@ -513,6 +499,20 @@
             this.iDNumberDataGridViewTextBoxColumn.Name = "iDNumberDataGridViewTextBoxColumn";
             this.iDNumberDataGridViewTextBoxColumn.ReadOnly = true;
             // 
+            // sTAFFBindingSource
+            // 
+            this.sTAFFBindingSource.DataMember = "STAFF";
+            this.sTAFFBindingSource.DataSource = this.dSet;
+            // 
+            // dSet
+            // 
+            this.dSet.DataSetName = "DSet";
+            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // sTAFFTableAdapter
+            // 
+            this.sTAFFTableAdapter.ClearBeforeFill = true;
+            // 
             // StaffDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -538,8 +538,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).EndInit();
             this.pnlFooter.ResumeLayout(false);
             this.pnlFooter.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.sTAFFBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).EndInit();
             this.ResumeLayout(false);
 
         }

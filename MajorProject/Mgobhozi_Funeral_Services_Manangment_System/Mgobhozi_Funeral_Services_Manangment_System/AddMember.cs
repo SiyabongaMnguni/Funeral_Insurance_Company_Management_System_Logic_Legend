@@ -38,6 +38,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEditDependent.Visible = true;
                 btnSave.Visible = true;
                 btnNext.Visible = false;
+                this.WindowState = FormWindowState.Maximized;
             }
 
            
@@ -186,7 +187,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = maskID;
             }
 
-            // Date of Birth
+           
             if (string.IsNullOrWhiteSpace(txtDOB.Text))
             {
                 errorProvider1.SetError(txtDOB, "Date of Birth is required. Use yyyy-MM-dd format.");
@@ -196,7 +197,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = txtDOB;
             }
 
-            // Gender
+       
             if (cmbGender.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbGender, "Please select a Gender.");
@@ -206,7 +207,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = cmbGender;
             }
 
-            // Marital Status
+       
             if (cmbMaritalStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbMaritalStatus, "Please select a Marital Status.");
@@ -216,7 +217,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = cmbMaritalStatus;
             }
 
-            // Phone Number
             if (maskPhone.Text.Replace(" ", "").Length < 10)
             {
                 errorProvider1.SetError(maskPhone, "Phone Number must be 10 digits.");
@@ -226,7 +226,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = maskPhone;
             }
 
-            // Email Address
+          
             if (string.IsNullOrWhiteSpace(txtEmail.Text) || !txtEmail.Text.Contains("@"))
             {
                 errorProvider1.SetError(txtEmail, "A valid Email Address is required.");
@@ -236,7 +236,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = txtEmail;
             }
 
-            // Membership Status
+           
             if (cmbMembershipStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbMembershipStatus, "Please select a Membership Status.");
@@ -265,9 +265,57 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (firstInvalidControl == null)
                     firstInvalidControl = comboProvince;
             }
+            if(string.IsNullOrEmpty(cmbSuburb.Text))
+            {
+                errorProvider1.SetError(cmbSuburb, "Please select a Suburb.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = cmbSuburb;
+            }if (string.IsNullOrWhiteSpace(txtCity.Text))
+            {
+                errorProvider1.SetError(txtCity, "City is required.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtCity;
+            }if (string.IsNullOrWhiteSpace(txtStreetName.Text))
+            {
+                errorProvider1.SetError(txtStreetName, "Street Name is required.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtStreetName;
+            }if (string.IsNullOrWhiteSpace(txtStreetNumber.Text) || !int.TryParse(txtStreetNumber.Text, out _))
+            {
+                errorProvider1.SetError(txtStreetNumber, "Valid Street Number is required.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtStreetNumber;
+            }if (string.IsNullOrWhiteSpace(txtHouseNo.Text) || !int.TryParse(txtHouseNo.Text, out _))
+            {
+                errorProvider1.SetError(txtHouseNo, "Valid House Number is required.");
+                isValid = false;
+            }if (string.IsNullOrWhiteSpace(txtIncome.Text) || !decimal.TryParse(txtIncome.Text, out _))
+            {
+                errorProvider1.SetError(txtIncome, "Valid Income is required.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtIncome;
+            }if (string.IsNullOrWhiteSpace(txtCredit.Text) || !decimal.TryParse(txtCredit.Text, out _))
+            {
+                errorProvider1.SetError(txtCredit, "Valid Credit is required.");
+                isValid = false;
+                if (firstInvalidControl == null)
+                    firstInvalidControl = txtCredit;
+            }if(string.IsNullOrWhiteSpace(txtPostalCode.Text) || !int.TryParse(txtPostalCode.Text, out _)){
+                errorProvider1.SetError(txtPostalCode, "Valid Postal Code is required.");
+                isValid = false;
+            }if (cmbEmploymentStatus.SelectedIndex < 0)
+            {
+                errorProvider1.SetError(cmbEmploymentStatus, "Please select an Employment Status.");
+                isValid = false;
+            }
 
-          
-            if (!isValid && firstInvalidControl != null)
+
+                if (!isValid && firstInvalidControl != null)
             {
                 firstInvalidControl.Focus();
             }
@@ -389,8 +437,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Edit Dependent ───────────────────────────────────────────
         private void btnEditDependent_Click(object sender, EventArgs e)
         {
-            //AddDependent addDependent = new AddDependent("EditDependent");
-            //addDependent.Show();
+            AddDependent addDependent = new AddDependent("EditDependent",id);
+            addDependent.Show();
         }
 
         // ── Back ─────────────────────────────────────────────────────
