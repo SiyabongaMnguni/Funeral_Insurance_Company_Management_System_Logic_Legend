@@ -63,9 +63,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // 3. MEMBER ARCHIVED
-        // ─────────────────────────────────────────────────────────────
+       
         public static async Task<bool> SendMemberArchivedSmsAsync(
             string cellNumber,
             string firstName,

@@ -8,7 +8,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     public partial class AddMember : Form
     {
         private readonly string _mode;
-        private int id;    
+        private int id;
 
         public AddMember(string type)
         {
@@ -16,10 +16,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
         }
 
-      
+
         private void AddMember_Load(object sender, EventArgs e)
         {
-            
+
             txtDateJoined.Text = DateTime.Now.ToString("yyyy-MM-dd");
             txtDateUpdated.Text = DateTime.Now.ToString("yyyy-MM-dd");
 
@@ -33,7 +33,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else
             {
-               
+
                 lblTitle.Text = "EDIT MEMBER DETAILS";
                 btnEditBeneficiary.Visible = true;
                 btnEditDependent.Visible = true;
@@ -42,11 +42,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 this.WindowState = FormWindowState.Maximized;
             }
 
-           
+
             //ToggleDeathCertField();
         }
 
-        
+
         private void comboProvince_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmbSuburb.Items.Clear();
@@ -188,7 +188,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = maskID;
             }
 
-           
+
             if (string.IsNullOrWhiteSpace(txtDOB.Text))
             {
                 errorProvider1.SetError(txtDOB, "Date of Birth is required. Use yyyy-MM-dd format.");
@@ -198,7 +198,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = txtDOB;
             }
 
-       
+
             if (cmbGender.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbGender, "Please select a Gender.");
@@ -208,7 +208,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = cmbGender;
             }
 
-       
+
             if (cmbMaritalStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbMaritalStatus, "Please select a Marital Status.");
@@ -227,7 +227,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = maskPhone;
             }
 
-          
+
             if (string.IsNullOrWhiteSpace(txtEmail.Text) || !txtEmail.Text.Contains("@"))
             {
                 errorProvider1.SetError(txtEmail, "A valid Email Address is required.");
@@ -237,7 +237,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = txtEmail;
             }
 
-           
+
             if (cmbMembershipStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbMembershipStatus, "Please select a Membership Status.");
@@ -247,7 +247,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = cmbMembershipStatus;
             }
 
-          
+
             if (cmbLifeStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbLifeStatus, "Please select a Life Status.");
@@ -257,7 +257,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     firstInvalidControl = cmbLifeStatus;
             }
 
-        
+
             if (comboProvince.SelectedIndex < 0)
             {
                 errorProvider1.SetError(comboProvince, "Please select a Province.");
@@ -266,57 +266,66 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (firstInvalidControl == null)
                     firstInvalidControl = comboProvince;
             }
-            if(string.IsNullOrEmpty(cmbSuburb.Text))
+            if (string.IsNullOrEmpty(cmbSuburb.Text))
             {
                 errorProvider1.SetError(cmbSuburb, "Please select a Suburb.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = cmbSuburb;
-            }if (string.IsNullOrWhiteSpace(txtCity.Text))
+            }
+            if (string.IsNullOrWhiteSpace(txtCity.Text))
             {
                 errorProvider1.SetError(txtCity, "City is required.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = txtCity;
-            }if (string.IsNullOrWhiteSpace(txtStreetName.Text))
+            }
+            if (string.IsNullOrWhiteSpace(txtStreetName.Text))
             {
                 errorProvider1.SetError(txtStreetName, "Street Name is required.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = txtStreetName;
-            }if (string.IsNullOrWhiteSpace(txtStreetNumber.Text) || !int.TryParse(txtStreetNumber.Text, out _))
+            }
+            if (string.IsNullOrWhiteSpace(txtStreetNumber.Text) || !int.TryParse(txtStreetNumber.Text, out _))
             {
                 errorProvider1.SetError(txtStreetNumber, "Valid Street Number is required.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = txtStreetNumber;
-            }if (string.IsNullOrWhiteSpace(txtHouseNo.Text) || !int.TryParse(txtHouseNo.Text, out _))
+            }
+            if (string.IsNullOrWhiteSpace(txtHouseNo.Text) || !int.TryParse(txtHouseNo.Text, out _))
             {
                 errorProvider1.SetError(txtHouseNo, "Valid House Number is required.");
                 isValid = false;
-            }if (string.IsNullOrWhiteSpace(txtIncome.Text) || !decimal.TryParse(txtIncome.Text, out _))
+            }
+            if (string.IsNullOrWhiteSpace(txtIncome.Text) || !decimal.TryParse(txtIncome.Text, out _))
             {
                 errorProvider1.SetError(txtIncome, "Valid Income is required.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = txtIncome;
-            }if (string.IsNullOrWhiteSpace(txtCredit.Text) || !decimal.TryParse(txtCredit.Text, out _))
+            }
+            if (string.IsNullOrWhiteSpace(txtCredit.Text) || !decimal.TryParse(txtCredit.Text, out _))
             {
                 errorProvider1.SetError(txtCredit, "Valid Credit is required.");
                 isValid = false;
                 if (firstInvalidControl == null)
                     firstInvalidControl = txtCredit;
-            }if(string.IsNullOrWhiteSpace(txtPostalCode.Text) || !int.TryParse(txtPostalCode.Text, out _)){
+            }
+            if (string.IsNullOrWhiteSpace(txtPostalCode.Text) || !int.TryParse(txtPostalCode.Text, out _))
+            {
                 errorProvider1.SetError(txtPostalCode, "Valid Postal Code is required.");
                 isValid = false;
-            }if (cmbEmploymentStatus.SelectedIndex < 0)
+            }
+            if (cmbEmploymentStatus.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cmbEmploymentStatus, "Please select an Employment Status.");
                 isValid = false;
             }
 
 
-                if (!isValid && firstInvalidControl != null)
+            if (!isValid && firstInvalidControl != null)
             {
                 firstInvalidControl.Focus();
             }
@@ -418,10 +427,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (success)
             {
-              
+
                 int newMemberID = (int)memberTableAdapter1.getID(maskID.Text);
 
-                notificationTableAdapter1.CreateNotification(newMemberID, "New Member Added",DateTime.Now, $"A new member named {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} has been added to the system.",StaffSession.Current.StaffID,"SMS","New Membership","Delivered");
+                notificationTableAdapter1.CreateNotification(newMemberID, "New Member Added", DateTime.Now, $"A new member named {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} has been added to the system.", StaffSession.Current.StaffID, "SMS", "New Membership", "Delivered");
                 AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary", newMemberID);
                 addBeneficiary.Show();
             }
@@ -441,14 +450,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Edit Beneficiary ─────────────────────────────────────────
         private void btnEditBeneficiary_Click(object sender, EventArgs e)
         {
-            AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary",id);
+            AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary", id);
             addBeneficiary.Show();
         }
 
         // ── Edit Dependent ───────────────────────────────────────────
         private void btnEditDependent_Click(object sender, EventArgs e)
         {
-            AddDependent addDependent = new AddDependent("EditDependent",id);
+            AddDependent addDependent = new AddDependent("EditDependent", id);
             addDependent.Show();
         }
 
@@ -465,41 +474,68 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
-		public void LoadMemberData(DataGridViewRow selectedRow)
-		{
-			// PERSONAL DETAILS
-			id = Convert.ToInt32(selectedRow.Cells[0].Value);                      // MemberID
-			txtFirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";      // FirstName
-			txtLastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";       // LastName
-			maskID.Text = selectedRow.Cells[12].Value?.ToString() ?? "";           // IDNumber
-			txtDOB.Text = selectedRow.Cells[14].Value?.ToString() ?? "";           // DateOfBirth ✅ was 15
-			cmbGender.Text = selectedRow.Cells[17].Value?.ToString() ?? "";        // Gender ✅ was 18
-			cmbMaritalStatus.Text = selectedRow.Cells[18].Value?.ToString() ?? ""; // MaritalStatus ✅ was 19
-			cmbEmploymentStatus.Text = selectedRow.Cells[19].Value?.ToString() ?? ""; // Occupation ✅ was 20
+        public void LoadMemberData(DataGridViewRow selectedRow)
+        {
+            // PERSONAL DETAILS
+            id = Convert.ToInt32(selectedRow.Cells[0].Value);                      // MemberID
+            txtFirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";      // FirstName
+            txtLastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";       // LastName
+            maskID.Text = selectedRow.Cells[12].Value?.ToString() ?? "";           // IDNumber
+            txtDOB.Text = selectedRow.Cells[14].Value?.ToString() ?? "";           // DateOfBirth ✅ was 15
+            cmbGender.Text = selectedRow.Cells[17].Value?.ToString() ?? "";        // Gender ✅ was 18
+            cmbMaritalStatus.Text = selectedRow.Cells[18].Value?.ToString() ?? ""; // MaritalStatus ✅ was 19
+            cmbEmploymentStatus.Text = selectedRow.Cells[19].Value?.ToString() ?? ""; 
 
-			// CONTACT
-			maskPhone.Text = selectedRow.Cells[3].Value?.ToString() ?? "";         // PhoneNumber
-			maskAltPhone.Text = selectedRow.Cells[23].Value?.ToString() ?? "";     // AlternativePhoneNumber
-			txtEmail.Text = selectedRow.Cells[4].Value?.ToString() ?? "";          // EmailAddress
+            // CONTACT
+            maskPhone.Text = selectedRow.Cells[3].Value?.ToString() ?? "";         
+            maskAltPhone.Text = selectedRow.Cells[23].Value?.ToString() ?? "";   
+            txtEmail.Text = selectedRow.Cells[4].Value?.ToString() ?? "";         
 
-			// MEMBERSHIP
-			cmbMembershipStatus.Text = selectedRow.Cells[22].Value?.ToString() ?? ""; // MembershipStatus
-																					  // Convert bit value to Alive / Deceased
-			bool lifeStatus = Convert.ToBoolean(selectedRow.Cells[13].Value);
-			cmbLifeStatus.Text = lifeStatus ? "Alive" : "Deceased";    
-			txtDateJoined.Text = selectedRow.Cells[5].Value?.ToString() ?? "";     // DateJoined
+            // MEMBERSHIP
+            cmbMembershipStatus.Text = selectedRow.Cells[22].Value?.ToString() ?? ""; 
+                                                                                      
+            bool lifeStatus = Convert.ToBoolean(selectedRow.Cells[13].Value);
+            cmbLifeStatus.Text = lifeStatus ? "Alive" : "Deceased";
+            txtDateJoined.Text = selectedRow.Cells[5].Value?.ToString() ?? "";     
 
-			// ADDRESS
-			comboProvince.Text = selectedRow.Cells[8].Value?.ToString() ?? "";     // Province
-			txtCity.Text = selectedRow.Cells[20].Value?.ToString() ?? "";          // City ✅ was 15
-			cmbSuburb.Text = selectedRow.Cells[9].Value?.ToString() ?? "";         // Surburb ✅ was 16
-			txtPostalCode.Text = selectedRow.Cells[21].Value?.ToString() ?? "";    // PostalCode ✅ was 17
-			txtStreetNumber.Text = selectedRow.Cells[10].Value?.ToString() ?? "";  
-			txtStreetName.Text = selectedRow.Cells[16].Value?.ToString() ?? "";   
-			txtHouseNo.Text = selectedRow.Cells[11].Value?.ToString() ?? "";      
-			// FINANCIAL
-			txtIncome.Text = selectedRow.Cells[6].Value?.ToString() ?? "";         
-			txtCredit.Text = selectedRow.Cells[7].Value?.ToString() ?? "";         
-		}
-	}
+            // ADDRESS
+            comboProvince.Text = selectedRow.Cells[8].Value?.ToString() ?? "";     
+            txtCity.Text = selectedRow.Cells[20].Value?.ToString() ?? "";          
+            cmbSuburb.Text = selectedRow.Cells[9].Value?.ToString() ?? "";        
+            txtPostalCode.Text = selectedRow.Cells[21].Value?.ToString() ?? "";   
+            txtStreetNumber.Text = selectedRow.Cells[10].Value?.ToString() ?? "";
+            txtStreetName.Text = selectedRow.Cells[16].Value?.ToString() ?? "";
+            txtHouseNo.Text = selectedRow.Cells[11].Value?.ToString() ?? "";
+            // FINANCIAL
+            txtIncome.Text = selectedRow.Cells[6].Value?.ToString() ?? "";
+            txtCredit.Text = selectedRow.Cells[7].Value?.ToString() ?? "";
+        }
+
+        private void clearform()
+        {
+            txtFirstName.Clear();
+            txtLastName.Clear();
+            maskID.Clear();
+            txtDOB.Clear();
+            cmbGender.SelectedIndex = -1;
+            cmbMaritalStatus.SelectedIndex = -1;
+            cmbEmploymentStatus.SelectedIndex = -1;
+            maskPhone.Clear();
+            maskAltPhone.Clear();
+            txtEmail.Clear();
+            cmbMembershipStatus.SelectedIndex = -1;
+            cmbLifeStatus.SelectedIndex = -1;
+            txtDateJoined.Text = DateTime.Now.ToString("yyyy-MM-dd");
+            comboProvince.SelectedIndex = -1;
+            cmbSuburb.Items.Clear();
+            txtCity.Clear();
+            txtPostalCode.Clear();
+            txtStreetNumber.Clear();
+            txtStreetName.Clear();
+            txtHouseNo.Clear();
+            txtIncome.Clear();
+            txtCredit.Clear();
+
+        }
+    }
 }
