@@ -86,6 +86,12 @@
     <Compile Include="AddPayment.Designer.cs">
       <DependentUpon>AddPayment.cs</DependentUpon>
     </Compile>
+    <Compile Include="AddPolicy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPolicy.Designer.cs">
+      <DependentUpon>AddPolicy.cs</DependentUpon>
+    </Compile>
     <Compile Include="addStaff.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -190,6 +196,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddPayment.resx">
       <DependentUpon>AddPayment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPolicy.resx">
+      <DependentUpon>AddPolicy.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="addStaff.resx">
       <DependentUpon>addStaff.cs</DependentUpon>

@@ -62,7 +62,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 try
                 {
-                    dSet1.EnforceConstraints = false; // disable before fill
+                    dSet1.EnforceConstraints = false; 
 
                     beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, memberID);
                     beneficiaryTable = dSet1.BENEFICIARY;
@@ -94,13 +94,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             using (Pen pen = new Pen(Color.FromArgb(60, 130, 200), 1))
             {
-                // Divider between left fields and address/member panels
                 int x = 438;
                 e.Graphics.DrawLine(pen, x, 20, x, pnlContent.Height - 20);
             }
         }
 
-        // ── Suburb combo changed ──────────────────────────────────────
+       
         private void cmbSuburb_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -160,25 +159,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtHouseNo_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void grpAddress_Enter(object sender, EventArgs e)
-        {
-
-        }
         private bool validateForm()
         {
             bool isValid = true;
@@ -222,7 +202,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
 
 
-            return true;
+            return isValid;
         }
 
         private void btnViewNext_Click(object sender, EventArgs e)
@@ -274,32 +254,28 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             DataRow row = beneficiaryTable.Rows[index];
 
-            // PERSONAL DETAILS
-            txtFirstName.Text = row[1]?.ToString() ?? "";   // FirstName
-            txtLastName.Text = row[2]?.ToString() ?? "";   // LastName
-            maskID.Text = row[7]?.ToString() ?? "";   // IDNumber
-            dtpDoB.Text = row[6]?.ToString() ?? "";   // DateOfBirth
-            cmbGender.Text = row[5]?.ToString() ?? "";   // Gender
-            txtRelationship.Text = row[8]?.ToString() ?? "";   // RelationshipToMember
+            
+            txtFirstName.Text = row[1]?.ToString() ?? "";   
+            txtLastName.Text = row[2]?.ToString() ?? "";   
+            maskID.Text = row[7]?.ToString() ?? "";   
+            dtpDoB.Text = row[6]?.ToString() ?? "";  
+            cmbGender.Text = row[5]?.ToString() ?? "";  
+            txtRelationship.Text = row[8]?.ToString() ?? "";   
 
-            // CONTACT
-            maskPhone.Text = row[3]?.ToString() ?? "";   // PhoneNumber
-            maskAlternativePhone.Text = row[9]?.ToString() ?? "";   // AlternativePhoneNumber
-            txtEmail.Text = row[4]?.ToString() ?? "";   // EmailAddress
 
-            // STATUS
-            cmbBeneficiaryStatus.Text = row[10]?.ToString() ?? ""; // BeneficiaryStatus
-            cmbLifeStatus.Text = row[13]?.ToString() ?? ""; // LifeStatus
+            maskPhone.Text = row[3]?.ToString() ?? ""; 
+            maskAlternativePhone.Text = row[9]?.ToString() ?? "";  
+            txtEmail.Text = row[4]?.ToString() ?? "";  
 
-            // ADDRESS
-            txtResidence.Text = row[11]?.ToString() ?? "";  // ResidentialAddress
-
-            // DATE
+          
+            cmbBeneficiaryStatus.Text = row[10]?.ToString() ?? "";
+            cmbLifeStatus.Text = row[13]?.ToString() ?? ""; 
+          
+            txtResidence.Text = row[11]?.ToString() ?? ""; 
             dtpDateAdded.Value = row[12] != DBNull.Value
                 ? Convert.ToDateTime(row[12])
-                : DateTime.Now;                                    // DateAdded
+                : DateTime.Now;                                  
 
-            // NAVIGATION LABEL
-            //lblRecordCount.Text = $"Record {index + 1} of {dependentTable.Rows.Count}";
+            
         }
     } }

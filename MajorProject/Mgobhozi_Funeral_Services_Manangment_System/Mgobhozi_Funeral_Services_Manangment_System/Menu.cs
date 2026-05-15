@@ -199,12 +199,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void aDDBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            PrepareForm(new AddBranch());
+            PrepareForm(new AddBranch("Add"));
         }
 
         private void dISPLAYBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
         {
             PrepareForm(new DisplayBranch());
+        }
+
+        private void addToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            PrepareForm(new AddPolicy());
+            
         }
     }
 }

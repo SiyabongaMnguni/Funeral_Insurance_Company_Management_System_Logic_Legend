@@ -99,6 +99,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void WelcomePage_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
+            pnlCenterCard.Left = (this.ClientSize.Width - pnlCenterCard.Width) / 2;
+            pnlCenterCard.Top = (this.ClientSize.Height - pnlCenterCard.Height) / 2;
+
         }
     }
 }

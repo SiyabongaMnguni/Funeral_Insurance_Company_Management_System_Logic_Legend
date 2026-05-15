@@ -116,28 +116,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Buttons ─────────────────────────────────────────────────────────────
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            AddBranch addForm = new AddBranch();
+            AddBranch addForm = new AddBranch("Add");
             addForm.FormClosed += (s, args) => LoadBranches();
             addForm.ShowDialog();
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            int branchId = GetSelectedBranchId();
-            if (branchId < 0)
+            int branchId = 0;
+            if(dgvBranches.CurrentRow!= null)
             {
-                MessageBox.Show("Please select a branch to edit.",
-                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                branchId = Convert.ToInt32(dgvBranches.CurrentRow.Cells["BranchID"].Value);
+            }
+            else
+            {
+                MessageBox.Show("No branch selected. Please select a branch to edit.",
+                    "Edit Branch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            // Open EditBranch form (create similarly to AddBranch)
-            // EditBranch editForm = new EditBranch(branchId);
-            // editForm.FormClosed += (s, args) => LoadBranches();
-            // editForm.ShowDialog();
-
-            MessageBox.Show("Edit Branch ID: " + branchId + "\n(Wire up your EditBranch form here.)",
-                "Edit Branch", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AddBranch editForm = new AddBranch("Update");
+            editForm.Show();
+            editForm.LoadBranchData(branchId);
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -171,7 +170,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int GetSelectedBranchId()
         {
             if (dgvBranches.CurrentRow == null) return -1;
-            var cell = dgvBranches.CurrentRow.Cells["ID"];
+            var cell = dgvBranches.CurrentRow.Cells["BranchID"];
             if (cell == null || cell.Value == DBNull.Value) return -1;
             return Convert.ToInt32(cell.Value);
         }
