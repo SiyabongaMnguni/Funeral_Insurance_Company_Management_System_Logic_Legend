@@ -44,7 +44,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             _placeholders = new Dictionary<TextBox, string>
             {
                 { txtBranchName,    "e.g. Durban North Branch" },
-                { txtPhone,         "e.g. 031 555 0100"        },
                 { txtStreetAddress, "e.g. 12 Umbilo Road"      },
                 { txtSuburb,        "e.g. Berea"               },
                 { txtCity,          "e.g. Durban"              },
@@ -115,7 +114,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             try
             {
-                SaveBranch();
+                branchTableAdapter1.InsertNewBranch(txtBranchName.Text.Trim(),txtCity.Text,txtManagerName.Text,maskedPhone.Text);
+
+
                 ShowSuccessMessage();
             }
             catch (Exception ex)
@@ -137,30 +138,46 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Validation ──────────────────────────────────────────────────────────
         private bool ValidateInputs()
         {
-            bool valid = true;
 
-            valid &= RequireTextBox(txtBranchName, "Branch name is required.");
-            valid &= RequireTextBox(txtPhone, "Phone number is required.");
-            valid &= RequireTextBox(txtCity, "Town / City is required.");
-            valid &= RequireTextBox(txtManagerName, "Manager name is required.");
-            valid &= RequireTextBox(txtStaffId, "Staff ID is required.");
-
-            if (cmbProvince.SelectedIndex <= 0)
+           bool valid = true;
+            errorProvider1.Clear();
+            if(string.IsNullOrWhiteSpace(RealValue(txtBranchName)))
             {
-                cmbProvince.BackColor = ErrorBack;
-                if (valid) Warn("Please select a province.");
+                errorProvider1.SetError(txtBranchName, "Branch name is required.");
+                valid = false;
+            }if(string.IsNullOrWhiteSpace(RealValue(txtCity)))
+            {
+                errorProvider1.SetError(txtCity, "City is required.");
+                valid = false;
+            }if (string.IsNullOrWhiteSpace(RealValue(txtManagerName)))
+            {
+                errorProvider1.SetError(txtManagerName, "Manager name is required.");
+                valid = false;
+            }
+            if (!maskedPhone.MaskFull)
+            {
+                errorProvider1.SetError(maskedPhone, "Phone number is required and must be in the format (999) 000-0000.");
+                valid = false;
+            }if (cmbProvince.SelectedIndex == 0)
+            {
+                errorProvider1.SetError(cmbProvince, "Please select a province.");
+                valid = false;
+            }if (string.IsNullOrWhiteSpace(RealValue(txtStreetAddress)))
+            {
+                errorProvider1.SetError(txtStreetAddress, "Street address is required.");
+                valid = false;
+            }if (string.IsNullOrWhiteSpace(RealValue(txtSuburb)))
+            {
+                errorProvider1.SetError(txtSuburb, "Suburb is required.");
+                valid = false;
+            }if (string.IsNullOrWhiteSpace(RealValue(txtStaffId)))
+            {
+                errorProvider1.SetError(txtStaffId, "Staff ID is required.");
                 valid = false;
             }
 
-            if (!string.IsNullOrEmpty(RealValue(txtStaffId)) &&
-                (!int.TryParse(RealValue(txtStaffId), out int sid) || sid <= 0))
-            {
-                txtStaffId.BackColor = ErrorBack;
-                if (valid) Warn("Staff ID must be a positive whole number.");
-                valid = false;
-            }
 
-            return valid;
+                return valid;
         }
 
         private bool RequireTextBox(TextBox tb, string message)
@@ -181,14 +198,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(msg, "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        // ── Database insert ─────────────────────────────────────────────────────
-        private void SaveBranch()
-        {
-            string isActive = rdoActive.Checked ? "Active" : "Inactive";
-
-        }
-
-        // ── Success feedback ────────────────────────────────────────────────────
+        
         private void ShowSuccessMessage()
         {
             lblSavedMsg.Visible = true;
@@ -198,10 +208,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ClearForm();
         }
 
-        // ── Clear form ──────────────────────────────────────────────────────────
+   
         private void ClearForm()
         {
-            // Clear and reset each TextBox
+            
             foreach (var tb in _placeholders.Keys)
             {
                 tb.Text = string.Empty;

@@ -11004,7 +11004,7 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[2];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[3];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provinc" +
@@ -11017,6 +11017,22 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
                 "(BranchName LIKE @BranchName)";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[2].Connection = this.Connection;
+            this._commandCollection[2].CommandText = @"INSERT INTO BRANCH
+                         (BranchName, Address, ManagerName, PhoneNumber, IsActive, Province, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt)
+VALUES        (@BranchName,@Address,@ManagerName,@PhoneNumber,@IsActive,@Province,@Suburb,@StreetAddress,@StaffID, GETDATE(), NULL); 
+SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Province, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt FROM BRANCH WHERE (BranchID = SCOPE_IDENTITY())";
+            this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Address", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Address", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ManagerName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ManagerName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PhoneNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Province", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Province", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Suburb", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Suburb", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StreetAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StreetAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -11439,6 +11455,78 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
                     System.DateTime Original_OpenedAt, 
                     System.DateTime Original_UpdatedAt) {
             return this.Update(BranchName, Address, ManagerName, PhoneNumber, IsActive, Province, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt, Original_BranchID, Original_BranchName, Original_Address, Original_ManagerName, Original_PhoneNumber, Original_IsActive, Original_Province, Original_Suburb, Original_StreetAddress, Original_StaffID, Original_OpenedAt, Original_UpdatedAt, Original_BranchID);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
+        public virtual int InsertNewBranch(string BranchName, string Address, string ManagerName, string PhoneNumber, string IsActive, string Province, string Suburb, string StreetAddress, int StaffID) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[2];
+            if ((BranchName == null)) {
+                throw new global::System.ArgumentNullException("BranchName");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(BranchName));
+            }
+            if ((Address == null)) {
+                throw new global::System.ArgumentNullException("Address");
+            }
+            else {
+                command.Parameters[1].Value = ((string)(Address));
+            }
+            if ((ManagerName == null)) {
+                throw new global::System.ArgumentNullException("ManagerName");
+            }
+            else {
+                command.Parameters[2].Value = ((string)(ManagerName));
+            }
+            if ((PhoneNumber == null)) {
+                throw new global::System.ArgumentNullException("PhoneNumber");
+            }
+            else {
+                command.Parameters[3].Value = ((string)(PhoneNumber));
+            }
+            if ((IsActive == null)) {
+                throw new global::System.ArgumentNullException("IsActive");
+            }
+            else {
+                command.Parameters[4].Value = ((string)(IsActive));
+            }
+            if ((Province == null)) {
+                throw new global::System.ArgumentNullException("Province");
+            }
+            else {
+                command.Parameters[5].Value = ((string)(Province));
+            }
+            if ((Suburb == null)) {
+                command.Parameters[6].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[6].Value = ((string)(Suburb));
+            }
+            if ((StreetAddress == null)) {
+                command.Parameters[7].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[7].Value = ((string)(StreetAddress));
+            }
+            command.Parameters[8].Value = ((int)(StaffID));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
         }
     }
     

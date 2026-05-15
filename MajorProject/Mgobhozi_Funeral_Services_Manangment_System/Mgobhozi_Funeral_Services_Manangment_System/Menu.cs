@@ -90,7 +90,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblStatus.Text = "● ACTIVE";
             lblStatus.ForeColor = System.Drawing.Color.LimeGreen;
         }
-        private string  BRANCHTname;
+      
         private string chooseBranch()
         {
             if (StaffSession.Current.BranchID == null)
