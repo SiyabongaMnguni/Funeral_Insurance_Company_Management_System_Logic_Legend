@@ -87,8 +87,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         private int chooseBranch()
         {
-            int branchId = 0;
-
             if (cmbBranch.SelectedItem == null)
             {
                 MessageBox.Show("Please select a branch.", "No Branch Selected",
@@ -96,18 +94,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return 0;
             }
 
-            if (cmbBranch.SelectedItem.ToString() == "Ladysmith Main Branch")
-                branchId = 1;
-            else if (cmbBranch.SelectedItem.ToString() == "Weenen Branch")
-                branchId = 2;
-            else if (cmbBranch.SelectedItem.ToString() == "Estcourt Branch")
-                branchId = 3;
-            else if (cmbBranch.SelectedItem.ToString() == "Bergville Branch")
-                branchId = 4;
+            switch (cmbBranch.SelectedItem.ToString())
+            {
+                case "Ladysmith Main Branch": return 1;
+                case "Weenen Branch": return 2;
+                case "Estcourt Branch": return 3;
+                case "Bergville Branch": return 4;
+                case "Winterton Branch": return 5;
+                case "Tugela Ferry Branch": return 6;
+                case "Pomeroy Branch": return 7;
+                case "Ulival Branch": return 8;
+                case "Colenso Branch": return 9;
+                case "Ladysmith Ezakheni Branch": return 10;
 
-            return branchId;
+                default:
+                    MessageBox.Show("Invalid branch selection.", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return 0;
+            }
         }
-
         private void btnAddStaff_Click(object sender, EventArgs e)
         {
             int branchId = 0;
@@ -159,7 +164,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
                 cmbStatus.Text = row["EmploymentStatus"].ToString();
 
-                // EmailAddress (allows null)
+                
                 txtEmail.Text = row.IsNull("EmailAddress") ? string.Empty : row["EmailAddress"].ToString();
 
                 // Date fields
@@ -218,6 +223,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             MessageBox.Show("Staff member updated successfully!", "Success",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

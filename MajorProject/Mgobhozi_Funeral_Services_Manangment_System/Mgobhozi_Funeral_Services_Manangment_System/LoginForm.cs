@@ -1,10 +1,10 @@
 using System;
+using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Forms;
-using System.Windows.Forms.VisualStyles;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
@@ -21,7 +21,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ─────────────────────────────────────────────────────────────
-        // Post-designer styling (rounded regions, colours, fonts)
+        // Styling
         // ─────────────────────────────────────────────────────────────
         private void ApplyStyling()
         {
@@ -34,11 +34,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             SetRoundedRegion(btnLogin, 8);
 
             pnlDivider.BackColor = Color.FromArgb(37, 99, 235);
-            //cmbRole.SelectedIndex = 0;
         }
 
         // ─────────────────────────────────────────────────────────────
-        // Load logo into card header + faded background
+        // Load logo + faded background
         // ─────────────────────────────────────────────────────────────
         private void LoadImages()
         {
@@ -79,47 +78,96 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ─────────────────────────────────────────────────────────────
-        // Event handlers
+        // Validation
+        // ─────────────────────────────────────────────────────────────
+        private bool validateForm()
+        {
+            errorProvider1.Clear();
+            int focus = 0;
+            bool isValid = true;
+
+            if (string.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                errorProvider1.SetError(txtUsername, "Please enter your username or email.");
+                isValid = false;
+                focus = 1;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPassword.Text))
+            {
+                errorProvider1.SetError(txtPassword, "Please enter your password.");
+                isValid = false;
+                if (focus == 0) focus = 2;
+            }
+
+            if (!isValid)
+            {
+                if (focus == 1) txtUsername.Focus();
+                else txtPassword.Focus();
+            }
+
+            return isValid;
+        }
+
+        // ─────────────────────────────────────────────────────────────
+        // Login Button
         // ─────────────────────────────────────────────────────────────
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string email    = txtUsername.Text.Trim();
-            string password = txtPassword.Text.Trim();
+            if (!validateForm()) return;
 
-            if (string.IsNullOrWhiteSpace(email))
+            try
             {
-                ShowError("Please enter your email address.");
-                txtUsername.Focus();
-                return;
-            }
-            if (string.IsNullOrWhiteSpace(password))
-            {
-                ShowError("Please enter your password.");
-                txtPassword.Focus();
-                return;
-            }
+                staffTableAdapter1.FillByCredintials(
+                    dSet1.STAFF,
+                    txtUsername.Text.Trim(),
+                    txtPassword.Text.Trim());
 
-            // TODO: replace with real DB / Active Directory authentication
-            if (email == "me" && password == "me")
-            {
-                this.DialogResult = DialogResult.OK; 
-                this.Close();
+                if (dSet1.STAFF.Rows.Count > 0)
+                {
+                    DataRow staff = dSet1.STAFF.Rows[0];
 
-                // TODO: open main dashboard
-                // var dash = new DashboardForm();
-                // dash.Show();
-                // this.Hide();
-                Menu menu = new Menu();
-                menu.Show();
+                    // ── Load into Global Session ──────────────────────
+                    StaffSession.Current.StaffID = Convert.ToInt32(staff["StaffID"]);
+                    StaffSession.Current.BranchID = Convert.ToInt32(staff["BranchID"]);
+                    StaffSession.Current.Role = staff["Role"].ToString();
+                    StaffSession.Current.StaffName = staff["StaffName"].ToString();
+                    StaffSession.Current.LastName = staff["LastName"].ToString();
+                    StaffSession.Current.Username = staff["Username"].ToString();
+                    StaffSession.Current.EmailAddress = staff["EmailAddress"].ToString();
+                    StaffSession.Current.IsActive = staff["IsActive"].ToString();
+                    StaffSession.Current.EmploymentStatus = staff["EmploymentStatus"].ToString();
+                    StaffSession.Current.IDNumber = staff["IDNumber"].ToString();
+                    StaffSession.Current.ContactNumber = staff["ContuctNumber"].ToString();
+
+                    StaffSession.Current.LastLoginDate = staff["LastLoginDate"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(staff["LastLoginDate"]);
+
+                    StaffSession.Current.DateEmployed = staff["DateEmployed"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(staff["DateEmployed"]);
+
+                    // ── Signal Program.cs login succeeded ─────────────
+                    this.DialogResult = DialogResult.OK; // ✅ Program.cs waiting for this
+                    this.Close();                        // ✅ Program.cs then opens Menu
+                }
+                else
+                {
+                    ShowError("Incorrect username or password. Please try again.");
+                    txtPassword.Clear();
+                    txtPassword.Focus();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                ShowError("Incorrect UserName or password. Please try again.");
-                txtPassword.Clear();
-                txtPassword.Focus();
+                ShowError($"Login error: {ex.Message}");
             }
         }
 
+        // ─────────────────────────────────────────────────────────────
+        // Other Events
+        // ─────────────────────────────────────────────────────────────
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             txtPassword.PasswordChar = chkShowPassword.Checked ? '\0' : (char)0x25CF;
@@ -135,7 +183,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void LoginForm_Resize(object sender, EventArgs e)
         {
             pnlCard.Location = new Point(
-                (this.ClientSize.Width  - pnlCard.Width)  / 2,
+                (this.ClientSize.Width - pnlCard.Width) / 2,
                 (this.ClientSize.Height - pnlCard.Height) / 2);
         }
 
@@ -152,17 +200,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             GraphicsPath path = new GraphicsPath();
             int d = radius * 2;
-            path.AddArc(0,              0,               d, d, 180, 90);
-            path.AddArc(ctrl.Width - d, 0,               d, d, 270, 90);
-            path.AddArc(ctrl.Width - d, ctrl.Height - d, d, d,   0, 90);
-            path.AddArc(0,              ctrl.Height - d, d, d,  90, 90);
+            path.AddArc(0, 0, d, d, 180, 90);
+            path.AddArc(ctrl.Width - d, 0, d, d, 270, 90);
+            path.AddArc(ctrl.Width - d, ctrl.Height - d, d, d, 0, 90);
+            path.AddArc(0, ctrl.Height - d, d, d, 90, 90);
             path.CloseAllFigures();
             ctrl.Region = new Region(path);
         }
 
-        private void picBackground_Click(object sender, EventArgs e)
-        {
+        private void picBackground_Click(object sender, EventArgs e) { }
 
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
         }
     }
 }

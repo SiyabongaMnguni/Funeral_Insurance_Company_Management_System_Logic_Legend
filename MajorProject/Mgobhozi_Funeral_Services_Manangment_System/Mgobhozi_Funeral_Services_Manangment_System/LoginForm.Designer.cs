@@ -41,6 +41,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.picBackground = new System.Windows.Forms.PictureBox();
             this.pnlCard = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
@@ -55,9 +56,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lnkForgot = new System.Windows.Forms.LinkLabel();
             this.btnLogin = new System.Windows.Forms.Button();
             this.lblFooter = new System.Windows.Forms.Label();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             ((System.ComponentModel.ISupportInitialize)(this.picBackground)).BeginInit();
             this.pnlCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // picBackground
@@ -139,7 +145,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(145)))));
             this.lblEmail.Location = new System.Drawing.Point(30, 238);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(77, 17);
+            this.lblEmail.Size = new System.Drawing.Size(60, 12);
             this.lblEmail.TabIndex = 6;
             this.lblEmail.Text = "USERNAME";
             // 
@@ -151,7 +157,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.txtUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
             this.txtUsername.Location = new System.Drawing.Point(30, 256);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(360, 31);
+            this.txtUsername.Size = new System.Drawing.Size(360, 26);
             this.txtUsername.TabIndex = 7;
             // 
             // lblPassword
@@ -161,7 +167,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(145)))));
             this.lblPassword.Location = new System.Drawing.Point(30, 308);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(79, 17);
+            this.lblPassword.Size = new System.Drawing.Size(61, 12);
             this.lblPassword.TabIndex = 8;
             this.lblPassword.Text = "PASSWORD";
             // 
@@ -174,7 +180,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.txtPassword.Location = new System.Drawing.Point(30, 326);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '●';
-            this.txtPassword.Size = new System.Drawing.Size(360, 31);
+            this.txtPassword.Size = new System.Drawing.Size(360, 26);
             this.txtPassword.TabIndex = 9;
             // 
             // chkShowPassword
@@ -185,7 +191,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.chkShowPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(110)))));
             this.chkShowPassword.Location = new System.Drawing.Point(30, 370);
             this.chkShowPassword.Name = "chkShowPassword";
-            this.chkShowPassword.Size = new System.Drawing.Size(134, 24);
+            this.chkShowPassword.Size = new System.Drawing.Size(108, 19);
             this.chkShowPassword.TabIndex = 10;
             this.chkShowPassword.Text = "Show password";
             this.chkShowPassword.UseVisualStyleBackColor = false;
@@ -200,7 +206,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lnkForgot.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.lnkForgot.Location = new System.Drawing.Point(258, 372);
             this.lnkForgot.Name = "lnkForgot";
-            this.lnkForgot.Size = new System.Drawing.Size(127, 20);
+            this.lnkForgot.Size = new System.Drawing.Size(100, 15);
             this.lnkForgot.TabIndex = 11;
             this.lnkForgot.TabStop = true;
             this.lnkForgot.Text = "Forgot password?";
@@ -233,9 +239,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblFooter.Text = "Mgobhozi Funeral Services  ·  Internal Use Only";
             this.lblFooter.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
+            // staffTableAdapter1
+            // 
+            this.staffTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // LoginForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(18)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(1102, 689);
@@ -248,15 +267,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mgobhozi Funeral Services – Staff Login";
+            this.Load += new System.EventHandler(this.LoginForm_Load);
             this.Resize += new System.EventHandler(this.LoginForm_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.picBackground)).EndInit();
             this.pnlCard.ResumeLayout(false);
             this.pnlCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+
+        private System.Windows.Forms.ErrorProvider errorProvider1;
+        private DSetTableAdapters.STAFFTableAdapter staffTableAdapter1;
+        private DSet dSet1;
     }
 }

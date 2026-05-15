@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
@@ -322,45 +323,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             return isValid;
         }
-        private bool Addmember()
+        // ✅ Renamed from AddMember() to SaveNewMember()
+        private async Task<bool> SaveNewMember()
         {
-
             try
             {
-                if (maskAltPhone == null)
-                {
-                    memberTableAdapter1.InsertMember(
-                    txtFirstName.Text.Trim(),
-                     txtLastName.Text.Trim(),
-                     maskAltPhone.Text.Trim(),
-                     txtEmail.Text.Trim(),
-                     txtDateJoined.Text.Trim(),
-                     decimal.Parse(txtIncome.Text.Trim()),
-                     decimal.Parse(txtCredit.Text.Trim()),
-                     comboProvince.SelectedItem.ToString(),
-                     cmbSuburb.SelectedItem.ToString(),
-                     int.Parse(txtStreetNumber.Text.Trim()),
-                     int.Parse(txtHouseNo.Text.Trim()),
-                     maskID.Text.Trim(),
-                     bool.Parse(cmbLifeStatus.SelectedItem.ToString() == "Alive" ? "false" : "true"),
-                     txtDOB.Text.Trim(),
-                     txtStreetName.Text.Trim(),
-                     cmbGender.Text.Trim(),
-                     cmbMaritalStatus.Text.Trim(),
-                     cmbEmploymentStatus.SelectedItem.ToString(),
-                     txtCity.Text.Trim(),
-                     txtPostalCode.Text.Trim(),
-                     cmbMembershipStatus.SelectedItem.ToString(),
-                     null
+                string altPhone = string.IsNullOrWhiteSpace(maskAltPhone.Text.Trim())
+                                  ? null
+                                  : maskAltPhone.Text.Trim();
 
-                 );
-                }
-                else
-                {
-                    memberTableAdapter1.InsertMember(
-                   txtFirstName.Text.Trim(),
+                // ── Insert Member ─────────────────────────────────────────
+                memberTableAdapter1.InsertMember(
+                    txtFirstName.Text.Trim(),
                     txtLastName.Text.Trim(),
-                    maskAltPhone.Text.Trim(),
+                    maskPhone.Text.Trim(),
                     txtEmail.Text.Trim(),
                     txtDateJoined.Text.Trim(),
                     decimal.Parse(txtIncome.Text.Trim()),
@@ -370,7 +346,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     int.Parse(txtStreetNumber.Text.Trim()),
                     int.Parse(txtHouseNo.Text.Trim()),
                     maskID.Text.Trim(),
-                    bool.Parse(cmbLifeStatus.SelectedItem.ToString() == "Alive" ? "false" : "true"),
+                    cmbLifeStatus.SelectedItem.ToString() == "Alive" ? false : true,
                     txtDOB.Text.Trim(),
                     txtStreetName.Text.Trim(),
                     cmbGender.Text.Trim(),
@@ -379,39 +355,74 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     txtCity.Text.Trim(),
                     txtPostalCode.Text.Trim(),
                     cmbMembershipStatus.SelectedItem.ToString(),
-                    maskAltPhone.Text.Trim()
+                    altPhone);
 
-                );
-                
-                }
+                // ── Send SMS ──────────────────────────────────────────────
+                bool smsSent = await SmsService.SendMemberAddedSmsAsync(
+                    cellNumber: maskPhone.Text.Trim(),
+                    firstName: txtFirstName.Text.Trim(),
+                    lastName: txtLastName.Text.Trim(),
+                    memberNumber: maskID.Text.Trim(),
+                    branchName: GetBranchName(StaffSession.Current.BranchID)); // ✅ fixed
 
-                   
+                SmsService.ShowSmsResult(
+                    smsSent, "Member Added",
+                    $"{txtFirstName.Text.Trim()} {txtLastName.Text.Trim()}",
+                    maskPhone.Text.Trim());
+
                 return true;
+            }
+            catch (FormatException fe)
+            {
+                MessageBox.Show($"Invalid input format:\n{fe.Message}",
+                    "Format Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error adding member: " + ex.Message, "Database Error",
-                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error adding member:\n{ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+        }
+
+        // ── Branch ID to Name ─────────────────────────────────────────────
+        private string GetBranchName(int branchId)
+        {
+            switch (branchId)
+            {
+                case 1: return "Ladysmith Main Branch";
+                case 2: return "Weenen Branch";
+                case 3: return "Estcourt Branch";
+                case 4: return "Bergville Branch";
+                case 5: return "Winterton Branch";
+                case 6: return "Tugela Ferry Branch";
+                case 7: return "Pomeroy Branch";
+                case 8: return "Ulival Branch";
+                case 9: return "Colenso Branch";
+                case 10: return "Ladysmith Ezakheni Branch";
+                default: return "Unknown Branch";
             }
+        }
 
         private void ShowError(string message)
             => MessageBox.Show(message, "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-       
-        private void btnNext_Click(object sender, EventArgs e)
+
+        private async void btnNext_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
 
-            if (Addmember())
+            bool success = await SaveNewMember();
+
+            if (success)
             {
-                MessageBox.Show("Member registered successfully.", "Success",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+              
+                int newMemberID = (int)memberTableAdapter1.getID(maskID.Text);
 
-
-                AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary", (int)memberTableAdapter1.getID(maskID.Text));
+                notificationTableAdapter1.CreateNotification(newMemberID, "New Member Added",DateTime.Now, $"A new member named {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} has been added to the system.",StaffSession.Current.StaffID,"SMS","New Membership","Delivered");
+                AddBeneficiary addBeneficiary = new AddBeneficiary("Beneficiary", newMemberID);
                 addBeneficiary.Show();
             }
         }

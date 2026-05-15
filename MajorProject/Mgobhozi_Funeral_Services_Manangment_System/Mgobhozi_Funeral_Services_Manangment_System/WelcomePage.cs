@@ -8,13 +8,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class WelcomePage : Form
     {
-        // ─── Company Blue Palette (matches logo) ───────────────────────────
-        //   Primary Blue : RGB(21,  101, 192)   #1565C0
-        //   Light  Blue  : RGB(30,  136, 229)   #1E88E5
-        //   Accent Blue  : RGB(100, 181, 246)   #64B5F6
-        //   Dark BG Navy : RGB(8,   12,  28)    #080C1C
-        // ──────────────────────────────────────────────────────────────────
-
         private Timer clockTimer;
 
         public WelcomePage()
@@ -24,9 +17,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             AnimateLogo();
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        //  LIVE CLOCK
-        // ══════════════════════════════════════════════════════════════════
         private void StartClock()
         {
             clockTimer = new Timer { Interval = 1000 };
@@ -36,9 +26,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblDateTime.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy   |   HH:mm:ss");
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        //  LOGO BADGE FADE-IN  (transparent → company blue)
-        // ══════════════════════════════════════════════════════════════════
         private async void AnimateLogo()
         {
             pnlLogo.Visible = true;
@@ -48,28 +35,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 int g = (int)(101 * step / 100.0);
                 int b = (int)(192 * step / 100.0);
                 pnlLogo.BackColor = Color.FromArgb(r, g, b);
-                await System.Threading.Tasks.Task.Delay(20);
+                await Task.Delay(20);
             }
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        //  BUTTON CLICK EVENTS
-        // ══════════════════════════════════════════════════════════════════
+        // ✅ Just close WelcomePage - Program.cs handles opening Login
         private async void btnLogin_Click(object sender, EventArgs e)
         {
-         
-            // Delay for 2 seconds
-            await Task.Delay(200);
-
-            LoginForm login = new LoginForm();
-            login.Show();
-
-            this.Hide();
+            btnLogin.Enabled = false;   // prevent double click
+            await Task.Delay(200);      // brief animation delay
+            this.Close();               // ✅ returns to Program.cs which opens LoginForm
         }
 
         private void btnRegister_Click(object sender, EventArgs e)
         {
-            // TODO: Replace with real navigation
             MessageBox.Show("Redirecting to Registration…", "Mgobhozi Funeral Services",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -86,11 +65,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 Application.Exit();
         }
 
-       
         private void NavButton_MouseEnter(object sender, EventArgs e)
         {
             if (sender is Button btn)
-                btn.ForeColor = Color.FromArgb(100, 181, 246);  // accent light blue
+                btn.ForeColor = Color.FromArgb(100, 181, 246);
         }
 
         private void NavButton_MouseLeave(object sender, EventArgs e)
@@ -99,29 +77,28 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btn.ForeColor = Color.White;
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        //  BACKGROUND — deep navy gradient (top → bottom)
-        // ══════════════════════════════════════════════════════════════════
         protected override void OnPaintBackground(PaintEventArgs e)
         {
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 ClientRectangle,
-                Color.FromArgb(8, 12, 28),   // deep navy top
-                Color.FromArgb(15, 25, 55),   // slightly lighter navy bottom
+                Color.FromArgb(8, 12, 28),
+                Color.FromArgb(15, 25, 55),
                 LinearGradientMode.Vertical))
             {
                 e.Graphics.FillRectangle(brush, ClientRectangle);
             }
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        //  CLEANUP
-        // ══════════════════════════════════════════════════════════════════
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             clockTimer?.Stop();
             clockTimer?.Dispose();
             base.OnFormClosing(e);
+        }
+
+        private void WelcomePage_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
         }
     }
 }

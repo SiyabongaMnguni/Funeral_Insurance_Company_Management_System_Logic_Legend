@@ -5,19 +5,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     internal static class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Menu welcome = new Menu();
 
-            Application.Run(welcome);
+            // ── Step 1: Show Welcome/Splash Screen ────────────────────
+            WelcomePage welcome = new WelcomePage();
+            welcome.ShowDialog(); // waits until welcome closes
 
-            // loop restarts → LoginForm shows again
+            // ── Step 2: Show Login ────────────────────────────────────
+            LoginForm login = new LoginForm();
+            if (login.ShowDialog() != DialogResult.OK)
+            {
+                // User closed login without success - exit app
+                Application.Exit();
+                return;
+            }
+
+            // ── Step 3: Run Main Menu (stays open for entire session) ──
+            Application.Run(new Menu());
         }
     }
 }

@@ -49,12 +49,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnClear = new System.Windows.Forms.Button();
             this.btnAddStaff = new System.Windows.Forms.Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-            this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
-            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.maskPhone = new System.Windows.Forms.MaskedTextBox();
             this.maskID = new System.Windows.Forms.MaskedTextBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
+            this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
@@ -321,15 +322,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.errorProvider1.ContainerControl = this;
             // 
-            // staffTableAdapter1
-            // 
-            this.staffTableAdapter1.ClearBeforeFill = true;
-            // 
-            // dSet1
-            // 
-            this.dSet1.DataSetName = "DSet";
-            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
             // maskPhone
             // 
             this.maskPhone.Location = new System.Drawing.Point(520, 335);
@@ -369,6 +361,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnBack.TabIndex = 30;
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            // 
+            // staffTableAdapter1
+            // 
+            this.staffTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // notificationTableAdapter1
+            // 
+            this.notificationTableAdapter1.ClearBeforeFill = true;
             // 
             // addStaff
             // 
@@ -469,5 +475,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.MaskedTextBox maskPhone;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnBack;
+        private DSetTableAdapters.NOTIFICATIONTableAdapter notificationTableAdapter1;
     }
 }
