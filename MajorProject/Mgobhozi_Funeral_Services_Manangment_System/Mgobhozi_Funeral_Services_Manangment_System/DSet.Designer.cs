@@ -10929,7 +10929,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[BRANCH] WHERE (([BranchID] = @Original_BranchID) AND ([BranchName] = @Original_BranchName) AND ([Address] = @Original_Address) AND ([ManagerName] = @Original_ManagerName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ([IsActive] = @Original_IsActive) AND ([Province] = @Original_Province) AND ((@IsNull_Suburb = 1 AND [Suburb] IS NULL) OR ([Suburb] = @Original_Suburb)) AND ((@IsNull_StreetAddress = 1 AND [StreetAddress] IS NULL) OR ([StreetAddress] = @Original_StreetAddress)) AND ([StaffID] = @Original_StaffID) AND ([OpenedAt] = @Original_OpenedAt) AND ([UpdatedAt] = @Original_UpdatedAt))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [BRANCH] WHERE (([BranchID] = @Original_BranchID) AND ([BranchName] = @Original_BranchName) AND ([Address] = @Original_Address) AND ([ManagerName] = @Original_ManagerName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ([IsActive] = @Original_IsActive) AND ([Province] = @Original_Province) AND ((@IsNull_Suburb = 1 AND [Suburb] IS NULL) OR ([Suburb] = @Original_Suburb)) AND ((@IsNull_StreetAddress = 1 AND [StreetAddress] IS NULL) OR ([StreetAddress] = @Original_StreetAddress)) AND ([StaffID] = @Original_StaffID) AND ([OpenedAt] = @Original_OpenedAt) AND ([UpdatedAt] = @Original_UpdatedAt))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_BranchID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_BranchName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -10947,7 +10947,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_UpdatedAt", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UpdatedAt", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[BRANCH] ([BranchName], [Address], [ManagerName], [PhoneNumber], [IsActive], [Province], [Suburb], [StreetAddress], [StaffID], [OpenedAt], [UpdatedAt]) VALUES (@BranchName, @Address, @ManagerName, @PhoneNumber, @IsActive, @Province, @Suburb, @StreetAddress, @StaffID, @OpenedAt, @UpdatedAt);
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [BRANCH] ([BranchName], [Address], [ManagerName], [PhoneNumber], [IsActive], [Province], [Suburb], [StreetAddress], [StaffID], [OpenedAt], [UpdatedAt]) VALUES (@BranchName, @Address, @ManagerName, @PhoneNumber, @IsActive, @Province, @Suburb, @StreetAddress, @StaffID, @OpenedAt, @UpdatedAt);
 SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Province, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt FROM BRANCH WHERE (BranchID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -10963,7 +10963,7 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@UpdatedAt", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UpdatedAt", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[BRANCH] SET [BranchName] = @BranchName, [Address] = @Address, [ManagerName] = @ManagerName, [PhoneNumber] = @PhoneNumber, [IsActive] = @IsActive, [Province] = @Province, [Suburb] = @Suburb, [StreetAddress] = @StreetAddress, [StaffID] = @StaffID, [OpenedAt] = @OpenedAt, [UpdatedAt] = @UpdatedAt WHERE (([BranchID] = @Original_BranchID) AND ([BranchName] = @Original_BranchName) AND ([Address] = @Original_Address) AND ([ManagerName] = @Original_ManagerName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ([IsActive] = @Original_IsActive) AND ([Province] = @Original_Province) AND ((@IsNull_Suburb = 1 AND [Suburb] IS NULL) OR ([Suburb] = @Original_Suburb)) AND ((@IsNull_StreetAddress = 1 AND [StreetAddress] IS NULL) OR ([StreetAddress] = @Original_StreetAddress)) AND ([StaffID] = @Original_StaffID) AND ([OpenedAt] = @Original_OpenedAt) AND ([UpdatedAt] = @Original_UpdatedAt));
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [BRANCH] SET [BranchName] = @BranchName, [Address] = @Address, [ManagerName] = @ManagerName, [PhoneNumber] = @PhoneNumber, [IsActive] = @IsActive, [Province] = @Province, [Suburb] = @Suburb, [StreetAddress] = @StreetAddress, [StaffID] = @StaffID, [OpenedAt] = @OpenedAt, [UpdatedAt] = @UpdatedAt WHERE (([BranchID] = @Original_BranchID) AND ([BranchName] = @Original_BranchName) AND ([Address] = @Original_Address) AND ([ManagerName] = @Original_ManagerName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ([IsActive] = @Original_IsActive) AND ([Province] = @Original_Province) AND ((@IsNull_Suburb = 1 AND [Suburb] IS NULL) OR ([Suburb] = @Original_Suburb)) AND ((@IsNull_StreetAddress = 1 AND [StreetAddress] IS NULL) OR ([StreetAddress] = @Original_StreetAddress)) AND ([StaffID] = @Original_StaffID) AND ([OpenedAt] = @Original_OpenedAt) AND ([UpdatedAt] = @Original_UpdatedAt));
 SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Province, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt FROM BRANCH WHERE (BranchID = @BranchID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -11004,12 +11004,19 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[2];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provinc" +
-                "e, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt FROM dbo.BRANCH";
+                "e, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt\r\nFROM     BRANCH";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = "SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provinc" +
+                "e, Suburb, StreetAddress, StaffID, OpenedAt, UpdatedAt\r\nFROM     BRANCH\r\nWHERE  " +
+                "(BranchName LIKE @BranchName)";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "BranchName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -11031,6 +11038,42 @@ SELECT BranchID, BranchName, Address, ManagerName, PhoneNumber, IsActive, Provin
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, true)]
         public virtual DSet.BRANCHDataTable GetData() {
             this.Adapter.SelectCommand = this.CommandCollection[0];
+            DSet.BRANCHDataTable dataTable = new DSet.BRANCHDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByBranchName(DSet.BRANCHDataTable dataTable, string BranchName) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            if ((BranchName == null)) {
+                throw new global::System.ArgumentNullException("BranchName");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(BranchName));
+            }
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.BRANCHDataTable GetDataBy(string BranchName) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            if ((BranchName == null)) {
+                throw new global::System.ArgumentNullException("BranchName");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(BranchName));
+            }
             DSet.BRANCHDataTable dataTable = new DSet.BRANCHDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;

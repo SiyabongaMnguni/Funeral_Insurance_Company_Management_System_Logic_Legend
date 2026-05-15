@@ -56,6 +56,12 @@
     <Compile Include="AddBeneficiary.Designer.cs">
       <DependentUpon>AddBeneficiary.cs</DependentUpon>
     </Compile>
+    <Compile Include="AddBranch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddBranch.Designer.cs">
+      <DependentUpon>AddBranch.cs</DependentUpon>
+    </Compile>
     <Compile Include="AddClaim.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -97,6 +103,12 @@
     </Compile>
     <Compile Include="Archivestaff.Designer.cs">
       <DependentUpon>Archivestaff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DisplayBranch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DisplayBranch.Designer.cs">
+      <DependentUpon>DisplayBranch.cs</DependentUpon>
     </Compile>
     <Compile Include="DisplayMemberDetails.cs">
       <SubType>Form</SubType>
@@ -164,6 +176,9 @@
     <EmbeddedResource Include="AddBeneficiary.resx">
       <DependentUpon>AddBeneficiary.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AddBranch.resx">
+      <DependentUpon>AddBranch.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AddClaim.resx">
       <DependentUpon>AddClaim.cs</DependentUpon>
     </EmbeddedResource>
@@ -184,6 +199,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Archivestaff.resx">
       <DependentUpon>Archivestaff.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DisplayBranch.resx">
+      <DependentUpon>DisplayBranch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="DisplayMemberDetails.resx">
       <DependentUpon>DisplayMemberDetails.cs</DependentUpon>

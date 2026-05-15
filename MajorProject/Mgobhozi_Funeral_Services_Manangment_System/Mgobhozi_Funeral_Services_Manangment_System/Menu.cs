@@ -196,5 +196,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             PrepareForm(new AddClaim());
         }
+
+        private void aDDBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PrepareForm(new AddBranch());
+        }
+
+        private void dISPLAYBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PrepareForm(new DisplayBranch());
+        }
     }
 }

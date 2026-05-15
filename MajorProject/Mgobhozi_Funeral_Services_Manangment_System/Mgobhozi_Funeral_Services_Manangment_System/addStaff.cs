@@ -229,5 +229,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+
+        private void panelHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
