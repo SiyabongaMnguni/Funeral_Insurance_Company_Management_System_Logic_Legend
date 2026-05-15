@@ -48,7 +48,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 { txtSuburb,        "e.g. Berea"               },
                 { txtCity,          "e.g. Durban"              },
                 { txtManagerName,   "Full name"                },
-                { txtStaffId,       "e.g. 1042"               }
+               
             };
 
             foreach (var kv in _placeholders)
@@ -79,7 +79,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // Returns true real value (not placeholder text, not whitespace)
+       
         private string RealValue(TextBox tb)
         {
             if (tb.ForeColor == PlaceholderColor) return string.Empty;
@@ -89,7 +89,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Wire extra events ───────────────────────────────────────────────────
         private void WireEvents()
         {
-            // Hover colours on buttons
             btnSave.MouseEnter += (s, e) => btnSave.BackColor = Color.FromArgb(26, 122, 224);
             btnSave.MouseLeave += (s, e) => btnSave.BackColor = BrandBlue;
             btnClear.MouseEnter += (s, e) => btnClear.BackColor = Color.FromArgb(240, 240, 240);
@@ -106,15 +105,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             cmbProvince.SelectedIndexChanged += (s, e) => cmbProvince.BackColor = NormalBack;
         }
-
-        // ── Save ────────────────────────────────────────────────────────────────
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateInputs()) return;
+            string status = rdoActive.Checked ? "Active" : "Inactive";
 
             try
             {
-                branchTableAdapter1.InsertNewBranch(txtBranchName.Text.Trim(),txtCity.Text,txtManagerName.Text,maskedPhone.Text);
+                staffTableAdapter1.FillByIDandName(dSet1.STAFF, maskedIDNumber.Text, txtManagerName.Text);
+                int staffID = Convert.ToInt32(dSet1.STAFF.Rows[0]["StaffID"]);
+
+                branchTableAdapter1.InsertNewBranch(txtBranchName.Text.Trim(), txtCity.Text, txtManagerName.Text, maskedPhone.Text, status,cmbProvince.SelectedItem.ToString(),txtStreetAddress.Text.Trim(),txtSuburb.Text,staffID
+                    );
+                branchTableAdapter1.Fill(dSet1.BRANCH);
 
 
                 ShowSuccessMessage();
@@ -170,14 +173,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 errorProvider1.SetError(txtSuburb, "Suburb is required.");
                 valid = false;
-            }if (string.IsNullOrWhiteSpace(RealValue(txtStaffId)))
+            }
+            if (!maskedIDNumber.MaskFull)
             {
-                errorProvider1.SetError(txtStaffId, "Staff ID is required.");
+                errorProvider1.SetError(maskedIDNumber, "ID number is required and must be in the format 0000000000000.");
+                valid = false;
+            }
+            staffTableAdapter1.FillByIDandName(dSet1.STAFF, maskedIDNumber.Text, txtManagerName.Text);
+            if (dSet1.STAFF.Count == 0)
+            {
+                errorProvider1.SetError(maskedIDNumber, "No staff member found with this ID and name.");
+                errorProvider1.SetError(txtManagerName, "No staff member found with this ID and name.");
+                valid = false;
+            }if(rdoActive.Checked == false && rdoInactive.Checked == false)
+            {
+                errorProvider1.SetError(rdoActive, "Please select the branch status.");
+                errorProvider1.SetError(rdoInactive, "Please select the branch status.");
                 valid = false;
             }
 
 
-                return valid;
+            return valid;
         }
 
         private bool RequireTextBox(TextBox tb, string message)

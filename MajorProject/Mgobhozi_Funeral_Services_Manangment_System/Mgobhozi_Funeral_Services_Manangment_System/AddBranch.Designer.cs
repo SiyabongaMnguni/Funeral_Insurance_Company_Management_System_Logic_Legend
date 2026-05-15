@@ -42,7 +42,6 @@
             this.lblManagerName = new System.Windows.Forms.Label();
             this.txtManagerName = new System.Windows.Forms.TextBox();
             this.lblStaffId = new System.Windows.Forms.Label();
-            this.txtStaffId = new System.Windows.Forms.TextBox();
             this.pnlActions = new System.Windows.Forms.Panel();
             this.lblSavedMsg = new System.Windows.Forms.Label();
             this.btnClear = new System.Windows.Forms.Button();
@@ -52,6 +51,7 @@
             this.maskedPhone = new System.Windows.Forms.MaskedTextBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.maskedIDNumber = new System.Windows.Forms.MaskedTextBox();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpBranchDetails.SuspendLayout();
@@ -363,10 +363,10 @@
             // 
             this.grpStaff.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpStaff.Controls.Add(this.maskedIDNumber);
             this.grpStaff.Controls.Add(this.lblManagerName);
             this.grpStaff.Controls.Add(this.txtManagerName);
             this.grpStaff.Controls.Add(this.lblStaffId);
-            this.grpStaff.Controls.Add(this.txtStaffId);
             this.grpStaff.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpStaff.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.grpStaff.Location = new System.Drawing.Point(12, 281);
@@ -409,20 +409,9 @@
             this.lblStaffId.Location = new System.Drawing.Point(248, 24);
             this.lblStaffId.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStaffId.Name = "lblStaffId";
-            this.lblStaffId.Size = new System.Drawing.Size(53, 13);
+            this.lblStaffId.Size = new System.Drawing.Size(94, 13);
             this.lblStaffId.TabIndex = 10;
-            this.lblStaffId.Text = "Staff ID *";
-            // 
-            // txtStaffId
-            // 
-            this.txtStaffId.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtStaffId.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtStaffId.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
-            this.txtStaffId.Location = new System.Drawing.Point(248, 39);
-            this.txtStaffId.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtStaffId.Name = "txtStaffId";
-            this.txtStaffId.Size = new System.Drawing.Size(150, 24);
-            this.txtStaffId.TabIndex = 10;
+            this.lblStaffId.Text = "Staff IDNumber *";
             // 
             // pnlActions
             // 
@@ -510,6 +499,14 @@
             // 
             this.staffTableAdapter1.ClearBeforeFill = true;
             // 
+            // maskedIDNumber
+            // 
+            this.maskedIDNumber.Location = new System.Drawing.Point(251, 40);
+            this.maskedIDNumber.Mask = "0000000000000";
+            this.maskedIDNumber.Name = "maskedIDNumber";
+            this.maskedIDNumber.Size = new System.Drawing.Size(239, 23);
+            this.maskedIDNumber.TabIndex = 11;
+            // 
             // AddBranch
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -570,7 +567,6 @@
         private System.Windows.Forms.Label lblManagerName;
         private System.Windows.Forms.TextBox txtManagerName;
         private System.Windows.Forms.Label lblStaffId;
-        private System.Windows.Forms.TextBox txtStaffId;
         private System.Windows.Forms.Panel pnlActions;
         private System.Windows.Forms.Label lblSavedMsg;
         private System.Windows.Forms.Button btnClear;
@@ -580,5 +576,6 @@
         private System.Windows.Forms.MaskedTextBox maskedPhone;
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private DSetTableAdapters.STAFFTableAdapter staffTableAdapter1;
+        private System.Windows.Forms.MaskedTextBox maskedIDNumber;
     }
 }
