@@ -35,72 +35,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            // ── Staff Info Panel ──────────────────────────────────────────
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu));
             this.pnlStaffInfo = new System.Windows.Forms.Panel();
             this.lblStaffName = new System.Windows.Forms.Label();
             this.lblRole = new System.Windows.Forms.Label();
             this.lblBranch = new System.Windows.Forms.Label();
             this.lblLastLogin = new System.Windows.Forms.Label();
             this.lblStatus = new System.Windows.Forms.Label();
-
-            // pnlStaffInfo
-            this.pnlStaffInfo.BackColor = System.Drawing.Color.FromArgb(21, 101, 192);
-            this.pnlStaffInfo.Location = new System.Drawing.Point(0, 24);   // sits below menuStrip
-            this.pnlStaffInfo.Size = new System.Drawing.Size(1139, 38);
-            this.pnlStaffInfo.Name = "pnlStaffInfo";
-
-            // lblStaffName  
-            this.lblStaffName.AutoSize = true;
-            this.lblStaffName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblStaffName.ForeColor = System.Drawing.Color.White;
-            this.lblStaffName.Location = new System.Drawing.Point(10, 10);
-            this.lblStaffName.Name = "lblStaffName";
-            this.lblStaffName.Text = "  Staff Name";
-
-            // lblRole
-            this.lblRole.AutoSize = true;
-            this.lblRole.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblRole.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblRole.Location = new System.Drawing.Point(220, 10);
-            this.lblRole.Name = "lblRole";
-            this.lblRole.Text = "  Role:";
-
-            // lblBranch
-            this.lblBranch.AutoSize = true;
-            this.lblBranch.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblBranch.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblBranch.Location = new System.Drawing.Point(420, 10);
-            this.lblBranch.Name = "lblBranch";
-            this.lblBranch.Text = "  Branch:";
-
-            // lblLastLogin
-            this.lblLastLogin.AutoSize = true;
-            this.lblLastLogin.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblLastLogin.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblLastLogin.Location = new System.Drawing.Point(580, 10);
-            this.lblLastLogin.Name = "lblLastLogin";
-            this.lblLastLogin.Text = "  Last Login:";
-
-            // lblStatus
-            this.lblStatus.AutoSize = true;
-            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblStatus.ForeColor = System.Drawing.Color.LimeGreen;
-            this.lblStatus.Location = new System.Drawing.Point(870, 10);
-            this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Text = "● ACTIVE";
-
-            // Add labels into panel
-            this.pnlStaffInfo.Controls.Add(this.lblStaffName);
-            this.pnlStaffInfo.Controls.Add(this.lblRole);
-            this.pnlStaffInfo.Controls.Add(this.lblBranch);
-            this.pnlStaffInfo.Controls.Add(this.lblLastLogin);
-            this.pnlStaffInfo.Controls.Add(this.lblStatus);
-
-            // Add panel to form
-            this.Controls.Add(this.pnlStaffInfo);
-            this.pnlStaffInfo.BringToFront();
-
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.membertoolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.aDDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -124,8 +65,77 @@
             this.rEPORTSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button1 = new System.Windows.Forms.Button();
             this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
+            this.pnlStaffInfo.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // pnlStaffInfo
+            // 
+            this.pnlStaffInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.pnlStaffInfo.Controls.Add(this.lblStaffName);
+            this.pnlStaffInfo.Controls.Add(this.lblRole);
+            this.pnlStaffInfo.Controls.Add(this.lblBranch);
+            this.pnlStaffInfo.Controls.Add(this.lblLastLogin);
+            this.pnlStaffInfo.Controls.Add(this.lblStatus);
+            this.pnlStaffInfo.Location = new System.Drawing.Point(0, 24);
+            this.pnlStaffInfo.Name = "pnlStaffInfo";
+            this.pnlStaffInfo.Size = new System.Drawing.Size(1139, 38);
+            this.pnlStaffInfo.TabIndex = 0;
+            // 
+            // lblStaffName
+            // 
+            this.lblStaffName.AutoSize = true;
+            this.lblStaffName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblStaffName.ForeColor = System.Drawing.Color.White;
+            this.lblStaffName.Location = new System.Drawing.Point(10, 10);
+            this.lblStaffName.Name = "lblStaffName";
+            this.lblStaffName.Size = new System.Drawing.Size(85, 17);
+            this.lblStaffName.TabIndex = 0;
+            this.lblStaffName.Text = "  Staff Name";
+            // 
+            // lblRole
+            // 
+            this.lblRole.AutoSize = true;
+            this.lblRole.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRole.ForeColor = System.Drawing.Color.LightCyan;
+            this.lblRole.Location = new System.Drawing.Point(220, 10);
+            this.lblRole.Name = "lblRole";
+            this.lblRole.Size = new System.Drawing.Size(39, 15);
+            this.lblRole.TabIndex = 1;
+            this.lblRole.Text = "  Role:";
+            // 
+            // lblBranch
+            // 
+            this.lblBranch.AutoSize = true;
+            this.lblBranch.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblBranch.ForeColor = System.Drawing.Color.LightCyan;
+            this.lblBranch.Location = new System.Drawing.Point(420, 10);
+            this.lblBranch.Name = "lblBranch";
+            this.lblBranch.Size = new System.Drawing.Size(53, 15);
+            this.lblBranch.TabIndex = 2;
+            this.lblBranch.Text = "  Branch:";
+            // 
+            // lblLastLogin
+            // 
+            this.lblLastLogin.AutoSize = true;
+            this.lblLastLogin.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblLastLogin.ForeColor = System.Drawing.Color.LightCyan;
+            this.lblLastLogin.Location = new System.Drawing.Point(580, 10);
+            this.lblLastLogin.Name = "lblLastLogin";
+            this.lblLastLogin.Size = new System.Drawing.Size(70, 15);
+            this.lblLastLogin.TabIndex = 3;
+            this.lblLastLogin.Text = "  Last Login:";
+            // 
+            // lblStatus
+            // 
+            this.lblStatus.AutoSize = true;
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblStatus.ForeColor = System.Drawing.Color.LimeGreen;
+            this.lblStatus.Location = new System.Drawing.Point(870, 10);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(57, 15);
+            this.lblStatus.TabIndex = 4;
+            this.lblStatus.Text = "● ACTIVE";
             // 
             // menuStrip1
             // 
@@ -235,8 +245,9 @@
             // aDDCLAIMToolStripMenuItem
             // 
             this.aDDCLAIMToolStripMenuItem.Name = "aDDCLAIMToolStripMenuItem";
-            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aDDCLAIMToolStripMenuItem.Text = "ADD CLAIM";
+            this.aDDCLAIMToolStripMenuItem.Click += new System.EventHandler(this.aDDCLAIMToolStripMenuItem_Click);
             // 
             // pOLICYMANAGEMENTToolStripMenuItem
             // 
@@ -318,6 +329,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(1139, 688);
+            this.Controls.Add(this.pnlStaffInfo);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.menuStrip1);
             this.IsMdiContainer = true;
@@ -325,6 +337,8 @@
             this.Name = "Menu";
             this.Text = "Menu";
             this.Load += new System.EventHandler(this.Menu_Load);
+            this.pnlStaffInfo.ResumeLayout(false);
+            this.pnlStaffInfo.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);

@@ -56,6 +56,12 @@
     <Compile Include="AddBeneficiary.Designer.cs">
       <DependentUpon>AddBeneficiary.cs</DependentUpon>
     </Compile>
+    <Compile Include="AddClaim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddClaim.Designer.cs">
+      <DependentUpon>AddClaim.cs</DependentUpon>
+    </Compile>
     <Compile Include="AddDependent.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -157,6 +163,9 @@
     </Compile>
     <EmbeddedResource Include="AddBeneficiary.resx">
       <DependentUpon>AddBeneficiary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddClaim.resx">
+      <DependentUpon>AddClaim.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AddDependent.resx">
       <DependentUpon>AddDependent.cs</DependentUpon>

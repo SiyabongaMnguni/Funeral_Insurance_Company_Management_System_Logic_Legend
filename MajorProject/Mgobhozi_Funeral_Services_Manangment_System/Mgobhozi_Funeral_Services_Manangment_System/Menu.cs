@@ -191,5 +191,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             PrepareForm(new Archivestaff());
         }
+
+        private void aDDCLAIMToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PrepareForm(new AddClaim());
+        }
     }
 }
