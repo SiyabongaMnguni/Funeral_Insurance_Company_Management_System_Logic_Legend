@@ -19052,7 +19052,7 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[STAFF] WHERE (([StaffID] = @Original_StaffID) AND ([BranchID] = @Original_BranchID) AND ([Role] = @Original_Role) AND ([StaffName] = @Original_StaffName) AND ([LastName] = @Original_LastName) AND ([Username] = @Original_Username) AND ([Password] = @Original_Password) AND ([ContuctNumber] = @Original_ContuctNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([LastLoginDate] = @Original_LastLoginDate) AND ([DateEmployed] = @Original_DateEmployed) AND ([IsActive] = @Original_IsActive) AND ([EmploymentStatus] = @Original_EmploymentStatus) AND ((@IsNull_UpdatedAt = 1 AND [UpdatedAt] IS NULL) OR ([UpdatedAt] = @Original_UpdatedAt)) AND ([IDNumber] = @Original_IDNumber))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [STAFF] WHERE (([StaffID] = @Original_StaffID) AND ([BranchID] = @Original_BranchID) AND ([Role] = @Original_Role) AND ([StaffName] = @Original_StaffName) AND ([LastName] = @Original_LastName) AND ([Username] = @Original_Username) AND ([Password] = @Original_Password) AND ([ContuctNumber] = @Original_ContuctNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([LastLoginDate] = @Original_LastLoginDate) AND ([DateEmployed] = @Original_DateEmployed) AND ([IsActive] = @Original_IsActive) AND ([EmploymentStatus] = @Original_EmploymentStatus) AND ((@IsNull_UpdatedAt = 1 AND [UpdatedAt] IS NULL) OR ([UpdatedAt] = @Original_UpdatedAt)) AND ([IDNumber] = @Original_IDNumber))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StaffID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_BranchID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -19073,7 +19073,7 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[STAFF] ([BranchID], [Role], [StaffName], [LastName], [Username], [Password], [ContuctNumber], [EmailAddress], [LastLoginDate], [DateEmployed], [IsActive], [EmploymentStatus], [UpdatedAt], [IDNumber]) VALUES (@BranchID, @Role, @StaffName, @LastName, @Username, @Password, @ContuctNumber, @EmailAddress, @LastLoginDate, @DateEmployed, @IsActive, @EmploymentStatus, @UpdatedAt, @IDNumber);
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [STAFF] ([BranchID], [Role], [StaffName], [LastName], [Username], [Password], [ContuctNumber], [EmailAddress], [LastLoginDate], [DateEmployed], [IsActive], [EmploymentStatus], [UpdatedAt], [IDNumber]) VALUES (@BranchID, @Role, @StaffName, @LastName, @Username, @Password, @ContuctNumber, @EmailAddress, @LastLoginDate, @DateEmployed, @IsActive, @EmploymentStatus, @UpdatedAt, @IDNumber);
 SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber FROM STAFF WHERE (StaffID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19092,7 +19092,7 @@ SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, Contuct
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[STAFF] SET [BranchID] = @BranchID, [Role] = @Role, [StaffName] = @StaffName, [LastName] = @LastName, [Username] = @Username, [Password] = @Password, [ContuctNumber] = @ContuctNumber, [EmailAddress] = @EmailAddress, [LastLoginDate] = @LastLoginDate, [DateEmployed] = @DateEmployed, [IsActive] = @IsActive, [EmploymentStatus] = @EmploymentStatus, [UpdatedAt] = @UpdatedAt, [IDNumber] = @IDNumber WHERE (([StaffID] = @Original_StaffID) AND ([BranchID] = @Original_BranchID) AND ([Role] = @Original_Role) AND ([StaffName] = @Original_StaffName) AND ([LastName] = @Original_LastName) AND ([Username] = @Original_Username) AND ([Password] = @Original_Password) AND ([ContuctNumber] = @Original_ContuctNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([LastLoginDate] = @Original_LastLoginDate) AND ([DateEmployed] = @Original_DateEmployed) AND ([IsActive] = @Original_IsActive) AND ([EmploymentStatus] = @Original_EmploymentStatus) AND ((@IsNull_UpdatedAt = 1 AND [UpdatedAt] IS NULL) OR ([UpdatedAt] = @Original_UpdatedAt)) AND ([IDNumber] = @Original_IDNumber));
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [STAFF] SET [BranchID] = @BranchID, [Role] = @Role, [StaffName] = @StaffName, [LastName] = @LastName, [Username] = @Username, [Password] = @Password, [ContuctNumber] = @ContuctNumber, [EmailAddress] = @EmailAddress, [LastLoginDate] = @LastLoginDate, [DateEmployed] = @DateEmployed, [IsActive] = @IsActive, [EmploymentStatus] = @EmploymentStatus, [UpdatedAt] = @UpdatedAt, [IDNumber] = @IDNumber WHERE (([StaffID] = @Original_StaffID) AND ([BranchID] = @Original_BranchID) AND ([Role] = @Original_Role) AND ([StaffName] = @Original_StaffName) AND ([LastName] = @Original_LastName) AND ([Username] = @Original_Username) AND ([Password] = @Original_Password) AND ([ContuctNumber] = @Original_ContuctNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([LastLoginDate] = @Original_LastLoginDate) AND ([DateEmployed] = @Original_DateEmployed) AND ([IsActive] = @Original_IsActive) AND ([EmploymentStatus] = @Original_EmploymentStatus) AND ((@IsNull_UpdatedAt = 1 AND [UpdatedAt] IS NULL) OR ([UpdatedAt] = @Original_UpdatedAt)) AND ([IDNumber] = @Original_IDNumber));
 SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber FROM STAFF WHERE (StaffID = @StaffID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19139,76 +19139,105 @@ SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, Contuct
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[6];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[10];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctN" +
-                "umber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, Up" +
-                "datedAt, IDNumber FROM dbo.STAFF";
+            this._commandCollection[0].CommandText = @"SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
+FROM     STAFF
+WHERE  (IsActive = 'Active' OR
+                  IsActive = 'Yes')";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
-            this._commandCollection[1].CommandText = @"SELECT        StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
-FROM            STAFF
-WHERE        (Username = @Username) AND (Password = @Password) AND (IsActive = 'Active')";
+            this._commandCollection[1].CommandText = @"SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
+FROM     STAFF
+WHERE  (BranchID = @BranchID) AND (IsActive = 'Active' OR
+                  IsActive = 'Yes')";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[2].Connection = this.Connection;
-            this._commandCollection[2].CommandText = @"SELECT        StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
-FROM            STAFF
-WHERE        (IDNumber = @IDNumber) AND (StaffName = @StaffName)";
+            this._commandCollection[2].CommandText = @"SELECT BranchID, ContuctNumber, DateEmployed, EmailAddress, EmploymentStatus, IDNumber, IsActive, LastLoginDate, LastName, Password, Role, StaffID, StaffName, UpdatedAt, Username FROM STAFF WHERE (Username = @Username) AND (Password = @Password) AND (IsActive = 'Active')";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[3].Connection = this.Connection;
-            this._commandCollection[3].CommandText = "SELECT        StaffID, BranchID, Role, StaffName, LastName, Username, Password, C" +
-                "ontuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentSta" +
-                "tus, UpdatedAt, IDNumber\r\nFROM            STAFF\r\nWHERE        (StaffID = @StaffI" +
-                "D)";
+            this._commandCollection[3].CommandText = @"SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
+FROM     STAFF
+WHERE  (IsActive = 'Inactive' OR
+                  IsActive = 'No')";
             this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[4].Connection = this.Connection;
-            this._commandCollection[4].CommandText = @"INSERT INTO STAFF
+            this._commandCollection[4].CommandText = "SELECT BranchID, ContuctNumber, DateEmployed, EmailAddress, EmploymentStatus, IDN" +
+                "umber, IsActive, LastLoginDate, LastName, Password, Role, StaffID, StaffName, Up" +
+                "datedAt, Username FROM STAFF WHERE (IDNumber = @IDNumber) AND (StaffName = @Staf" +
+                "fName)";
+            this._commandCollection[4].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[5].Connection = this.Connection;
+            this._commandCollection[5].CommandText = "SELECT BranchID, ContuctNumber, DateEmployed, EmailAddress, EmploymentStatus, IDN" +
+                "umber, IsActive, LastLoginDate, LastName, Password, Role, StaffID, StaffName, Up" +
+                "datedAt, Username FROM STAFF WHERE (StaffID = @StaffID)";
+            this._commandCollection[5].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[6].Connection = this.Connection;
+            this._commandCollection[6].CommandText = @"INSERT INTO STAFF
                          (BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber)
 VALUES        (@BranchID,@Role,@StaffName,@LastName,@Username,@Password,@ContuctNumber,@EmailAddress, GETDATE(),@DateEmployed,@IsActive,@EmploymentStatus, GETDATE(),@IDNumber); 
 SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber FROM STAFF WHERE (StaffID = SCOPE_IDENTITY())";
-            this._commandCollection[4].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Role", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Role", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ContuctNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ContuctNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateEmployed", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateEmployed", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmploymentStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmploymentStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[5].Connection = this.Connection;
-            this._commandCollection[5].CommandText = @"UPDATE       STAFF
+            this._commandCollection[6].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Role", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Role", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ContuctNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ContuctNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateEmployed", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateEmployed", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmploymentStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmploymentStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[7] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[7].Connection = this.Connection;
+            this._commandCollection[7].CommandText = @"SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
+FROM     STAFF
+WHERE  (IsActive = 'Active' OR
+                  IsActive = 'Yes') AND (StaffName LIKE @StaffName + '%')";
+            this._commandCollection[7].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[7].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[8].Connection = this.Connection;
+            this._commandCollection[8].CommandText = @"UPDATE       STAFF
 SET                BranchID = @BranchID, Role = @Role, StaffName = @StaffName, LastName = @LastName, Username = @Username, Password = @Password, ContuctNumber = @ContuctNumber, EmailAddress = @EmailAddress, 
                          DateEmployed = @DateEmployed, IsActive = @IsActive, EmploymentStatus = @EmploymentStatus, UpdatedAt = GETDATE(), IDNumber = @IDNumber
 WHERE        (StaffID = @StaffID)";
-            this._commandCollection[5].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Role", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Role", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ContuctNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ContuctNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateEmployed", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateEmployed", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmploymentStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmploymentStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._commandCollection[8].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Role", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Role", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "StaffName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ContuctNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ContuctNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateEmployed", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateEmployed", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmploymentStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "EmploymentStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IDNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IDNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[8].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._commandCollection[9] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[9].Connection = this.Connection;
+            this._commandCollection[9].CommandText = "UPDATE STAFF\r\nSET          IsActive = @IsActive\r\nWHERE  (StaffID = @Original_Staf" +
+                "fID)";
+            this._commandCollection[9].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[9].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[9].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -19239,8 +19268,34 @@ WHERE        (StaffID = @StaffID)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
-        public virtual int FillByCredintials(DSet.STAFFDataTable dataTable, string Username, string Password) {
+        public virtual int FillByBranchID(DSet.STAFFDataTable dataTable, int BranchID) {
             this.Adapter.SelectCommand = this.CommandCollection[1];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(BranchID));
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.STAFFDataTable GetDataBy5(int BranchID) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(BranchID));
+            DSet.STAFFDataTable dataTable = new DSet.STAFFDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByCredintials(DSet.STAFFDataTable dataTable, string Username, string Password) {
+            this.Adapter.SelectCommand = this.CommandCollection[2];
             if ((Username == null)) {
                 throw new global::System.ArgumentNullException("Username");
             }
@@ -19265,7 +19320,7 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
         public virtual DSet.STAFFDataTable GetDataBy3(string Username, string Password) {
-            this.Adapter.SelectCommand = this.CommandCollection[1];
+            this.Adapter.SelectCommand = this.CommandCollection[2];
             if ((Username == null)) {
                 throw new global::System.ArgumentNullException("Username");
             }
@@ -19287,8 +19342,32 @@ WHERE        (StaffID = @StaffID)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByDeleted(DSet.STAFFDataTable dataTable) {
+            this.Adapter.SelectCommand = this.CommandCollection[3];
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.STAFFDataTable GetDataBy8() {
+            this.Adapter.SelectCommand = this.CommandCollection[3];
+            DSet.STAFFDataTable dataTable = new DSet.STAFFDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
         public virtual int FillByIDandName(DSet.STAFFDataTable dataTable, string IDNumber, string StaffName) {
-            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand = this.CommandCollection[4];
             if ((IDNumber == null)) {
                 throw new global::System.ArgumentNullException("IDNumber");
             }
@@ -19313,7 +19392,7 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
         public virtual DSet.STAFFDataTable GetDataBy4(string IDNumber, string StaffName) {
-            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand = this.CommandCollection[4];
             if ((IDNumber == null)) {
                 throw new global::System.ArgumentNullException("IDNumber");
             }
@@ -19336,7 +19415,7 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
         public virtual int FillByStaffID(DSet.STAFFDataTable dataTable, int StaffID) {
-            this.Adapter.SelectCommand = this.CommandCollection[3];
+            this.Adapter.SelectCommand = this.CommandCollection[5];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(StaffID));
             if ((this.ClearBeforeFill == true)) {
                 dataTable.Clear();
@@ -19350,8 +19429,44 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
         public virtual DSet.STAFFDataTable GetDataBy2(int StaffID) {
-            this.Adapter.SelectCommand = this.CommandCollection[3];
+            this.Adapter.SelectCommand = this.CommandCollection[5];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(StaffID));
+            DSet.STAFFDataTable dataTable = new DSet.STAFFDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int SerachBYStaffName(DSet.STAFFDataTable dataTable, string StaffName) {
+            this.Adapter.SelectCommand = this.CommandCollection[7];
+            if ((StaffName == null)) {
+                throw new global::System.ArgumentNullException("StaffName");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(StaffName));
+            }
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.STAFFDataTable GetDataBy6(string StaffName) {
+            this.Adapter.SelectCommand = this.CommandCollection[7];
+            if ((StaffName == null)) {
+                throw new global::System.ArgumentNullException("StaffName");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(StaffName));
+            }
             DSet.STAFFDataTable dataTable = new DSet.STAFFDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;
@@ -19808,7 +19923,7 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
         public virtual int InsertNewStaff(int BranchID, string Role, string StaffName, string LastName, string Username, string Password, string ContuctNumber, string EmailAddress, string DateEmployed, string IsActive, string EmploymentStatus, string IDNumber) {
-            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[4];
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[6];
             command.Parameters[0].Value = ((int)(BranchID));
             if ((Role == null)) {
                 throw new global::System.ArgumentNullException("Role");
@@ -19898,7 +20013,7 @@ WHERE        (StaffID = @StaffID)";
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
         public virtual int UpdateStaff(int BranchID, string Role, string StaffName, string LastName, string Username, string Password, string ContuctNumber, string EmailAddress, string DateEmployed, string IsActive, string EmploymentStatus, string IDNumber, int StaffID) {
-            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[5];
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[8];
             command.Parameters[0].Value = ((int)(BranchID));
             if ((Role == null)) {
                 throw new global::System.ArgumentNullException("Role");
@@ -19967,6 +20082,36 @@ WHERE        (StaffID = @StaffID)";
                 command.Parameters[11].Value = ((string)(IDNumber));
             }
             command.Parameters[12].Value = ((int)(StaffID));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
+        public virtual int UpdateStatus(string IsActive, int Original_StaffID) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[9];
+            if ((IsActive == null)) {
+                throw new global::System.ArgumentNullException("IsActive");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(IsActive));
+            }
+            command.Parameters[1].Value = ((int)(Original_StaffID));
             global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
             if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {

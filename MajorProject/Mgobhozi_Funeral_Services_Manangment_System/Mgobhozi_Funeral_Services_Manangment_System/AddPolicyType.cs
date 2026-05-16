@@ -1,0 +1,213 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Mgobhozi_Funeral_Services_Manangment_System
+{
+    public partial class AddPolicyType : Form
+    {
+        // ── Brand colours ───────────────────────────────────────────────────────
+        private static readonly Color BrandBlue = Color.FromArgb(21, 101, 192);
+        private static readonly Color ErrorBack = Color.FromArgb(255, 235, 235);
+        private static readonly Color NormalBack = Color.White;
+        private static readonly Color PlaceholderCol = Color.FromArgb(160, 160, 160);
+        private static readonly Color NormalTextCol = Color.FromArgb(30, 30, 30);
+
+        // ── Placeholder map ─────────────────────────────────────────────────────
+        private Dictionary<TextBox, string> _placeholders;
+
+        public AddPolicyType()
+        {
+            InitializeComponent();
+            SetupPlaceholders();
+            WireEvents();
+        }
+
+        private void AddPolicyType_Load(object sender, EventArgs e)
+        {
+            foreach (var kv in _placeholders)
+                ShowPlaceholder(kv.Key);
+
+            dtpCreatedAt.Value = DateTime.Now;
+        }
+
+        // ── Placeholders ────────────────────────────────────────────────────────
+        private void SetupPlaceholders()
+        {
+            _placeholders = new Dictionary<TextBox, string>
+            {
+                { txtPolicyName,            "e.g. Family Funeral Cover"               },
+                { txtPolicyTypeDescription, "Describe what this policy type covers..." },
+                { txtPolicyPrice,           "e.g. 250.00"                             },
+                { txtCoverAmount,           "e.g. 50000.00"                           },
+                { txtMaximumDependents,     "e.g. 6"                                  }
+            };
+
+            foreach (var kv in _placeholders)
+            {
+                kv.Key.GotFocus += (s, e) => ClearPlaceholder((TextBox)s);
+                kv.Key.LostFocus += (s, e) => ShowPlaceholder((TextBox)s);
+            }
+        }
+
+        private void ShowPlaceholder(TextBox tb)
+        {
+            if (_placeholders.ContainsKey(tb) && string.IsNullOrEmpty(tb.Text))
+            {
+                tb.Text = _placeholders[tb];
+                tb.ForeColor = PlaceholderCol;
+            }
+        }
+
+        private void ClearPlaceholder(TextBox tb)
+        {
+            if (_placeholders.ContainsKey(tb) && tb.ForeColor == PlaceholderCol)
+            {
+                tb.Text = string.Empty;
+                tb.ForeColor = NormalTextCol;
+            }
+        }
+
+        private string RealValue(TextBox tb)
+        {
+            return tb.ForeColor == PlaceholderCol ? string.Empty : tb.Text.Trim();
+        }
+
+        // ── Wire events ─────────────────────────────────────────────────────────
+        private void WireEvents()
+        {
+            // Button hover effects
+            btnSave.MouseEnter += (s, e) => btnSave.BackColor = Color.FromArgb(26, 122, 224);
+            btnSave.MouseLeave += (s, e) => btnSave.BackColor = BrandBlue;
+            btnClear.MouseEnter += (s, e) => btnClear.BackColor = Color.FromArgb(240, 240, 240);
+            btnClear.MouseLeave += (s, e) => btnClear.BackColor = NormalBack;
+
+            // Clear error tint while typing
+            foreach (var tb in _placeholders.Keys)
+                tb.TextChanged += (s, e) =>
+                {
+                    var box = (TextBox)s;
+                    if (box.ForeColor != PlaceholderCol)
+                        box.BackColor = NormalBack;
+                };
+
+            // Numeric-only key handlers
+            txtPolicyPrice.KeyPress += DecimalOnly_KeyPress;
+            txtCoverAmount.KeyPress += DecimalOnly_KeyPress;
+            txtMaximumDependents.KeyPress += IntegerOnly_KeyPress;
+        }
+
+        private void DecimalOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            var tb = (TextBox)sender;
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                if (e.KeyChar == '.' && !tb.Text.Contains(".")) return;
+                e.Handled = true;
+            }
+        }
+
+        private void IntegerOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
+        }
+
+        // ── Save ────────────────────────────────────────────────────────────────
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!ValidateInputs()) return;
+
+            // TODO: add your database insert here
+            // SavePolicyType();
+
+            ShowSuccessMessage();
+        }
+
+        // ── Clear ───────────────────────────────────────────────────────────────
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+        }
+
+        // ── Validation ──────────────────────────────────────────────────────────
+        private bool ValidateInputs()
+        {
+            bool valid = true;
+
+            valid &= RequireTextBox(txtPolicyName, "Policy Name is required.");
+            valid &= RequireTextBox(txtPolicyTypeDescription, "Policy Type Description is required.");
+            valid &= RequireTextBox(txtPolicyPrice, "Policy Price is required.");
+            valid &= RequireTextBox(txtCoverAmount, "Cover Amount is required.");
+            valid &= RequireTextBox(txtMaximumDependents, "Maximum Dependents is required.");
+
+            if (valid && decimal.TryParse(RealValue(txtPolicyPrice), out decimal price) && price <= 0)
+            {
+                txtPolicyPrice.BackColor = ErrorBack;
+                Warn("Policy Price must be greater than zero.");
+                valid = false;
+            }
+
+            if (valid && decimal.TryParse(RealValue(txtCoverAmount), out decimal cover) && cover <= 0)
+            {
+                txtCoverAmount.BackColor = ErrorBack;
+                Warn("Cover Amount must be greater than zero.");
+                valid = false;
+            }
+
+            if (valid && int.TryParse(RealValue(txtMaximumDependents), out int maxDep) && maxDep < 1)
+            {
+                txtMaximumDependents.BackColor = ErrorBack;
+                Warn("Maximum Dependents must be at least 1.");
+                valid = false;
+            }
+
+            return valid;
+        }
+
+        private bool RequireTextBox(TextBox tb, string message)
+        {
+            if (string.IsNullOrWhiteSpace(RealValue(tb)))
+            {
+                tb.BackColor = ErrorBack;
+                Warn(message);
+                tb.Focus();
+                return false;
+            }
+            tb.BackColor = NormalBack;
+            return true;
+        }
+
+        private static void Warn(string msg)
+        {
+            MessageBox.Show(msg, "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // ── Success feedback ────────────────────────────────────────────────────
+        private void ShowSuccessMessage()
+        {
+            lblSavedMsg.Visible = true;
+            Timer t = new Timer { Interval = 3000 };
+            t.Tick += (s, e) => { lblSavedMsg.Visible = false; t.Stop(); t.Dispose(); };
+            t.Start();
+            ClearForm();
+        }
+
+        // ── Clear form ──────────────────────────────────────────────────────────
+        private void ClearForm()
+        {
+            foreach (var tb in _placeholders.Keys)
+            {
+                tb.Text = string.Empty;
+                tb.ForeColor = NormalTextCol;
+                tb.BackColor = NormalBack;
+                ShowPlaceholder(tb);
+            }
+
+            rdoActive.Checked = true;
+            dtpCreatedAt.Value = DateTime.Now;
+            lblSavedMsg.Visible = false;
+        }
+    }
+}

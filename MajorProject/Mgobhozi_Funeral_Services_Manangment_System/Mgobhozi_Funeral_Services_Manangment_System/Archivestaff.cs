@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -8,45 +8,41 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class Archivestaff : Form
     {
-        // ── Brand colours ────────────────────────────────────────────────────
+        // ── Brand colours ─────────────────────────────────────────────────────
         private readonly Color BrandBlue = Color.FromArgb(26, 95, 212);
         private readonly Color BrandBlack = Color.FromArgb(26, 26, 26);
         private readonly Color RowAlt = Color.FromArgb(245, 249, 255);
         private readonly Color White = Color.White;
 
-        // ── Internal data store (replace with DB) ────────────────────────────
-        private List<object[]> _allRows = new List<object[]>();
-
         public Archivestaff()
         {
-            InitializeComponent();   // runs Designer.cs version
-            ApplyRuntimeStyles();    // styles that Designer can't set easily
+            InitializeComponent();
+            ApplyGridStyles();
         }
 
-        // ── Runtime styles (colours, fonts, cell styles) ─────────────────────
-        private void ApplyRuntimeStyles()
+        // ── Apply cell styles (colours, fonts) ────────────────────────────────
+        private void ApplyGridStyles()
         {
-            // Column header style
             dgvArchivedStaff.ColumnHeadersDefaultCellStyle.BackColor = BrandBlue;
             dgvArchivedStaff.ColumnHeadersDefaultCellStyle.ForeColor = White;
             dgvArchivedStaff.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             dgvArchivedStaff.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 4, 6, 4);
+            dgvArchivedStaff.ColumnHeadersDefaultCellStyle.SelectionBackColor = BrandBlue;
 
-            // Default cell style
             dgvArchivedStaff.DefaultCellStyle.BackColor = White;
             dgvArchivedStaff.DefaultCellStyle.ForeColor = BrandBlack;
             dgvArchivedStaff.DefaultCellStyle.SelectionBackColor = BrandBlue;
             dgvArchivedStaff.DefaultCellStyle.SelectionForeColor = White;
             dgvArchivedStaff.DefaultCellStyle.Padding = new Padding(4, 3, 4, 3);
 
-            // Alternating rows
             dgvArchivedStaff.AlternatingRowsDefaultCellStyle.BackColor = RowAlt;
+            dgvArchivedStaff.AlternatingRowsDefaultCellStyle.SelectionBackColor = BrandBlue;
+            dgvArchivedStaff.AlternatingRowsDefaultCellStyle.SelectionForeColor = White;
 
-            // Logo
             try { picLogo.Image = Image.FromFile("logo.png"); } catch { }
         }
 
-        // ── Header paint: diagonal blue accent stripe ─────────────────────────
+        // ── Header paint: diagonal blue accent stripe ──────────────────────────
         private void PnlHeader_Paint(object sender, PaintEventArgs e)
         {
             using (var stripe = new LinearGradientBrush(
@@ -60,59 +56,111 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Load form ─────────────────────────────────────────────────────────
+        // ── Form Load ─────────────────────────────────────────────────────────
         private void Archivestaff_Load(object sender, EventArgs e)
         {
             LoadArchivedStaff();
         }
 
-        // ── Load archived staff (replace body with real DB query) ─────────────
+        // ── Load data — DataSource builds columns automatically ───────────────
         private void LoadArchivedStaff()
         {
-            // TODO: Replace with actual database query, e.g.:
-            // SELECT StaffID, FirstName, LastName, Role, Department,
-            //        ArchivedDate, Reason FROM Staff WHERE IsArchived = 1
+            dSet1.STAFF.Clear();
+            staffTableAdapter1.FillByDeleted(dSet1.STAFF);
 
-            _allRows = new List<object[]>
-            {
-                new object[] { "STF001", "Thabo",   "Nkosi",   "Mortician",        "Operations", "2024-11-15", "Resigned"       },
-                new object[] { "STF004", "Lindiwe", "Dlamini", "Admin Clerk",       "Admin",      "2024-12-01", "Contract ended" },
-                new object[] { "STF007", "Sipho",   "Mthembu", "Driver",            "Logistics",  "2025-01-20", "Retired"        },
-                new object[] { "STF012", "Nomsa",   "Zulu",    "Funeral Director",  "Operations", "2025-03-08", "Dismissed"      },
-                new object[] { "STF015", "Bongani", "Cele",    "Accounts Officer",  "Finance",    "2025-04-30", "Transferred"    },
-            };
+            // Bind — AutoGenerateColumns=true means columns come from the table
+            dgvArchivedStaff.DataSource = dSet1.STAFF;
 
-            PopulateGrid(_allRows);
-        }
-
-        private void PopulateGrid(List<object[]> rows)
-        {
-            dgvArchivedStaff.Rows.Clear();
-            foreach (var row in rows)
-                dgvArchivedStaff.Rows.Add(row);
+            // Now that columns exist, configure them
+            ConfigureColumns();
             UpdateCount();
         }
 
+      
+        private void ConfigureColumns()
+        {
+            var g = dgvArchivedStaff;
+
+            // ── Hide columns that should not be visible ────────────────────────
+            HideCol(g, "Password");
+            HideCol(g, "Username");
+            HideCol(g, "UserName");
+
+           
+            RenameCol(g, "StaffID", "Staff ID");
+            RenameCol(g, "FirstName", "First Name");
+            RenameCol(g, "LastName", "Last Name");
+            RenameCol(g, "StaffName", "Staff Name");
+            RenameCol(g, "LastName", "Last Name");
+            RenameCol(g, "BranchID", "Branch");
+            RenameCol(g, "ContactNumber", "Contact");
+            RenameCol(g, "EmailAddress", "Email");
+            RenameCol(g, "EmploymentType", "Employment");
+            RenameCol(g, "DateEmployed", "Date Employed");
+            RenameCol(g, "IsActive", "Status");
+            RenameCol(g, "IDNumber", "ID Number");
+            RenameCol(g, "UpdatedAt", "Updated");
+            RenameCol(g, "LastLogin", "Last Login");
+
+            // ── Set display order ─────────────────────────────────────────────
+            SetIndex(g, "StaffID", 0);
+            SetIndex(g, "FirstName", 1);
+            SetIndex(g, "LastName", 2);
+            SetIndex(g, "Role", 3);
+            SetIndex(g, "BranchID", 4);
+            SetIndex(g, "ContactNumber", 5);
+            SetIndex(g, "EmailAddress", 6);
+            SetIndex(g, "EmploymentType", 7);
+            SetIndex(g, "DateEmployed", 8);
+            SetIndex(g, "IsActive", 9);
+            SetIndex(g, "IDNumber", 10);
+            SetIndex(g, "UpdatedAt", 11);
+            SetIndex(g, "LastLogin", 12);
+        }
+
+        // ── Column helpers ────────────────────────────────────────────────────
+        private void HideCol(DataGridView g, string name)
+        {
+            if (g.Columns[name] != null) g.Columns[name].Visible = false;
+        }
+
+        private void RenameCol(DataGridView g, string name, string header)
+        {
+            if (g.Columns[name] != null) g.Columns[name].HeaderText = header;
+        }
+
+        private void SetIndex(DataGridView g, string name, int index)
+        {
+            if (g.Columns[name] != null && index < g.Columns.Count)
+                g.Columns[name].DisplayIndex = index;
+        }
+
+        // ── Record count ──────────────────────────────────────────────────────
         private void UpdateCount()
         {
-            lblCount.Text = $"Showing {dgvArchivedStaff.Rows.Count} record(s)";
+            int count = dgvArchivedStaff.Rows.Count;
+            lblCount.Text = $"Showing {count} record(s)";
         }
 
-        // ── Live search ───────────────────────────────────────────────────────
+        // ── Search ────────────────────────────────────────────────────────────
         private void TxtSearch_TextChanged(object sender, EventArgs e)
         {
-            string q = txtSearch.Text.Trim().ToLower();
+            string q = txtSearch.Text.Trim();
+
             if (string.IsNullOrEmpty(q))
             {
-                PopulateGrid(_allRows);
+                LoadArchivedStaff();
                 return;
             }
-            var filtered = _allRows.FindAll(r =>
-                Array.Exists(r, cell => cell.ToString().ToLower().Contains(q)));
-            PopulateGrid(filtered);
+
+            dSet1.STAFF.Clear();
+            staffTableAdapter1.SerachBYStaffName(dSet1.STAFF, q + '%');
+            dgvArchivedStaff.DataSource = dSet1.STAFF;
+            ConfigureColumns();
+            UpdateCount();
         }
 
-        // ── Return selected staff to active list ──────────────────────────────
+        // ── Return staff to active ─────────────────────────────────────────────
         private void BtnReturn_Click(object sender, EventArgs e)
         {
             if (dgvArchivedStaff.SelectedRows.Count == 0)
@@ -124,41 +172,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxIcon.Information);
                 return;
             }
+            int staffId = Convert.ToInt32(dgvArchivedStaff.SelectedRows[0].Cells[0].Value);
+            staffTableAdapter1.UpdateStatus("Active", staffId);
+            LoadArchivedStaff() ;
+            MessageBox.Show("Staff member returned to active list.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            DataGridViewRow row = dgvArchivedStaff.SelectedRows[0];
-            string staffId = row.Cells["StaffID"].Value?.ToString();
-            string name = $"{row.Cells["FirstName"].Value} {row.Cells["LastName"].Value}";
 
-            if (MessageBox.Show(
-                $"Return {name} (ID: {staffId}) to the active staff list?\n\n" +
-                "Their status will change from Archived to Active.",
-                "Confirm Return",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                // TODO: Update database:
-                // UPDATE Staff SET IsArchived = 0, ArchivedDate = NULL, Reason = NULL
-                // WHERE StaffID = @id
-
-                _allRows.RemoveAll(r => r[0].ToString() == staffId);
-                dgvArchivedStaff.Rows.Remove(row);
-                UpdateCount();
-
-                MessageBox.Show(
-                    $"{name} has been successfully returned to the active staff list.",
-                    "Staff Restored",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-            }
         }
 
         // ── Double-click shortcut ─────────────────────────────────────────────
         private void DgvArchivedStaff_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0) BtnReturn_Click(sender, EventArgs.Empty);
+            if (e.RowIndex >= 0)
+                BtnReturn_Click(sender, EventArgs.Empty);
         }
 
-        // ── Close form ────────────────────────────────────────────────────────
+        // ── Close ─────────────────────────────────────────────────────────────
         private void BtnBack_Click(object sender, EventArgs e)
         {
             this.Close();

@@ -191,29 +191,53 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            if (txtSearch.Text == "Search staff...") return;
-            if (dgvStaff.DataSource is DataTable dt)
+            if (txtSearch.Text == "Search staff...")
             {
-                string q = txtSearch.Text.Trim().Replace("'", "''");
-                dt.DefaultView.RowFilter = string.IsNullOrWhiteSpace(q) ? "" :
-                    $"[First Name] LIKE '%{q}%' OR [Last Name] LIKE '%{q}%' OR " +
-                    $"[Role] LIKE '%{q}%' OR [Status] LIKE '%{q}%' OR " +
-                    $"[Username] LIKE '%{q}%' OR [BranchID] LIKE '%{q}%'";
+                if(branchId == 0) sTAFFTableAdapter.Fill(dSet.STAFF);
+                else
+                    sTAFFTableAdapter.FillByBranchID(dSet.STAFF, branchId);
+                return;
+            }
+            else
+            {
+                sTAFFTableAdapter.SerachBYStaffName(dSet.STAFF, txtSearch.Text);
                 UpdateRecordCount();
             }
+            
         }
-
+        private int branchId;
         private void cmbFilterBranch_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (dgvStaff.DataSource is DataTable dt)
-            {
+            
                 string branch = cmbFilterBranch.SelectedItem?.ToString();
-                dt.DefaultView.RowFilter = (branch == "All Branches") ? "" :
-                    $"[BranchID] = '{branch}'";
+
+                 branchId = 0;
+
+                if (branch == "Ladysmith Main Branch") branchId = 1;
+                else if (branch == "Weenen Branch") branchId = 2;
+                else if (branch == "Estcourt Branch") branchId = 3;
+                else if (branch == "Bergville Branch") branchId = 4;
+                else if (branch == "Winterton Branch") branchId = 5;
+                else if (branch == "Tugela Ferry Branch") branchId = 6;
+                else if (branch == "Pomeroy Branch") branchId = 7;
+                else if (branch == "Uival Branch") branchId = 8;
+                else if (branch == "Colenso Branch") branchId = 9;
+                else if (branch == "Ladysmith Ezakheni Branch") branchId = 10;
+                else if (branch == "Makhabane") branchId = 13;
+
+                if (branchId == 0)
+                {
+                   sTAFFTableAdapter.Fill(dSet.STAFF);  
+                }
+                else
+                {
+                    sTAFFTableAdapter.FillByBranchID(dSet.STAFF, branchId);
+                }
+
                 txtSearch.Text = "Search staff...";
                 txtSearch.ForeColor = TextGray;
                 UpdateRecordCount();
-            }
+            
         }
 
         private void UpdateRecordCount()
@@ -244,8 +268,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 int id = Convert.ToInt32(dgvStaff.CurrentRow.Cells[0].Value);
                 addStaff frm = new addStaff("Update");
                 frm.LoadStaffData(id);
-                this.WindowState = FormWindowState.Minimized;  
-                frm.ShowDialog(this);
+                frm.Show();
 
             }
             else
@@ -264,20 +287,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvStaff.CurrentRow == null) return;
-            string name = $"{dgvStaff.CurrentRow.Cells["First Name"].Value} " +
-                          $"{dgvStaff.CurrentRow.Cells["Last Name"].Value}";
+            string name = $"{dgvStaff.CurrentRow.Cells[3].Value} " +
+                          $"{dgvStaff.CurrentRow.Cells[4].Value}";
             if (MessageBox.Show($"Delete {name}?", "Confirm Delete",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                // TODO: DELETE from DB then reload
-                MessageBox.Show("Deleted (wire your DB call here).",
-                    "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+              sTAFFTableAdapter.UpdateStatus("Inactive", Convert.ToInt32(dgvStaff.CurrentRow.Cells[0].Value));
+              if(branchId == 0) sTAFFTableAdapter.Fill(dSet.STAFF);
+              else
+                 sTAFFTableAdapter.FillByBranchID(dSet.STAFF, branchId);
             }
         }
-
-        // ════════════════════════════════════════════════════════
-        // HOVER EFFECTS
-        // ════════════════════════════════════════════════════════
+        
         private void btnAddNew_MouseEnter(object sender, EventArgs e) => btnAddNew.BackColor = Color.FromArgb(14, 58, 128);
         private void btnAddNew_MouseLeave(object sender, EventArgs e) => btnAddNew.BackColor = CompanyBlue;
         private void btnEdit_MouseEnter(object sender, EventArgs e) => btnEdit.BackColor = Color.FromArgb(220, 228, 245);

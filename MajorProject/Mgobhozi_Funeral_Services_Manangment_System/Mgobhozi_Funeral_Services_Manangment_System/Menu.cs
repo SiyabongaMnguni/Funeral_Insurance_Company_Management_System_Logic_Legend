@@ -209,7 +209,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void addToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            PrepareForm(new AddPolicy());
+            PrepareForm(new AddPolicyType());
             
         }
 
@@ -217,6 +217,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             PrepareForm( new DisplayBranch("Delete"));
 
+        }
+
+        private void dISPLAYToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            PrepareForm(new PolicyTypeDetails());
         }
     }
 }

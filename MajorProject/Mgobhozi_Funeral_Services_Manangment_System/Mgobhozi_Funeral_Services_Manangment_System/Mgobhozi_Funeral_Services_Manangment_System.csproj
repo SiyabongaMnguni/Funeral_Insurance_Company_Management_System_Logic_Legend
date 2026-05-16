@@ -92,6 +92,12 @@
     <Compile Include="AddPolicy.Designer.cs">
       <DependentUpon>AddPolicy.cs</DependentUpon>
     </Compile>
+    <Compile Include="AddPolicyType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPolicyType.Designer.cs">
+      <DependentUpon>AddPolicyType.cs</DependentUpon>
+    </Compile>
     <Compile Include="addStaff.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -155,6 +161,12 @@
     <Compile Include="Policy.Designer.cs">
       <DependentUpon>Policy.cs</DependentUpon>
     </Compile>
+    <Compile Include="PolicyTypeDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PolicyTypeDetails.Designer.cs">
+      <DependentUpon>PolicyTypeDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <!-- Login Form (code-behind + designer pair) -->
     <Compile Include="LoginForm.cs">
@@ -200,6 +212,9 @@
     <EmbeddedResource Include="AddPolicy.resx">
       <DependentUpon>AddPolicy.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AddPolicyType.resx">
+      <DependentUpon>AddPolicyType.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="addStaff.resx">
       <DependentUpon>addStaff.cs</DependentUpon>
     </EmbeddedResource>
@@ -229,6 +244,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Policy.resx">
       <DependentUpon>Policy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PolicyTypeDetails.resx">
+      <DependentUpon>PolicyTypeDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
