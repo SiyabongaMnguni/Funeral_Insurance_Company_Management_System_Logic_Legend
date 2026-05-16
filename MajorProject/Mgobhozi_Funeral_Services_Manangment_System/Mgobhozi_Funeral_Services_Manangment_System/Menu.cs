@@ -204,13 +204,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void dISPLAYBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            PrepareForm(new DisplayBranch());
+            PrepareForm(new DisplayBranch("DisplayBranch"));
         }
 
         private void addToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             PrepareForm(new AddPolicy());
             
+        }
+
+        private void aRCHIVEToolStripMenuItem3_Click(object sender, EventArgs e)
+        {
+            PrepareForm( new DisplayBranch("Delete"));
+
         }
     }
 }

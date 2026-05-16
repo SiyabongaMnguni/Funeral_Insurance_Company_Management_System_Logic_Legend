@@ -222,7 +222,7 @@
             this.cmbBeneficiaryStatus.Name = "cmbBeneficiaryStatus";
             this.cmbBeneficiaryStatus.Size = new System.Drawing.Size(230, 23);
             this.cmbBeneficiaryStatus.TabIndex = 28;
-            this.cmbBeneficiaryStatus.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
+            //this.cmbBeneficiaryStatus.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
             // 
             // maskAlternativePhone
             // 
@@ -272,7 +272,7 @@
             this.label1.Size = new System.Drawing.Size(54, 15);
             this.label1.TabIndex = 17;
             this.label1.Text = "GENDER";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
+            //this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // txtResidence
             // 
@@ -283,7 +283,7 @@
             this.txtResidence.Name = "txtResidence";
             this.txtResidence.Size = new System.Drawing.Size(230, 24);
             this.txtResidence.TabIndex = 14;
-            this.txtResidence.TextChanged += new System.EventHandler(this.txtHouseNo_TextChanged);
+           // this.txtResidence.TextChanged += new System.EventHandler(this.txtHouseNo_TextChanged);
             // 
             // label2
             // 

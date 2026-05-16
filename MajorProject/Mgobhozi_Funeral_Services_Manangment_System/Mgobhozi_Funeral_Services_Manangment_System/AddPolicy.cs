@@ -1,25 +1,29 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPolicy : Form
     {
+        // ── Constructor ──────────────────────────────────────────────────────────
         public AddPolicy()
         {
-            InitializeComponent();
-        }
+            InitializeComponent();  // Calls InitializeComponent in AddPolicy.Designer.cs
 
-        private void AddPolicy_Load(object sender, EventArgs e)
+        }
+        public void InitializeComponent()
         {
+            this.SuspendLayout();
+            // 
+            // AddPolicy
+            // 
+            this.ClientSize = new System.Drawing.Size(922, 575);
+            this.Name = "AddPolicy";
+            this.ResumeLayout(false);
 
         }
     }
 }
+
+        // ── Wire Up All Button Events ────────────────────────────────────────────
+       

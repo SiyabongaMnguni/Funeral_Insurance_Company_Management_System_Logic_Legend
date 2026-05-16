@@ -23,41 +23,62 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // Placeholder support for search box
         private bool _searchHasPlaceholder = true;
         private const string SearchHint = "Search by name, manager, province...";
-
-        public DisplayBranch()
+        private string mode;
+        public DisplayBranch(string mode)
         {
+            this.mode  = mode;
             InitializeComponent();
             SetupSearchPlaceholder();
             WireHoverEffects();
         }
 
-        // ── Form Load ───────────────────────────────────────────────────────────
+
         private void DisplayBranch_Load(object sender, EventArgs e)
         {
-            // TODO: This line of code loads data into the 'dSet.BRANCH' table. You can move, or remove it, as needed.
-            this.branchTableAdapter1.Fill(this.dSet.BRANCH);
-            dgvBranches.DataSource = this.dSet.BRANCH;
-            LoadBranches();
+            dgvBranches.DataError += (s, args) => args.Cancel = true;
+            if (mode == "Delete")
+            {
+                this.Text = "Delete Branches";
+                btnAdd.Visible = false;
+                btnEdit.Visible = false;
+                btnDelete.Visible = true;
+                btnDeleted.Visible = true;
+                btnRestore.Visible = false;
+            }
+            else
+            {
+                this.Text = "Display Available Branches";
+                btnAdd.Visible = true;
+                btnDelete.Visible = true;
+                btnDeleted.Visible = false;
+                btnEdit.Visible = true;
+                btnRestore.Visible = false;
+            }
+
+            LoadBranches(); // ✅ Only call once
             UpdateButtonStates();
+            StyleGrid();
         }
 
-        // ── Data loading ────────────────────────────────────────────────────────
+
         private void LoadBranches()
         {
-            this.branchTableAdapter1.Fill(this.dSet.BRANCH);
-
+            branchTableAdapter1.Fill(dSet.BRANCH);
+            dgvBranches.DataSource = dSet.BRANCH;
+            UpdateRecordCount(dSet.BRANCH.Rows.Count);
+            SetStatus("Showing all branches.");
         }
 
-        // ── Grid column styling ─────────────────────────────────────────────────
+
+
         private void StyleGrid()
         {
             if (dgvBranches.Columns.Count == 0) return;
 
-            // Hide ID column (used internally for edit/delete)
+           
             if (dgvBranches.Columns["ID"] != null)
                 dgvBranches.Columns["ID"].Visible = false;
 
-            // Column width hints
             SetColumnFill("Branch Name", 18);
             SetColumnFill("Manager", 15);
             SetColumnFill("Phone", 12);
@@ -81,38 +102,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (_searchHasPlaceholder) return;
 
-            string filter = txtSearch.Text.Trim().ToLower();
+            string filter = txtSearch.Text.Trim();
 
             if (string.IsNullOrEmpty(filter))
             {
-                dgvBranches.DataSource = _fullTable;
-                UpdateRecordCount(_fullTable.Rows.Count);
+                // Reload fresh data from DB
+                branchTableAdapter1.Fill(dSet.BRANCH);
+                dgvBranches.DataSource = dSet.BRANCH;
+                UpdateRecordCount(dSet.BRANCH.Rows.Count);
                 SetStatus("Showing all branches.");
                 return;
             }
 
-            DataTable filtered = _fullTable.Clone();
-            foreach (DataRow row in _fullTable.Rows)
-            {
-                string name = row["Branch Name"]?.ToString().ToLower() ?? "";
-                string manager = row["Manager"]?.ToString().ToLower() ?? "";
-                string province = row["Province"]?.ToString().ToLower() ?? "";
-                string city = row["City"]?.ToString().ToLower() ?? "";
-                string status = row["Status"]?.ToString().ToLower() ?? "";
-
-                if (name.Contains(filter) || manager.Contains(filter) ||
-                    province.Contains(filter) || city.Contains(filter) ||
-                    status.Contains(filter))
-                {
-                    filtered.ImportRow(row);
-                }
-            }
-
-            dgvBranches.DataSource = filtered;
-            UpdateRecordCount(filtered.Rows.Count);
-            SetStatus(filtered.Rows.Count + " record(s) match your search.");
+            // Let the TableAdapter handle filtering safely
+            branchTableAdapter1.FillByBranchName(dSet.BRANCH, filter + "%");
+            dgvBranches.DataSource = dSet.BRANCH;
+            UpdateRecordCount(dSet.BRANCH.Rows.Count);
+            SetStatus(dSet.BRANCH.Rows.Count + " record(s) match your search.");
         }
-
         // ── Buttons ─────────────────────────────────────────────────────────────
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -141,32 +148,41 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-             
+            if (dgvBranches.CurrentRow == null)
+            {
+                MessageBox.Show("No branch selected. Please select a branch to delete.",
+                    "Delete Branch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-             
-        }
+           
+            int branchId = Convert.ToInt32(dgvBranches.CurrentRow.Cells["BranchID"].Value);
 
-        private void btnRefresh_Click(object sender, EventArgs e)
-        {
-            txtSearch.ForeColor = Color.FromArgb(160, 160, 160);
-            txtSearch.Text = SearchHint;
-            _searchHasPlaceholder = true;
+          
+            dgvBranches.CurrentCell = null;
+            dgvBranches.ClearSelection();
+            branchTableAdapter1.UpdateStatus("Inactive", branchId);
             LoadBranches();
+            UpdateButtonStates();
+        }
+        private void btnDeleted_Click(object sender, EventArgs e)
+        {
+            this.Text = "Deleted Branches";
+            btnEdit.Visible = false;
+            btnRestore.Visible = true;
+            btnDelete.Visible = false;
+            btnAdd.Visible = false;
+            branchTableAdapter1.FillByDeleted(dSet.BRANCH);
+
         }
 
         // ── Grid selection changed ───────────────────────────────────────────────
         private void dgvBranches_SelectionChanged(object sender, EventArgs e)
         {
             UpdateButtonStates();
-
-            //if (dgvBranches.CurrentRow != null)
-            //{
-            //    string name = GetSelectedCellValue("Branch Name");
-            //    SetStatus("Selected: " + name);
-            //}
         }
 
-        // ── Helpers ─────────────────────────────────────────────────────────────
+      
         private int GetSelectedBranchId()
         {
             if (dgvBranches.CurrentRow == null) return -1;
@@ -236,8 +252,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btnEdit.MouseLeave += (s, e) => { if (btnEdit.Enabled) btnEdit.BackColor = BrandBlue; };
             btnDelete.MouseEnter += (s, e) => { if (btnDelete.Enabled) btnDelete.BackColor = Color.FromArgb(160, 40, 30); };
             btnDelete.MouseLeave += (s, e) => { if (btnDelete.Enabled) btnDelete.BackColor = DangerRed; };
-            btnRefresh.MouseEnter += (s, e) => btnRefresh.BackColor = Color.FromArgb(235, 238, 245);
-            btnRefresh.MouseLeave += (s, e) => btnRefresh.BackColor = Color.White;
+            btnDeleted.MouseEnter += (s, e) => btnDeleted.BackColor = Color.FromArgb(235, 238, 245);
+            btnDeleted.MouseLeave += (s, e) => btnDeleted.BackColor = Color.White;
         }
 
         private void dgvBranches_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -255,6 +271,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
             branchTableAdapter1.FillByBranchName(dSet.BRANCH, txtSearch.Text + '%');
+        }
+
+        private void btnRestore_Click(object sender, EventArgs e)
+        {
+            branchTableAdapter1.UpdateStatus("Active", Convert.ToInt32(dgvBranches.CurrentRow.Cells["BranchID"].Value));
+            branchTableAdapter1.FillByDeleted(dSet.BRANCH);
         }
     }
 }

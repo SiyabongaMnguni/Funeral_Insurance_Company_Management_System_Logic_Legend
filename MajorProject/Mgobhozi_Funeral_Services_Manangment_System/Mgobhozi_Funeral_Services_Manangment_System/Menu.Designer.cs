@@ -80,9 +80,10 @@
             this.pnlStaffInfo.Controls.Add(this.lblBranch);
             this.pnlStaffInfo.Controls.Add(this.lblLastLogin);
             this.pnlStaffInfo.Controls.Add(this.lblStatus);
-            this.pnlStaffInfo.Location = new System.Drawing.Point(-14, 24);
+            this.pnlStaffInfo.Location = new System.Drawing.Point(-19, 30);
+            this.pnlStaffInfo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlStaffInfo.Name = "pnlStaffInfo";
-            this.pnlStaffInfo.Size = new System.Drawing.Size(1153, 38);
+            this.pnlStaffInfo.Size = new System.Drawing.Size(1537, 47);
             this.pnlStaffInfo.TabIndex = 0;
             // 
             // lblStaffName
@@ -90,9 +91,10 @@
             this.lblStaffName.AutoSize = true;
             this.lblStaffName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblStaffName.ForeColor = System.Drawing.Color.White;
-            this.lblStaffName.Location = new System.Drawing.Point(10, 10);
+            this.lblStaffName.Location = new System.Drawing.Point(13, 12);
+            this.lblStaffName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblStaffName.Name = "lblStaffName";
-            this.lblStaffName.Size = new System.Drawing.Size(85, 17);
+            this.lblStaffName.Size = new System.Drawing.Size(104, 21);
             this.lblStaffName.TabIndex = 0;
             this.lblStaffName.Text = "  Staff Name";
             // 
@@ -101,9 +103,10 @@
             this.lblRole.AutoSize = true;
             this.lblRole.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblRole.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblRole.Location = new System.Drawing.Point(220, 10);
+            this.lblRole.Location = new System.Drawing.Point(293, 12);
+            this.lblRole.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRole.Name = "lblRole";
-            this.lblRole.Size = new System.Drawing.Size(39, 15);
+            this.lblRole.Size = new System.Drawing.Size(50, 20);
             this.lblRole.TabIndex = 1;
             this.lblRole.Text = "  Role:";
             // 
@@ -112,9 +115,10 @@
             this.lblBranch.AutoSize = true;
             this.lblBranch.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblBranch.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblBranch.Location = new System.Drawing.Point(420, 10);
+            this.lblBranch.Location = new System.Drawing.Point(560, 12);
+            this.lblBranch.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBranch.Name = "lblBranch";
-            this.lblBranch.Size = new System.Drawing.Size(53, 15);
+            this.lblBranch.Size = new System.Drawing.Size(65, 20);
             this.lblBranch.TabIndex = 2;
             this.lblBranch.Text = "  Branch:";
             // 
@@ -123,9 +127,10 @@
             this.lblLastLogin.AutoSize = true;
             this.lblLastLogin.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblLastLogin.ForeColor = System.Drawing.Color.LightCyan;
-            this.lblLastLogin.Location = new System.Drawing.Point(580, 10);
+            this.lblLastLogin.Location = new System.Drawing.Point(773, 12);
+            this.lblLastLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastLogin.Name = "lblLastLogin";
-            this.lblLastLogin.Size = new System.Drawing.Size(70, 15);
+            this.lblLastLogin.Size = new System.Drawing.Size(87, 20);
             this.lblLastLogin.TabIndex = 3;
             this.lblLastLogin.Text = "  Last Login:";
             // 
@@ -134,9 +139,10 @@
             this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.LimeGreen;
-            this.lblStatus.Location = new System.Drawing.Point(870, 10);
+            this.lblStatus.Location = new System.Drawing.Point(1160, 12);
+            this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(57, 15);
+            this.lblStatus.Size = new System.Drawing.Size(74, 20);
             this.lblStatus.TabIndex = 4;
             this.lblStatus.Text = "● ACTIVE";
             // 
@@ -154,8 +160,8 @@
             this.rEPORTSToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1139, 24);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
+            this.menuStrip1.Size = new System.Drawing.Size(1519, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -167,34 +173,34 @@
             this.mODIFYToolStripMenuItem1,
             this.aRCHIVEToolStripMenuItem});
             this.membertoolStripMenuItem1.Name = "membertoolStripMenuItem1";
-            this.membertoolStripMenuItem1.Size = new System.Drawing.Size(156, 20);
+            this.membertoolStripMenuItem1.Size = new System.Drawing.Size(201, 24);
             this.membertoolStripMenuItem1.Text = "MEMBER MANAGEMENT";
             // 
             // aDDToolStripMenuItem
             // 
             this.aDDToolStripMenuItem.Name = "aDDToolStripMenuItem";
-            this.aDDToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.aDDToolStripMenuItem.Size = new System.Drawing.Size(156, 26);
             this.aDDToolStripMenuItem.Text = "ADD";
             this.aDDToolStripMenuItem.Click += new System.EventHandler(this.aDDToolStripMenuItem_Click);
             // 
             // dISPLAYToolStripMenuItem
             // 
             this.dISPLAYToolStripMenuItem.Name = "dISPLAYToolStripMenuItem";
-            this.dISPLAYToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.dISPLAYToolStripMenuItem.Size = new System.Drawing.Size(156, 26);
             this.dISPLAYToolStripMenuItem.Text = "DISPLAY";
             this.dISPLAYToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYToolStripMenuItem_Click);
             // 
             // mODIFYToolStripMenuItem1
             // 
             this.mODIFYToolStripMenuItem1.Name = "mODIFYToolStripMenuItem1";
-            this.mODIFYToolStripMenuItem1.Size = new System.Drawing.Size(124, 22);
+            this.mODIFYToolStripMenuItem1.Size = new System.Drawing.Size(156, 26);
             this.mODIFYToolStripMenuItem1.Text = "MODIFY";
             this.mODIFYToolStripMenuItem1.Click += new System.EventHandler(this.mODIFYToolStripMenuItem1_Click);
             // 
             // aRCHIVEToolStripMenuItem
             // 
             this.aRCHIVEToolStripMenuItem.Name = "aRCHIVEToolStripMenuItem";
-            this.aRCHIVEToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.aRCHIVEToolStripMenuItem.Size = new System.Drawing.Size(156, 26);
             this.aRCHIVEToolStripMenuItem.Text = "ARCHIVE";
             this.aRCHIVEToolStripMenuItem.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem_Click);
             // 
@@ -206,34 +212,34 @@
             this.mODIFYToolStripMenuItem,
             this.aRCHIVEToolStripMenuItem1});
             this.pAYMENTSToolStripMenuItem.Name = "pAYMENTSToolStripMenuItem";
-            this.pAYMENTSToolStripMenuItem.Size = new System.Drawing.Size(166, 20);
+            this.pAYMENTSToolStripMenuItem.Size = new System.Drawing.Size(215, 24);
             this.pAYMENTSToolStripMenuItem.Text = "PAYMENTS MANAGEMENT";
             // 
             // aDDPAYMENTToolStripMenuItem
             // 
             this.aDDPAYMENTToolStripMenuItem.Name = "aDDPAYMENTToolStripMenuItem";
-            this.aDDPAYMENTToolStripMenuItem.Size = new System.Drawing.Size(156, 22);
+            this.aDDPAYMENTToolStripMenuItem.Size = new System.Drawing.Size(199, 26);
             this.aDDPAYMENTToolStripMenuItem.Text = "ADD PAYMENT";
             this.aDDPAYMENTToolStripMenuItem.Click += new System.EventHandler(this.aDDPAYMENTToolStripMenuItem_Click);
             // 
             // dISPLAYPAYMENTToolStripMenuItem
             // 
             this.dISPLAYPAYMENTToolStripMenuItem.Name = "dISPLAYPAYMENTToolStripMenuItem";
-            this.dISPLAYPAYMENTToolStripMenuItem.Size = new System.Drawing.Size(156, 22);
+            this.dISPLAYPAYMENTToolStripMenuItem.Size = new System.Drawing.Size(199, 26);
             this.dISPLAYPAYMENTToolStripMenuItem.Text = "DISPLAY";
             this.dISPLAYPAYMENTToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYPAYMENTToolStripMenuItem_Click);
             // 
             // mODIFYToolStripMenuItem
             // 
             this.mODIFYToolStripMenuItem.Name = "mODIFYToolStripMenuItem";
-            this.mODIFYToolStripMenuItem.Size = new System.Drawing.Size(156, 22);
+            this.mODIFYToolStripMenuItem.Size = new System.Drawing.Size(199, 26);
             this.mODIFYToolStripMenuItem.Text = "MODIFY";
             this.mODIFYToolStripMenuItem.Click += new System.EventHandler(this.mODIFYToolStripMenuItem_Click);
             // 
             // aRCHIVEToolStripMenuItem1
             // 
             this.aRCHIVEToolStripMenuItem1.Name = "aRCHIVEToolStripMenuItem1";
-            this.aRCHIVEToolStripMenuItem1.Size = new System.Drawing.Size(156, 22);
+            this.aRCHIVEToolStripMenuItem1.Size = new System.Drawing.Size(199, 26);
             this.aRCHIVEToolStripMenuItem1.Text = "ARCHIVE";
             this.aRCHIVEToolStripMenuItem1.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem1_Click);
             // 
@@ -242,13 +248,13 @@
             this.cLAIMSToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.aDDCLAIMToolStripMenuItem});
             this.cLAIMSToolStripMenuItem.Name = "cLAIMSToolStripMenuItem";
-            this.cLAIMSToolStripMenuItem.Size = new System.Drawing.Size(62, 20);
+            this.cLAIMSToolStripMenuItem.Size = new System.Drawing.Size(78, 24);
             this.cLAIMSToolStripMenuItem.Text = "CLAIMS";
             // 
             // aDDCLAIMToolStripMenuItem
             // 
             this.aDDCLAIMToolStripMenuItem.Name = "aDDCLAIMToolStripMenuItem";
-            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(176, 26);
             this.aDDCLAIMToolStripMenuItem.Text = "ADD CLAIM";
             this.aDDCLAIMToolStripMenuItem.Click += new System.EventHandler(this.aDDCLAIMToolStripMenuItem_Click);
             // 
@@ -257,13 +263,13 @@
             this.pOLICYMANAGEMENTToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.addToolStripMenuItem1});
             this.pOLICYMANAGEMENTToolStripMenuItem.Name = "pOLICYMANAGEMENTToolStripMenuItem";
-            this.pOLICYMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(143, 20);
+            this.pOLICYMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(184, 24);
             this.pOLICYMANAGEMENTToolStripMenuItem.Text = "POLICYMANAGEMENT";
             // 
             // addToolStripMenuItem1
             // 
             this.addToolStripMenuItem1.Name = "addToolStripMenuItem1";
-            this.addToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
+            this.addToolStripMenuItem1.Size = new System.Drawing.Size(121, 26);
             this.addToolStripMenuItem1.Text = "Add";
             this.addToolStripMenuItem1.Click += new System.EventHandler(this.addToolStripMenuItem1_Click);
             // 
@@ -274,27 +280,27 @@
             this.dISPLAYSTAFFToolStripMenuItem,
             this.aRCHIVEToolStripMenuItem2});
             this.sTAFFMANAGEMENTToolStripMenuItem.Name = "sTAFFMANAGEMENTToolStripMenuItem";
-            this.sTAFFMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(139, 20);
+            this.sTAFFMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
             this.sTAFFMANAGEMENTToolStripMenuItem.Text = "STAFF MANAGEMENT";
             // 
             // aDDSTAFFToolStripMenuItem
             // 
             this.aDDSTAFFToolStripMenuItem.Name = "aDDSTAFFToolStripMenuItem";
-            this.aDDSTAFFToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.aDDSTAFFToolStripMenuItem.Size = new System.Drawing.Size(199, 26);
             this.aDDSTAFFToolStripMenuItem.Text = "ADD STAFF";
             this.aDDSTAFFToolStripMenuItem.Click += new System.EventHandler(this.aDDSTAFFToolStripMenuItem_Click);
             // 
             // dISPLAYSTAFFToolStripMenuItem
             // 
             this.dISPLAYSTAFFToolStripMenuItem.Name = "dISPLAYSTAFFToolStripMenuItem";
-            this.dISPLAYSTAFFToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dISPLAYSTAFFToolStripMenuItem.Size = new System.Drawing.Size(199, 26);
             this.dISPLAYSTAFFToolStripMenuItem.Text = "DISPLAY STAFF";
             this.dISPLAYSTAFFToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYSTAFFToolStripMenuItem_Click);
             // 
             // aRCHIVEToolStripMenuItem2
             // 
             this.aRCHIVEToolStripMenuItem2.Name = "aRCHIVEToolStripMenuItem2";
-            this.aRCHIVEToolStripMenuItem2.Size = new System.Drawing.Size(180, 22);
+            this.aRCHIVEToolStripMenuItem2.Size = new System.Drawing.Size(199, 26);
             this.aRCHIVEToolStripMenuItem2.Text = "ARCHIVE";
             this.aRCHIVEToolStripMenuItem2.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem2_Click);
             // 
@@ -305,33 +311,34 @@
             this.dISPLAYBRANCHToolStripMenuItem,
             this.aRCHIVEToolStripMenuItem3});
             this.bRANCHMANAGEMENTToolStripMenuItem.Name = "bRANCHMANAGEMENTToolStripMenuItem";
-            this.bRANCHMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(155, 20);
+            this.bRANCHMANAGEMENTToolStripMenuItem.Size = new System.Drawing.Size(200, 24);
             this.bRANCHMANAGEMENTToolStripMenuItem.Text = "BRANCH MANAGEMENT";
             // 
             // aDDBRANCHToolStripMenuItem
             // 
             this.aDDBRANCHToolStripMenuItem.Name = "aDDBRANCHToolStripMenuItem";
-            this.aDDBRANCHToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.aDDBRANCHToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.aDDBRANCHToolStripMenuItem.Text = "ADD BRANCH";
             this.aDDBRANCHToolStripMenuItem.Click += new System.EventHandler(this.aDDBRANCHToolStripMenuItem_Click);
             // 
             // dISPLAYBRANCHToolStripMenuItem
             // 
             this.dISPLAYBRANCHToolStripMenuItem.Name = "dISPLAYBRANCHToolStripMenuItem";
-            this.dISPLAYBRANCHToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dISPLAYBRANCHToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.dISPLAYBRANCHToolStripMenuItem.Text = "DISPLAY BRANCH";
             this.dISPLAYBRANCHToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYBRANCHToolStripMenuItem_Click);
             // 
             // aRCHIVEToolStripMenuItem3
             // 
             this.aRCHIVEToolStripMenuItem3.Name = "aRCHIVEToolStripMenuItem3";
-            this.aRCHIVEToolStripMenuItem3.Size = new System.Drawing.Size(180, 22);
+            this.aRCHIVEToolStripMenuItem3.Size = new System.Drawing.Size(224, 26);
             this.aRCHIVEToolStripMenuItem3.Text = "ARCHIVE";
+            this.aRCHIVEToolStripMenuItem3.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem3_Click);
             // 
             // rEPORTSToolStripMenuItem
             // 
             this.rEPORTSToolStripMenuItem.Name = "rEPORTSToolStripMenuItem";
-            this.rEPORTSToolStripMenuItem.Size = new System.Drawing.Size(71, 20);
+            this.rEPORTSToolStripMenuItem.Size = new System.Drawing.Size(88, 24);
             this.rEPORTSToolStripMenuItem.Text = "REPORTS";
             // 
             // button1
@@ -339,9 +346,10 @@
             this.button1.BackColor = System.Drawing.Color.CornflowerBlue;
             this.button1.Font = new System.Drawing.Font("MS Reference Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.button1.Location = new System.Drawing.Point(955, 0);
+            this.button1.Location = new System.Drawing.Point(1273, 0);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.Size = new System.Drawing.Size(100, 28);
             this.button1.TabIndex = 1;
             this.button1.Text = "LOGOUT";
             this.button1.UseVisualStyleBackColor = false;
@@ -353,15 +361,16 @@
             // 
             // Menu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.ClientSize = new System.Drawing.Size(1139, 688);
+            this.ClientSize = new System.Drawing.Size(1519, 847);
             this.Controls.Add(this.pnlStaffInfo);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.menuStrip1);
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip1;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Menu";
             this.Text = "Menu";
             this.Load += new System.EventHandler(this.Menu_Load);

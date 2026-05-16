@@ -22,25 +22,26 @@
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlToolbar = new System.Windows.Forms.Panel();
+            this.btnRestore = new System.Windows.Forms.Button();
+            this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblSearch = new System.Windows.Forms.Label();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnDeleted = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.pnlGrid = new System.Windows.Forms.Panel();
             this.dgvBranches = new System.Windows.Forms.DataGridView();
-            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.lblRecordCount = new System.Windows.Forms.Label();
             this.lblStatusMsg = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.branchTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BRANCHTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
             this.pnlGrid.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBranches)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet)).BeginInit();
             this.pnlStatus.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -79,9 +80,10 @@
             // pnlToolbar
             // 
             this.pnlToolbar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(250)))));
+            this.pnlToolbar.Controls.Add(this.btnRestore);
             this.pnlToolbar.Controls.Add(this.txtSearch);
             this.pnlToolbar.Controls.Add(this.lblSearch);
-            this.pnlToolbar.Controls.Add(this.btnRefresh);
+            this.pnlToolbar.Controls.Add(this.btnDeleted);
             this.pnlToolbar.Controls.Add(this.btnDelete);
             this.pnlToolbar.Controls.Add(this.btnEdit);
             this.pnlToolbar.Controls.Add(this.btnAdd);
@@ -91,6 +93,30 @@
             this.pnlToolbar.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
             this.pnlToolbar.Size = new System.Drawing.Size(1060, 52);
             this.pnlToolbar.TabIndex = 1;
+            // 
+            // btnRestore
+            // 
+            this.btnRestore.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnRestore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.btnRestore.FlatAppearance.BorderSize = 0;
+            this.btnRestore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRestore.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRestore.ForeColor = System.Drawing.Color.White;
+            this.btnRestore.Location = new System.Drawing.Point(878, 12);
+            this.btnRestore.Name = "btnRestore";
+            this.btnRestore.Size = new System.Drawing.Size(80, 28);
+            this.btnRestore.TabIndex = 6;
+            this.btnRestore.Text = "RESTORE";
+            this.btnRestore.UseVisualStyleBackColor = false;
+            this.btnRestore.Click += new System.EventHandler(this.btnRestore_Click);
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Location = new System.Drawing.Point(77, 14);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(333, 22);
+            this.txtSearch.TabIndex = 5;
+            this.txtSearch.TextChanged += new System.EventHandler(this.textSearch_TextChanged);
             // 
             // lblSearch
             // 
@@ -103,21 +129,21 @@
             this.lblSearch.TabIndex = 0;
             this.lblSearch.Text = "Search:";
             // 
-            // btnRefresh
+            // btnDeleted
             // 
-            this.btnRefresh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRefresh.BackColor = System.Drawing.Color.White;
-            this.btnRefresh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-            this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.btnRefresh.Location = new System.Drawing.Point(968, 12);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(80, 28);
-            this.btnRefresh.TabIndex = 4;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.UseVisualStyleBackColor = false;
-            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            this.btnDeleted.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnDeleted.BackColor = System.Drawing.Color.White;
+            this.btnDeleted.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDeleted.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
+            this.btnDeleted.Location = new System.Drawing.Point(968, 12);
+            this.btnDeleted.Name = "btnDeleted";
+            this.btnDeleted.Size = new System.Drawing.Size(80, 28);
+            this.btnDeleted.TabIndex = 4;
+            this.btnDeleted.Text = "Deleted";
+            this.btnDeleted.UseVisualStyleBackColor = false;
+            this.btnDeleted.Click += new System.EventHandler(this.btnDeleted_Click);
             // 
             // btnDelete
             // 
@@ -229,11 +255,6 @@
             this.dgvBranches.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBranches_CellContentClick);
             this.dgvBranches.SelectionChanged += new System.EventHandler(this.dgvBranches_SelectionChanged);
             // 
-            // dSet
-            // 
-            this.dSet.DataSetName = "DSet";
-            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
             // pnlStatus
             // 
             this.pnlStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
@@ -268,13 +289,10 @@
             this.lblStatusMsg.TabIndex = 1;
             this.lblStatusMsg.Text = "Ready";
             // 
-            // txtSearch
+            // dSet
             // 
-            this.txtSearch.Location = new System.Drawing.Point(77, 14);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(333, 22);
-            this.txtSearch.TabIndex = 5;
-            this.txtSearch.TextChanged += new System.EventHandler(this.textSearch_TextChanged);
+            this.dSet.DataSetName = "DSet";
+            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // branchTableAdapter1
             // 
@@ -301,9 +319,9 @@
             this.pnlToolbar.PerformLayout();
             this.pnlGrid.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvBranches)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet)).EndInit();
             this.pnlStatus.ResumeLayout(false);
             this.pnlStatus.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -318,7 +336,7 @@
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnEdit;
         private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnRefresh;
+        private System.Windows.Forms.Button btnDeleted;
         private System.Windows.Forms.Panel pnlGrid;
         private System.Windows.Forms.DataGridView dgvBranches;
         private System.Windows.Forms.Panel pnlStatus;
@@ -327,5 +345,6 @@
         private DSet dSet;
         private System.Windows.Forms.TextBox txtSearch;
         private DSetTableAdapters.BRANCHTableAdapter branchTableAdapter1;
+        private System.Windows.Forms.Button btnRestore;
     }
 }
