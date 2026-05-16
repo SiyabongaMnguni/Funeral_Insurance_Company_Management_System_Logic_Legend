@@ -1,5 +1,4 @@
-﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
@@ -10,19 +9,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
+
+            // Register this form as the global MDI parent
+            NavigationHelper.MdiParentForm = this;
         }
 
-     
+        // ── Open a form as the sole MDI child ────────────────────────────────────
         public void PrepareForm(Form form)
         {
-            foreach (Form child in this.MdiChildren)
-                child.Close();
-
-            form.MdiParent = this;
-            form.WindowState = FormWindowState.Maximized;
-            form.Show();
+            NavigationHelper.OpenInMdi(form);
         }
 
+        // ── Role-based menu visibility ───────────────────────────────────────────
         private void PrepreMenu(string role)
         {
             membertoolStripMenuItem1.Visible = false;
@@ -39,10 +37,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     membertoolStripMenuItem1.Visible = true;
                     pAYMENTSToolStripMenuItem.Visible = true;
                     cLAIMSToolStripMenuItem.Visible = true;
-                    rEPORTSToolStripMenuItem.Visible = false;
-                    sTAFFMANAGEMENTToolStripMenuItem.Visible = false;
-                    bRANCHMANAGEMENTToolStripMenuItem.Visible = false;
-                    pOLICYMANAGEMENTToolStripMenuItem.Visible = false;
                     break;
 
                 case "Manager":
@@ -55,7 +49,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     pOLICYMANAGEMENTToolStripMenuItem.Visible = true;
                     break;
 
-                default: // Cashier, Clerk, or any other role
+                default: // Cashier, Clerk, other
                     membertoolStripMenuItem1.Visible = true;
                     pAYMENTSToolStripMenuItem.Visible = true;
                     cLAIMSToolStripMenuItem.Visible = true;
@@ -63,7 +57,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        
+        // ── Load ─────────────────────────────────────────────────────────────────
         private void Menu_Load(object sender, EventArgs e)
         {
             if (!StaffSession.Current.IsLoggedIn)
@@ -74,30 +68,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-        
             PrepreMenu(StaffSession.Current.Role);
 
-         
             lblStaffName.Text = $"  {StaffSession.Current.FullName}";
             lblRole.Text = $"  Role: {StaffSession.Current.Role}";
-
-            lblBranch.Text = $"  Branch: {chooseBranch()}";
+            lblBranch.Text = $"  Branch: {GetBranchName()}";
             lblLastLogin.Text = StaffSession.Current.LastLoginDate.HasValue
-                                  ? $"  Last Login: {StaffSession.Current.LastLoginDate:dd MMM yyyy HH:mm}"
-                                  : "  Last Login: First time";
-
-         
+                                   ? $"  Last Login: {StaffSession.Current.LastLoginDate:dd MMM yyyy HH:mm}"
+                                   : "  Last Login: First time";
             lblStatus.Text = "● ACTIVE";
             lblStatus.ForeColor = System.Drawing.Color.LimeGreen;
         }
-      
-        private string chooseBranch()
-        {
-            if (StaffSession.Current.BranchID == null)
-            {
-                return null;
-            }
 
+        // ── Branch name lookup ────────────────────────────────────────────────────
+        private string GetBranchName()
+        {
             switch (StaffSession.Current.BranchID)
             {
                 case 1: return "Ladysmith Main Branch";
@@ -110,118 +95,76 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 case 8: return "Ulival Branch";
                 case 9: return "Colenso Branch";
                 case 10: return "Ladysmith Ezakheni Branch";
-
-                default:
-                    MessageBox.Show("Staff has no branch assigned.", "Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return null;
+                default: return "Unassigned";
             }
         }
 
-
+        // ── Logout ────────────────────────────────────────────────────────────────
         private void button1_Click(object sender, EventArgs e)
         {
-            DialogResult confirm = MessageBox.Show(
-                $"Logout as {StaffSession.Current.FullName}?",
-                "Logout",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
+            if (MessageBox.Show($"Logout as {StaffSession.Current.FullName}?",
+                    "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 StaffSession.Current.Clear();
-                Application.Restart();        
+                Application.Restart();
             }
         }
 
-
+        // ── MEMBER ────────────────────────────────────────────────────────────────
         private void aDDToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new AddMember("Member"));
-        }
+            => PrepareForm(new AddMember("Member"));
 
         private void mODIFYToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new MemberDetails("UpdateMember"));
-        }
+            => PrepareForm(new MemberDetails("UpdateMember"));
 
         private void aRCHIVEToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new MemberDetails("DeleteMember"));
-        }
+            => PrepareForm(new MemberDetails("DeleteMember"));
 
         private void dISPLAYToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new DisplayMemberDetails("Display"));
-        }
+            => PrepareForm(new DisplayMemberDetails("Display"));
 
-   
+        // ── PAYMENTS ──────────────────────────────────────────────────────────────
         private void aDDPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new AddPayment("Add"));
-        }
+            => PrepareForm(new AddPayment("Add"));
 
         private void dISPLAYPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new DisplayPayments("Display"));
-        }
+            => PrepareForm(new DisplayPayments("Display"));
 
         private void mODIFYToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new DisplayPayments("Update"));
-        }
+            => PrepareForm(new DisplayPayments("Update"));
 
         private void aRCHIVEToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new DisplayPayments("Delete"));
-        }
+            => PrepareForm(new DisplayPayments("Delete"));
 
-        
+        // ── STAFF ────────────────────────────────────────────────────────────────
         private void aDDSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new addStaff("Add"));
-        }
+            => PrepareForm(new addStaff("Add"));
 
         private void dISPLAYSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new StaffDetails());
-        }
+            => PrepareForm(new StaffDetails());
 
         private void aRCHIVEToolStripMenuItem2_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new Archivestaff());
-        }
+            => PrepareForm(new Archivestaff());
 
+        // ── CLAIMS ───────────────────────────────────────────────────────────────
         private void aDDCLAIMToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new AddClaim());
-        }
+            => PrepareForm(new AddClaim());
 
+        // ── BRANCH ───────────────────────────────────────────────────────────────
         private void aDDBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new AddBranch("Add"));
-        }
+            => PrepareForm(new AddBranch("Add"));
 
         private void dISPLAYBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new DisplayBranch("DisplayBranch"));
-        }
-
-        private void addToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new AddPolicyType());
-            
-        }
+            => PrepareForm(new DisplayBranch("DisplayBranch"));
 
         private void aRCHIVEToolStripMenuItem3_Click(object sender, EventArgs e)
-        {
-            PrepareForm( new DisplayBranch("Delete"));
+            => PrepareForm(new DisplayBranch("Delete"));
 
-        }
+        // ── POLICY ───────────────────────────────────────────────────────────────
+        private void addToolStripMenuItem1_Click(object sender, EventArgs e)
+            => PrepareForm(new AddPolicyType());
 
         private void dISPLAYToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            PrepareForm(new PolicyTypeDetails());
-        }
+            => PrepareForm(new PolicyTypeDetails());
     }
 }

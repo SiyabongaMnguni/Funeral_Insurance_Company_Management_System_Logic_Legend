@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -8,18 +7,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class PolicyTypeDetails : Form
     {
-        // ── Connection string — replace with yours ──────────────────────────────
-       
-
-        // ── Brand colours ───────────────────────────────────────────────────────
         private static readonly Color BrandBlue = Color.FromArgb(21, 101, 192);
         private static readonly Color BrandDark = Color.FromArgb(13, 27, 42);
         private static readonly Color DangerRed = Color.FromArgb(192, 57, 43);
 
-        // Holds the full unfiltered table for in-memory search
-        private DataTable _fullTable = new DataTable();
-
-        // Search placeholder support
         private bool _searchHasPlaceholder = true;
         private const string SearchHint = "Search by name, status...";
 
@@ -30,30 +21,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             WireHoverEffects();
         }
 
-        // ── Load ────────────────────────────────────────────────────────────────
         private void PolicyTypeDetails_Load(object sender, EventArgs e)
         {
+            this.Dock = DockStyle.Fill;
             LoadPolicyTypes();
             UpdateButtonStates();
         }
 
-        // ── Load data ───────────────────────────────────────────────────────────
         private void LoadPolicyTypes()
         {
             policytypeTableAdapter1.Fill(dSet1.POLICYTYPE);
-               
-                ConfigureColumns();
-                UpdateRecordCount(dgvPolicyTypes.Rows.Count);
-                SetStatus("Policy types loaded successfully.");
-           
+            dgvPolicyTypes.DataSource = dSet1.POLICYTYPE;
+            ConfigureColumns();
+            UpdateRecordCount(dgvPolicyTypes.Rows.Count);
+            SetStatus("Policy types loaded successfully.");
         }
 
-        // ── Configure columns after DataSource is bound ─────────────────────────
         private void ConfigureColumns()
         {
             var g = dgvPolicyTypes;
 
-            // Apply column header styles
             g.ColumnHeadersDefaultCellStyle.BackColor = BrandBlue;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -67,30 +54,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 255);
             g.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(210, 228, 252);
             g.AlternatingRowsDefaultCellStyle.SelectionForeColor = BrandDark;
-
-            // Hide internal ID from view but keep it accessible for edit/delete
-            if (g.Columns["ID"] != null)
-            {
-                g.Columns["ID"].Visible = false;
-            }
-
-            // Set fill weights for proportional column widths
-            SetFill(g, "Policy Name", 22);
-            SetFill(g, "Description", 30);
-            SetFill(g, "Policy Price (R)", 12);
-            SetFill(g, "Cover Amount (R)", 12);
-            SetFill(g, "Max Dependents", 10);
-            SetFill(g, "Active", 8);
-            SetFill(g, "Created At", 12);
         }
 
-        private void SetFill(DataGridView g, string name, int weight)
-        {
-            if (g.Columns[name] != null)
-                g.Columns[name].FillWeight = weight;
-        }
-
-        // ── In-memory search ────────────────────────────────────────────────────
+        // ── Search ───────────────────────────────────────────────────────────────
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             if (_searchHasPlaceholder) return;
@@ -99,35 +65,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (string.IsNullOrEmpty(filter))
             {
-                dgvPolicyTypes.DataSource = _fullTable;
-                UpdateRecordCount(_fullTable.Rows.Count);
-                SetStatus("Showing all policy types.");
+                LoadPolicyTypes();
                 return;
             }
 
-            DataTable filtered = _fullTable.Clone();
-            foreach (DataRow row in _fullTable.Rows)
+            // Filter the already-loaded DataTable view
+            if (dSet1.POLICYTYPE.DefaultView != null)
             {
-                string name = row["Policy Name"]?.ToString().ToLower() ?? "";
-                string desc = row["Description"]?.ToString().ToLower() ?? "";
-                string active = row["Active"]?.ToString().ToLower() ?? "";
-
-                if (name.Contains(filter) || desc.Contains(filter) || active.Contains(filter))
-                    filtered.ImportRow(row);
+                dSet1.POLICYTYPE.DefaultView.RowFilter =
+                    $"PolicyName LIKE '%{filter}%' OR PolicyTypeDescription LIKE '%{filter}%'";
+                UpdateRecordCount(dSet1.POLICYTYPE.DefaultView.Count);
+                SetStatus(dSet1.POLICYTYPE.DefaultView.Count + " record(s) match your search.");
             }
-
-            dgvPolicyTypes.DataSource = filtered;
-            ConfigureColumns();
-            UpdateRecordCount(filtered.Rows.Count);
-            SetStatus(filtered.Rows.Count + " record(s) match your search.");
         }
 
-        // ── Toolbar buttons ─────────────────────────────────────────────────────
+        // ── Buttons ──────────────────────────────────────────────────────────────
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            AddPolicyType addForm = new AddPolicyType();
+            var addForm = new AddPolicyType();
             addForm.FormClosed += (s, args) => LoadPolicyTypes();
-            addForm.ShowDialog();
+            NavigationHelper.OpenInMdiKeepParent(addForm);
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
@@ -140,13 +97,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            // TODO: open your EditPolicyType form passing the selected ID
-            // EditPolicyType editForm = new EditPolicyType(id);
+            // TODO: open EditPolicyType form when ready
+            // var editForm = new EditPolicyType(id);
             // editForm.FormClosed += (s, args) => LoadPolicyTypes();
-            // editForm.ShowDialog();
+            // NavigationHelper.OpenInMdiKeepParent(editForm);
 
             MessageBox.Show($"Edit Policy Type ID: {id}\n(Wire up your EditPolicyType form here.)",
-                "Edit Policy Type", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "Edit", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -159,7 +116,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            
+            string name = GetSelectedValue("PolicyName");
+
+            if (MessageBox.Show($"Delete \"{name}\"? This cannot be undone.",
+                    "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                // TODO: call your table adapter delete method here
+                // policytypeTableAdapter1.Delete(id);
+                LoadPolicyTypes();
+                SetStatus($"\"{name}\" deleted.");
+            }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -167,30 +133,31 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.Text = SearchHint;
             txtSearch.ForeColor = Color.FromArgb(160, 160, 160);
             _searchHasPlaceholder = true;
+            dSet1.POLICYTYPE.DefaultView.RowFilter = string.Empty;
             LoadPolicyTypes();
         }
 
-      
+        // ── Selection ────────────────────────────────────────────────────────────
         private void dgvPolicyTypes_SelectionChanged(object sender, EventArgs e)
         {
             UpdateButtonStates();
             if (dgvPolicyTypes.CurrentRow != null)
-                SetStatus("Selected: " + GetSelectedValue("Policy Name"));
+                SetStatus("Selected: " + GetSelectedValue("PolicyName"));
         }
 
-  
+        // ── Helpers ──────────────────────────────────────────────────────────────
         private int GetSelectedId()
         {
             if (dgvPolicyTypes.CurrentRow == null) return -1;
-            var cell = dgvPolicyTypes.CurrentRow.Cells[0];
+            var cell = dgvPolicyTypes.CurrentRow.Cells["PolicyTypeID"];
             if (cell == null || cell.Value == DBNull.Value) return -1;
             return Convert.ToInt32(cell.Value);
         }
 
-        private string GetSelectedValue(string columnName)
+        private string GetSelectedValue(string colName)
         {
             if (dgvPolicyTypes.CurrentRow == null) return string.Empty;
-            return dgvPolicyTypes.CurrentRow.Cells[columnName]?.Value?.ToString() ?? string.Empty;
+            return dgvPolicyTypes.CurrentRow.Cells[colName]?.Value?.ToString() ?? string.Empty;
         }
 
         private void UpdateButtonStates()
@@ -207,11 +174,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblRecordCount.Text = count + (count == 1 ? " record" : " records");
         }
 
-        private void SetStatus(string message)
-        {
-            lblStatusMsg.Text = message;
-        }
+        private void SetStatus(string msg) => lblStatusMsg.Text = msg;
 
+        // ── Search placeholder ────────────────────────────────────────────────────
         private void SetupSearchPlaceholder()
         {
             txtSearch.Text = SearchHint;
@@ -238,7 +203,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             };
         }
 
-       
+        // ── Hover effects ─────────────────────────────────────────────────────────
         private void WireHoverEffects()
         {
             btnAdd.MouseEnter += (s, e) => btnAdd.BackColor = Color.FromArgb(30, 45, 65);

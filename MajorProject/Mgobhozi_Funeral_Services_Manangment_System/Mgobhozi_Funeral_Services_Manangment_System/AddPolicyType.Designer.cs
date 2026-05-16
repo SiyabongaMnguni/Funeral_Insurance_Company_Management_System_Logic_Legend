@@ -40,6 +40,7 @@
             this.lblSavedMsg = new System.Windows.Forms.Label();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.grpTypeInfo.SuspendLayout();
             this.grpFinancial.SuspendLayout();
@@ -151,7 +152,7 @@
             this.rdoInactive.AutoSize = true;
             this.rdoInactive.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.rdoInactive.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
-            this.rdoInactive.Location = new System.Drawing.Point(460, 48);
+            this.rdoInactive.Location = new System.Drawing.Point(478, 48);
             this.rdoInactive.Name = "rdoInactive";
             this.rdoInactive.Size = new System.Drawing.Size(84, 25);
             this.rdoInactive.TabIndex = 2;
@@ -303,6 +304,7 @@
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(250)))));
+            this.pnlFooter.Controls.Add(this.btnCancel);
             this.pnlFooter.Controls.Add(this.lblSavedMsg);
             this.pnlFooter.Controls.Add(this.btnClear);
             this.pnlFooter.Controls.Add(this.btnSave);
@@ -356,6 +358,21 @@
             this.btnSave.Text = "Save Policy Type";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.BackColor = System.Drawing.Color.Red;
+            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btnCancel.Location = new System.Drawing.Point(610, 11);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(90, 30);
+            this.btnCancel.TabIndex = 10;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = false;
             // 
             // AddPolicyType
             // 
@@ -415,5 +432,6 @@
         private System.Windows.Forms.Label lblSavedMsg;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnCancel;
     }
 }

@@ -116,7 +116,7 @@
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(333, 22);
             this.txtSearch.TabIndex = 5;
-            this.txtSearch.TextChanged += new System.EventHandler(this.textSearch_TextChanged);
+            //this.txtSearch.TextChanged += new System.EventHandler(this.textSearch_TextChanged);
             // 
             // lblSearch
             // 

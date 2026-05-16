@@ -104,7 +104,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            NavigationHelper.NavigateTo(new AddPayment("Add"), currentForm: this);
+            NavigationHelper.OpenInMdiKeepParent(new AddPayment("Add"));
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
