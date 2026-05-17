@@ -206,33 +206,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     cmbMembershipStatus.SelectedItem.ToString(),
                     altPhone);
 
-                // ── Send welcome email ────────────────────────────────────
-                string memberName = $"{txtFirstName.Text.Trim()} {txtLastName.Text.Trim()}";
-                string memberEmail = txtEmail.Text.Trim();
-                string memberIdNo = maskID.Text.Trim();
-
-                if (!string.IsNullOrWhiteSpace(memberEmail))
-                {
-                    bool emailSent = await Task.Run(() =>
-                        EmailService.SendWelcomeEmail(memberEmail, memberName, memberIdNo));
-
-                    if (emailSent)
-                        MessageBox.Show(
-                            $"Member registered successfully!\n\nA welcome email has been sent to:\n{memberEmail}",
-                            "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    else
-                        MessageBox.Show(
-                            $"Member registered successfully!\nHowever, the welcome email could not be sent to:\n{memberEmail}",
-                            "Registered — Email Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                else
-                {
-                    MessageBox.Show(
-                        "Member registered successfully!\n(No email address — welcome email skipped.)",
-                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                return true;
+              
+               return true;
             }
             catch (FormatException fe)
             {
@@ -248,7 +223,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Branch ID → Name ─────────────────────────────────────────────────
+   
         private string GetBranchName(int branchId)
         {
             switch (branchId)
@@ -364,52 +339,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ─────────────────────────────────────────────────────────────
         // TEST METHOD — call from any button to verify SMS is working
         // ─────────────────────────────────────────────────────────────
-        public static async Task<bool> TestSmsAsync()
-        {
-            string testNumber = "+27736369265"; 
-
-            MessageBox.Show("Sending test SMS... please wait.", "SMS Test",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            bool sent = await SmsService.SendMemberAddedSmsAsync(
-                cellNumber: testNumber,
-                firstName: "Test",
-                lastName: "Member",
-                memberNumber: "MEM-TEST-001",
-                branchName: "Ladysmith Main Branch");
-
-            if (sent)
-                MessageBox.Show(
-                    $"✅ SMS sent successfully to {testNumber}\n\nCheck your phone now.",
-                    "SMS Test — Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            else
-                MessageBox.Show(
-                    "❌ SMS failed.\n\nCheck your Twilio credentials in SmsService.cs",
-                    "SMS Test — Failed",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-            return sent;
-        }
+        
 
         private async void button1_Click(object sender, EventArgs e)
         {
-            bool emailSent = await Task.Run(() =>
-                EmailService.SendWelcomeEmail(
-                    "mnguninhlakanipho482@gmail.com",  // ← use your own email to test
-                    "Test Member",
-                    "MEM-TEST-001"));
+          var addPolicy = new AddPolicy(12,"Nhlakakanipho","Mnguni");
+          NavigationHelper.OpenInMdiKeepParent(addPolicy);
+        }
 
-            bool smsSent = await SmsService.TestSmsAsync();
-
-            string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
-            string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
-
-            MessageBox.Show(
-                $"Test Results:\n\n{emailResult}\n{smsResult}",
-                "Communication Test",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearForm();
         }
     }
 }

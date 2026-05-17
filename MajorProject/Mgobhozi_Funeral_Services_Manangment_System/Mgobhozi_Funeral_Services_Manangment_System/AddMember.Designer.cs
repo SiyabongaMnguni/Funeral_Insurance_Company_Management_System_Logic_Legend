@@ -44,6 +44,7 @@
             this.lblGender = new System.Windows.Forms.Label();
             this.cmbGender = new System.Windows.Forms.ComboBox();
             this.grpContact = new System.Windows.Forms.GroupBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.lblPhone = new System.Windows.Forms.Label();
             this.maskPhone = new System.Windows.Forms.MaskedTextBox();
             this.lblAltPhone = new System.Windows.Forms.Label();
@@ -79,7 +80,7 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlStatusBar.SuspendLayout();
@@ -134,6 +135,7 @@
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(20)))), ((int)(((byte)(50)))));
+            this.pnlFooter.Controls.Add(this.btnClear);
             this.pnlFooter.Controls.Add(this.btnBack2);
             this.pnlFooter.Controls.Add(this.btnEditBeneficiary);
             this.pnlFooter.Controls.Add(this.btnEditDependent);
@@ -491,6 +493,16 @@
             this.grpContact.TabStop = false;
             this.grpContact.Text = "  CONTACT && MEMBERSHIP";
             this.grpContact.Enter += new System.EventHandler(this.grpContact_Enter);
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(138, 472);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 12;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // lblPhone
             // 
@@ -883,15 +895,20 @@
             // 
             this.notificationTableAdapter1.ClearBeforeFill = true;
             // 
-            // button1
+            // btnClear
             // 
-            this.button1.Location = new System.Drawing.Point(138, 472);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 12;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(60)))), ((int)(((byte)(90)))));
+            this.btnClear.FlatAppearance.BorderSize = 0;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(741, 12);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(78, 42);
+            this.btnClear.TabIndex = 5;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // AddMember
             // 
@@ -994,5 +1011,6 @@
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private DSetTableAdapters.NOTIFICATIONTableAdapter notificationTableAdapter1;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnClear;
     }
 }

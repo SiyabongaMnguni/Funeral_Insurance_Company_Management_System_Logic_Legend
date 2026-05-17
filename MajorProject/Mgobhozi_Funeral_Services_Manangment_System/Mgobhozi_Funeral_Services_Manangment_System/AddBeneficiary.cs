@@ -3,6 +3,7 @@ using System;
 using System.Data;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
@@ -13,9 +14,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int memberID;
 		private int currentIndex = 0;
 		private DataTable beneficiaryTable;
+        private string FirstName;
+        private string LastName;
+        private string Email;
+        private string IDNumber;
 
 
-		public AddBeneficiary(string type, int ID)
+        public AddBeneficiary(string type, int ID)
         {
             this.type = type;
             this.memberID = ID;
@@ -36,7 +41,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (dSet1.MEMBER.Rows.Count > 0)
                 {
                     var row = dSet1.MEMBER[0];
-
+                    FirstName = row.FirstName;
+                    LastName = row.LastName;
+                    Email = row.EmailAddress;
+                    IDNumber = row.IDNumber;
                     lblMemberDetails.Text =
                         "Linked Member: " + row.FirstName + " " + row.LastName +
                         " | ID Number: " + row.IDNumber;
@@ -111,53 +119,54 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             addDependent.Show();
         }
 
-        private void btnDone_Click(object sender, EventArgs e)
+
+        private async void btnDone_Click(object sender, EventArgs e)
         {
-            
-            
-                if (validateForm())
-                {
+            if (!validateForm()) return;
 
-                    if (maskAlternativePhone == null)
-                    {
-                        beneficiaryTableAdapter1.InsertNewBeneficiary(txtFirstName.Text, txtLastName.Text, maskPhone.Text, txtEmail.Text, cmbGender.Text, dtpDoB.Text, maskID.Text, txtRelationship.Text, null, cmbBeneficiaryStatus.Text, txtResidence.Text, dtpDateAdded.Text, cmbLifeStatus.Text);
-                    }
-                    else
-                    {
-                        beneficiaryTableAdapter1.InsertNewBeneficiary(txtFirstName.Text, txtLastName.Text, maskPhone.Text, txtEmail.Text, cmbGender.Text, dtpDoB.Text, maskID.Text, txtRelationship.Text, maskAlternativePhone.Text, cmbBeneficiaryStatus.Text, txtResidence.Text, dtpDateAdded.Text, cmbLifeStatus.Text);
+            string altPhone = string.IsNullOrWhiteSpace(maskAlternativePhone?.Text)
+                              ? null
+                              : maskAlternativePhone.Text;
 
+            beneficiaryTableAdapter1.InsertNewBeneficiary(
+                txtFirstName.Text, txtLastName.Text, maskPhone.Text,
+                txtEmail.Text, cmbGender.Text, dtpDoB.Text, maskID.Text,
+                txtRelationship.Text, altPhone, txtResidence.Text,
+                dtpDateAdded.Text, cmbLifeStatus.Text);
 
+            int ID = (int)beneficiaryTableAdapter1.getBenID(maskID.Text);
+            memberbeneficiaryTableAdapter1.InsertNewMemberLink(
+                memberID, ID, Convert.ToBoolean(cmbPriority.SelectedItem));
 
-                    }
-                    int ID = (int)beneficiaryTableAdapter1.getBenID(maskID.Text);
-                    memberbeneficiaryTableAdapter1.InsertNewMemberLink(memberID, ID, txtRelationship.Text, dtpDateAdded.Text, Convert.ToBoolean(cmbPriority.SelectedItem), Convert.ToBoolean(cmbBeneficiaryStatus.SelectedItem));
+            if (MessageBox.Show("Add Dependents?", "Confirm",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                new AddDependent("Dependent", memberID).Show();
+            }
+            else
+            {
+                MessageBox.Show("Beneficiary added successfully without dependents!",
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                bool emailSent = await Task.Run(() =>
+               EmailService.SendWelcomeEmail(
+                   Email,  // ← use your own email to test
+                   FirstName,
+                   IDNumber));
 
-                 DialogResult result = MessageBox.Show(
-                       "Add Dependents?",
-                       "Confirm",
-                       MessageBoxButtons.YesNo,
-                       MessageBoxIcon.Question
-                );
+                bool smsSent = await SmsService.TestSmsAsync();
 
-                if (result == DialogResult.Yes)
-                {
+                string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+                string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
 
-                    AddDependent addDependentForm = new AddDependent("Dependent", memberID);
-                    addDependentForm.Show();
-                }
-                else
-                {
-                    MessageBox.Show("Beneficiary added successfully without dependents!", "Success",
-                       MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                }
-                else
-                {
-                    return;
-                }
-            
+                MessageBox.Show(
+                    $"Test Results:\n\n{emailResult}\n{smsResult}",
+                    "Communication Test",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
 
+            }
         }
+
 
         private bool validateForm()
         {
