@@ -361,15 +361,55 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtStreetName.Clear(); txtHouseNo.Clear();
             txtIncome.Clear(); txtCredit.Clear();
         }
-
-        private void button1_Click(object sender, EventArgs e)
+        // ─────────────────────────────────────────────────────────────
+        // TEST METHOD — call from any button to verify SMS is working
+        // ─────────────────────────────────────────────────────────────
+        public static async Task<bool> TestSmsAsync()
         {
-            bool sent = EmailService.SendWelcomeEmail(
-       "siyabonganhlakanipho25@gmail.com",
-       "Siyabonga Mthembu",
-       "9876543210987");
+            string testNumber = "+27736369265"; 
 
-            MessageBox.Show(sent ? "Email sent!" : "Email failed!", "Email Test");
+            MessageBox.Show("Sending test SMS... please wait.", "SMS Test",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            bool sent = await SmsService.SendMemberAddedSmsAsync(
+                cellNumber: testNumber,
+                firstName: "Test",
+                lastName: "Member",
+                memberNumber: "MEM-TEST-001",
+                branchName: "Ladysmith Main Branch");
+
+            if (sent)
+                MessageBox.Show(
+                    $"✅ SMS sent successfully to {testNumber}\n\nCheck your phone now.",
+                    "SMS Test — Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show(
+                    "❌ SMS failed.\n\nCheck your Twilio credentials in SmsService.cs",
+                    "SMS Test — Failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            return sent;
+        }
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+            bool emailSent = await Task.Run(() =>
+                EmailService.SendWelcomeEmail(
+                    "mnguninhlakanipho482@gmail.com",  // ← use your own email to test
+                    "Test Member",
+                    "MEM-TEST-001"));
+
+            bool smsSent = await SmsService.TestSmsAsync();
+
+            string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+            string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
+
+            MessageBox.Show(
+                $"Test Results:\n\n{emailResult}\n{smsResult}",
+                "Communication Test",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
     }
 }
