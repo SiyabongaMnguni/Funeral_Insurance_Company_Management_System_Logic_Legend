@@ -1,0 +1,317 @@
+﻿using System;
+using System.Net;
+using System.Net.Mail;
+
+namespace Mgobhozi_Funeral_Services_Manangment_System
+{
+    public static class EmailService
+    {
+        private const string SenderEmail = "mnguninhlakanipho482@gmail.com";
+        private const string SenderPassword = "emyverfsssqykkip";
+        private const string SenderName = "Mgobhozi Funeral Services";
+
+       
+        public static bool SendEmail(string toEmail, string subject, string body)
+        {
+            try
+            {
+                var mail = new MailMessage();
+                mail.From = new MailAddress(SenderEmail, SenderName);
+                mail.To.Add(new MailAddress(toEmail));
+                mail.Subject = subject;
+                mail.Body = body;
+                mail.IsBodyHtml = true;
+
+                var smtp = new SmtpClient();
+                smtp.Host = "smtp.gmail.com";
+                smtp.Port = 587;
+                smtp.EnableSsl = true;
+                smtp.UseDefaultCredentials = false;
+                smtp.Credentials = new NetworkCredential(SenderEmail, SenderPassword);
+                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+                smtp.Timeout = 20000;
+
+                smtp.Send(mail);
+                mail.Dispose();
+                smtp.Dispose();
+                return true;
+            }
+            catch (SmtpException smtpEx)
+            {
+                System.Windows.Forms.MessageBox.Show(
+                    "SMTP Error:\n\nStatus: " + smtpEx.StatusCode +
+                    "\nMessage: " + smtpEx.Message +
+                    (smtpEx.InnerException != null ? "\n\nInner: " + smtpEx.InnerException.Message : ""),
+                    "Email Error — SMTP",
+                    System.Windows.Forms.MessageBoxButtons.OK,
+                    System.Windows.Forms.MessageBoxIcon.Error);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(
+                    "Email Error:\n\n" + ex.Message +
+                    (ex.InnerException != null ? "\n\nInner: " + ex.InnerException.Message : ""),
+                    "Email Error",
+                    System.Windows.Forms.MessageBoxButtons.OK,
+                    System.Windows.Forms.MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+     
+        private static string Header(string subtitle) => $@"
+            <div style='background:#0d1b2a; padding:20px 28px;'>
+                <h2 style='color:white; margin:0; font-family:Segoe UI,Arial,sans-serif;'>
+                    Mgobhozi Funeral Services
+                </h2>
+                <p style='color:#5b9bd5; margin:4px 0 0; font-family:Segoe UI,Arial,sans-serif;
+                           font-size:13px;'>{subtitle}</p>
+            </div>";
+
+        private static string Footer() => @"
+            <div style='background:#0d1b2a; padding:12px 28px; margin-top:24px;'>
+                <p style='color:#5b9bd5; font-size:11px; margin:0;
+                           font-family:Segoe UI,Arial,sans-serif;'>
+                    This is an automated message from Mgobhozi Funeral Services.
+                    Please do not reply to this email.
+                </p>
+            </div>";
+
+        private static string InfoBox(string label, string value) => $@"
+            <div style='background:#f0f4fa; border-left:4px solid #1565C0;
+                        padding:14px 16px; margin:16px 0; border-radius:4px;'>
+                <p style='margin:0; font-family:Segoe UI,Arial,sans-serif;'>
+                    <strong>{label}:</strong> {value}
+                </p>
+            </div>";
+
+        private static string Body(string content) => $@"
+            <html>
+            <body style='margin:0; padding:0; background:#f5f7fa;'>
+            <div style='max-width:620px; margin:0 auto; background:#ffffff;'>
+                {content}
+                {Footer()}
+            </div>
+            </body>
+            </html>";
+
+        private static string Greeting(string memberName) =>
+            $"<p style='font-family:Segoe UI,Arial,sans-serif;'>Dear <strong>{memberName}</strong>,</p>";
+
+        private static string Regards() => @"
+            <br/>
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>Kind regards,<br/>
+            <strong>Mgobhozi Funeral Services Team</strong></p>";
+
+        // ════════════════════════════════════════════════════════════════════
+        // 1. MEMBER REGISTERED (Welcome)
+        // ════════════════════════════════════════════════════════════════════
+        public static bool SendWelcomeEmail(string toEmail, string memberName, string idNumber)
+        {
+            string subject = "Welcome to Mgobhozi Funeral Services";
+            string content = Header("Member Registration Confirmation")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        Welcome to <strong>Mgobhozi Funeral Services</strong>.
+                        Your membership has been successfully registered.
+                    </p>
+                    {InfoBox("Member ID / Ref", idNumber)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        Please keep this reference safe. You will need it for
+                        any future queries or claims.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+     
+        public static bool SendMemberUpdatedEmail(string toEmail, string memberName, string updatedDate)
+        {
+            string subject = "Your Membership Details Have Been Updated";
+            string content = Header("Member Details Update Notification")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        We would like to inform you that your membership details
+                        have been successfully updated on our system.
+                    </p>
+                    {InfoBox("Date Updated", updatedDate)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you did not request this change or believe this is an
+                        error, please contact your nearest branch immediately.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+       
+        public static bool SendBeneficiaryAddedEmail(
+            string toEmail, string memberName,
+            string beneficiaryName, string relationship)
+        {
+            string subject = "Beneficiary Added to Your Policy";
+            string content = Header("Beneficiary Registration Confirmation")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        A new beneficiary has been added to your policy.
+                    </p>
+                    {InfoBox("Beneficiary Name", beneficiaryName)}
+                    {InfoBox("Relationship", relationship)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you did not authorise this addition, please contact
+                        your nearest branch immediately.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+   
+        public static bool SendBeneficiaryUpdatedEmail(
+            string toEmail, string memberName,
+            string beneficiaryName, string updatedDate)
+        {
+            string subject = "Beneficiary Details Updated";
+            string content = Header("Beneficiary Update Notification")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        The details of your beneficiary have been updated on our system.
+                    </p>
+                    {InfoBox("Beneficiary", beneficiaryName)}
+                    {InfoBox("Date Updated", updatedDate)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you did not request this change, please contact your
+                        nearest branch immediately.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+      
+        public static bool SendDependentAddedEmail(
+            string toEmail, string memberName,
+            string dependentName, string relationship)
+        {
+            string subject = "Dependent Added to Your Policy";
+            string content = Header("Dependent Registration Confirmation")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        A new dependent has been added to your policy.
+                    </p>
+                    {InfoBox("Dependent Name", dependentName)}
+                    {InfoBox("Relationship", relationship)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you did not authorise this addition, please contact
+                        your nearest branch immediately.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+        
+        public static bool SendDependentUpdatedEmail(
+            string toEmail, string memberName,
+            string dependentName, string updatedDate)
+        {
+            string subject = "Dependent Details Updated";
+            string content = Header("Dependent Update Notification")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        The details of your dependent have been updated on our system.
+                    </p>
+                    {InfoBox("Dependent", dependentName)}
+                    {InfoBox("Date Updated", updatedDate)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you did not request this change, please contact your
+                        nearest branch immediately.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+    
+        public static bool SendPolicyTypeChangedEmail(
+            string toEmail, string memberName,
+            string policyName, string newPrice,
+            string newCoverAmount, string effectiveDate)
+        {
+            string subject = "Important: Your Policy Has Been Updated";
+            string content = Header("Policy Update Notification")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        We would like to inform you that your registered policy
+                        type has been updated. Please review the details below.
+                    </p>
+                    {InfoBox("Policy Name", policyName)}
+                    {InfoBox("New Monthly Premium", "R " + newPrice)}
+                    {InfoBox("Cover Amount", "R " + newCoverAmount)}
+                    {InfoBox("Effective Date", effectiveDate)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        If you have any questions about these changes, please
+                        contact your nearest branch.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+      
+        public static bool SendPaymentReceivedEmail(
+            string toEmail, string memberName,
+            string amount, string paymentDate, string reference)
+        {
+            string subject = "Payment Received — Mgobhozi Funeral Services";
+            string content = Header("Payment Confirmation")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        We have successfully received your payment. Thank you.
+                    </p>
+                    {InfoBox("Amount Paid", "R " + amount)}
+                    {InfoBox("Payment Date", paymentDate)}
+                    {InfoBox("Reference", reference)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        Please keep this confirmation for your records.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+       
+        public static bool SendClaimSubmittedEmail(
+            string toEmail, string memberName,
+            string claimNumber, string claimDate)
+        {
+            string subject = "Claim Submitted — Mgobhozi Funeral Services";
+            string content = Header("Claim Submission Confirmation")
+                + $@"<div style='padding:24px;'>
+                    {Greeting(memberName)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        Your claim has been successfully submitted and is now
+                        being processed by our team.
+                    </p>
+                    {InfoBox("Claim Number", claimNumber)}
+                    {InfoBox("Date Submitted", claimDate)}
+                    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                        Our team will be in contact with you shortly.
+                        If you have any questions, please contact your nearest branch.
+                    </p>
+                    {Regards()}
+                </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+    }
+}

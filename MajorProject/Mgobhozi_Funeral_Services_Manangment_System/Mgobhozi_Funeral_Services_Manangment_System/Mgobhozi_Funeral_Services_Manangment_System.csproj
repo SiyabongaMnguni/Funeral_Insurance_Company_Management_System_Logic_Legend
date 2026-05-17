@@ -142,6 +142,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>DSet.xsd</DependentUpon>
     </Compile>
+    <Compile Include="EmailService.cs" />
     <Compile Include="MemberDetails.cs">
       <SubType>Form</SubType>
     </Compile>
