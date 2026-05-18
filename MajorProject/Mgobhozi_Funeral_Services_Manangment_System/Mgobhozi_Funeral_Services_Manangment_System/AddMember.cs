@@ -343,8 +343,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private async void button1_Click(object sender, EventArgs e)
         {
-          var addPolicy = new AddPolicy(12,"Nhlakakanipho","Mnguni");
-          NavigationHelper.OpenInMdiKeepParent(addPolicy);
+
+          //var addPolicy = new AddPolicy(12,"Nhlakakanipho","Mnguni");
+			bool emailSent = await Task.Run(() =>
+           EmailService.SendWelcomeEmail(
+               "lungeloemmanuel9@gmail.com",  // ← use your own email to test
+               "Lungani",
+               "0556765432178"));
+
+            bool smsSent = await SmsService.TestSmsAsync();
+
+            string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+            string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
+
+            MessageBox.Show(
+                $"Test Results:\n\n{emailResult}\n{smsResult}",
+                "Communication Test",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            //NavigationHelper.OpenInMdiKeepParent(addPolicy);
         }
 
         private void btnClear_Click(object sender, EventArgs e)
