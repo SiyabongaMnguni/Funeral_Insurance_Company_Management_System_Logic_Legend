@@ -21,7 +21,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Load ─────────────────────────────────────────────────────────────
         private void AddMember_Load(object sender, EventArgs e)
         {
-            txtDateJoined.Text = DateTime.Now.ToString("yyyy-MM-dd");
+            dtpDJoined.Value = DateTime.Now;
             txtDateUpdated.Text = DateTime.Now.ToString("yyyy-MM-dd");
 
             if (_mode == "Member")
@@ -151,7 +151,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (string.IsNullOrWhiteSpace(txtFirstName.Text)) Flag(txtFirstName, "Enter first name.");
             if (string.IsNullOrWhiteSpace(txtLastName.Text)) Flag(txtLastName, "Enter last name.");
             if (maskID.Text.Replace(" ", "").Length != 13) Flag(maskID, "ID Number must be 13 digits.");
-            if (string.IsNullOrWhiteSpace(txtDOB.Text)) Flag(txtDOB, "Date of Birth required (yyyy-MM-dd).");
+            //if (string.IsNullOrWhiteSpace(txtDOB.Text)) Flag(txtDOB, "Date of Birth required (yyyy-MM-dd).");
             if (cmbGender.SelectedIndex < 0) Flag(cmbGender, "Select a gender.");
             if (cmbMaritalStatus.SelectedIndex < 0) Flag(cmbMaritalStatus, "Select marital status.");
             if (maskPhone.Text.Replace(" ", "").Length < 10) Flag(maskPhone, "Phone number must be 10 digits.");
@@ -187,7 +187,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     txtLastName.Text.Trim(),
                     maskPhone.Text.Trim(),
                     txtEmail.Text.Trim(),
-                    txtDateJoined.Text.Trim(),
+                    dtpDJoined.Value.ToString("yyyy-MM-dd"),
                     decimal.Parse(txtIncome.Text.Trim()),
                     decimal.Parse(txtCredit.Text.Trim()),
                     comboProvince.SelectedItem.ToString(),
@@ -196,7 +196,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     int.Parse(txtHouseNo.Text.Trim()),
                     maskID.Text.Trim(),
                     cmbLifeStatus.SelectedItem.ToString() == "Alive" ? false : true,
-                    txtDOB.Text.Trim(),
+                    dtpDOB.Value.ToString("yyyy-MM-dd"),
                     txtStreetName.Text.Trim(),
                     cmbGender.Text.Trim(),
                     cmbMaritalStatus.Text.Trim(),
@@ -260,8 +260,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     StaffSession.Current.StaffID,
                     "SMS", "New Membership", "Delivered");
 
-                var addBeneficiary = new AddBeneficiary("Beneficiary", newMemberID);
-                NavigationHelper.OpenInMdiKeepParent(addBeneficiary);
+                var addPolicy = new AddPolicy(newMemberID, txtFirstName.Text.Trim(), txtLastName.Text.Trim());
+                NavigationHelper.OpenInMdiKeepParent(addPolicy);
             }
         }
 
@@ -301,7 +301,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtFirstName.Text = row.Cells[1].Value?.ToString() ?? "";
             txtLastName.Text = row.Cells[2].Value?.ToString() ?? "";
             maskID.Text = row.Cells[12].Value?.ToString() ?? "";
-            txtDOB.Text = row.Cells[14].Value?.ToString() ?? "";
+            dtpDOB.Value = (DateTime)(row.Cells[14].Value);
             cmbGender.Text = row.Cells[17].Value?.ToString() ?? "";
             cmbMaritalStatus.Text = row.Cells[18].Value?.ToString() ?? "";
             cmbEmploymentStatus.Text = row.Cells[19].Value?.ToString() ?? "";
@@ -311,7 +311,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbMembershipStatus.Text = row.Cells[22].Value?.ToString() ?? "";
             bool deceased = Convert.ToBoolean(row.Cells[13].Value);
             cmbLifeStatus.Text = deceased ? "Deceased" : "Alive";
-            txtDateJoined.Text = row.Cells[5].Value?.ToString() ?? "";
+            dtpDJoined.Value = (DateTime)row.Cells[5].Value;
             comboProvince.Text = row.Cells[8].Value?.ToString() ?? "";
             txtCity.Text = row.Cells[20].Value?.ToString() ?? "";
             cmbSuburb.Text = row.Cells[9].Value?.ToString() ?? "";
@@ -326,11 +326,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void ClearForm()
         {
             txtFirstName.Clear(); txtLastName.Clear(); maskID.Clear();
-            txtDOB.Clear(); cmbGender.SelectedIndex = -1;
             cmbMaritalStatus.SelectedIndex = -1; cmbEmploymentStatus.SelectedIndex = -1;
             maskPhone.Clear(); maskAltPhone.Clear(); txtEmail.Clear();
             cmbMembershipStatus.SelectedIndex = -1; cmbLifeStatus.SelectedIndex = -1;
-            txtDateJoined.Text = DateTime.Now.ToString("yyyy-MM-dd");
+            dtpDOB.Value = DateTime.Now;
+            dtpDJoined.Value = DateTime.Now;
             comboProvince.SelectedIndex = -1; cmbSuburb.Items.Clear();
             txtCity.Clear(); txtPostalCode.Clear(); txtStreetNumber.Clear();
             txtStreetName.Clear(); txtHouseNo.Clear();

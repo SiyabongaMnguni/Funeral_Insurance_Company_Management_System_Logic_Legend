@@ -60,6 +60,9 @@
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.lblExpiryDate = new System.Windows.Forms.Label();
             this.dtpExpiryDate = new System.Windows.Forms.DateTimePicker();
+            this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
+            this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.pnlHeader.SuspendLayout();
             this.pnlMemberBanner.SuspendLayout();
             this.pnlFooter.SuspendLayout();
@@ -67,6 +70,7 @@
             this.grpPolicyType.SuspendLayout();
             this.grpPolicyDetails.SuspendLayout();
             this.grpDates.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -77,7 +81,7 @@
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1329, 64);
+            this.pnlHeader.Size = new System.Drawing.Size(1295, 64);
             this.pnlHeader.TabIndex = 3;
             // 
             // lblSubtitle
@@ -112,7 +116,7 @@
             this.pnlMemberBanner.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlMemberBanner.Location = new System.Drawing.Point(0, 64);
             this.pnlMemberBanner.Name = "pnlMemberBanner";
-            this.pnlMemberBanner.Size = new System.Drawing.Size(1329, 56);
+            this.pnlMemberBanner.Size = new System.Drawing.Size(1295, 56);
             this.pnlMemberBanner.TabIndex = 2;
             // 
             // lblMemberIcon
@@ -167,9 +171,9 @@
             this.pnlFooter.Controls.Add(this.btnClear);
             this.pnlFooter.Controls.Add(this.btnSave);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 697);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 758);
             this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(1329, 60);
+            this.pnlFooter.Size = new System.Drawing.Size(1295, 60);
             this.pnlFooter.TabIndex = 1;
             // 
             // lblSavedMsg
@@ -207,7 +211,7 @@
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnClear.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btnClear.Location = new System.Drawing.Point(1849, 13);
+            this.btnClear.Location = new System.Drawing.Point(1815, 13);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(100, 34);
             this.btnClear.TabIndex = 2;
@@ -223,7 +227,7 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(1959, 13);
+            this.btnSave.Location = new System.Drawing.Point(1925, 13);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(120, 34);
             this.btnSave.TabIndex = 3;
@@ -242,7 +246,7 @@
             this.pnlBody.Location = new System.Drawing.Point(0, 120);
             this.pnlBody.Name = "pnlBody";
             this.pnlBody.Padding = new System.Windows.Forms.Padding(14);
-            this.pnlBody.Size = new System.Drawing.Size(1329, 577);
+            this.pnlBody.Size = new System.Drawing.Size(1295, 638);
             this.pnlBody.TabIndex = 0;
             // 
             // grpPolicyType
@@ -266,10 +270,11 @@
             this.grpPolicyType.Location = new System.Drawing.Point(14, 14);
             this.grpPolicyType.Name = "grpPolicyType";
             this.grpPolicyType.Padding = new System.Windows.Forms.Padding(12, 6, 12, 12);
-            this.grpPolicyType.Size = new System.Drawing.Size(2059, 220);
+            this.grpPolicyType.Size = new System.Drawing.Size(2025, 220);
             this.grpPolicyType.TabIndex = 0;
             this.grpPolicyType.TabStop = false;
             this.grpPolicyType.Text = "Select Policy Type";
+            this.grpPolicyType.Enter += new System.EventHandler(this.grpPolicyType_Enter);
             // 
             // lblChoosePolicyType
             // 
@@ -422,10 +427,11 @@
             this.grpPolicyDetails.Location = new System.Drawing.Point(14, 246);
             this.grpPolicyDetails.Name = "grpPolicyDetails";
             this.grpPolicyDetails.Padding = new System.Windows.Forms.Padding(12, 6, 12, 12);
-            this.grpPolicyDetails.Size = new System.Drawing.Size(2059, 222);
+            this.grpPolicyDetails.Size = new System.Drawing.Size(2025, 222);
             this.grpPolicyDetails.TabIndex = 1;
             this.grpPolicyDetails.TabStop = false;
             this.grpPolicyDetails.Text = "Policy Details";
+            this.grpPolicyDetails.Enter += new System.EventHandler(this.grpPolicyDetails_Enter);
             // 
             // lblStatus
             // 
@@ -480,6 +486,7 @@
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(200, 29);
             this.cmbCategory.TabIndex = 3;
+            this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
             // 
             // lblTotalAmount
             // 
@@ -578,7 +585,7 @@
             this.grpDates.Location = new System.Drawing.Point(14, 480);
             this.grpDates.Name = "grpDates";
             this.grpDates.Padding = new System.Windows.Forms.Padding(12, 6, 12, 12);
-            this.grpDates.Size = new System.Drawing.Size(2059, 90);
+            this.grpDates.Size = new System.Drawing.Size(2025, 90);
             this.grpDates.TabIndex = 2;
             this.grpDates.TabStop = false;
             this.grpDates.Text = "Policy Dates";
@@ -623,12 +630,25 @@
             this.dtpExpiryDate.Size = new System.Drawing.Size(200, 29);
             this.dtpExpiryDate.TabIndex = 3;
             // 
+            // policytypeTableAdapter1
+            // 
+            this.policytypeTableAdapter1.ClearBeforeFill = true;
+            // 
+            // policyTableAdapter1
+            // 
+            this.policyTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // AddPolicy
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1329, 757);
+            this.ClientSize = new System.Drawing.Size(1295, 818);
             this.Controls.Add(this.pnlBody);
             this.Controls.Add(this.pnlFooter);
             this.Controls.Add(this.pnlMemberBanner);
@@ -652,6 +672,7 @@
             this.grpPolicyDetails.PerformLayout();
             this.grpDates.ResumeLayout(false);
             this.grpDates.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -703,5 +724,8 @@
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.Label lblExpiryDate;
         private System.Windows.Forms.DateTimePicker dtpExpiryDate;
+        private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
+        private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
+        private DSet dSet1;
     }
 }

@@ -18055,13 +18055,30 @@ SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, Exi
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[2];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, Exir" +
                 "yDate, PolicyDescription, [Terms&Condition], StandardPrice, Category FROM dbo.PO" +
                 "LICY";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = @"INSERT INTO POLICY
+                  (MemberID, PolicyTypeID, TotalAmount, Status, StartDate, ExiryDate, PolicyDescription, [Terms&Condition], StandardPrice, Category)
+VALUES (@MemberID,@PolicyTypeID,@TotalAmount,@Status,@StartDate,@ExiryDate,@PolicyDescription,@p1,@StandardPrice,@Category); 
+SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, ExiryDate, PolicyDescription, [Terms&Condition], StandardPrice, Category FROM POLICY WHERE (PolicyNumber = SCOPE_IDENTITY())";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyTypeID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@TotalAmount", global::System.Data.SqlDbType.Decimal, 5, global::System.Data.ParameterDirection.Input, 8, 0, "TotalAmount", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Status", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StartDate", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "StartDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ExiryDate", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "ExiryDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyDescription", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyDescription", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@p1", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Terms&Condition", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StandardPrice", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 18, 0, "StandardPrice", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Category", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Category", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -18513,6 +18530,89 @@ SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, Exi
                     string Original_Category) {
             return this.Update(MemberID, PolicyTypeID, TotalAmount, Status, StartDate, ExiryDate, PolicyDescription, p1, StandardPrice, Category, Original_PolicyNumber, Original_MemberID, Original_PolicyTypeID, Original_TotalAmount, Original_Status, Original_StartDate, Original_ExiryDate, Original_PolicyDescription, p2, Original_StandardPrice, Original_Category, Original_PolicyNumber);
         }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
+        public virtual int InsertPolicy(global::System.Nullable<int> MemberID, global::System.Nullable<int> PolicyTypeID, global::System.Nullable<decimal> TotalAmount, string Status, string StartDate, string ExiryDate, string PolicyDescription, string p1, global::System.Nullable<decimal> StandardPrice, string Category) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[1];
+            if ((MemberID.HasValue == true)) {
+                command.Parameters[0].Value = ((int)(MemberID.Value));
+            }
+            else {
+                command.Parameters[0].Value = global::System.DBNull.Value;
+            }
+            if ((PolicyTypeID.HasValue == true)) {
+                command.Parameters[1].Value = ((int)(PolicyTypeID.Value));
+            }
+            else {
+                command.Parameters[1].Value = global::System.DBNull.Value;
+            }
+            if ((TotalAmount.HasValue == true)) {
+                command.Parameters[2].Value = ((decimal)(TotalAmount.Value));
+            }
+            else {
+                command.Parameters[2].Value = global::System.DBNull.Value;
+            }
+            if ((Status == null)) {
+                command.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[3].Value = ((string)(Status));
+            }
+            if ((StartDate == null)) {
+                command.Parameters[4].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[4].Value = ((string)(StartDate));
+            }
+            if ((ExiryDate == null)) {
+                command.Parameters[5].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[5].Value = ((string)(ExiryDate));
+            }
+            if ((PolicyDescription == null)) {
+                command.Parameters[6].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[6].Value = ((string)(PolicyDescription));
+            }
+            if ((p1 == null)) {
+                command.Parameters[7].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[7].Value = ((string)(p1));
+            }
+            if ((StandardPrice.HasValue == true)) {
+                command.Parameters[8].Value = ((decimal)(StandardPrice.Value));
+            }
+            else {
+                command.Parameters[8].Value = global::System.DBNull.Value;
+            }
+            if ((Category == null)) {
+                command.Parameters[9].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[9].Value = ((string)(Category));
+            }
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
+        }
     }
     
     /// <summary>
@@ -18647,7 +18747,7 @@ SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, Exi
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[POLICYTYPE] WHERE (([PolicyTypeID] = @Original_PolicyTypeID) AND ([PolicyName] = @Original_PolicyName) AND ([PolicyPrice] = @Original_PolicyPrice) AND ([CoverAmount] = @Original_CoverAmount) AND ([MaximumDependents] = @Original_MaximumDependents) AND ([IsActive] = @Original_IsActive) AND ([CreatedAt] = @Original_CreatedAt))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [POLICYTYPE] WHERE (([PolicyTypeID] = @Original_PolicyTypeID) AND ([PolicyName] = @Original_PolicyName) AND ([PolicyPrice] = @Original_PolicyPrice) AND ([CoverAmount] = @Original_CoverAmount) AND ([MaximumDependents] = @Original_MaximumDependents) AND ([IsActive] = @Original_IsActive) AND ([CreatedAt] = @Original_CreatedAt))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PolicyTypeID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PolicyName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -18658,7 +18758,7 @@ SELECT PolicyNumber, MemberID, PolicyTypeID, TotalAmount, Status, StartDate, Exi
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_CreatedAt", global::System.Data.SqlDbType.DateTime, 0, global::System.Data.ParameterDirection.Input, 0, 0, "CreatedAt", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[POLICYTYPE] ([PolicyName], [PolicyTypeDescription], [PolicyPrice], [CoverAmount], [MaximumDependents], [IsActive], [CreatedAt]) VALUES (@PolicyName, @PolicyTypeDescription, @PolicyPrice, @CoverAmount, @MaximumDependents, @IsActive, @CreatedAt);
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [POLICYTYPE] ([PolicyName], [PolicyTypeDescription], [PolicyPrice], [CoverAmount], [MaximumDependents], [IsActive], [CreatedAt]) VALUES (@PolicyName, @PolicyTypeDescription, @PolicyPrice, @CoverAmount, @MaximumDependents, @IsActive, @CreatedAt);
 SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt FROM POLICYTYPE WHERE (PolicyTypeID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -18670,7 +18770,7 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreatedAt", global::System.Data.SqlDbType.DateTime, 0, global::System.Data.ParameterDirection.Input, 0, 0, "CreatedAt", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[POLICYTYPE] SET [PolicyName] = @PolicyName, [PolicyTypeDescription] = @PolicyTypeDescription, [PolicyPrice] = @PolicyPrice, [CoverAmount] = @CoverAmount, [MaximumDependents] = @MaximumDependents, [IsActive] = @IsActive, [CreatedAt] = @CreatedAt WHERE (([PolicyTypeID] = @Original_PolicyTypeID) AND ([PolicyName] = @Original_PolicyName) AND ([PolicyPrice] = @Original_PolicyPrice) AND ([CoverAmount] = @Original_CoverAmount) AND ([MaximumDependents] = @Original_MaximumDependents) AND ([IsActive] = @Original_IsActive) AND ([CreatedAt] = @Original_CreatedAt));
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [POLICYTYPE] SET [PolicyName] = @PolicyName, [PolicyTypeDescription] = @PolicyTypeDescription, [PolicyPrice] = @PolicyPrice, [CoverAmount] = @CoverAmount, [MaximumDependents] = @MaximumDependents, [IsActive] = @IsActive, [CreatedAt] = @CreatedAt WHERE (([PolicyTypeID] = @Original_PolicyTypeID) AND ([PolicyName] = @Original_PolicyName) AND ([PolicyPrice] = @Original_PolicyPrice) AND ([CoverAmount] = @Original_CoverAmount) AND ([MaximumDependents] = @Original_MaximumDependents) AND ([IsActive] = @Original_IsActive) AND ([CreatedAt] = @Original_CreatedAt));
 SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt FROM POLICYTYPE WHERE (PolicyTypeID = @PolicyTypeID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyName", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -18700,12 +18800,79 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[8];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount," +
-                " MaximumDependents, IsActive, CreatedAt FROM dbo.POLICYTYPE";
+                " MaximumDependents, IsActive, CreatedAt\r\nFROM     POLICYTYPE\r\nWHERE  (IsActive =" +
+                " 1)";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = "SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount," +
+                " MaximumDependents, IsActive, CreatedAt\r\nFROM     POLICYTYPE\r\nWHERE  (IsActive =" +
+                " 0)";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[2].Connection = this.Connection;
+            this._commandCollection[2].CommandText = "SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount," +
+                " MaximumDependents, IsActive, CreatedAt\r\nFROM     POLICYTYPE\r\nWHERE  (PolicyType" +
+                "ID = @PolicyTypeID)";
+            this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyTypeID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[3].Connection = this.Connection;
+            this._commandCollection[3].CommandText = @"INSERT INTO POLICYTYPE
+                  (PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt)
+VALUES (@PolicyName,@PolicyTypeDescription,@PolicyPrice,@CoverAmount,@MaximumDependents,@IsActive,@CreatedAt); 
+SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt FROM POLICYTYPE WHERE (PolicyTypeID = SCOPE_IDENTITY())";
+            this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyName", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyTypeDescription", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeDescription", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyPrice", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 10, 2, "PolicyPrice", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CoverAmount", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 10, 2, "CoverAmount", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MaximumDependents", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MaximumDependents", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreatedAt", global::System.Data.SqlDbType.DateTime, 8, global::System.Data.ParameterDirection.Input, 0, 0, "CreatedAt", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[4].Connection = this.Connection;
+            this._commandCollection[4].CommandText = @"SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt
+FROM     POLICYTYPE
+WHERE  (IsActive = 1) AND (PolicyName = @Policyname) OR
+                  (PolicyTypeDescription LIKE @Description)";
+            this._commandCollection[4].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Policyname", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeDescription", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[5].Connection = this.Connection;
+            this._commandCollection[5].CommandText = "SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount," +
+                " MaximumDependents, IsActive, CreatedAt\r\nFROM     POLICYTYPE\r\nWHERE  (IsActive =" +
+                " 0) AND (PolicyName = @Name) OR\r\n                  (PolicyTypeDescription LIKE @" +
+                "Description)";
+            this._commandCollection[5].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Name", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeDescription", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[6].Connection = this.Connection;
+            this._commandCollection[6].CommandText = @"UPDATE POLICYTYPE
+SET          PolicyName = @PolicyName, PolicyTypeDescription = @PolicyTypeDescription, PolicyPrice = @PolicyPrice, CoverAmount = @CoverAmount, MaximumDependents = @MaximumDependents, IsActive = @IsActive
+WHERE  (PolicyTypeID = @Original_PolicyTypeID);  
+";
+            this._commandCollection[6].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyName", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyTypeDescription", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeDescription", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyPrice", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 10, 2, "PolicyPrice", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CoverAmount", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 10, 2, "CoverAmount", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MaximumDependents", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MaximumDependents", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PolicyTypeID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._commandCollection[7] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[7].Connection = this.Connection;
+            this._commandCollection[7].CommandText = "UPDATE POLICYTYPE\r\nSET          IsActive = @IsActive\r\nWHERE  (PolicyTypeID = @Ori" +
+                "ginal_PolicyTypeID)";
+            this._commandCollection[7].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[7].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsActive", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "IsActive", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[7].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_PolicyTypeID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyTypeID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -18727,6 +18894,152 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, true)]
         public virtual DSet.POLICYTYPEDataTable GetData() {
             this.Adapter.SelectCommand = this.CommandCollection[0];
+            DSet.POLICYTYPEDataTable dataTable = new DSet.POLICYTYPEDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByDeleted(DSet.POLICYTYPEDataTable dataTable) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.POLICYTYPEDataTable GetDataBy1() {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            DSet.POLICYTYPEDataTable dataTable = new DSet.POLICYTYPEDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByID(DSet.POLICYTYPEDataTable dataTable, int PolicyTypeID) {
+            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(PolicyTypeID));
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.POLICYTYPEDataTable GetDataBy3(int PolicyTypeID) {
+            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(PolicyTypeID));
+            DSet.POLICYTYPEDataTable dataTable = new DSet.POLICYTYPEDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int SearchOnActive(DSet.POLICYTYPEDataTable dataTable, string Policyname, string Description) {
+            this.Adapter.SelectCommand = this.CommandCollection[4];
+            if ((Policyname == null)) {
+                throw new global::System.ArgumentNullException("Policyname");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Policyname));
+            }
+            if ((Description == null)) {
+                throw new global::System.ArgumentNullException("Description");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Description));
+            }
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.POLICYTYPEDataTable GetDataBy5(string Policyname, string Description) {
+            this.Adapter.SelectCommand = this.CommandCollection[4];
+            if ((Policyname == null)) {
+                throw new global::System.ArgumentNullException("Policyname");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Policyname));
+            }
+            if ((Description == null)) {
+                throw new global::System.ArgumentNullException("Description");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Description));
+            }
+            DSet.POLICYTYPEDataTable dataTable = new DSet.POLICYTYPEDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int SearchOnDeleted(DSet.POLICYTYPEDataTable dataTable, string Name, string Description) {
+            this.Adapter.SelectCommand = this.CommandCollection[5];
+            if ((Name == null)) {
+                throw new global::System.ArgumentNullException("Name");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Name));
+            }
+            if ((Description == null)) {
+                throw new global::System.ArgumentNullException("Description");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Description));
+            }
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.POLICYTYPEDataTable GetDataBy6(string Name, string Description) {
+            this.Adapter.SelectCommand = this.CommandCollection[5];
+            if ((Name == null)) {
+                throw new global::System.ArgumentNullException("Name");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Name));
+            }
+            if ((Description == null)) {
+                throw new global::System.ArgumentNullException("Description");
+            }
+            else {
+                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Description));
+            }
             DSet.POLICYTYPEDataTable dataTable = new DSet.POLICYTYPEDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;
@@ -18889,6 +19202,111 @@ SELECT PolicyTypeID, PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
         public virtual int Update(string PolicyName, string PolicyTypeDescription, decimal PolicyPrice, decimal CoverAmount, int MaximumDependents, bool IsActive, System.DateTime CreatedAt, int Original_PolicyTypeID, string Original_PolicyName, decimal Original_PolicyPrice, decimal Original_CoverAmount, int Original_MaximumDependents, bool Original_IsActive, System.DateTime Original_CreatedAt) {
             return this.Update(PolicyName, PolicyTypeDescription, PolicyPrice, CoverAmount, MaximumDependents, IsActive, CreatedAt, Original_PolicyTypeID, Original_PolicyName, Original_PolicyPrice, Original_CoverAmount, Original_MaximumDependents, Original_IsActive, Original_CreatedAt, Original_PolicyTypeID);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
+        public virtual int InsertNewPolicyType(string PolicyName, string PolicyTypeDescription, decimal PolicyPrice, decimal CoverAmount, int MaximumDependents, bool IsActive, System.DateTime CreatedAt) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[3];
+            if ((PolicyName == null)) {
+                throw new global::System.ArgumentNullException("PolicyName");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(PolicyName));
+            }
+            if ((PolicyTypeDescription == null)) {
+                throw new global::System.ArgumentNullException("PolicyTypeDescription");
+            }
+            else {
+                command.Parameters[1].Value = ((string)(PolicyTypeDescription));
+            }
+            command.Parameters[2].Value = ((decimal)(PolicyPrice));
+            command.Parameters[3].Value = ((decimal)(CoverAmount));
+            command.Parameters[4].Value = ((int)(MaximumDependents));
+            command.Parameters[5].Value = ((bool)(IsActive));
+            command.Parameters[6].Value = ((System.DateTime)(CreatedAt));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
+        public virtual int UpdatePolicyType(string PolicyName, string PolicyTypeDescription, decimal PolicyPrice, decimal CoverAmount, int MaximumDependents, bool IsActive, int Original_PolicyTypeID) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[6];
+            if ((PolicyName == null)) {
+                throw new global::System.ArgumentNullException("PolicyName");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(PolicyName));
+            }
+            if ((PolicyTypeDescription == null)) {
+                throw new global::System.ArgumentNullException("PolicyTypeDescription");
+            }
+            else {
+                command.Parameters[1].Value = ((string)(PolicyTypeDescription));
+            }
+            command.Parameters[2].Value = ((decimal)(PolicyPrice));
+            command.Parameters[3].Value = ((decimal)(CoverAmount));
+            command.Parameters[4].Value = ((int)(MaximumDependents));
+            command.Parameters[5].Value = ((bool)(IsActive));
+            command.Parameters[6].Value = ((int)(Original_PolicyTypeID));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
+        public virtual int UpdateStatus(bool IsActive, int Original_PolicyTypeID) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[7];
+            command.Parameters[0].Value = ((bool)(IsActive));
+            command.Parameters[1].Value = ((int)(Original_PolicyTypeID));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
         }
     }
     

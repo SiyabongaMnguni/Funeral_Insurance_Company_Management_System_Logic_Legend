@@ -26,6 +26,8 @@
             this.pnlMemberDivider = new System.Windows.Forms.Panel();
             this.lblMemberTitle = new System.Windows.Forms.Label();
             this.pnlForm = new System.Windows.Forms.Panel();
+            this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.dtpUpdate = new System.Windows.Forms.DateTimePicker();
             this.dtpDOD = new System.Windows.Forms.DateTimePicker();
             this.label6 = new System.Windows.Forms.Label();
@@ -51,6 +53,7 @@
             this.pnlDivider = new System.Windows.Forms.Panel();
             this.lblFormTitle = new System.Windows.Forms.Label();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.lblNavigation = new System.Windows.Forms.Label();
             this.btnViewNext = new System.Windows.Forms.Button();
             this.btnViewPrev = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -62,9 +65,6 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
-            this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.lblNavigation = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.pnlMember.SuspendLayout();
@@ -94,7 +94,7 @@
             this.lblSubTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(215)))), ((int)(((byte)(255)))));
             this.lblSubTitle.Location = new System.Drawing.Point(26, 46);
             this.lblSubTitle.Name = "lblSubTitle";
-            this.lblSubTitle.Size = new System.Drawing.Size(290, 17);
+            this.lblSubTitle.Size = new System.Drawing.Size(342, 21);
             this.lblSubTitle.TabIndex = 1;
             this.lblSubTitle.Text = "Register a new dependent and link to a member";
             // 
@@ -105,7 +105,7 @@
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(23, 9);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(194, 32);
+            this.lblTitle.Size = new System.Drawing.Size(241, 41);
             this.lblTitle.TabIndex = 2;
             this.lblTitle.Text = "Add Dependent";
             // 
@@ -176,7 +176,7 @@
             this.lblMemberTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(82)))), ((int)(((byte)(160)))));
             this.lblMemberTitle.Location = new System.Drawing.Point(25, 18);
             this.lblMemberTitle.Name = "lblMemberTitle";
-            this.lblMemberTitle.Size = new System.Drawing.Size(118, 20);
+            this.lblMemberTitle.Size = new System.Drawing.Size(152, 25);
             this.lblMemberTitle.TabIndex = 2;
             this.lblMemberTitle.Text = "Linked Member";
             // 
@@ -186,17 +186,17 @@
             this.pnlForm.Controls.Add(this.cmbLifeStatus);
             this.pnlForm.Controls.Add(this.label11);
             this.pnlForm.Controls.Add(this.dtpUpdate);
-            this.pnlForm.Controls.Add(this.dtpDOD);
             this.pnlForm.Controls.Add(this.label6);
             this.pnlForm.Controls.Add(this.cmbGender);
             this.pnlForm.Controls.Add(this.cmbStatus);
+            this.pnlForm.Controls.Add(this.dtpDOD);
             this.pnlForm.Controls.Add(this.maskedId);
+            this.pnlForm.Controls.Add(this.label5);
             this.pnlForm.Controls.Add(this.maskPHONE);
             this.pnlForm.Controls.Add(this.label10);
             this.pnlForm.Controls.Add(this.dtpDOB);
             this.pnlForm.Controls.Add(this.dtpCoverd);
             this.pnlForm.Controls.Add(this.label1);
-            this.pnlForm.Controls.Add(this.label5);
             this.pnlForm.Controls.Add(this.label7);
             this.pnlForm.Controls.Add(this.label9);
             this.pnlForm.Controls.Add(this.txtRelationship);
@@ -216,18 +216,44 @@
             this.pnlForm.TabIndex = 1;
             this.pnlForm.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlCard_Paint);
             // 
+            // cmbLifeStatus
+            // 
+            this.cmbLifeStatus.AutoCompleteCustomSource.AddRange(new string[] {
+            "Active",
+            "Inactive"});
+            this.cmbLifeStatus.FormattingEnabled = true;
+            this.cmbLifeStatus.Items.AddRange(new object[] {
+            "Alive",
+            "Deceased"});
+            this.cmbLifeStatus.Location = new System.Drawing.Point(203, 515);
+            this.cmbLifeStatus.Name = "cmbLifeStatus";
+            this.cmbLifeStatus.Size = new System.Drawing.Size(292, 28);
+            this.cmbLifeStatus.TabIndex = 37;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
+            this.label11.Location = new System.Drawing.Point(28, 522);
+            this.label11.Name = "label11";
+            this.label11.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label11.Size = new System.Drawing.Size(83, 20);
+            this.label11.TabIndex = 36;
+            this.label11.Text = "Life Status";
+            // 
             // dtpUpdate
             // 
-            this.dtpUpdate.Location = new System.Drawing.Point(206, 553);
+            this.dtpUpdate.Location = new System.Drawing.Point(203, 608);
             this.dtpUpdate.Name = "dtpUpdate";
-            this.dtpUpdate.Size = new System.Drawing.Size(292, 23);
+            this.dtpUpdate.Size = new System.Drawing.Size(292, 27);
             this.dtpUpdate.TabIndex = 35;
             // 
             // dtpDOD
             // 
-            this.dtpDOD.Location = new System.Drawing.Point(206, 504);
+            this.dtpDOD.Location = new System.Drawing.Point(203, 559);
             this.dtpDOD.Name = "dtpDOD";
-            this.dtpDOD.Size = new System.Drawing.Size(292, 23);
+            this.dtpDOD.Size = new System.Drawing.Size(292, 27);
             this.dtpDOD.TabIndex = 34;
             // 
             // label6
@@ -235,9 +261,9 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
-            this.label6.Location = new System.Drawing.Point(28, 559);
+            this.label6.Location = new System.Drawing.Point(34, 619);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(93, 15);
+            this.label6.Size = new System.Drawing.Size(120, 20);
             this.label6.TabIndex = 32;
             this.label6.Text = "DATE UPDATED";
             // 
@@ -253,7 +279,7 @@
             "Not Specify"});
             this.cmbGender.Location = new System.Drawing.Point(200, 306);
             this.cmbGender.Name = "cmbGender";
-            this.cmbGender.Size = new System.Drawing.Size(292, 23);
+            this.cmbGender.Size = new System.Drawing.Size(292, 28);
             this.cmbGender.TabIndex = 31;
             // 
             // cmbStatus
@@ -267,21 +293,22 @@
             "false"});
             this.cmbStatus.Location = new System.Drawing.Point(203, 409);
             this.cmbStatus.Name = "cmbStatus";
-            this.cmbStatus.Size = new System.Drawing.Size(292, 23);
+            this.cmbStatus.Size = new System.Drawing.Size(292, 28);
             this.cmbStatus.TabIndex = 30;
             // 
             // maskedId
             // 
             this.maskedId.Location = new System.Drawing.Point(200, 154);
+            this.maskedId.Mask = "0000000000000";
             this.maskedId.Name = "maskedId";
-            this.maskedId.Size = new System.Drawing.Size(295, 23);
+            this.maskedId.Size = new System.Drawing.Size(295, 27);
             this.maskedId.TabIndex = 28;
             // 
             // maskPHONE
             // 
             this.maskPHONE.Location = new System.Drawing.Point(200, 356);
             this.maskPHONE.Name = "maskPHONE";
-            this.maskPHONE.Size = new System.Drawing.Size(295, 23);
+            this.maskPHONE.Size = new System.Drawing.Size(295, 27);
             this.maskPHONE.TabIndex = 27;
             // 
             // label10
@@ -291,7 +318,7 @@
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label10.Location = new System.Drawing.Point(29, 466);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(86, 15);
+            this.label10.Size = new System.Drawing.Size(110, 20);
             this.label10.TabIndex = 26;
             this.label10.Text = "DATE COVERD";
             // 
@@ -299,14 +326,14 @@
             // 
             this.dtpDOB.Location = new System.Drawing.Point(200, 203);
             this.dtpDOB.Name = "dtpDOB";
-            this.dtpDOB.Size = new System.Drawing.Size(292, 23);
+            this.dtpDOB.Size = new System.Drawing.Size(292, 27);
             this.dtpDOB.TabIndex = 24;
             // 
             // dtpCoverd
             // 
             this.dtpCoverd.Location = new System.Drawing.Point(203, 460);
             this.dtpCoverd.Name = "dtpCoverd";
-            this.dtpCoverd.Size = new System.Drawing.Size(292, 23);
+            this.dtpCoverd.Size = new System.Drawing.Size(292, 27);
             this.dtpCoverd.TabIndex = 23;
             // 
             // label1
@@ -317,7 +344,7 @@
             this.label1.Location = new System.Drawing.Point(28, 416);
             this.label1.Name = "label1";
             this.label1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.label1.Size = new System.Drawing.Size(81, 15);
+            this.label1.Size = new System.Drawing.Size(101, 20);
             this.label1.TabIndex = 14;
             this.label1.Text = "Active Status";
             // 
@@ -326,9 +353,9 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
-            this.label5.Location = new System.Drawing.Point(28, 510);
+            this.label5.Location = new System.Drawing.Point(25, 565);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(95, 15);
+            this.label5.Size = new System.Drawing.Size(123, 20);
             this.label5.TabIndex = 16;
             this.label5.Text = "DATE OF DEATH";
             // 
@@ -339,7 +366,7 @@
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label7.Location = new System.Drawing.Point(25, 356);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(101, 15);
+            this.label7.Size = new System.Drawing.Size(129, 20);
             this.label7.TabIndex = 20;
             this.label7.Text = "PHONE NUMBER";
             // 
@@ -350,7 +377,7 @@
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label9.Location = new System.Drawing.Point(25, 309);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(54, 15);
+            this.label9.Size = new System.Drawing.Size(69, 20);
             this.label9.TabIndex = 22;
             this.label9.Text = "GENDER";
             // 
@@ -361,7 +388,7 @@
             this.txtRelationship.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtRelationship.Location = new System.Drawing.Point(200, 253);
             this.txtRelationship.Name = "txtRelationship";
-            this.txtRelationship.Size = new System.Drawing.Size(295, 24);
+            this.txtRelationship.Size = new System.Drawing.Size(295, 29);
             this.txtRelationship.TabIndex = 1;
             // 
             // label3
@@ -371,7 +398,7 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label3.Location = new System.Drawing.Point(25, 256);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(90, 15);
+            this.label3.Size = new System.Drawing.Size(115, 20);
             this.label3.TabIndex = 2;
             this.label3.Text = "RELATIONSHIP";
             // 
@@ -382,7 +409,7 @@
             this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label8.Location = new System.Drawing.Point(25, 209);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(93, 15);
+            this.label8.Size = new System.Drawing.Size(119, 20);
             this.label8.TabIndex = 4;
             this.label8.Text = "DATE OF BIRTH";
             // 
@@ -393,7 +420,7 @@
             this.label14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label14.Location = new System.Drawing.Point(25, 162);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(74, 15);
+            this.label14.Size = new System.Drawing.Size(94, 20);
             this.label14.TabIndex = 6;
             this.label14.Text = "ID NUMBER";
             // 
@@ -404,7 +431,7 @@
             this.txtSurname.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtSurname.Location = new System.Drawing.Point(200, 112);
             this.txtSurname.Name = "txtSurname";
-            this.txtSurname.Size = new System.Drawing.Size(295, 24);
+            this.txtSurname.Size = new System.Drawing.Size(295, 29);
             this.txtSurname.TabIndex = 7;
             // 
             // label4
@@ -414,7 +441,7 @@
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label4.Location = new System.Drawing.Point(25, 115);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(72, 15);
+            this.label4.Size = new System.Drawing.Size(94, 20);
             this.label4.TabIndex = 8;
             this.label4.Text = "LAST NAME";
             // 
@@ -425,7 +452,7 @@
             this.txtName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtName.Location = new System.Drawing.Point(200, 65);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(295, 24);
+            this.txtName.Size = new System.Drawing.Size(295, 29);
             this.txtName.TabIndex = 9;
             // 
             // label2
@@ -435,7 +462,7 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
             this.label2.Location = new System.Drawing.Point(25, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(76, 15);
+            this.label2.Size = new System.Drawing.Size(98, 20);
             this.label2.TabIndex = 10;
             this.label2.Text = "FIRST NAME";
             // 
@@ -454,7 +481,7 @@
             this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(82)))), ((int)(((byte)(160)))));
             this.lblFormTitle.Location = new System.Drawing.Point(25, 18);
             this.lblFormTitle.Name = "lblFormTitle";
-            this.lblFormTitle.Size = new System.Drawing.Size(175, 20);
+            this.lblFormTitle.Size = new System.Drawing.Size(224, 25);
             this.lblFormTitle.TabIndex = 12;
             this.lblFormTitle.Text = "Dependent Information";
             // 
@@ -474,6 +501,15 @@
             this.pnlFooter.Padding = new System.Windows.Forms.Padding(20, 10, 20, 10);
             this.pnlFooter.Size = new System.Drawing.Size(1360, 60);
             this.pnlFooter.TabIndex = 1;
+            // 
+            // lblNavigation
+            // 
+            this.lblNavigation.AutoSize = true;
+            this.lblNavigation.Location = new System.Drawing.Point(290, 24);
+            this.lblNavigation.Name = "lblNavigation";
+            this.lblNavigation.Size = new System.Drawing.Size(50, 20);
+            this.lblNavigation.TabIndex = 3;
+            this.lblNavigation.Text = "label8";
             // 
             // btnViewNext
             // 
@@ -578,44 +614,9 @@
             // 
             this.dependentTableAdapter1.ClearBeforeFill = true;
             // 
-            // cmbLifeStatus
-            // 
-            this.cmbLifeStatus.AutoCompleteCustomSource.AddRange(new string[] {
-            "Active",
-            "Inactive"});
-            this.cmbLifeStatus.FormattingEnabled = true;
-            this.cmbLifeStatus.Items.AddRange(new object[] {
-            "Alive",
-            "Deceased"});
-            this.cmbLifeStatus.Location = new System.Drawing.Point(200, 602);
-            this.cmbLifeStatus.Name = "cmbLifeStatus";
-            this.cmbLifeStatus.Size = new System.Drawing.Size(292, 23);
-            this.cmbLifeStatus.TabIndex = 37;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(90)))), ((int)(((byte)(130)))));
-            this.label11.Location = new System.Drawing.Point(25, 609);
-            this.label11.Name = "label11";
-            this.label11.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.label11.Size = new System.Drawing.Size(66, 15);
-            this.label11.TabIndex = 36;
-            this.label11.Text = "Life Status";
-            // 
-            // lblNavigation
-            // 
-            this.lblNavigation.AutoSize = true;
-            this.lblNavigation.Location = new System.Drawing.Point(290, 24);
-            this.lblNavigation.Name = "lblNavigation";
-            this.lblNavigation.Size = new System.Drawing.Size(38, 15);
-            this.lblNavigation.TabIndex = 3;
-            this.lblNavigation.Text = "label8";
-            // 
             // AddDependent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(254)))));
             this.ClientSize = new System.Drawing.Size(1360, 829);

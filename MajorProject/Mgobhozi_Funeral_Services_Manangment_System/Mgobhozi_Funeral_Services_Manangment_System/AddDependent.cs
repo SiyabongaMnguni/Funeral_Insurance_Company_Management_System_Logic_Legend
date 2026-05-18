@@ -35,6 +35,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpDOD.Visible = false;
                 btnViewPrev.Visible = false;
                 btnViewPrev.Visible = false;
+                loadSelectedMemberDetails(MemberID);
 
 
             }

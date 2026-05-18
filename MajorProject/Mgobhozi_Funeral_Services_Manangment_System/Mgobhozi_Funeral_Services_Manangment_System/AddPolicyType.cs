@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -16,23 +17,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         // ── Placeholder map ─────────────────────────────────────────────────────
         private Dictionary<TextBox, string> _placeholders;
-
-        public AddPolicyType()
+        private string mode;
+        public AddPolicyType(string mode)
         {
             InitializeComponent();
             SetupPlaceholders();
             WireEvents();
+            this.mode = mode;
         }
 
         private void AddPolicyType_Load(object sender, EventArgs e)
         {
+            if (mode == "Edit")
+            {
+                lblTitle.Text = "Edit Policy Type";
+                btnSaveUpdate.Visible = true;
+                btnSave.Visible = false;
+                dtpCreatedAt.Visible= false;
+                // Load existing data into form fields here
+            }
+            else
+            {
+                lblTitle.Text = "Add New Policy Type";
+                btnSaveUpdate.Visible = false;
+                btnSave.Visible = true;
+            }
             foreach (var kv in _placeholders)
                 ShowPlaceholder(kv.Key);
 
             dtpCreatedAt.Value = DateTime.Now;
         }
 
-        // ── Placeholders ────────────────────────────────────────────────────────
+
         private void SetupPlaceholders()
         {
             _placeholders = new Dictionary<TextBox, string>
@@ -118,10 +134,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateInputs()) return;
-
-            // TODO: add your database insert here
-            // SavePolicyType();
-
+            policytypeTableAdapter1.Insert(
+                RealValue(txtPolicyName),
+                RealValue(txtPolicyTypeDescription),
+                decimal.Parse(RealValue(txtPolicyPrice)),
+                decimal.Parse(RealValue(txtCoverAmount)),
+                int.Parse(RealValue(txtMaximumDependents)),
+                rdoActive.Checked ? true : false,
+                dtpCreatedAt.Value
+            );
             ShowSuccessMessage();
         }
 
@@ -162,6 +183,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 Warn("Maximum Dependents must be at least 1.");
                 valid = false;
             }
+            if (rdoActive.Checked == false && rdoInactive.Checked == false)
+            {
+                Warn("Please select a status (Active/Inactive).");
+                valid = false;
+            }
+
 
             return valid;
         }
@@ -208,6 +235,44 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             rdoActive.Checked = true;
             dtpCreatedAt.Value = DateTime.Now;
             lblSavedMsg.Visible = false;
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+            this.Close();
+        }
+
+        private void btnSaveUpdate_Click(object sender, EventArgs e)
+        {
+            if(ValidateInputs())
+            {
+                int policyTypeId = (int)dSet1.POLICYTYPE.Rows[0]["PolicyTypeID"];
+                policytypeTableAdapter1.UpdatePolicyType(
+                    RealValue(txtPolicyName),
+                    RealValue(txtPolicyTypeDescription),
+                    decimal.Parse(RealValue(txtPolicyPrice)),
+                    decimal.Parse(RealValue(txtCoverAmount)),
+                    int.Parse(RealValue(txtMaximumDependents)),
+                    rdoActive.Checked ? true : false,
+                     
+                    policyTypeId
+                );
+                ShowSuccessMessage();
+            }
+
+        }
+        public void LoadPolicyTypeData(int policyTypeId)
+        {
+            policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, policyTypeId);
+            DataTable dt= dSet1.POLICYTYPE;
+            txtPolicyName.Text = dt.Rows[0]["PolicyName"].ToString();
+            txtPolicyPrice.Text = dt.Rows[0]["PolicyPrice"].ToString();
+            txtPolicyTypeDescription.Text = dt.Rows[0]["PolicyTypeDescription"].ToString();
+            txtMaximumDependents.Text = dt.Rows[0]["MaximumDependents"].ToString();
+            txtCoverAmount.Text = dt.Rows[0]["CoverAmount"].ToString();
+            rdoActive.Checked = (bool)dt.Rows[0]["IsActive"];
+
         }
     }
 }

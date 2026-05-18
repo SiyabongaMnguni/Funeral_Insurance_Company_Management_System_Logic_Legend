@@ -9,18 +9,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPolicy : Form
     {
-        // ── Connection string ─────────────────────────────────────────────────
-        private readonly string _connectionString =
-            @"Data Source=YOUR_SERVER;Initial Catalog=YOUR_DATABASE;Integrated Security=True;";
+   
+       
 
-        // ── Brand colours ─────────────────────────────────────────────────────
+      
         private static readonly Color BrandBlue = Color.FromArgb(21, 101, 192);
         private static readonly Color ErrorBack = Color.FromArgb(255, 235, 235);
         private static readonly Color NormalBack = Color.White;
         private static readonly Color PlaceholderCol = Color.FromArgb(160, 160, 160);
         private static readonly Color NormalTextCol = Color.FromArgb(30, 30, 30);
 
-        // ── Member info ───────────────────────────────────────────────────────
+       
         private readonly int _memberID;
         private readonly string _memberFirstName;
         private readonly string _memberLastName;
@@ -64,37 +63,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Load policy types from DB ─────────────────────────────────────────
         private void LoadPolicyTypes()
         {
-            //try
-            //{
-            //    using (SqlConnection conn = new SqlConnection(_connectionString))
-            //    {
-            //        conn.Open();
-            //        const string sql = @"
-            //            SELECT PolicyTypeID, PolicyName, PolicyPrice,
-            //                   CoverAmount, MaximumDependents,
-            //                   PolicyTypeDescription
-            //            FROM   POLICYTYPE
-            //            WHERE  IsActive = 1
-            //            ORDER  BY PolicyName";
+            try
+            {
+                policytypeTableAdapter1.Fill(dSet1.POLICYTYPE);
 
-            //        SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            //        _policyTypeTable = new DataTable();
-            //        da.Fill(_policyTypeTable);
-            //    }
+                cmbPolicyType.Items.Clear();
+                cmbPolicyType.Items.Add("-- Select Policy Type --");
+                _policyTypeTable = dSet1.POLICYTYPE;
+                foreach (DataRow row in _policyTypeTable.Rows)
+                    cmbPolicyType.Items.Add(row["PolicyName"].ToString());
 
-            //    cmbPolicyType.Items.Clear();
-            //    cmbPolicyType.Items.Add("-- Select Policy Type --");
-
-            //    foreach (DataRow row in _policyTypeTable.Rows)
-            //        cmbPolicyType.Items.Add(row["PolicyName"].ToString());
-
-            //    cmbPolicyType.SelectedIndex = 0;
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("Could not load policy types:\n\n" + ex.Message,
-            //        "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
+                cmbPolicyType.SelectedIndex = 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load policy types:\n\n" + ex.Message,
+                    "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // ── Policy type selected — auto-fill ──────────────────────────────────
@@ -116,6 +101,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblCoverVal.Text = "R " + Convert.ToDecimal(row["CoverAmount"]).ToString("N2");
             lblMaxDepVal.Text = row["MaximumDependents"].ToString() + " dependents";
             lblDescVal.Text = row["PolicyTypeDescription"].ToString();
+            txtPolicyDescription.Text = row["PolicyTypeDescription"].ToString();
 
             // Auto-fill amount fields
             txtStandardPrice.Text = Convert.ToDecimal(row["PolicyPrice"]).ToString("N2");
@@ -244,39 +230,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 string terms = RealValue(txtTerms);
                 DateTime startDate = dtpStartDate.Value.Date;
                 DateTime expiryDate = dtpExpiryDate.Value.Date;
-
-                //using (SqlConnection conn = new SqlConnection(_connectionString))
-                //{
-                //    conn.Open();
-                //    const string sql = @"
-                //        INSERT INTO POLICY
-                //            (MemberID, PolicyTypeID, TotalAmount, Status,
-                //             StartDate, ExiryDate, PolicyDescription,
-                //             [Terms&Condition], StandardPrice, Category)
-                //        VALUES
-                //            (@MemberID, @PolicyTypeID, @TotalAmount, @Status,
-                //             @StartDate, @ExiryDate, @PolicyDescription,
-                //             @Terms, @StandardPrice, @Category)";
-
-                //    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                //    {
-                //        cmd.Parameters.AddWithValue("@MemberID", _memberID);
-                //        cmd.Parameters.AddWithValue("@PolicyTypeID", policyTypeId);
-                //        cmd.Parameters.AddWithValue("@TotalAmount", totalAmount);
-                //        cmd.Parameters.AddWithValue("@Status", status);
-                //        cmd.Parameters.AddWithValue("@StartDate", startDate);
-                //        cmd.Parameters.AddWithValue("@ExiryDate", expiryDate);
-                //        cmd.Parameters.AddWithValue("@PolicyDescription",
-                //            string.IsNullOrEmpty(description) ? (object)DBNull.Value : description);
-                //        cmd.Parameters.AddWithValue("@Terms",
-                //            string.IsNullOrEmpty(terms) ? (object)DBNull.Value : terms);
-                //        cmd.Parameters.AddWithValue("@StandardPrice", standardPrice);
-                //        cmd.Parameters.AddWithValue("@Category", category);
-                //        cmd.ExecuteNonQuery();
-                //    }
-                //}
+                policyTableAdapter1.InsertPolicy(_memberID, policyTypeId, totalAmount,
+                    status, startDate.ToString("yyyy-MM-dd"), expiryDate.ToString("yyyy-MM-dd"),
+                    txtPolicyDescription.Text,
+                    txtTerms.Text,standardPrice,cmbCategory.SelectedItem.ToString());
 
                 ShowSuccessMessage();
+                var addBeneficiaryForm = new AddBeneficiary("Beneficiary", _memberID);
+                
             }
             catch (Exception ex)
             {
@@ -285,10 +246,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── CLEAR ─────────────────────────────────────────────────────────────
+   
         private void btnClear_Click(object sender, EventArgs e) => ClearForm();
 
-        // ── Validation ────────────────────────────────────────────────────────
+     
         private bool ValidateInputs()
         {
             bool valid = true;
@@ -366,5 +327,165 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dtpExpiryDate.Value = DateTime.Today.AddYears(1);
             lblSavedMsg.Visible = false;
         }
+
+        private void grpPolicyType_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grpPolicyDetails_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cmbCategory.BackColor = NormalBack;
+
+            string selected = cmbCategory.SelectedItem?.ToString();
+
+            switch (selected)
+            {
+                case "Individual":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "1. This policy covers the main member only.\n" +
+                        "2. The member must be between the ages of 18 and 65 at the time of registration.\n" +
+                        "3. Monthly premiums must be paid on or before the 1st of each month.\n" +
+                        "4. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "5. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "6. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "7. Valid proof of death (death certificate) is required for all claims.\n" +
+                        "8. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                    break;
+
+                case "Family":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "1. This policy covers the main member and up to 3 immediate family dependents.\n" +
+                        "2. Dependents include spouse and biological or legally adopted children.\n" +
+                        "3. Children are covered up to the age of 21 years.\n" +
+                        "4. Monthly premiums must be paid on or before the 1st of each month.\n" +
+                        "5. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "6. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "7. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "8. Valid proof of death and proof of relationship are required for all dependent claims.\n" +
+                        "9. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                    break;
+
+                case "Group":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "1. This policy covers a registered group of individuals under one account.\n" +
+                        "2. A minimum of 5 members is required to qualify for group cover.\n" +
+                        "3. All group members must be registered and approved before cover commences.\n" +
+                        "4. Monthly premiums are calculated per member and billed to the group account.\n" +
+                        "5. A waiting period of 3 months applies for group policies.\n" +
+                        "6. The group administrator is responsible for premium payments and member updates.\n" +
+                        "7. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "8. Removal of a member from the group terminates their individual cover immediately.\n" +
+                        "9. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                    break;
+
+                case "Corporate":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "1. This policy is available to registered companies and organisations only.\n" +
+                        "2. All employees listed under the company account are covered.\n" +
+                        "3. Each employee may register up to 4 dependents under the corporate plan.\n" +
+                        "4. Premiums are invoiced monthly to the company and must be settled within 7 days.\n" +
+                        "5. A waiting period of 3 months applies before any claim can be submitted.\n" +
+                        "6. The company HR or administrator is responsible for adding and removing members.\n" +
+                        "7. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "8. Termination of employment does not automatically cancel cover — the company must notify Mgobhozi Funeral Services.\n" +
+                        "9. A signed corporate agreement is required before cover commences.\n" +
+                        "10. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                    break;
+
+                case "Senior":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "1. This policy is designed for members aged 60 years and above.\n" +
+                        "2. The maximum entry age for this policy is 75 years.\n" +
+                        "3. A medical declaration may be required at the time of registration.\n" +
+                        "4. Monthly premiums must be paid on or before the 1st of each month.\n" +
+                        "5. A waiting period of 12 months applies for members aged 70 and above.\n" +
+                        "6. A waiting period of 6 months applies for members aged 60 to 69.\n" +
+                        "7. The policy lapses after 2 consecutive missed premium payments.\n" +
+                        "8. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "9. Valid proof of death and proof of age are required for all claims.\n" +
+                        "10. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                    break;
+
+
+                default:
+                    // Reset to placeholder when nothing or "-- Select --" chosen
+                    txtTerms.Text = string.Empty;
+                    ShowPlaceholder(txtTerms);
+                    break;
+            }
+            ApplyCategoryCalculation();
+        }
+        private void ApplyCategoryCalculation()
+        {
+            // ── Get base values from the selected policy type ──────────
+            if (cmbPolicyType.SelectedIndex <= 0) return;
+
+            int rowIndex = cmbPolicyType.SelectedIndex - 1;
+            if (rowIndex < 0 || rowIndex >= _policyTypeTable.Rows.Count) return;
+
+            DataRow row = _policyTypeTable.Rows[rowIndex];
+
+            decimal basePrice = Convert.ToDecimal(row["PolicyPrice"]);
+            decimal baseCover = Convert.ToDecimal(row["CoverAmount"]);
+            string category = cmbCategory.SelectedItem?.ToString();
+
+            decimal priceMultiplier = 1.0m;
+            decimal coverMultiplier = 1.0m;
+
+            switch (category)
+            {
+                case "Individual":
+                    priceMultiplier = 1.00m;
+                    coverMultiplier = 1.00m;
+                    break;
+                case "Family":
+                    priceMultiplier = 1.35m;
+                    coverMultiplier = 1.40m;
+                    break;
+                case "Group":
+                    priceMultiplier = 1.20m;
+                    coverMultiplier = 1.30m;
+                    break;
+                case "Corporate":
+                    priceMultiplier = 1.15m;
+                    coverMultiplier = 1.25m;
+                    break;
+                case "Senior":
+                    priceMultiplier = 1.50m;
+                    coverMultiplier = 0.80m;
+                    break;
+                default:
+                    // Reset to base values if nothing selected
+                    txtStandardPrice.Text = basePrice.ToString("N2");
+                    txtStandardPrice.ForeColor = NormalTextCol;
+                    txtTotalAmount.Text = baseCover.ToString("N2");
+                    txtTotalAmount.ForeColor = NormalTextCol;
+                    return;
+            }
+
+            decimal adjustedPrice = Math.Round(basePrice * priceMultiplier, 2);
+            decimal adjustedCover = Math.Round(baseCover * coverMultiplier, 2);
+
+            txtStandardPrice.Text = adjustedPrice.ToString("N2");
+            txtStandardPrice.ForeColor = NormalTextCol;
+            txtTotalAmount.Text = adjustedCover.ToString("N2");
+            txtTotalAmount.ForeColor = NormalTextCol;
+
+            // Show a breakdown tooltip/label so user sees why values changed
+            lblSavedMsg.Text = $"Category adjustment applied: Price ×{priceMultiplier}  |  Cover ×{coverMultiplier}";
+            lblSavedMsg.Visible = true;
+        }
+       
     }
 }

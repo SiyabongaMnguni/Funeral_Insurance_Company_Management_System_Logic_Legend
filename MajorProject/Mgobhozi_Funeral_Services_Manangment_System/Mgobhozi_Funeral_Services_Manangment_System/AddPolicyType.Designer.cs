@@ -37,15 +37,19 @@
             this.lblCreatedAt = new System.Windows.Forms.Label();
             this.dtpCreatedAt = new System.Windows.Forms.DateTimePicker();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.lblSavedMsg = new System.Windows.Forms.Label();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSaveUpdate = new System.Windows.Forms.Button();
+            this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.pnlHeader.SuspendLayout();
             this.grpTypeInfo.SuspendLayout();
             this.grpFinancial.SuspendLayout();
             this.grpDates.SuspendLayout();
             this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -56,7 +60,7 @@
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(918, 64);
+            this.pnlHeader.Size = new System.Drawing.Size(1038, 64);
             this.pnlHeader.TabIndex = 0;
             // 
             // lblSubtitle
@@ -97,7 +101,7 @@
             this.grpTypeInfo.Location = new System.Drawing.Point(16, 76);
             this.grpTypeInfo.Name = "grpTypeInfo";
             this.grpTypeInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 10);
-            this.grpTypeInfo.Size = new System.Drawing.Size(886, 192);
+            this.grpTypeInfo.Size = new System.Drawing.Size(1006, 192);
             this.grpTypeInfo.TabIndex = 0;
             this.grpTypeInfo.TabStop = false;
             this.grpTypeInfo.Text = "Policy Type Information";
@@ -196,7 +200,7 @@
             this.grpFinancial.Location = new System.Drawing.Point(16, 280);
             this.grpFinancial.Name = "grpFinancial";
             this.grpFinancial.Padding = new System.Windows.Forms.Padding(12, 6, 12, 10);
-            this.grpFinancial.Size = new System.Drawing.Size(886, 96);
+            this.grpFinancial.Size = new System.Drawing.Size(1006, 96);
             this.grpFinancial.TabIndex = 1;
             this.grpFinancial.TabStop = false;
             this.grpFinancial.Text = "Financial Details";
@@ -275,7 +279,7 @@
             this.grpDates.Location = new System.Drawing.Point(16, 388);
             this.grpDates.Name = "grpDates";
             this.grpDates.Padding = new System.Windows.Forms.Padding(12, 6, 12, 10);
-            this.grpDates.Size = new System.Drawing.Size(886, 84);
+            this.grpDates.Size = new System.Drawing.Size(1006, 84);
             this.grpDates.TabIndex = 2;
             this.grpDates.TabStop = false;
             this.grpDates.Text = "Registration Date";
@@ -304,16 +308,33 @@
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(250)))));
+            this.pnlFooter.Controls.Add(this.btnSaveUpdate);
             this.pnlFooter.Controls.Add(this.btnCancel);
             this.pnlFooter.Controls.Add(this.lblSavedMsg);
             this.pnlFooter.Controls.Add(this.btnClear);
             this.pnlFooter.Controls.Add(this.btnSave);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 488);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 566);
             this.pnlFooter.Name = "pnlFooter";
             this.pnlFooter.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-            this.pnlFooter.Size = new System.Drawing.Size(918, 52);
+            this.pnlFooter.Size = new System.Drawing.Size(1038, 52);
             this.pnlFooter.TabIndex = 4;
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.BackColor = System.Drawing.Color.Red;
+            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btnCancel.Location = new System.Drawing.Point(730, 11);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(90, 30);
+            this.btnCancel.TabIndex = 10;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // lblSavedMsg
             // 
@@ -335,7 +356,7 @@
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnClear.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btnClear.Location = new System.Drawing.Point(706, 11);
+            this.btnClear.Location = new System.Drawing.Point(826, 11);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(90, 30);
             this.btnClear.TabIndex = 8;
@@ -351,7 +372,7 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(806, 11);
+            this.btnSave.Location = new System.Drawing.Point(922, 10);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(100, 30);
             this.btnSave.TabIndex = 9;
@@ -359,27 +380,37 @@
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // btnCancel
+            // btnSaveUpdate
             // 
-            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCancel.BackColor = System.Drawing.Color.Red;
-            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btnCancel.Location = new System.Drawing.Point(610, 11);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(90, 30);
-            this.btnCancel.TabIndex = 10;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnSaveUpdate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSaveUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.btnSaveUpdate.FlatAppearance.BorderSize = 0;
+            this.btnSaveUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveUpdate.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSaveUpdate.ForeColor = System.Drawing.Color.White;
+            this.btnSaveUpdate.Location = new System.Drawing.Point(922, 10);
+            this.btnSaveUpdate.Name = "btnSaveUpdate";
+            this.btnSaveUpdate.Size = new System.Drawing.Size(100, 30);
+            this.btnSaveUpdate.TabIndex = 11;
+            this.btnSaveUpdate.Text = "Update";
+            this.btnSaveUpdate.UseVisualStyleBackColor = false;
+            this.btnSaveUpdate.Click += new System.EventHandler(this.btnSaveUpdate_Click);
+            // 
+            // policytypeTableAdapter1
+            // 
+            this.policytypeTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // AddPolicyType
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(918, 540);
+            this.ClientSize = new System.Drawing.Size(1038, 618);
             this.Controls.Add(this.grpTypeInfo);
             this.Controls.Add(this.grpFinancial);
             this.Controls.Add(this.grpDates);
@@ -401,6 +432,7 @@
             this.grpDates.PerformLayout();
             this.pnlFooter.ResumeLayout(false);
             this.pnlFooter.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -433,5 +465,8 @@
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnSaveUpdate;
+        private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
+        private DSet dSet1;
     }
 }

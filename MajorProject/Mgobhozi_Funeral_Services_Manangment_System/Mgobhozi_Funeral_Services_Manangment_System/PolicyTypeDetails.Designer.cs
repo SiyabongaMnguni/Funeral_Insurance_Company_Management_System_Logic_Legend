@@ -31,6 +31,8 @@
             this.lblRecordCount = new System.Windows.Forms.Label();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.btnDeleted = new System.Windows.Forms.Button();
+            this.btnRecover = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPolicyTypes)).BeginInit();
@@ -74,6 +76,8 @@
             // pnlToolbar
             // 
             this.pnlToolbar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(250)))));
+            this.pnlToolbar.Controls.Add(this.btnRecover);
+            this.pnlToolbar.Controls.Add(this.btnDeleted);
             this.pnlToolbar.Controls.Add(this.lblSearch);
             this.pnlToolbar.Controls.Add(this.txtSearch);
             this.pnlToolbar.Controls.Add(this.btnRefresh);
@@ -241,6 +245,38 @@
             this.dSet1.DataSetName = "DSet";
             this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
+            // btnDeleted
+            // 
+            this.btnDeleted.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnDeleted.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(57)))), ((int)(((byte)(43)))));
+            this.btnDeleted.FlatAppearance.BorderSize = 0;
+            this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDeleted.ForeColor = System.Drawing.Color.White;
+            this.btnDeleted.Location = new System.Drawing.Point(846, 13);
+            this.btnDeleted.Name = "btnDeleted";
+            this.btnDeleted.Size = new System.Drawing.Size(82, 28);
+            this.btnDeleted.TabIndex = 5;
+            this.btnDeleted.Text = "Deleted";
+            this.btnDeleted.UseVisualStyleBackColor = false;
+            this.btnDeleted.Click += new System.EventHandler(this.btnDeleted_Click);
+            // 
+            // btnRecover
+            // 
+            this.btnRecover.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnRecover.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.btnRecover.FlatAppearance.BorderSize = 0;
+            this.btnRecover.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRecover.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRecover.ForeColor = System.Drawing.Color.White;
+            this.btnRecover.Location = new System.Drawing.Point(1030, 12);
+            this.btnRecover.Name = "btnRecover";
+            this.btnRecover.Size = new System.Drawing.Size(82, 28);
+            this.btnRecover.TabIndex = 6;
+            this.btnRecover.Text = "Recover";
+            this.btnRecover.UseVisualStyleBackColor = false;
+            this.btnRecover.Click += new System.EventHandler(this.btnRecover_Click);
+            // 
             // PolicyTypeDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -286,5 +322,7 @@
         private System.Windows.Forms.Label lblRecordCount;
         private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
         private DSet dSet1;
+        private System.Windows.Forms.Button btnRecover;
+        private System.Windows.Forms.Button btnDeleted;
     }
 }

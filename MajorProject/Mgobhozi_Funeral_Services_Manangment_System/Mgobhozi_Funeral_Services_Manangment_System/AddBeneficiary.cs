@@ -147,22 +147,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Beneficiary added successfully without dependents!",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                bool emailSent = await Task.Run(() =>
-               EmailService.SendWelcomeEmail(
-                   Email,  // ← use your own email to test
-                   FirstName,
-                   IDNumber));
+               // bool emailSent = await Task.Run(() =>
+               //EmailService.SendWelcomeEmail(
+               //    Email,  // ← use your own email to test
+               //    FirstName,
+               //    IDNumber));
 
-                bool smsSent = await SmsService.TestSmsAsync();
+               // bool smsSent = await SmsService.TestSmsAsync();
 
-                string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
-                string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
+               // string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+               // string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
 
-                MessageBox.Show(
-                    $"Test Results:\n\n{emailResult}\n{smsResult}",
-                    "Communication Test",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+               // MessageBox.Show(
+               //     $"Test Results:\n\n{emailResult}\n{smsResult}",
+               //     "Communication Test",
+               //     MessageBoxButtons.OK,
+               //     MessageBoxIcon.Information);
 
             }
         }

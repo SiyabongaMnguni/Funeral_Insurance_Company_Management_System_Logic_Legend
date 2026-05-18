@@ -150,7 +150,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void aDDCLAIMToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddClaim());
 
-        // ── BRANCH ───────────────────────────────────────────────────────────────
+    
         private void aDDBRANCHToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddBranch("Add"));
 
@@ -160,11 +160,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void aRCHIVEToolStripMenuItem3_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayBranch("Delete"));
 
-        // ── POLICY ───────────────────────────────────────────────────────────────
+      
         private void addToolStripMenuItem1_Click(object sender, EventArgs e)
-            => PrepareForm(new AddPolicyType());
+            => PrepareForm(new AddPolicyType("Add"));
 
         private void dISPLAYToolStripMenuItem1_Click(object sender, EventArgs e)
-            => PrepareForm(new PolicyTypeDetails());
+            => PrepareForm(new PolicyTypeDetails("Display"));
+        
+        private void aRCHIVEToolStripMenuItem4_Click(object sender, EventArgs e)
+            => PrepareForm(new PolicyTypeDetails("Delete"));
+        
     }
 }

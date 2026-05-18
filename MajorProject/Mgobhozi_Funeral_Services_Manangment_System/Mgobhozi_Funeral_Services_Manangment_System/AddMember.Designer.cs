@@ -19,6 +19,7 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnClear = new System.Windows.Forms.Button();
             this.btnBack2 = new System.Windows.Forms.Button();
             this.btnEditBeneficiary = new System.Windows.Forms.Button();
             this.btnEditDependent = new System.Windows.Forms.Button();
@@ -36,7 +37,6 @@
             this.lblIDNo = new System.Windows.Forms.Label();
             this.maskID = new System.Windows.Forms.MaskedTextBox();
             this.lblDOB = new System.Windows.Forms.Label();
-            this.txtDOB = new System.Windows.Forms.TextBox();
             this.lblMaritalStatus = new System.Windows.Forms.Label();
             this.cmbMaritalStatus = new System.Windows.Forms.ComboBox();
             this.lblOccupation = new System.Windows.Forms.Label();
@@ -56,7 +56,6 @@
             this.lblLifeStatus = new System.Windows.Forms.Label();
             this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
             this.lblDateJoined = new System.Windows.Forms.Label();
-            this.txtDateJoined = new System.Windows.Forms.TextBox();
             this.grpAddress = new System.Windows.Forms.GroupBox();
             this.lblProvince = new System.Windows.Forms.Label();
             this.comboProvince = new System.Windows.Forms.ComboBox();
@@ -76,11 +75,12 @@
             this.txtIncome = new System.Windows.Forms.TextBox();
             this.lblCredit = new System.Windows.Forms.Label();
             this.txtCredit = new System.Windows.Forms.TextBox();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
-            this.btnClear = new System.Windows.Forms.Button();
+            this.dtpDOB = new System.Windows.Forms.DateTimePicker();
+            this.dtpDJoined = new System.Windows.Forms.DateTimePicker();
             this.pnlHeader.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlStatusBar.SuspendLayout();
@@ -88,8 +88,8 @@
             this.grpPersonal.SuspendLayout();
             this.grpContact.SuspendLayout();
             this.grpAddress.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -147,6 +147,21 @@
             this.pnlFooter.Padding = new System.Windows.Forms.Padding(16, 12, 16, 12);
             this.pnlFooter.Size = new System.Drawing.Size(1278, 66);
             this.pnlFooter.TabIndex = 3;
+            // 
+            // btnClear
+            // 
+            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(60)))), ((int)(((byte)(90)))));
+            this.btnClear.FlatAppearance.BorderSize = 0;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(741, 12);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(78, 42);
+            this.btnClear.TabIndex = 5;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // btnBack2
             // 
@@ -277,6 +292,7 @@
             this.grpPersonal.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.grpPersonal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(28)))), ((int)(((byte)(65)))));
+            this.grpPersonal.Controls.Add(this.dtpDOB);
             this.grpPersonal.Controls.Add(this.lblFirstName);
             this.grpPersonal.Controls.Add(this.txtFirstName);
             this.grpPersonal.Controls.Add(this.lblLastName);
@@ -284,7 +300,6 @@
             this.grpPersonal.Controls.Add(this.lblIDNo);
             this.grpPersonal.Controls.Add(this.maskID);
             this.grpPersonal.Controls.Add(this.lblDOB);
-            this.grpPersonal.Controls.Add(this.txtDOB);
             this.grpPersonal.Controls.Add(this.lblMaritalStatus);
             this.grpPersonal.Controls.Add(this.cmbMaritalStatus);
             this.grpPersonal.Controls.Add(this.lblOccupation);
@@ -376,16 +391,6 @@
             this.lblDOB.TabIndex = 6;
             this.lblDOB.Text = "DATE OF BIRTH (yyyy-MM-dd)";
             // 
-            // txtDOB
-            // 
-            this.txtDOB.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
-            this.txtDOB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtDOB.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtDOB.Location = new System.Drawing.Point(16, 228);
-            this.txtDOB.Name = "txtDOB";
-            this.txtDOB.Size = new System.Drawing.Size(330, 29);
-            this.txtDOB.TabIndex = 7;
-            // 
             // lblMaritalStatus
             // 
             this.lblMaritalStatus.AutoSize = true;
@@ -470,6 +475,7 @@
             this.grpContact.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.grpContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(28)))), ((int)(((byte)(65)))));
+            this.grpContact.Controls.Add(this.dtpDJoined);
             this.grpContact.Controls.Add(this.button1);
             this.grpContact.Controls.Add(this.lblPhone);
             this.grpContact.Controls.Add(this.maskPhone);
@@ -482,7 +488,6 @@
             this.grpContact.Controls.Add(this.lblLifeStatus);
             this.grpContact.Controls.Add(this.cmbLifeStatus);
             this.grpContact.Controls.Add(this.lblDateJoined);
-            this.grpContact.Controls.Add(this.txtDateJoined);
             this.grpContact.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpContact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(175)))), ((int)(((byte)(255)))));
             this.grpContact.Location = new System.Drawing.Point(388, 14);
@@ -631,16 +636,6 @@
             this.lblDateJoined.Size = new System.Drawing.Size(105, 20);
             this.lblDateJoined.TabIndex = 10;
             this.lblDateJoined.Text = "DATE JOINED";
-            // 
-            // txtDateJoined
-            // 
-            this.txtDateJoined.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
-            this.txtDateJoined.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtDateJoined.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtDateJoined.Location = new System.Drawing.Point(16, 348);
-            this.txtDateJoined.Name = "txtDateJoined";
-            this.txtDateJoined.Size = new System.Drawing.Size(330, 29);
-            this.txtDateJoined.TabIndex = 11;
             // 
             // grpAddress
             // 
@@ -878,6 +873,10 @@
             this.txtCredit.Size = new System.Drawing.Size(368, 29);
             this.txtCredit.TabIndex = 17;
             // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
             // dSet1
             // 
             this.dSet1.DataSetName = "DSet";
@@ -887,28 +886,23 @@
             // 
             this.memberTableAdapter1.ClearBeforeFill = true;
             // 
-            // errorProvider1
-            // 
-            this.errorProvider1.ContainerControl = this;
-            // 
             // notificationTableAdapter1
             // 
             this.notificationTableAdapter1.ClearBeforeFill = true;
             // 
-            // btnClear
+            // dtpDOB
             // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(60)))), ((int)(((byte)(90)))));
-            this.btnClear.FlatAppearance.BorderSize = 0;
-            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(741, 12);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(78, 42);
-            this.btnClear.TabIndex = 5;
-            this.btnClear.Text = "Clear";
-            this.btnClear.UseVisualStyleBackColor = false;
-            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            this.dtpDOB.Location = new System.Drawing.Point(20, 232);
+            this.dtpDOB.Name = "dtpDOB";
+            this.dtpDOB.Size = new System.Drawing.Size(325, 27);
+            this.dtpDOB.TabIndex = 14;
+            // 
+            // dtpDJoined
+            // 
+            this.dtpDJoined.Location = new System.Drawing.Point(20, 354);
+            this.dtpDJoined.Name = "dtpDJoined";
+            this.dtpDJoined.Size = new System.Drawing.Size(325, 27);
+            this.dtpDJoined.TabIndex = 15;
             // 
             // AddMember
             // 
@@ -938,8 +932,8 @@
             this.grpContact.PerformLayout();
             this.grpAddress.ResumeLayout(false);
             this.grpAddress.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -967,7 +961,6 @@
         private System.Windows.Forms.Label lblIDNo;
         private System.Windows.Forms.MaskedTextBox maskID;
         private System.Windows.Forms.Label lblDOB;
-        private System.Windows.Forms.TextBox txtDOB;
         private System.Windows.Forms.Label lblMaritalStatus;
         private System.Windows.Forms.ComboBox cmbMaritalStatus;
         private System.Windows.Forms.Label lblOccupation;
@@ -986,7 +979,6 @@
         private System.Windows.Forms.Label lblLifeStatus;
         private System.Windows.Forms.ComboBox cmbLifeStatus;
         private System.Windows.Forms.Label lblDateJoined;
-        private System.Windows.Forms.TextBox txtDateJoined;
         private System.Windows.Forms.GroupBox grpAddress;
         private System.Windows.Forms.Label lblProvince;
         private System.Windows.Forms.ComboBox comboProvince;
@@ -1012,5 +1004,7 @@
         private DSetTableAdapters.NOTIFICATIONTableAdapter notificationTableAdapter1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.DateTimePicker dtpDOB;
+        private System.Windows.Forms.DateTimePicker dtpDJoined;
     }
 }

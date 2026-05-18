@@ -13,16 +13,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private bool _searchHasPlaceholder = true;
         private const string SearchHint = "Search by name, status...";
-
-        public PolicyTypeDetails()
+        private string mode;
+        public PolicyTypeDetails(string mode)
         {
             InitializeComponent();
             SetupSearchPlaceholder();
             WireHoverEffects();
+            this.mode = mode;
         }
 
         private void PolicyTypeDetails_Load(object sender, EventArgs e)
         {
+            if(mode == "Delete")
+            {
+                btnAdd.Visible = false;
+                btnEdit.Visible = false;
+                btnDelete.Visible = true;
+                btnRecover.Visible = false;
+                btnRefresh.Visible = true;
+                lblSubtitle.Text = "Delete Mangement Policy Types";
+            }
+            else
+            {
+                btnRecover.Visible = false;
+                 btnDeleted.Visible = false;
+                 lblSubtitle.Text = "Active Policy Types";
+            }
             this.Dock = DockStyle.Fill;
             LoadPolicyTypes();
             UpdateButtonStates();
@@ -55,34 +71,29 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             g.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(210, 228, 252);
             g.AlternatingRowsDefaultCellStyle.SelectionForeColor = BrandDark;
         }
-
-        // ── Search ───────────────────────────────────────────────────────────────
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            if (_searchHasPlaceholder) return;
-
-            string filter = txtSearch.Text.Trim().ToLower();
-
-            if (string.IsNullOrEmpty(filter))
+            if(_searchHasPlaceholder) return;
+            if(txtSearch.Text.Trim() == string.Empty)
             {
-                LoadPolicyTypes();
+                if(btnRecover.Visible)
+                    policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
+                else
+                    policytypeTableAdapter1.Fill(dSet1.POLICYTYPE);
+                UpdateRecordCount(dSet1.POLICYTYPE.Rows.Count);
+                SetStatus("Showing all policy types.");
                 return;
             }
-
-            // Filter the already-loaded DataTable view
-            if (dSet1.POLICYTYPE.DefaultView != null)
-            {
-                dSet1.POLICYTYPE.DefaultView.RowFilter =
-                    $"PolicyName LIKE '%{filter}%' OR PolicyTypeDescription LIKE '%{filter}%'";
-                UpdateRecordCount(dSet1.POLICYTYPE.DefaultView.Count);
-                SetStatus(dSet1.POLICYTYPE.DefaultView.Count + " record(s) match your search.");
-            }
+            if(btnRecover.Visible)
+                policytypeTableAdapter1.SearchOnDeleted(dSet1.POLICYTYPE, txtSearch.Text.Trim() + "%","%"+txtSearch.Text+"%");
+            else
+                policytypeTableAdapter1.SearchOnActive(dSet1.POLICYTYPE, txtSearch.Text.Trim() + "%","%"+txtSearch.Text+"%");
         }
 
-        // ── Buttons ──────────────────────────────────────────────────────────────
+        
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            var addForm = new AddPolicyType();
+            var addForm = new AddPolicyType("Add");
             addForm.FormClosed += (s, args) => LoadPolicyTypes();
             NavigationHelper.OpenInMdiKeepParent(addForm);
         }
@@ -97,13 +108,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            // TODO: open EditPolicyType form when ready
-            // var editForm = new EditPolicyType(id);
-            // editForm.FormClosed += (s, args) => LoadPolicyTypes();
-            // NavigationHelper.OpenInMdiKeepParent(editForm);
 
-            MessageBox.Show($"Edit Policy Type ID: {id}\n(Wire up your EditPolicyType form here.)",
-                "Edit", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var editForm = new AddPolicyType("Edit");
+            editForm.LoadPolicyTypeData(id);
+            editForm.FormClosed += (s, args) => LoadPolicyTypes();
+            NavigationHelper.OpenInMdiKeepParent(editForm);
+            
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -121,8 +131,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (MessageBox.Show($"Delete \"{name}\"? This cannot be undone.",
                     "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                // TODO: call your table adapter delete method here
-                // policytypeTableAdapter1.Delete(id);
+                policytypeTableAdapter1.UpdateStatus(false,id); 
                 LoadPolicyTypes();
                 SetStatus($"\"{name}\" deleted.");
             }
@@ -145,7 +154,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 SetStatus("Selected: " + GetSelectedValue("PolicyName"));
         }
 
-        // ── Helpers ──────────────────────────────────────────────────────────────
+       
         private int GetSelectedId()
         {
             if (dgvPolicyTypes.CurrentRow == null) return -1;
@@ -214,6 +223,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btnDelete.MouseLeave += (s, e) => { if (btnDelete.Enabled) btnDelete.BackColor = DangerRed; };
             btnRefresh.MouseEnter += (s, e) => btnRefresh.BackColor = Color.FromArgb(235, 238, 245);
             btnRefresh.MouseLeave += (s, e) => btnRefresh.BackColor = Color.White;
+        }
+
+        private void btnDeleted_Click(object sender, EventArgs e)
+        {
+            btnAdd.Visible = false;
+            btnDeleted.Visible = false;
+            btnEdit.Visible = false;
+            btnRecover.Visible = true;
+            btnRefresh.Visible = false;
+            btnDelete.Visible = false;
+            policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
+            lblSubtitle.Text = "Deleted Policy Types";
+        }
+
+        private void btnRecover_Click(object sender, EventArgs e)
+        {
+            if(dgvPolicyTypes.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a policy type to recover.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            policytypeTableAdapter1.UpdateStatus(true, GetSelectedId());
+            policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
         }
     }
 }

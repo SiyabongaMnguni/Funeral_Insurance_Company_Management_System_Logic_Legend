@@ -245,6 +245,10 @@
             "Male",
             "Female"});
             this.cmbGender.FormattingEnabled = true;
+            this.cmbGender.Items.AddRange(new object[] {
+            "Male",
+            "Female",
+            "Do not Specify"});
             this.cmbGender.Location = new System.Drawing.Point(190, 326);
             this.cmbGender.Name = "cmbGender";
             this.cmbGender.Size = new System.Drawing.Size(230, 28);
