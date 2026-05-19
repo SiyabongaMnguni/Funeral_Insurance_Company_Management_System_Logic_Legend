@@ -154,7 +154,7 @@
             // 
             // btnReturn
             // 
-            this.btnReturn.Location = new System.Drawing.Point(449, 9);
+            this.btnReturn.Location = new System.Drawing.Point(443, 9);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(82, 24);
             this.btnReturn.TabIndex = 3;

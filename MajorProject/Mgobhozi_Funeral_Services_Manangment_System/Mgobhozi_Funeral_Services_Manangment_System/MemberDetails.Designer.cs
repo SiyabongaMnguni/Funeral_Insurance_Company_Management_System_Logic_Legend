@@ -30,6 +30,7 @@
             this.txtNameSurname = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnDel = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnExport = new System.Windows.Forms.Button();
             this.btnDeleted = new System.Windows.Forms.Button();
@@ -40,7 +41,6 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.memberdependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERDEPENDENTTableAdapter();
-            this.btnDel = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -256,6 +256,21 @@
             this.pnlFooter.Size = new System.Drawing.Size(985, 49);
             this.pnlFooter.TabIndex = 3;
             // 
+            // btnDel
+            // 
+            this.btnDel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(100)))), ((int)(((byte)(195)))));
+            this.btnDel.FlatAppearance.BorderSize = 0;
+            this.btnDel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDel.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnDel.ForeColor = System.Drawing.Color.White;
+            this.btnDel.Location = new System.Drawing.Point(705, 10);
+            this.btnDel.Name = "btnDel";
+            this.btnDel.Size = new System.Drawing.Size(87, 29);
+            this.btnDel.TabIndex = 65;
+            this.btnDel.Text = "Detele";
+            this.btnDel.UseVisualStyleBackColor = false;
+            this.btnDel.Click += new System.EventHandler(this.btnDel_Click);
+            // 
             // btnBack
             // 
             this.btnBack.BackColor = System.Drawing.Color.Transparent;
@@ -298,7 +313,7 @@
             this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnDeleted.ForeColor = System.Drawing.Color.White;
-            this.btnDeleted.Location = new System.Drawing.Point(477, 10);
+            this.btnDeleted.Location = new System.Drawing.Point(478, 10);
             this.btnDeleted.Margin = new System.Windows.Forms.Padding(2);
             this.btnDeleted.Name = "btnDeleted";
             this.btnDeleted.Size = new System.Drawing.Size(98, 28);
@@ -315,7 +330,7 @@
             this.btnShowDependents.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnShowDependents.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnShowDependents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.btnShowDependents.Location = new System.Drawing.Point(603, 10);
+            this.btnShowDependents.Location = new System.Drawing.Point(603, 11);
             this.btnShowDependents.Margin = new System.Windows.Forms.Padding(2);
             this.btnShowDependents.Name = "btnShowDependents";
             this.btnShowDependents.Size = new System.Drawing.Size(98, 28);
@@ -387,21 +402,6 @@
             // memberdependentTableAdapter1
             // 
             this.memberdependentTableAdapter1.ClearBeforeFill = true;
-            // 
-            // btnDel
-            // 
-            this.btnDel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(100)))), ((int)(((byte)(195)))));
-            this.btnDel.FlatAppearance.BorderSize = 0;
-            this.btnDel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDel.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnDel.ForeColor = System.Drawing.Color.White;
-            this.btnDel.Location = new System.Drawing.Point(705, 10);
-            this.btnDel.Name = "btnDel";
-            this.btnDel.Size = new System.Drawing.Size(87, 29);
-            this.btnDel.TabIndex = 65;
-            this.btnDel.Text = "Detele";
-            this.btnDel.UseVisualStyleBackColor = false;
-            this.btnDel.Click += new System.EventHandler(this.btnDel_Click);
             // 
             // MemberDetails
             // 

@@ -197,5 +197,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbClaimStatus.SelectedIndex = 0;
             cmbPayoutMethod.SelectedIndex = 0;
         }
+
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

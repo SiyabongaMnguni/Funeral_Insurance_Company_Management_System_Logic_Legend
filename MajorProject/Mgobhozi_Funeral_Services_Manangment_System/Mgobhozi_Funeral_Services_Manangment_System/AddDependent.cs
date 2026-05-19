@@ -12,7 +12,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {
         private string type;
         private int MemberID;
-        int currentIndex = 0;   
+        int currentIndex = 0;
+        private int _maxDependents = 0;
+        private int _currentDependentCount = 0;
 
         public AddDependent(string type,int MemberID)
         {
@@ -116,7 +118,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             maskedId.Clear();
             txtRelationship.Clear();
             maskPHONE.Clear();
-            
+            cmbGender.SelectedIndex = -1;
+            cmbStatus.SelectedIndex = -1;
+            cmbLifeStatus.SelectedIndex = -1;
+            dtpCoverd.Value = DateTime.Today;
+            dtpDOB.Value = DateTime.Today;
+          
+
         }
 
         // Example: call this after loading member data to populate the side panel
@@ -127,7 +135,66 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnAddMore_Click(object sender, EventArgs e)
         {
-            ClearForm();
+            try
+            {
+                if (!ValidateForm()) return;
+
+                if (!validateNumberOfDependents(MemberID)) return;
+
+                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
+
+                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
+
+                // ── Insert dependent ───────────────────────────────────────────
+                dependentTableAdapter1.InsertNewDependent(
+                    txtName.Text.Trim(),
+                    txtSurname.Text.Trim(),
+                    txtRelationship.Text.Trim(),
+                    dtpDOB.Value.ToString("yyyy-MM-dd"),
+                    idNumber,
+                    phoneNumber,
+                    cmbLifeStatus.Text.Trim(),
+                    dtpDOD.Value.ToString("yyyy-MM-dd"),
+                    isActive,
+                    cmbGender.Text.Trim()
+                );
+
+                object rawID = memberdependentTableAdapter1.GetLastDependentIDByMember(MemberID);
+
+                if (rawID == null || rawID == DBNull.Value)
+                {
+                    MessageBox.Show(
+                        "Dependent was saved but the ID could not be retrieved.\n" +
+                        "Please check the database.",
+                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int newDependentID = Convert.ToInt32(rawID);
+
+                memberdependentTableAdapter1.InsertMemberDependentLink(
+                    MemberID,
+                    newDependentID,
+                    txtRelationship.Text.Trim(),
+                    0,
+                    true);
+
+                MessageBox.Show(
+                    "Dependent saved and linked successfully!",
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                ClearForm();
+            }
+            catch (Exception ex)
+            {
+                string fullError = ex.Message;
+                if (ex.InnerException != null)
+                    fullError += "\n\nInner: " + ex.InnerException.Message;
+
+                MessageBox.Show("Error saving dependent:\n\n" + fullError,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private bool ValidateForm()
         {
@@ -166,7 +233,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
 
             }
-            else if (!string.IsNullOrEmpty(maskPHONE.Text))
+            if (string.IsNullOrEmpty(maskPHONE.Text))
             {
                 isValid = false;
                 errorProvider1.SetError(maskPHONE, "enter the phone number");
@@ -175,47 +242,115 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     isValid = false;
                     errorProvider1.SetError(maskPHONE, "Phone number must be 10 digits.");
                 }
-                else if (cmbLifeStatus.Text == "Deceased" && string.IsNullOrEmpty(dtpDOD.Text))
-                {
-                    isValid = false;
-                    errorProvider1.SetError(dtpDOD, "Enter Date of Death for deceased dependents.");
-                }
+               
+            }
+            else if (cmbLifeStatus.Text == "Deceased" && string.IsNullOrEmpty(dtpDOD.Text))
+            {
+                isValid = false;
+                errorProvider1.SetError(dtpDOD, "Enter Date of Death for deceased dependents.");
             }
 
 
-                return isValid; 
+            return isValid; 
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                if (!ValidateForm())
+                if (!ValidateForm()) return;
+
+                if (!validateNumberOfDependents(MemberID)) return;
+
+                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
+
+                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
+
+              
+                dependentTableAdapter1.InsertNewDependent(
+                    txtName.Text.Trim(),
+                    txtSurname.Text.Trim(),
+                    txtRelationship.Text.Trim(),
+                    dtpDOB.Value.ToString("yyyy-MM-dd"),
+                    idNumber,
+                    phoneNumber,
+                    cmbLifeStatus.Text.Trim(),
+                    dtpDOD.Value.ToString("yyyy-MM-dd"),
+                    isActive,
+                    cmbGender.Text.Trim()
+                );
+                dependentTableAdapter1.Fill(dSet1.DEPENDENT);
+
+                // Get the last row using row count as index
+                int lastIndex = dSet1.DEPENDENT.Rows.Count - 1;
+
+                if (lastIndex < 0)
                 {
-                    MessageBox.Show("Please correct the highlighted errors before saving.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "Dependent was saved but could not be retrieved.",
+                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                dependentTableAdapter1.InsertNewDependent(
-              txtName.Text,
-              txtSurname.Text,
-              txtRelationship.Text,
-              dtpDOB.Value.ToString("yyyy-MM-dd"),
-              maskedId.Text,
-              maskPHONE.Text,
-              cmbLifeStatus.Text,
-              dtpDOD.Value.ToString("yyyy-MM-dd"),
-              bool.Parse(cmbStatus.Text),
-              cmbGender.Text
-             );
-                memberdependentTableAdapter1.InsertMemberDependentLink(MemberID, Convert.ToInt32(dependentTableAdapter1.GetData().Last().DependentID), txtRelationship.Text, 0, true);
+                int newDependentID = Convert.ToInt32(dSet1.DEPENDENT.Rows[lastIndex][0]);
+                memberdependentTableAdapter1.InsertMemberDependentLink(
+                    MemberID,
+                    newDependentID,
+                    txtRelationship.Text.Trim(),
+                    0,
+                    true);
 
+                MessageBox.Show(
+                    "Dependent saved and linked successfully!",
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                ClearForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error saving dependent: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string fullError = ex.Message;
+                if (ex.InnerException != null)
+                    fullError += "\n\nInner: " + ex.InnerException.Message;
 
-
+                MessageBox.Show("Error saving dependent:\n\n" + fullError,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        public bool validateNumberOfDependents(int memberId)
+        {
+            // ── Get current dependent count ────────────────────────────────────
+            object countResult = memberdependentTableAdapter1.getNumDependent(memberId);
+            _currentDependentCount = (countResult == null || countResult == DBNull.Value)
+                ? 0
+                : Convert.ToInt32(countResult);
+
+            // ── Get max dependents allowed from member's policy ────────────────
+            dSet1.POLICY.Clear();
+            policyTableAdapter1.getDepedentsByMemberID(dSet1.POLICY, memberId);
+
+            if (dSet1.POLICY.Rows.Count == 0)
+            {
+                MessageBox.Show(
+                    "No active policy found for this member.\n" +
+                    "Please register a policy before adding dependents.",
+                    "No Policy Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            _maxDependents = Convert.ToInt32(dSet1.POLICY.Rows[0]["MaximumDependents"]);
+
+            if (_currentDependentCount >= _maxDependents)
+            {
+                MessageBox.Show(
+                    $"This member has reached the maximum number of dependents.\n\n" +
+                    $"Current dependents : {_currentDependentCount}\n" +
+                    $"Maximum allowed    : {_maxDependents}",
+                    "Limit Reached", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            return true;
         }
 
         private void btnClear_Click(object sender, EventArgs e)

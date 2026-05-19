@@ -119,9 +119,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 txtPolicyNumber.Focus();
                 return;
             }
-
-            // TODO: Replace with real DB lookup when database is wired up
-            // For now, simulate a found member so the form flow can be tested
             SimulateMemberFound(input);
         }
 
@@ -134,29 +131,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
+        int MemberID;
         /// <summary>
         /// Temporary placeholder — populates the member card with dummy data
         /// so the full form flow can be tested without a database connection.
         /// Replace the body of this method with a real DB call when ready.
         /// </summary>
+        /// 
         private void SimulateMemberFound(string idInput)
         {
-            // Dummy values — swap these out for real query results later
-            string firstName = "Demo";
-            string lastName = "Member";
-            string memberID = "M-00001";
-            string policyNum = "POL-2025-001";
-            decimal premium = 350.00m;
-            string policyType = "Gold";
-            string policyStatus = "Active";
+            policyTableAdapter1.FillPolicyByID(dSet1.POLICY, Convert.ToInt32(idInput));
+            if (dSet1.POLICY.Rows.Count > 0)
+            {
+                MemberID = Convert.ToInt32(dSet1.POLICY.Rows[0][1]);
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
+                string firstName = dSet1.MEMBER.Rows[0][1].ToString();
+                string lastName = dSet1.MEMBER.Rows[0][2].ToString();
+                string memberID = dSet1.MEMBER.Rows[0][0].ToString();
+                string policyNum = dSet1.POLICY.Rows[0][0].ToString();
+                decimal premium = 350.00m;
+                policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, Convert.ToInt32(dSet1.POLICY.Rows[0][2]));
+                string policyType = dSet1.POLICYTYPE.Rows[0][1].ToString();
+                string policyStatus = dSet1.POLICY.Rows[0][4].ToString();
+                PopulateMemberCard(firstName, lastName, memberID,
+                                   policyNum, policyType, policyStatus, premium);
+            }
+            else
+            {
+                MessageBox.Show("No policy found for the given ID. Please try again.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
+            }
 
-            PopulateMemberCard(firstName, lastName, memberID,
-                               policyNum, policyType, policyStatus, premium);
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  MEMBER CARD
-        // ─────────────────────────────────────────────────────────────────────────
         private void PopulateMemberCard(
             string firstName, string lastName, string memberID,
             string policyNumber, string policyType, string policyStatus,
@@ -176,6 +182,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             pnlMemberCard.Visible = true;
 
             txtPremiumAmount.Text = _premiumAmount.ToString("N2");
+            txtStaffID.Text = StaffSession.Current.StaffID.ToString();
 
             // Refresh generated identifiers each time a member is loaded
             GenerateIdentifiers();
@@ -257,9 +264,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ─────────────────────────────────────────────────────────────────────────
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate form fields first (pure UI checks only) 
+            if (!ValidateForm()) return;
+            paymentTableAdapter1.InsertNewPayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToInt32(StaffSession.Current.StaffID), MemberID, Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), txtPaymentReferenceNumber.Text, Convert.ToInt32(txtReceiptNumber.Text), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), 0, DateTime.Now.ToString("yyyy-MM-dd"), Convert.ToDecimal(txtLatePaymentPenalty.Text), StaffSession.Current.StaffName, Convert.ToDecimal(txtPremiumAmount.Text), txtPaymentPeriod.Text);
 
-            // TODO: Insert / Update DB record here when database is ready
             MessageBox.Show(
                 $"Payment record ready to save.\n\n" +
                 $"Receipt No. : {txtReceiptNumber.Text}\n" +
@@ -282,11 +289,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
-            if (!decimal.TryParse(txtAmountPaid.Text.Trim(), out decimal amt) || amt < 0)
+            if (!decimal.TryParse(txtAmountPaid.Text.Trim(), out decimal amt) || amt < 0 || Convert.ToDouble(txtAmountPaid.Text.Trim()) != Convert.ToDouble(txtPremiumAmount.Text))
             {
-                ShowWarning("Amount Paid must be a valid positive number.");
+                ShowWarning("Amount Paid must be a valid positive number or alowed amount");
                 txtAmountPaid.Focus();
                 return false;
+
             }
 
             if (string.IsNullOrWhiteSpace(txtPaymentPeriod.Text))
@@ -295,7 +303,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 txtPaymentPeriod.Focus();
                 return false;
             }
-
+            if (cmbPaymentMethod.SelectedIndex < 0)
+            {
+                ShowWarning("Please select a Payment Method.");
+                cmbPaymentMethod.Focus();
+                return false;
+            }
+            if (cmbPaymentStatus.SelectedIndex < 0)
+            {
+                ShowWarning("Please select a Payment Status.");
+                cmbPaymentStatus.Focus();
+                return false;
+            }
+            if (dtpPaymentDate.Value.Date > DateTime.Today)
+            {
+                ShowWarning("Payment Date cannot be in the future.");
+                dtpPaymentDate.Focus();
+                return false;
+            }
             return true;
         }
 
@@ -328,7 +353,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         //  AUTO-GENERATED IDENTIFIERS
         // ─────────────────────────────────────────────────────────────────────────
         private static string GenerateReceiptNumber()
-            => "REC-" + DateTime.Now.ToString("yyyyMMddHHmmss");
+            => DateTime.Now.ToString("mmss");
 
         private static string GenerateReferenceNumber()
             => "MGO-PAY-" + DateTime.Now.ToString("yyyyMMdd") + "-"
@@ -363,6 +388,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
         private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnCancelUpdate_Click_1(object sender, EventArgs e)
+        {
+
+            ClearAll();
+
+        }
+        public void LoadPaymentData(int payID)
         {
 
         }

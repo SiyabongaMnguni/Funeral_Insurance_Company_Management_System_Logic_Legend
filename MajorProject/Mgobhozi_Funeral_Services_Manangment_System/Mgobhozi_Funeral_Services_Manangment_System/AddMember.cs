@@ -252,15 +252,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 int newMemberID = (int)memberTableAdapter1.getID(maskID.Text);
 
-                notificationTableAdapter1.CreateNotification(
-                    newMemberID,
-                    "New Member Added",
-                    DateTime.Now,
-                    $"A new member named {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} has been added to the system.",
-                    StaffSession.Current.StaffID,
-                    "SMS", "New Membership", "Delivered");
+                //notificationTableAdapter1.CreateNotification(
+                //    newMemberID,
+                //    "New Member Added",
+                //    DateTime.Now,
+                //    $"A new member named {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} has been added to the system.",
+                //    StaffSession.Current.StaffID,
+                //    "SMS", "New Membership", "Delivered");
 
-                var addPolicy = new AddPolicy(newMemberID, txtFirstName.Text.Trim(), txtLastName.Text.Trim());
+                var addPolicy = new AddPolicy(newMemberID, txtFirstName.Text.Trim(), txtLastName.Text.Trim(),"Add");
                 NavigationHelper.OpenInMdiKeepParent(addPolicy);
             }
         }
@@ -367,6 +367,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearForm();
+        }
+        private void btnEditPolicy_Click(object sender, EventArgs e)
+        {
+            var editPolicy = new AddPolicy(id, txtFirstName.Text,txtLastName.Text,"Edit");
+            NavigationHelper.OpenInMdiKeepParent(editPolicy);
         }
     }
 }

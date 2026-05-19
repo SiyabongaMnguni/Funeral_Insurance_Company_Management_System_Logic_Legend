@@ -115,7 +115,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnAddDependent_Click(object sender, EventArgs e)
         {
-            AddDependent addDependent = new AddDependent("Dependent", 1);
+            AddDependent addDependent = new AddDependent("Dependent", memberID);
             addDependent.Show();
         }
 

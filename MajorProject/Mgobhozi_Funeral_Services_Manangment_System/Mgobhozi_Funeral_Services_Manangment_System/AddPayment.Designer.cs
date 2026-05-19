@@ -52,7 +52,6 @@
             this.lblLatePaymentPenalty = new System.Windows.Forms.Label();
             this.txtLatePaymentPenalty = new System.Windows.Forms.TextBox();
             this.lblStaffID = new System.Windows.Forms.Label();
-            this.cmbStaffID = new System.Windows.Forms.ComboBox();
             this.lblReceiptNumber = new System.Windows.Forms.Label();
             this.txtReceiptNumber = new System.Windows.Forms.TextBox();
             this.lblPaymentRefNumber = new System.Windows.Forms.Label();
@@ -62,12 +61,19 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
+            this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
+            this.txtStaffID = new System.Windows.Forms.TextBox();
+            this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
+            this.paymentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.PAYMENTTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.pnlMemberCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).BeginInit();
             this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -122,6 +128,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.White;
+            this.groupBox1.Controls.Add(this.txtStaffID);
             this.groupBox1.Controls.Add(this.lblPolicyNumber);
             this.groupBox1.Controls.Add(this.txtPolicyNumber);
             this.groupBox1.Controls.Add(this.btnSearch);
@@ -145,7 +152,6 @@
             this.groupBox1.Controls.Add(this.lblLatePaymentPenalty);
             this.groupBox1.Controls.Add(this.txtLatePaymentPenalty);
             this.groupBox1.Controls.Add(this.lblStaffID);
-            this.groupBox1.Controls.Add(this.cmbStaffID);
             this.groupBox1.Controls.Add(this.lblReceiptNumber);
             this.groupBox1.Controls.Add(this.txtReceiptNumber);
             this.groupBox1.Controls.Add(this.lblPaymentRefNumber);
@@ -169,9 +175,9 @@
             this.lblPolicyNumber.Location = new System.Drawing.Point(21, 34);
             this.lblPolicyNumber.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPolicyNumber.Name = "lblPolicyNumber";
-            this.lblPolicyNumber.Size = new System.Drawing.Size(149, 17);
+            this.lblPolicyNumber.Size = new System.Drawing.Size(109, 17);
             this.lblPolicyNumber.TabIndex = 0;
-            this.lblPolicyNumber.Text = "Customer ID Number *";
+            this.lblPolicyNumber.Text = "Policy Number *";
             // 
             // txtPolicyNumber
             // 
@@ -497,18 +503,6 @@
             this.lblStaffID.TabIndex = 20;
             this.lblStaffID.Text = "Staff ID *";
             // 
-            // cmbStaffID
-            // 
-            this.cmbStaffID.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbStaffID.Enabled = false;
-            this.cmbStaffID.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbStaffID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbStaffID.Location = new System.Drawing.Point(166, 341);
-            this.cmbStaffID.Margin = new System.Windows.Forms.Padding(2);
-            this.cmbStaffID.Name = "cmbStaffID";
-            this.cmbStaffID.Size = new System.Drawing.Size(151, 25);
-            this.cmbStaffID.TabIndex = 8;
-            // 
             // lblReceiptNumber
             // 
             this.lblReceiptNumber.AutoSize = true;
@@ -581,6 +575,7 @@
             this.btnCancelUpdate.TabIndex = 3;
             this.btnCancelUpdate.Text = "Cancel";
             this.btnCancelUpdate.UseVisualStyleBackColor = true;
+            this.btnCancelUpdate.Click += new System.EventHandler(this.btnCancelUpdate_Click_1);
             // 
             // btnBack
             // 
@@ -626,7 +621,7 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(59)))), ((int)(((byte)(130)))));
-            this.btnSave.Location = new System.Drawing.Point(813, 8);
+            this.btnSave.Location = new System.Drawing.Point(825, 8);
             this.btnSave.Margin = new System.Windows.Forms.Padding(2);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(120, 28);
@@ -634,6 +629,41 @@
             this.btnSave.Text = "Save Payment";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // memberTableAdapter1
+            // 
+            this.memberTableAdapter1.ClearBeforeFill = true;
+            // 
+            // policytypeTableAdapter1
+            // 
+            this.policytypeTableAdapter1.ClearBeforeFill = true;
+            // 
+            // txtStaffID
+            // 
+            this.txtStaffID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(255)))));
+            this.txtStaffID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtStaffID.Enabled = false;
+            this.txtStaffID.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.txtStaffID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.txtStaffID.Location = new System.Drawing.Point(166, 337);
+            this.txtStaffID.Margin = new System.Windows.Forms.Padding(2);
+            this.txtStaffID.Name = "txtStaffID";
+            this.txtStaffID.ReadOnly = true;
+            this.txtStaffID.Size = new System.Drawing.Size(150, 24);
+            this.txtStaffID.TabIndex = 25;
+            // 
+            // policyTableAdapter1
+            // 
+            this.policyTableAdapter1.ClearBeforeFill = true;
+            // 
+            // paymentTableAdapter1
+            // 
+            this.paymentTableAdapter1.ClearBeforeFill = true;
             // 
             // AddPayment
             // 
@@ -659,6 +689,7 @@
             this.pnlMemberCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).EndInit();
             this.pnlFooter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -707,7 +738,6 @@
         private System.Windows.Forms.TextBox txtLatePaymentPenalty;
 
         private System.Windows.Forms.Label lblStaffID;
-        private System.Windows.Forms.ComboBox cmbStaffID;
         private System.Windows.Forms.Label lblReceiptNumber;
         private System.Windows.Forms.TextBox txtReceiptNumber;
 
@@ -719,5 +749,11 @@
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancelUpdate;
+        private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
+        private DSet dSet1;
+        private DSetTableAdapters.MEMBERTableAdapter memberTableAdapter1;
+        private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
+        private System.Windows.Forms.TextBox txtStaffID;
+        private DSetTableAdapters.PAYMENTTableAdapter paymentTableAdapter1;
     }
 }

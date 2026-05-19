@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Data;
 using System.Drawing;
 using System.IO;
@@ -44,6 +45,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnView.Visible = false;
                 btnDeleted.Visible = true;
             }
+            paymentTableAdapter1.Fill(dSet1.PAYMENT);
+            dgvPayments.DataSource = dSet1.PAYMENT;
         }
 
         private void TryLoadLogo()
@@ -102,29 +105,36 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 : "Ready");
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void btnReturn_Click(object sender, EventArgs e)
         {
-            NavigationHelper.OpenInMdiKeepParent(new AddPayment("Add"));
+            if(dgvPayments.SelectedRows.Count == 0) return;
+            paymentTableAdapter1.UpdatePaymentStatus("Payed", Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value));
+            paymentTableAdapter1.FillByDeleted(dSet1.PAYMENT);
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             //if (!EnsureRowSelected("Update")) return;
             AddPayment updateForm = new AddPayment("Update");
-            updateForm.Show();
+            updateForm.LoadPaymentData(Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value));
+            NavigationHelper.OpenInMdi(updateForm);
+
         }
 
         private void btnView_Click(object sender, EventArgs e)
         {
-            //if (!EnsureRowSelected("View")) return;
+            if(dgvPayments.SelectedRows.Count == 0) return;
+
             AddPayment viewForm = new AddPayment("View");
-            viewForm.Show();
+            int paymentID = Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value);
+            viewForm.LoadPaymentData(paymentID);
+            NavigationHelper.OpenInMdi(viewForm);
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (!EnsureRowSelected("Delete")) return;
-
+            
             DialogResult confirm = MessageBox.Show(
                 "Are you sure you want to delete this payment record?\n\nThis action cannot be undone.",
                 "Confirm Delete",
@@ -134,6 +144,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (confirm == DialogResult.Yes)
             {
+                paymentTableAdapter1.UpdatePaymentStatus("Cancelled", Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value));
+                paymentTableAdapter1.Fill(dSet1.PAYMENT);
                 MessageBox.Show("Payment deleted successfully.", "Deleted",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -159,10 +171,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             btnDeleted.Visible = false;
             btnReturn.Visible = true;
-            btnReturn.Visible = false;
+            btnReturn.Visible = true;
             btnUpdate.Visible = false;
             btnDelete.Visible = false;
             btnView.Visible = false;
+            paymentTableAdapter1.FillByDeleted(dSet1.PAYMENT);
 
 
         }

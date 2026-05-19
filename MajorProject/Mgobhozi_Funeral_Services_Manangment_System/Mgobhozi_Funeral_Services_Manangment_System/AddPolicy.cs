@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -9,20 +10,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPolicy : Form
     {
-   
-       
 
-      
+
+
+
         private static readonly Color BrandBlue = Color.FromArgb(21, 101, 192);
         private static readonly Color ErrorBack = Color.FromArgb(255, 235, 235);
         private static readonly Color NormalBack = Color.White;
         private static readonly Color PlaceholderCol = Color.FromArgb(160, 160, 160);
         private static readonly Color NormalTextCol = Color.FromArgb(30, 30, 30);
 
-       
+
         private readonly int _memberID;
         private readonly string _memberFirstName;
         private readonly string _memberLastName;
+        private readonly string _mode;
+        private DataTable DataTable => dSet1.POLICY;
 
         // ── Policy type data ──────────────────────────────────────────────────
         private DataTable _policyTypeTable = new DataTable();
@@ -31,15 +34,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private Dictionary<TextBox, string> _placeholders;
 
         // ── Constructor ───────────────────────────────────────────────────────
-        public AddPolicy(int memberID, string firstName, string lastName)
+        public AddPolicy(int memberID, string firstName, string lastName, string mode)
         {
             _memberID = memberID;
             _memberFirstName = firstName;
             _memberLastName = lastName;
+            _mode = mode;
 
             InitializeComponent();
             SetupPlaceholders();
             WireEvents();
+
         }
 
         // ── Load ──────────────────────────────────────────────────────────────
@@ -56,8 +61,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             foreach (var kv in _placeholders)
                 ShowPlaceholder(kv.Key);
 
-            LoadPolicyTypes();
-            PositionRightButtons();
+
+
+            if (_mode == "Edit")
+            {
+                policyTableAdapter1.FillPolicyByID(dSet1.POLICY, _memberID);
+
+                // Fill POLICYTYPE for this specific policy
+                int policyTypeID = int.Parse(DataTable.Rows[0][0].ToString());
+                policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, policyTypeID);
+
+                loadPolicyData(policyID: int.Parse(DataTable.Rows[0][0].ToString()));
+            }
+            else
+            {
+                LoadPolicyTypes();
+            }
+                PositionRightButtons();
         }
 
         // ── Load policy types from DB ─────────────────────────────────────────
@@ -81,8 +101,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // ── Policy type selected — auto-fill ──────────────────────────────────
         private void cmbPolicyType_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbPolicyType.SelectedIndex <= 0)
@@ -103,7 +121,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblDescVal.Text = row["PolicyTypeDescription"].ToString();
             txtPolicyDescription.Text = row["PolicyTypeDescription"].ToString();
 
-            // Auto-fill amount fields
             txtStandardPrice.Text = Convert.ToDecimal(row["PolicyPrice"]).ToString("N2");
             txtStandardPrice.ForeColor = NormalTextCol;
             txtTotalAmount.Text = Convert.ToDecimal(row["CoverAmount"]).ToString("N2");
@@ -119,7 +136,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblDescVal.Text = "Select a policy type above to see its description.";
         }
 
-        // ── Placeholder system ────────────────────────────────────────────────
+
         private void SetupPlaceholders()
         {
             _placeholders = new Dictionary<TextBox, string>
@@ -217,39 +234,75 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── SAVE ──────────────────────────────────────────────────────────────
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!ValidateInputs()) return;
-
-            try
+            if (_mode == "Add")
             {
-                int policyTypeId = int.Parse(lblPolicyTypeIDVal.Text);
-                decimal totalAmount = decimal.Parse(RealValue(txtTotalAmount));
-                decimal standardPrice = decimal.Parse(RealValue(txtStandardPrice));
-                string status = cmbStatus.SelectedItem.ToString();
-                string category = cmbCategory.SelectedItem.ToString();
-                string description = RealValue(txtPolicyDescription);
-                string terms = RealValue(txtTerms);
-                DateTime startDate = dtpStartDate.Value.Date;
-                DateTime expiryDate = dtpExpiryDate.Value.Date;
-                policyTableAdapter1.InsertPolicy(_memberID, policyTypeId, totalAmount,
-                    status, startDate.ToString("yyyy-MM-dd"), expiryDate.ToString("yyyy-MM-dd"),
-                    txtPolicyDescription.Text,
-                    txtTerms.Text,standardPrice,cmbCategory.SelectedItem.ToString());
+                if (!ValidateInputs()) return;
 
-                ShowSuccessMessage();
-                var addBeneficiaryForm = new AddBeneficiary("Beneficiary", _memberID);
-                
+                try
+                {
+                    int policyTypeId = int.Parse(lblPolicyTypeIDVal.Text);
+                    decimal totalAmount = decimal.Parse(RealValue(txtTotalAmount));
+                    decimal standardPrice = decimal.Parse(RealValue(txtStandardPrice));
+                    string status = cmbStatus.SelectedItem.ToString();
+                    string category = cmbCategory.SelectedItem.ToString();
+                    string description = RealValue(txtPolicyDescription);
+                    string terms = RealValue(txtTerms);
+                    DateTime startDate = dtpStartDate.Value.Date;
+                    DateTime expiryDate = dtpExpiryDate.Value.Date;
+                    policyTableAdapter1.InsertPolicy(_memberID, policyTypeId, totalAmount,
+                        status, startDate.ToString("yyyy-MM-dd"), expiryDate.ToString("yyyy-MM-dd"),
+                        txtPolicyDescription.Text,
+                        txtTerms.Text, standardPrice, cmbCategory.SelectedItem.ToString());
+
+                    ShowSuccessMessage();
+                    var addBeneficiaryForm = new AddBeneficiary("Beneficiary", _memberID);
+                    NavigationHelper.OpenInMdiKeepParent(addBeneficiaryForm);
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error saving policy:\n\n" + ex.Message,
+                        "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show("Error saving policy:\n\n" + ex.Message,
-                    "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                if (!ValidateInputs()) return;
+
+                try
+                {
+                    int policyTypeId = int.Parse(lblPolicyTypeIDVal.Text);
+                    decimal totalAmount = decimal.Parse(RealValue(txtTotalAmount));
+                    decimal standardPrice = decimal.Parse(RealValue(txtStandardPrice));
+                    string status = cmbStatus.SelectedItem.ToString();
+                    string category = cmbCategory.SelectedItem.ToString();
+                    string description = RealValue(txtPolicyDescription);
+                    string terms = RealValue(txtTerms);
+                    DateTime startDate = dtpStartDate.Value.Date;
+                    DateTime expiryDate = dtpExpiryDate.Value.Date;
+                    policyTableAdapter1.UpdatePolicy(_memberID, policyTypeId, totalAmount, status, startDate.ToString("yyyy-MM-dd"), expiryDate.ToString("yyyy-MM-dd"), description, terms, standardPrice, category, int.Parse(DataTable.Rows[0]["PolicyID"].ToString()));
+                    MessageBox.Show("Policy updated successfully.", "Success",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);  
+
+
+
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error saving policy:\n\n" + ex.Message,
+                        "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+
             }
         }
 
-   
+
         private void btnClear_Click(object sender, EventArgs e) => ClearForm();
 
-     
+
         private bool ValidateInputs()
         {
             bool valid = true;
@@ -466,7 +519,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     coverMultiplier = 0.80m;
                     break;
                 default:
-                    // Reset to base values if nothing selected
                     txtStandardPrice.Text = basePrice.ToString("N2");
                     txtStandardPrice.ForeColor = NormalTextCol;
                     txtTotalAmount.Text = baseCover.ToString("N2");
@@ -486,6 +538,44 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblSavedMsg.Text = $"Category adjustment applied: Price ×{priceMultiplier}  |  Cover ×{coverMultiplier}";
             lblSavedMsg.Visible = true;
         }
+        int policyTypeID;
+        public void loadPolicyData(int policyID)
+        {
+            DataRow policyRow = dSet1.POLICY.Rows[0];
+            DataRow policyType = dSet1.POLICYTYPE.Rows[0];   
+
+            lblPolicyTypeIDVal.Text = policyType["PolicyTypeID"].ToString();
+            lblPriceVal.Text = "R " + Convert.ToDecimal(policyType["PolicyPrice"]).ToString("N2");
+            lblCoverVal.Text = "R " + Convert.ToDecimal(policyType["CoverAmount"]).ToString("N2");
+            lblMaxDepVal.Text = policyType["MaximumDependents"].ToString() + " dependents";
+            lblDescVal.Text = policyType["PolicyTypeDescription"].ToString();
+
+          
+            string policyTypeName = policyType["PolicyName"].ToString();
+            int comboIdx = cmbPolicyType.Items.IndexOf(policyTypeName);
+            if (comboIdx >= 0)
+                cmbPolicyType.SelectedIndex = comboIdx;
+
+         
+            txtPolicyDescription.Text = policyRow["PolicyDescription"].ToString();
+            txtTerms.Text = policyRow["TermsAndConditions"].ToString(); // fix col name if different
+            dtpStartDate.Value = Convert.ToDateTime(policyRow["StartDate"]);
+            dtpExpiryDate.Value = Convert.ToDateTime(policyRow["ExpiryDate"]);
+
        
+            string savedStatus = policyRow["PolicyStatus"].ToString();
+            string savedCategory = policyRow["PolicyCategory"].ToString(); // fix col name if different
+
+            int statusIdx = cmbStatus.Items.IndexOf(savedStatus);
+            int categoryIdx = cmbCategory.Items.IndexOf(savedCategory);
+            if (statusIdx >= 0) cmbStatus.SelectedIndex = statusIdx;
+            if (categoryIdx >= 0) cmbCategory.SelectedIndex = categoryIdx;
+
+            // ── Override price/cover with the SAVED values (not recalculated ones) ─
+            txtStandardPrice.Text = Convert.ToDecimal(policyRow["StandardPrice"]).ToString("N2");
+            txtStandardPrice.ForeColor = NormalTextCol;
+            txtTotalAmount.Text = Convert.ToDecimal(policyRow["TotalAmount"]).ToString("N2");
+            txtTotalAmount.ForeColor = NormalTextCol;
+        }
     }
 }
