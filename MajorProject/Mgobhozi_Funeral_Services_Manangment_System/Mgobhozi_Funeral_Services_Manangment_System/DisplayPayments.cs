@@ -17,7 +17,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.mode = mode;
         }
 
-        // ── Form Load ─────────────────────────────────────────────────────────────
+  
         private void DisplayPayments_Load(object sender, EventArgs e)
         {
             TryLoadLogo();
@@ -27,6 +27,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnUpdate.Visible = false;
                 btnDelete.Visible = true;
                 btnView.Visible = true;
+                btnUpdate.Visible=false;
 
             }
             else if (mode == "Update")
@@ -35,6 +36,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnUpdate.Visible = true;
                 btnDelete.Visible = false;
                 btnView.Visible = false;
+                btnDeleted.Visible = false;
 
             }
             else if (mode == "Delete")
@@ -62,10 +64,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             catch { /* logo is decorative — continue without it */ }
         }
 
-        // ── Search ────────────────────────────────────────────────────────────────
+      
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            // TODO: Wire up database search when ready
+            
         }
 
         private void txtSearch_KeyDown(object sender, KeyEventArgs e)
@@ -123,8 +125,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnView_Click(object sender, EventArgs e)
         {
-            if(dgvPayments.SelectedRows.Count == 0) return;
-
+            if(!EnsureRowSelected("View")) return;
             AddPayment viewForm = new AddPayment("View");
             int paymentID = Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value);
             viewForm.LoadPaymentData(paymentID);
@@ -178,6 +179,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             paymentTableAdapter1.FillByDeleted(dSet1.PAYMENT);
 
 
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            if(string.IsNullOrEmpty(txtSearch.Text)) return;
+            if (cmbSearchBy.SelectedItem.ToString() == "All Fields" || string.IsNullOrEmpty(txtSearch.Text))
+            {
+                MessageBox.Show("Please make sure you choose the the option to fillter");
+                return;
+            }
+            if (cmbSearchBy.SelectedItem.ToString() == "ReceiptNumber")
+            {
+                paymentTableAdapter1.SearchByReceipt(dSet1.PAYMENT,Convert.ToInt32(txtSearch.Text));
+            }
+            else
+            {
+                paymentTableAdapter1.SearchByRef(dSet1.PAYMENT,txtSearch.Text);
+            }
         }
     }
 }

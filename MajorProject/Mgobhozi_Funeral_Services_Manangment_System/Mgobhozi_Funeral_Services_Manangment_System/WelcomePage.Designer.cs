@@ -264,7 +264,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(12)))), ((int)(((byte)(28)))));
             this.ClientSize = new System.Drawing.Size(1134, 653);
             this.Controls.Add(this.pnlMainBackground);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.Name = "WelcomePage";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

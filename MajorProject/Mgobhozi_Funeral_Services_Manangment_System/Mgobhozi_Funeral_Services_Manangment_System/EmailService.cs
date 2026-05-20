@@ -1,51 +1,46 @@
 ﻿using System;
 using System.Net;
-using System.Net.Mail;
+using SendGrid;
+using SendGrid.Helpers.Mail;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public static class EmailService
     {
         private const string SenderEmail = "mnguninhlakanipho482@gmail.com";
-        private const string SenderPassword = "emyverfsssqykkip";
         private const string SenderName = "Mgobhozi Funeral Services";
+        private const string SendGridKey = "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";
 
-       
         public static bool SendEmail(string toEmail, string subject, string body)
         {
             try
             {
-                var mail = new MailMessage();
-                mail.From = new MailAddress(SenderEmail, SenderName);
-                mail.To.Add(new MailAddress(toEmail));
-                mail.Subject = subject;
-                mail.Body = body;
-                mail.IsBodyHtml = true;
+                var client = new SendGridClient(SendGridKey);
+                var msg = new SendGridMessage();
 
-                var smtp = new SmtpClient();
-                smtp.Host = "smtp.gmail.com";
-                smtp.Port = 587;
-                smtp.EnableSsl = true;
-                smtp.UseDefaultCredentials = false;
-                smtp.Credentials = new NetworkCredential(SenderEmail, SenderPassword);
-                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
-                smtp.Timeout = 20000;
+                msg.SetFrom(new EmailAddress(SenderEmail, SenderName));
+                msg.AddTo(new EmailAddress(toEmail));
+                msg.SetSubject(subject);
+                msg.AddContent("text/html", body);
 
-                smtp.Send(mail);
-                mail.Dispose();
-                smtp.Dispose();
-                return true;
-            }
-            catch (SmtpException smtpEx)
-            {
-                System.Windows.Forms.MessageBox.Show(
-                    "SMTP Error:\n\nStatus: " + smtpEx.StatusCode +
-                    "\nMessage: " + smtpEx.Message +
-                    (smtpEx.InnerException != null ? "\n\nInner: " + smtpEx.InnerException.Message : ""),
-                    "Email Error — SMTP",
-                    System.Windows.Forms.MessageBoxButtons.OK,
-                    System.Windows.Forms.MessageBoxIcon.Error);
-                return false;
+                var response = client.SendEmailAsync(msg).Result;
+
+                if (response.StatusCode == HttpStatusCode.Accepted ||
+                    response.StatusCode == HttpStatusCode.OK)
+                {
+                    return true;
+                }
+                else
+                {
+                    string respBody = response.Body.ReadAsStringAsync().Result;
+                    System.Windows.Forms.MessageBox.Show(
+                        "SendGrid Error:\n\nStatus: " + response.StatusCode +
+                        "\nDetail: " + respBody,
+                        "Email Error",
+                        System.Windows.Forms.MessageBoxButtons.OK,
+                        System.Windows.Forms.MessageBoxIcon.Error);
+                    return false;
+                }
             }
             catch (Exception ex)
             {
@@ -59,7 +54,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-     
         private static string Header(string subtitle) => $@"
             <div style='background:#0d1b2a; padding:20px 28px;'>
                 <h2 style='color:white; margin:0; font-family:Segoe UI,Arial,sans-serif;'>
@@ -104,9 +98,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             <p style='font-family:Segoe UI,Arial,sans-serif;'>Kind regards,<br/>
             <strong>Mgobhozi Funeral Services Team</strong></p>";
 
-        // ════════════════════════════════════════════════════════════════════
-        // 1. MEMBER REGISTERED (Welcome)
-        // ════════════════════════════════════════════════════════════════════
         public static bool SendWelcomeEmail(string toEmail, string memberName, string idNumber)
         {
             string subject = "Welcome to Mgobhozi Funeral Services";
@@ -127,7 +118,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-     
         public static bool SendMemberUpdatedEmail(string toEmail, string memberName, string updatedDate)
         {
             string subject = "Your Membership Details Have Been Updated";
@@ -148,7 +138,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-       
         public static bool SendBeneficiaryAddedEmail(
             string toEmail, string memberName,
             string beneficiaryName, string relationship)
@@ -171,7 +160,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-   
         public static bool SendBeneficiaryUpdatedEmail(
             string toEmail, string memberName,
             string beneficiaryName, string updatedDate)
@@ -194,7 +182,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-      
         public static bool SendDependentAddedEmail(
             string toEmail, string memberName,
             string dependentName, string relationship)
@@ -217,7 +204,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-        
         public static bool SendDependentUpdatedEmail(
             string toEmail, string memberName,
             string dependentName, string updatedDate)
@@ -240,7 +226,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-    
         public static bool SendPolicyTypeChangedEmail(
             string toEmail, string memberName,
             string policyName, string newPrice,
@@ -267,7 +252,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-      
         public static bool SendPaymentReceivedEmail(
             string toEmail, string memberName,
             string amount, string paymentDate, string reference)
@@ -290,7 +274,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-       
         public static bool SendClaimSubmittedEmail(
             string toEmail, string memberName,
             string claimNumber, string claimDate)

@@ -72,7 +72,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.picBackground.Dock = System.Windows.Forms.DockStyle.Fill;
             this.picBackground.Location = new System.Drawing.Point(0, 0);
             this.picBackground.Name = "picBackground";
-            this.picBackground.Size = new System.Drawing.Size(1102, 689);
+            this.picBackground.Size = new System.Drawing.Size(1118, 728);
             this.picBackground.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picBackground.TabIndex = 0;
             this.picBackground.TabStop = false;
@@ -261,7 +261,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Controls.Add(this.pnlCard);
             this.Controls.Add(this.picBackground);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.MinimumSize = new System.Drawing.Size(1118, 728);
             this.Name = "LoginForm";

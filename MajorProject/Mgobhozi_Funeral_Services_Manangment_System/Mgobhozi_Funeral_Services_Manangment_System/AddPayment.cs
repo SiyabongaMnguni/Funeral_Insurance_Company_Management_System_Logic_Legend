@@ -7,22 +7,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPayment : Form
     {
-        // ── Late payment penalty rate (5% of premium) ─────────────────────────────
+     
         private const decimal PenaltyRate = 0.05m;
 
-        // ── Tracks selected policy data across methods ─────────────────────────────
+     
         private string _selectedPolicyNumber = "";
         private decimal _premiumAmount = 0m;
-        private string _mode;                        // "Add" | "Update" | "View"
+        private string _mode;
+        private int currentPayID;
 
-        // ── Constructor ───────────────────────────────────────────────────────────
+ 
         public AddPayment(string mode)
         {
             InitializeComponent();
             _mode = mode;
         }
 
-        // ── Form Load ─────────────────────────────────────────────────────────────
+
         private void AddPayment_Load(object sender, EventArgs e)
         {
             ConfigureFormForMode();
@@ -30,14 +31,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitialiseDates();
             GenerateIdentifiers();
 
-            // Form fields stay locked until a member is found (Add mode)
-            // In Update/View we will populate directly when DB is wired up
+        
             SetFormEnabled(false);
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  MODE CONFIGURATION
-        // ─────────────────────────────────────────────────────────────────────────
+      
         private void ConfigureFormForMode()
         {
             switch (_mode)
@@ -59,6 +57,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnSearch.Visible = false;
                     txtPolicyNumber.ReadOnly = true;
                     txtPolicyNumber.Text = "Policy number will appear here";
+                    cmbPaymentMethod.Enabled = true;   
                     break;
 
                 case "View":
@@ -73,9 +72,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  INITIALISATION HELPERS
-        // ─────────────────────────────────────────────────────────────────────────
+     
+     
         private void InitialiseDropdowns()
         {
             cmbPaymentMethod.Items.AddRange(
@@ -91,7 +89,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             dtpPaymentDate.Value = DateTime.Today;
 
-            // Default due date = last day of current month
+            
             dtpDueDate.Value = new DateTime(
                 DateTime.Today.Year,
                 DateTime.Today.Month,
@@ -106,9 +104,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPaymentReferenceNumber.Text = GenerateReferenceNumber();
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  SEARCH  (UI flow only — DB wired up later)
-        // ─────────────────────────────────────────────────────────────────────────
+  
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string input = txtPolicyNumber.Text.Trim();
@@ -184,7 +180,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPremiumAmount.Text = _premiumAmount.ToString("N2");
             txtStaffID.Text = StaffSession.Current.StaffID.ToString();
 
-            // Refresh generated identifiers each time a member is loaded
+           
             GenerateIdentifiers();
 
             SetFormEnabled(true);
@@ -214,15 +210,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnClear.Enabled = enabled;
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  AUTO-CALCULATION  — Late Penalty & Payment Status
-        // ─────────────────────────────────────────────────────────────────────────
+      
         private void RecalculateStatusAndPenalty()
         {
             bool isLate = dtpPaymentDate.Value.Date > dtpDueDate.Value.Date;
             decimal.TryParse(txtAmountPaid.Text, out decimal amountPaid);
 
-            // Late payment penalty
+           
             decimal penalty = (isLate && _premiumAmount > 0)
                 ? Math.Round(_premiumAmount * PenaltyRate, 2)
                 : 0m;
@@ -235,7 +229,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ? Color.FromArgb(255, 245, 245)
                 : Color.FromArgb(235, 245, 255);
 
-            // Suggest status
+           
             decimal totalDue = _premiumAmount + penalty;
             string status;
 
@@ -259,74 +253,80 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void dtpDueDate_ValueChanged(object sender, EventArgs e)
             => RecalculateStatusAndPenalty();
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  SAVE  (DB wired up later)
-        // ─────────────────────────────────────────────────────────────────────────
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-            paymentTableAdapter1.InsertNewPayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToInt32(StaffSession.Current.StaffID), MemberID, Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), txtPaymentReferenceNumber.Text, Convert.ToInt32(txtReceiptNumber.Text), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), 0, DateTime.Now.ToString("yyyy-MM-dd"), Convert.ToDecimal(txtLatePaymentPenalty.Text), StaffSession.Current.StaffName, Convert.ToDecimal(txtPremiumAmount.Text), txtPaymentPeriod.Text);
+            if (_mode == "Add")
+            {
+                paymentTableAdapter1.InsertNewPayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToInt32(StaffSession.Current.StaffID), MemberID, Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), txtPaymentReferenceNumber.Text, Convert.ToInt32(txtReceiptNumber.Text), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), 0, DateTime.Now.ToString("yyyy-MM-dd"), Convert.ToDecimal(txtLatePaymentPenalty.Text), StaffSession.Current.StaffName, Convert.ToDecimal(txtPremiumAmount.Text), txtPaymentPeriod.Text);
 
-            MessageBox.Show(
-                $"Payment record ready to save.\n\n" +
-                $"Receipt No. : {txtReceiptNumber.Text}\n" +
-                $"Reference   : {txtPaymentReferenceNumber.Text}\n\n" +
-                "(Database save will be wired up here.)",
-                _mode == "Update" ? "Update Payment" : "Save Payment",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            if (_mode == "Add") ClearAll();
+                MessageBox.Show(
+                    $"Payment record ready to be added.\n\n" +
+                    $"Receipt No. : {txtReceiptNumber.Text}\n" +
+                    $"Reference   : {txtPaymentReferenceNumber.Text}\n\n" +
+                    "(Database save will be wired up here.)",
+                    _mode == "Update" ? "Update Payment" : "Save Payment",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearAll();
+            }
+            else
+            {
+                paymentTableAdapter1.UpdatePayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), Convert.ToDecimal(txtPremiumAmount.Text), currentPayID);
+                MessageBox.Show(
+                    $"Payment record ready to be updated.\n\n" +
+                    $"Receipt No. : {txtReceiptNumber.Text}\n" +
+                    $"Reference   : {txtPaymentReferenceNumber.Text}\n\n" +
+                    "(Database save will be wired up here.)",
+                    _mode == "Update" ? "Update Payment" : "Save Payment",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  VALIDATION  (pure UI — no DB calls)
-        // ─────────────────────────────────────────────────────────────────────────
+      
         private bool ValidateForm()
         {
+            bool isValid = true;
+            errorProvider1.Clear();
             if (string.IsNullOrEmpty(_selectedPolicyNumber))
             {
+                
                 ShowWarning("Please search and select a member before saving.");
                 return false;
             }
 
             if (!decimal.TryParse(txtAmountPaid.Text.Trim(), out decimal amt) || amt < 0 || Convert.ToDouble(txtAmountPaid.Text.Trim()) != Convert.ToDouble(txtPremiumAmount.Text))
             {
-                ShowWarning("Amount Paid must be a valid positive number or alowed amount");
-                txtAmountPaid.Focus();
-                return false;
+                isValid = false;
+                errorProvider1.SetError(txtAmountPaid, "Amount Paid must be a valid positive number or alowed amount");
+                
 
             }
 
             if (string.IsNullOrWhiteSpace(txtPaymentPeriod.Text))
             {
-                ShowWarning("Please enter the Payment Period (e.g. January 2026).");
-                txtPaymentPeriod.Focus();
-                return false;
+                isValid = false;
+                errorProvider1.SetError(txtPaymentPeriod, "Please enter the Payment Period (e.g. January 2026).");
             }
             if (cmbPaymentMethod.SelectedIndex < 0)
             {
-                ShowWarning("Please select a Payment Method.");
-                cmbPaymentMethod.Focus();
-                return false;
+                isValid=false;
+                errorProvider1.SetError(cmbPaymentMethod, "Please select a Payment Method.");
             }
             if (cmbPaymentStatus.SelectedIndex < 0)
             {
-                ShowWarning("Please select a Payment Status.");
-                cmbPaymentStatus.Focus();
-                return false;
+                isValid = false;
+                errorProvider1.SetError(cmbPaymentStatus, "Please select a Payment Status.");
+               
             }
             if (dtpPaymentDate.Value.Date > DateTime.Today)
             {
-                ShowWarning("Payment Date cannot be in the future.");
-                dtpPaymentDate.Focus();
-                return false;
+                isValid = false;
+                errorProvider1.SetError(dtpPaymentDate, "Payment Date cannot be in the future.");
+               
             }
-            return true;
+            return isValid;
         }
-
-        // ─────────────────────────────────────────────────────────────────────────
-        //  CLEAR
-        // ─────────────────────────────────────────────────────────────────────────
         private void ClearAll()
         {
             txtPolicyNumber.Clear();
@@ -341,17 +341,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPolicyNumber.Focus();
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  BUTTON EVENTS
-        // ─────────────────────────────────────────────────────────────────────────
+ 
         private void btnClear_Click(object sender, EventArgs e) => ClearAll();
         private void btnCancelUpdate_Click(object sender, EventArgs e) => this.Close();
         private void btnBack_Click(object sender, EventArgs e)
             => NavigationHelper.OpenInMdiKeepParent(new DisplayPayments("Display"));
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  AUTO-GENERATED IDENTIFIERS
-        // ─────────────────────────────────────────────────────────────────────────
+   
         private static string GenerateReceiptNumber()
             => DateTime.Now.ToString("mmss");
 
@@ -359,9 +355,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             => "MGO-PAY-" + DateTime.Now.ToString("yyyyMMdd") + "-"
                + new Random().Next(1000, 9999);
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  PAINTED AVATAR
-        // ─────────────────────────────────────────────────────────────────────────
+     
         private void picAvatar_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -371,18 +365,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 g.FillEllipse(bg, 0, 0, 59, 59);
 
             using (SolidBrush w = new SolidBrush(Color.White))
-                g.FillEllipse(w, 18, 8, 22, 22);   // head
+                g.FillEllipse(w, 18, 8, 22, 22);
 
             using (SolidBrush w = new SolidBrush(Color.White))
-                g.FillEllipse(w, 8, 34, 43, 30);   // body
+                g.FillEllipse(w, 8, 34, 43, 30);   
 
             using (SolidBrush bg = new SolidBrush(Color.FromArgb(21, 101, 192)))
-                g.FillRectangle(bg, 0, 56, 60, 10); // clip bottom
+                g.FillRectangle(bg, 0, 56, 60, 10);
         }
 
-        // ─────────────────────────────────────────────────────────────────────────
-        //  HELPERS
-        // ─────────────────────────────────────────────────────────────────────────
+      
         private static void ShowWarning(string message)
             => MessageBox.Show(message, "Validation",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -391,7 +383,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
-
         private void btnCancelUpdate_Click_1(object sender, EventArgs e)
         {
 
@@ -400,7 +391,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         public void LoadPaymentData(int payID)
         {
+            currentPayID = payID;
+            paymentTableAdapter1.FillBYPayID(dSet1.PAYMENT, payID);
+            if (dSet1.PAYMENT.Rows.Count > 0)
+            {
+                string currentID = dSet1.PAYMENT.Rows[0][3].ToString();
+                txtAmountPaid.Text = dSet1.PAYMENT.Rows [0][4].ToString();
+                SimulateMemberFound(currentID);
 
+            }
         }
     }
 }

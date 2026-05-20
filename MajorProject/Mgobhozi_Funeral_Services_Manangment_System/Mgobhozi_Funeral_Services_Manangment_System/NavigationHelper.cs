@@ -32,6 +32,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             destination.WindowState = FormWindowState.Maximized;
             destination.FormBorderStyle = FormBorderStyle.None;
             destination.Dock = DockStyle.Fill;
+            destination.FormBorderStyle = FormBorderStyle.None;
             destination.Show();
         }
 

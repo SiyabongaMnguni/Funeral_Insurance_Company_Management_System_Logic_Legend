@@ -336,32 +336,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtStreetName.Clear(); txtHouseNo.Clear();
             txtIncome.Clear(); txtCredit.Clear();
         }
-        // ─────────────────────────────────────────────────────────────
-        // TEST METHOD — call from any button to verify SMS is working
-        // ─────────────────────────────────────────────────────────────
-        
+       
+
 
         private async void button1_Click(object sender, EventArgs e)
         {
 
-          //var addPolicy = new AddPolicy(12,"Nhlakakanipho","Mnguni");
-			bool emailSent = await Task.Run(() =>
-           EmailService.SendWelcomeEmail(
-               "lungeloemmanuel9@gmail.com",  // ← use your own email to test
-               "Lungani",
-               "0556765432178"));
-
-            bool smsSent = await SmsService.TestSmsAsync();
-
+           
+            bool emailSent = await Task.Run(() =>
+        EmailService.SendWelcomeEmail(
+            "222034874@stu.ukzn.ac.za", 
+            "Lungani",
+            "0556765432178"));
             string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
-            string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
-
+           
             MessageBox.Show(
-                $"Test Results:\n\n{emailResult}\n{smsResult}",
+                $"Test Results:\n\n{emailResult}",
                 "Communication Test",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
-            //NavigationHelper.OpenInMdiKeepParent(addPolicy);
         }
 
         private void btnClear_Click(object sender, EventArgs e)
