@@ -146,7 +146,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
                 string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
 
-                // ── Insert dependent ───────────────────────────────────────────
                 dependentTableAdapter1.InsertNewDependent(
                     txtName.Text.Trim(),
                     txtSurname.Text.Trim(),
@@ -160,25 +159,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     cmbGender.Text.Trim()
                 );
 
-                object rawID = memberdependentTableAdapter1.GetLastDependentIDByMember(MemberID);
+               
 
-                if (rawID == null || rawID == DBNull.Value)
-                {
-                    MessageBox.Show(
-                        "Dependent was saved but the ID could not be retrieved.\n" +
-                        "Please check the database.",
-                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                int newDependentID = Convert.ToInt32(rawID);
+                int newDependentID = (int)dependentTableAdapter1.getDependentID(idNumber );
 
                 memberdependentTableAdapter1.InsertMemberDependentLink(
                     MemberID,
                     newDependentID,
                     txtRelationship.Text.Trim(),
-                    0,
-                    true);
+                    0
+                    );
 
                 MessageBox.Show(
                     "Dependent saved and linked successfully!",
@@ -282,7 +272,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 );
                 dependentTableAdapter1.Fill(dSet1.DEPENDENT);
 
-                // Get the last row using row count as index
+   
                 int lastIndex = dSet1.DEPENDENT.Rows.Count - 1;
 
                 if (lastIndex < 0)
@@ -297,8 +287,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MemberID,
                     newDependentID,
                     txtRelationship.Text.Trim(),
-                    0,
-                    true);
+                    0
+                    );
+                memberdependentTableAdapter1.Fill(dSet1.MEMBERDEPENDENT);
 
                 MessageBox.Show(
                     "Dependent saved and linked successfully!",
