@@ -37,9 +37,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             BuildSampleData();
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  FORM EVENTS
-        // ════════════════════════════════════════════════════════════════════════
+  
         private void Reports_Load(object sender, EventArgs e)
         {
             ApplyGridStyle();
@@ -291,9 +289,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return list;
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  FILTER SUMMARY LABEL
-        // ════════════════════════════════════════════════════════════════════════
+      
         private void UpdateFilterSummary()
         {
             List<string> parts = new List<string>();
@@ -376,7 +372,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             List<DataRow> result = rows.ToList();
             if (result.Count == 0)
-                return source.Clone();          // empty table with same schema
+                return source.Clone();        
 
             return result.CopyToDataTable();
         }
@@ -410,9 +406,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  GRID BINDING + STATUS CELL COLOURING
-        // ════════════════════════════════════════════════════════════════════════
+   
         private void BindGrid(DataTable dt)
         {
             dgvResults.DataSource = null;
@@ -459,9 +453,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  METRIC CARDS
-        // ════════════════════════════════════════════════════════════════════════
+      
         private void RenderMetrics(DataTable dt)
         {
             pnlMetrics.Controls.Clear();
@@ -548,12 +540,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             pnlMetrics.Controls.Clear();
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  SAMPLE DATA
-        // ════════════════════════════════════════════════════════════════════════
         private void BuildSampleData()
         {
-            // Members
+            
             dtMembers.Columns.Add("ID", typeof(int));
             dtMembers.Columns.Add("First Name", typeof(string));
             dtMembers.Columns.Add("Last Name", typeof(string));

@@ -429,5 +429,68 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
+        private void btnDone_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!ValidateForm()) return;
+
+                if (!validateNumberOfDependents(MemberID)) return;
+
+                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
+
+                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
+
+
+                dependentTableAdapter1.InsertNewDependent(
+                    txtName.Text.Trim(),
+                    txtSurname.Text.Trim(),
+                    txtRelationship.Text.Trim(),
+                    dtpDOB.Value.ToString("yyyy-MM-dd"),
+                    idNumber,
+                    phoneNumber,
+                    cmbLifeStatus.Text.Trim(),
+                    dtpDOD.Value.ToString("yyyy-MM-dd"),
+                    isActive,
+                    cmbGender.Text.Trim()
+                );
+                dependentTableAdapter1.Fill(dSet1.DEPENDENT);
+
+
+                int lastIndex = dSet1.DEPENDENT.Rows.Count - 1;
+
+                if (lastIndex < 0)
+                {
+                    MessageBox.Show(
+                        "Dependent was added but could not be retrieved.",
+                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                int newDependentID = Convert.ToInt32(dSet1.DEPENDENT.Rows[lastIndex][0]);
+                memberdependentTableAdapter1.InsertMemberDependentLink(
+                    MemberID,
+                    newDependentID,
+                    txtRelationship.Text.Trim(),
+                    0
+                    );
+                memberdependentTableAdapter1.Fill(dSet1.MEMBERDEPENDENT);
+
+                MessageBox.Show(
+                    "Dependent saved and linked successfully!",
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                ClearForm();
+            }
+            catch (Exception ex)
+            {
+                string fullError = ex.Message;
+                if (ex.InnerException != null)
+                    fullError += "\n\nInner: " + ex.InnerException.Message;
+                MessageBox.Show("Error saving dependent:\n\n" + fullError,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

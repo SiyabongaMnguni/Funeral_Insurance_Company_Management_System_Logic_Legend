@@ -44,7 +44,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             PositionRightButtons();
         }
 
-        // ── Keeps Save / Next pinned to the right edge at any window size ────
+      
         private void PositionRightButtons()
         {
             int rightEdge = pnlFooter.ClientSize.Width - 16;
@@ -61,7 +61,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Province → Suburb ────────────────────────────────────────────────
         private void comboProvince_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmbSuburb.Items.Clear();

@@ -542,7 +542,7 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(890, 12);
+            this.btnSave.Location = new System.Drawing.Point(890, 13);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(100, 36);
             this.btnSave.TabIndex = 0;
@@ -564,6 +564,7 @@
             this.btnDone.TabIndex = 1;
             this.btnDone.Text = "✔  Done";
             this.btnDone.UseVisualStyleBackColor = false;
+            this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
             // 
             // btnAddMore
             // 
