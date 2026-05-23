@@ -67,6 +67,7 @@
             this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
+            this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.pnlMember.SuspendLayout();
@@ -626,6 +627,10 @@
             // 
             this.policytypeTableAdapter1.ClearBeforeFill = true;
             // 
+            // staffTableAdapter1
+            // 
+            this.staffTableAdapter1.ClearBeforeFill = true;
+            // 
             // AddDependent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -709,5 +714,6 @@
         private System.Windows.Forms.Label lblNavigation;
         private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
         private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
+        private DSetTableAdapters.STAFFTableAdapter staffTableAdapter1;
     }
 }

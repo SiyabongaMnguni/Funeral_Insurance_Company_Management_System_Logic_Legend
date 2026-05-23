@@ -296,8 +296,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ── Load member data for edit mode ────────────────────────────────────
         public void LoadMemberData(DataGridViewRow row)
         {
+      
+            if (row == null)
+            {
+                MessageBox.Show("No member selected.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             id = Convert.ToInt32(row.Cells[0].Value);
             txtFirstName.Text = row.Cells[1].Value?.ToString() ?? "";
+            // ... rest of your code
+        
             txtLastName.Text = row.Cells[2].Value?.ToString() ?? "";
             maskID.Text = row.Cells[12].Value?.ToString() ?? "";
             dtpDOB.Value = (DateTime)(row.Cells[14].Value);

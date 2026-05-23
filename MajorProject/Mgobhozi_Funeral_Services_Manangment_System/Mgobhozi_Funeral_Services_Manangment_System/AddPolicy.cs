@@ -65,13 +65,34 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (_mode == "Edit")
             {
+                // Step 1: fill policy by MEMBER ID
                 policyTableAdapter1.FillPolicyByID(dSet1.POLICY, _memberID);
 
-                // Fill POLICYTYPE for this specific policy
-                int policyTypeID = int.Parse(DataTable.Rows[0][0].ToString());
+            
+                if (dSet1.POLICY.Rows.Count == 0)
+                {
+                    MessageBox.Show("No policy found for this member.",
+                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+               
+                DataRow policyRow = dSet1.POLICY.Rows[0];
+                int policyTypeID = Convert.ToInt32(policyRow["PolicyTypeID"]);
+
+                // Step 4: fill policy type
                 policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, policyTypeID);
 
-                loadPolicyData(policyID: int.Parse(DataTable.Rows[0][0].ToString()));
+                if (dSet1.POLICYTYPE.Rows.Count == 0)
+                {
+                    MessageBox.Show("Policy type not found.",
+                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Step 5: load policy types into combo first, then load data
+                LoadPolicyTypes();
+                loadPolicyData(policyID: Convert.ToInt32(policyRow["PolicyNumber"]));
             }
             else
             {
@@ -558,13 +579,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
          
             txtPolicyDescription.Text = policyRow["PolicyDescription"].ToString();
-            txtTerms.Text = policyRow["TermsAndConditions"].ToString(); // fix col name if different
+            txtTerms.Text = policyRow["[TermsAndConditions]"].ToString(); 
             dtpStartDate.Value = Convert.ToDateTime(policyRow["StartDate"]);
             dtpExpiryDate.Value = Convert.ToDateTime(policyRow["ExpiryDate"]);
 
        
             string savedStatus = policyRow["PolicyStatus"].ToString();
-            string savedCategory = policyRow["PolicyCategory"].ToString(); // fix col name if different
+            string savedCategory = policyRow["PolicyCategory"].ToString(); 
 
             int statusIdx = cmbStatus.Items.IndexOf(savedStatus);
             int categoryIdx = cmbCategory.Items.IndexOf(savedCategory);

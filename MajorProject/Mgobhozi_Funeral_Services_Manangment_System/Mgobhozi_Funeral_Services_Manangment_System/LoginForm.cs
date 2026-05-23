@@ -147,10 +147,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     StaffSession.Current.DateEmployed = staff["DateEmployed"] == DBNull.Value
                         ? (DateTime?)null
                         : Convert.ToDateTime(staff["DateEmployed"]);
+                    staffTableAdapter1.UpdateDate(StaffSession.Current.StaffID);
+                   
+                   
 
-                    // ── Signal Program.cs login succeeded ─────────────
-                    this.DialogResult = DialogResult.OK; // ✅ Program.cs waiting for this
-                    this.Close();                        // ✅ Program.cs then opens Menu
+                   
+                    this.DialogResult = DialogResult.OK; 
+                    this.Close();                     
                 }
                 else
                 {
@@ -165,9 +168,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Other Events
-        // ─────────────────────────────────────────────────────────────
+
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             txtPassword.PasswordChar = chkShowPassword.Checked ? '\0' : (char)0x25CF;

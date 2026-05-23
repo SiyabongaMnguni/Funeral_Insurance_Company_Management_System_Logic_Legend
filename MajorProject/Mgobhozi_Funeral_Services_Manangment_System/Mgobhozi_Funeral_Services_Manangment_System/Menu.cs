@@ -115,7 +115,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             => PrepareForm(new AddMember("Member"));
 
         private void mODIFYToolStripMenuItem1_Click(object sender, EventArgs e)
-            => PrepareForm(new MemberDetails("UpdateMember"));
+            => PrepareForm(new DisplayMemberDetails("Edit"));
 
         private void aRCHIVEToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new MemberDetails("DeleteMember"));

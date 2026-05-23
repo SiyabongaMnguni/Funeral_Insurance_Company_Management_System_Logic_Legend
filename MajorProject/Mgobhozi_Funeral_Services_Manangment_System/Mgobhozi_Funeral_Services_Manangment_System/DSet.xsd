@@ -9,7 +9,7 @@
         <Tables>
           <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="BENEFICIARYTableAdapter" GeneratorDataComponentClassName="BENEFICIARYTableAdapter" Name="BENEFICIARY" UserDataComponentName="BENEFICIARYTableAdapter">
             <MainSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.BENEFICIARY" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.BENEFICIARY" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="FillByMina" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="FillByMina" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="FillByMina">
                 <DeleteCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="false">
                     <CommandText>DELETE FROM [dbo].[BENEFICIARY] WHERE (([BeneficiaryID] = @Original_BeneficiaryID) AND ([FirstName] = @Original_FirstName) AND ([LastName] = @Original_LastName) AND ([PhoneNumber] = @Original_PhoneNumber) AND ((@IsNull_EmailAddress = 1 AND [EmailAddress] IS NULL) OR ([EmailAddress] = @Original_EmailAddress)) AND ([Gender] = @Original_Gender) AND ([DateOfBirth] = @Original_DateOfBirth) AND ([IDNumber] = @Original_IDNumber) AND ([RelationshipToMember] = @Original_RelationshipToMember) AND ((@IsNull_AlternativePhoneNumber = 1 AND [AlternativePhoneNumber] IS NULL) OR ([AlternativePhoneNumber] = @Original_AlternativePhoneNumber)) AND ([BeneficiaryStatus] = @Original_BeneficiaryStatus) AND ([ResidentialAddress] = @Original_ResidentialAddress) AND ([DateAdded] = @Original_DateAdded) AND ([LifeStatus] = @Original_LifeStatus))</CommandText>
@@ -55,7 +55,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
                   </DbCommand>
                 </InsertCommand>
                 <SelectCommand>
-                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, DateOfBirth, IDNumber, RelationshipToMember, AlternativePhoneNumber, BeneficiaryStatus, ResidentialAddress, DateAdded, LifeStatus FROM dbo.BENEFICIARY</CommandText>
                     <Parameters />
                   </DbCommand>
@@ -623,7 +623,7 @@ WHERE        (md.MemberID = @MemberID)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.DEPENDENT" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getDependentID" Modifier="Public" Name="getDependentID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy3" UserSourceName="getDependentID">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="GroupWst30.dbo.DEPENDENT" DbObjectType="Table" GenerateShortCommands="true" GeneratorSourceName="getDependentID" Modifier="Public" Name="getDependentID" QueryType="Scalar" ScalarCallRetval="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="getDependentID">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT        DependentID
@@ -635,7 +635,7 @@ WHERE        (IDNumber = @IDNumber)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertNewDependent" Modifier="Public" Name="InsertNewDependent" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="InsertNewDependent">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="InsertNewDependent" Modifier="Public" Name="InsertNewDependent" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy2" UserSourceName="InsertNewDependent">
                 <InsertCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>INSERT INTO DEPENDENT
@@ -657,7 +657,7 @@ SELECT DependentID, FirstName, LastName, RelationshipToMember, DateOfBirth, IDNu
                   </DbCommand>
                 </InsertCommand>
               </DbSource>
-              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="UpdateDependent" Modifier="Public" Name="UpdateDependent" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy2" UserSourceName="UpdateDependent">
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="UpdateDependent" Modifier="Public" Name="UpdateDependent" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy3" UserSourceName="UpdateDependent">
                 <UpdateCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>UPDATE [dbo].[DEPENDENT] SET [FirstName] = @FirstName, [LastName] = @LastName, [RelationshipToMember] = @RelationshipToMember, [DateOfBirth] = @DateOfBirth, [IDNumber] = @IDNumber, [PhoneNumber] = @PhoneNumber, [LifeStatus] = @LifeStatus, [DeathCertificateNumber] = @DeathCertificateNumber, [DateOfDeath] = @DateOfDeath, [DateCovered] = @DateCovered, [IsActive] = @IsActive, [Gender] = @Gender, [DateUpdatedAt] = @DateUpdatedAt WHERE (([DependentID] = @Original_DependentID) AND ([FirstName] = @Original_FirstName) AND ([LastName] = @Original_LastName) AND ([RelationshipToMember] = @Original_RelationshipToMember) AND ([DateOfBirth] = @Original_DateOfBirth) AND ([IDNumber] = @Original_IDNumber) AND ((@IsNull_PhoneNumber = 1 AND [PhoneNumber] IS NULL) OR ([PhoneNumber] = @Original_PhoneNumber)) AND ([LifeStatus] = @Original_LifeStatus) AND ((@IsNull_DeathCertificateNumber = 1 AND [DeathCertificateNumber] IS NULL) OR ([DeathCertificateNumber] = @Original_DeathCertificateNumber)) AND ((@IsNull_DateOfDeath = 1 AND [DateOfDeath] IS NULL) OR ([DateOfDeath] = @Original_DateOfDeath)) AND ([DateCovered] = @Original_DateCovered) AND ([IsActive] = @Original_IsActive) AND ([Gender] = @Original_Gender) AND ((@IsNull_DateUpdatedAt = 1 AND [DateUpdatedAt] IS NULL) OR ([DateUpdatedAt] = @Original_DateUpdatedAt)));
@@ -2259,6 +2259,19 @@ WHERE  (IsActive = 'Active' OR
                     </Parameters>
                   </DbCommand>
                 </SelectCommand>
+              </DbSource>
+              <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="UpdateDate" Modifier="Public" Name="UpdateDate" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy9" UserSourceName="UpdateDate">
+                <UpdateCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>UPDATE       STAFF
+SET                LastLoginDate = GETDATE()
+WHERE        (StaffID = @Original_StaffID); 
+</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="Original_StaffID" ColumnName="StaffID" DataSourceName="GroupWst30.dbo.STAFF" DataTypeServer="int" DbType="Int32" Direction="Input" ParameterName="@Original_StaffID" Precision="0" ProviderType="Int" Scale="0" Size="4" SourceColumn="StaffID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                    </Parameters>
+                  </DbCommand>
+                </UpdateCommand>
               </DbSource>
               <DbSource ConnectionRef="ConnectionString (Settings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="true" GeneratorSourceName="UpdateStaff" Modifier="Public" Name="UpdateStaff" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy1" UserSourceName="UpdateStaff">
                 <UpdateCommand>

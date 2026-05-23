@@ -41,7 +41,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             this.picBackground = new System.Windows.Forms.PictureBox();
             this.pnlCard = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
@@ -56,7 +55,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lnkForgot = new System.Windows.Forms.LinkLabel();
             this.btnLogin = new System.Windows.Forms.Button();
             this.lblFooter = new System.Windows.Forms.Label();
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider();
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             ((System.ComponentModel.ISupportInitialize)(this.picBackground)).BeginInit();
@@ -257,7 +256,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(18)))), ((int)(((byte)(40)))));
-            this.ClientSize = new System.Drawing.Size(1102, 689);
+            this.ClientSize = new System.Drawing.Size(1118, 728);
             this.Controls.Add(this.pnlCard);
             this.Controls.Add(this.picBackground);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);

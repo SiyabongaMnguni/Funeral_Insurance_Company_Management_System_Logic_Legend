@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -20,6 +21,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private static readonly Color ColGridLine = Color.FromArgb(200, 215, 240);
 
         private readonly string _type;
+        private DataGridViewRow selectedRow;
+
+        // tracks what the grid is currently showing
+        private enum GridView { Members, Beneficiaries, Dependents }
+        private GridView _currentView = GridView.Members;
+        private int _currentMemberID = 0;
 
         public DisplayMemberDetails(string type)
         {
@@ -29,7 +36,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ApplyHoverEffects();
         }
 
-        // ── BRANDING ─────────────────────────────────────────────────
         private void ApplyBranding()
         {
             this.BackColor = ColBodyBg;
@@ -45,7 +51,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 10F);
 
-          
             StyleButton(btnClear, ColGray, Color.FromArgb(30, 30, 30));
 
             panelBody.BackColor = ColBodyBg;
@@ -56,12 +61,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             panelFooter.BackColor = ColNavy;
             StyleButton(btnBack, ColGray, Color.FromArgb(30, 30, 30));
-           //StyleButton(btnDelete, ColRed, ColWhite);
             StyleButton(btnEdit, ColRoyal, ColWhite);
             StyleButton(btnReturn, ColRoyal, ColWhite);
-
-            Font btnFont = new Font("Segoe UI", 9F, FontStyle.Bold);
-           
         }
 
         private static void StyleButton(Button btn, Color back, Color fore)
@@ -100,12 +101,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dgv.AlternatingRowsDefaultCellStyle.BackColor = ColGridAlt;
         }
 
-        // ── HOVER EFFECTS ─────────────────────────────────────────────
         private void ApplyHoverEffects()
         {
             AddHover(btnClear, ColGray, ColGrayDk);
             AddHover(btnEdit, ColRoyal, Color.FromArgb(13, 71, 161));
-            //AddHover(btnDelete, ColRed, Color.FromArgb(160, 28, 28));
             AddHover(btnReturn, ColRoyal, Color.FromArgb(13, 71, 161));
             AddHover(btnBack, ColGray, ColGrayDk);
         }
@@ -116,57 +115,59 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btn.MouseLeave += (s, e) => btn.BackColor = normal;
         }
 
-        // ── FORM LOAD ─────────────────────────────────────────────────
         private void DisplayMemberDetails_Load(object sender, EventArgs e)
         {
             LoadLogo();
             ConfigureMode();
-            LoadDataGrid();
+            LoadMembersGrid();
             dateTimePicker1.Visible = false;
-		}
-
-        private void LoadDataGrid()
-        {
-            if(_type == "Display")
-                memberTableAdapter1.FillMemberData(dSet1.MEMBER);
-            else if (_type == "Deleted"){
-				memberTableAdapter1.FillByStatus(dSet1.MEMBER);
-			}
-               
-            dataGridView1.DataSource = dSet1.MEMBER;
         }
 
-        // ── MODE SWITCHING ────────────────────────────────────────────
+        // ── always loads members into grid ──────────────────────────────────────
+        private void LoadMembersGrid()
+        {
+            try
+            {
+                dSet1.EnforceConstraints = false;
+
+                if (_type == "Display" || _type == "Edit")
+                    memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+                else if (_type == "Deleted")
+                    memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+
+                dataGridView1.DataSource = dSet1.MEMBER;
+                _currentView = GridView.Members;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading members:\n\n" + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void ConfigureMode()
         {
             if (_type == "Display")
             {
                 lblTitle.Text = "Members Information Display";
-                btnEdit.Visible = true;
-                //btnDelete.Visible = true;
+                btnEdit.Visible = false;
                 btnReturn.Visible = false;
-               
             }
             else if (_type == "Deleted")
             {
-                
                 lblTitle.Text = "Deleted Members Information Display";
                 lblTitle.ForeColor = Color.FromArgb(255, 210, 210);
                 btnEdit.Visible = false;
-                //btnDelete.Visible = false;
                 btnReturn.Visible = true;
-
             }
             else if (_type == "Edit")
             {
                 lblTitle.Text = "Members Information Update";
                 btnEdit.Visible = true;
-                //btnDelete.Visible = true;
                 btnReturn.Visible = false;
             }
         }
 
-     
         private void LoadLogo()
         {
             string[] paths =
@@ -184,7 +185,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-      
+        // ── SEARCH ──────────────────────────────────────────────────────────────
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string id = txtSearch.Text.Trim();
@@ -192,19 +193,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Please enter a valid ID number.", "Search",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-				memberTableAdapter1.FillByStatus(dSet1.MEMBER);
-				return;
+                LoadMembersGrid();
+                return;
             }
-
             memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
-			
-			// TODO: filter dataGridView1 by ID number
-		}
+        }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
-            LoadDataGrid();   // reload all members
+            LoadMembersGrid();
             txtSearch.Focus();
         }
 
@@ -214,7 +212,31 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSearch_Click(sender, e);
         }
 
-        private void btnBack_Click(object sender, EventArgs e) => this.Close();
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+                LoadMembersGrid();
+            else
+                memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
+        }
+
+        // ── BACK ────────────────────────────────────────────────────────────────
+        // if showing beneficiaries or dependents, go back to members
+        // if already on members, close the form
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            if (_currentView == GridView.Beneficiaries || _currentView == GridView.Dependents)
+            {
+                ConfigureMode();
+                LoadMembersGrid();
+            }
+            else
+            {
+                this.Close();
+            }
+        }
+
+        // ── RETURN (restore deleted member) ─────────────────────────────────────
         private void btnReturn_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -223,83 +245,117 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            else
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to return the selected member?\nThis action cannot be undone.",
+                "Confirm Return", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
             {
-                DialogResult confirm = MessageBox.Show(
-                  "Are you sure you want to return the selected member?\nThis action cannot be undone.",
-                  "Confirm Return",
-                  MessageBoxButtons.YesNo,
-                  MessageBoxIcon.Question);
-                if (confirm == DialogResult.Yes)
-                {
-                    memberTableAdapter1.updateMembershipStatus("Active", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
-                    memberTableAdapter1.FillByStatus(dSet1.MEMBER);
-					MessageBox.Show("Member returned successfully.", "Return Member",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-				}
+                memberTableAdapter1.updateMembershipStatus(
+                    "Active",
+                    int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+
+                memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+
+                MessageBox.Show("Member returned successfully.", "Return Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-        private void lblTitle_Click(object sender, EventArgs e) { }
 
+        // ── EDIT ────────────────────────────────────────────────────────────────
         private void btnEdit_Click(object sender, EventArgs e)
         {
-			if (selectedRow != null)
-			{
-				AddMember editForm = new AddMember("EditMember");
-				editForm.LoadMemberData(selectedRow);
-				editForm.Show();
-			}else{
-               MessageBox.Show("Please select a member to edit.", "Edit Member",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-			}
-		}
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-         
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            if(string.IsNullOrEmpty(txtSearch.Text.Trim()))
+            if (dataGridView1.CurrentRow == null)
             {
-				LoadDataGrid();
-			}
-			else{
-				memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
-			}
-			
-
-        }
-        DataGridViewRow selectedRow;
-		private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-		{
-			if (e.RowIndex >= 0)
-			{
-				selectedRow = dataGridView1.Rows[e.RowIndex];
-			}
-		}
-
-        private void btnShowMembers_Click(object sender, EventArgs e)
-        {
-            if(dataGridView1.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Please select a member to view beneficiaries.", "View Beneficiaries",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a member to edit.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            {
-                int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
-                AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary", id);
-                addBeneficiary.Show();
-            }
-           
 
+            AddMember editForm = new AddMember("EditMember");
+            editForm.LoadMemberData(dataGridView1.CurrentRow); // pass current row directly
+            editForm.Show();
         }
 
-        private void panelFooter_Paint(object sender, PaintEventArgs e)
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
+            if (e.RowIndex >= 0)
+                selectedRow = dataGridView1.Rows[e.RowIndex];
         }
+
+        // ── SHOW BENEFICIARIES ──────────────────────────────────────────────────
+        private void btnShowMembers_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to view beneficiaries.",
+                    "View Beneficiaries", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+            _currentMemberID = id;
+
+            if (_type == "Edit")
+            {
+                AddBeneficiary addBeneficiary = new AddBeneficiary("EditBeneficiary", id);
+                NavigationHelper.OpenInMdi(addBeneficiary);
+            }
+            else
+            {
+                try
+                {
+                    dSet1.EnforceConstraints = false;
+                    beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, id);
+                    dataGridView1.DataSource = dSet1.BENEFICIARY;
+                    _currentView = GridView.Beneficiaries;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading beneficiaries:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+
+        private void btnShowDependents_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to view dependents.",
+                    "View Dependents", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+            _currentMemberID = id;
+
+            if (_type == "Edit")
+            {
+                AddDependent dependent = new AddDependent("EditDependent", id);
+                NavigationHelper.OpenInMdi(dependent);
+            }
+            else
+            {
+                try
+                {
+                    dSet1.EnforceConstraints = false;
+                    dependentTableAdapter1.FillByMemberID(dSet1.DEPENDENT, id);
+                    dataGridView1.DataSource = dSet1.DEPENDENT;
+                    _currentView = GridView.Dependents;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading dependents:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e) { }
+        private void lblTitle_Click(object sender, EventArgs e) { }
+        private void panelFooter_Paint(object sender, PaintEventArgs e) { }
     }
 }

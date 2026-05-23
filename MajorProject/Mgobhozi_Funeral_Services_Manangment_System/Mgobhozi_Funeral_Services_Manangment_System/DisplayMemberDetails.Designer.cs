@@ -32,6 +32,8 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
+            this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.panelSearch.SuspendLayout();
@@ -201,13 +203,14 @@
             this.btnShowDependents.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnShowDependents.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnShowDependents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.btnShowDependents.Location = new System.Drawing.Point(648, 7);
+            this.btnShowDependents.Location = new System.Drawing.Point(639, 7);
             this.btnShowDependents.Margin = new System.Windows.Forms.Padding(2);
             this.btnShowDependents.Name = "btnShowDependents";
             this.btnShowDependents.Size = new System.Drawing.Size(136, 28);
             this.btnShowDependents.TabIndex = 10;
             this.btnShowDependents.Text = "Show Dependents";
             this.btnShowDependents.UseVisualStyleBackColor = false;
+            this.btnShowDependents.Click += new System.EventHandler(this.btnShowDependents_Click);
             // 
             // btnEdit
             // 
@@ -237,6 +240,14 @@
             // 
             this.dSet1.DataSetName = "DSet";
             this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // dependentTableAdapter1
+            // 
+            this.dependentTableAdapter1.ClearBeforeFill = true;
+            // 
+            // beneficiaryTableAdapter1
+            // 
+            this.beneficiaryTableAdapter1.ClearBeforeFill = true;
             // 
             // DisplayMemberDetails
             // 
@@ -280,8 +291,10 @@
         private System.Windows.Forms.Button btnReturn;
         private DSetTableAdapters.MEMBERTableAdapter memberTableAdapter1;
         private DSet dSet1;
-		private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.DateTimePicker dateTimePicker1;
         private System.Windows.Forms.Button btnShowBeneficiary;
         private System.Windows.Forms.Button btnShowDependents;
+        private DSetTableAdapters.DEPENDENTTableAdapter dependentTableAdapter1;
+        private DSetTableAdapters.BENEFICIARYTableAdapter beneficiaryTableAdapter1;
     }
 }

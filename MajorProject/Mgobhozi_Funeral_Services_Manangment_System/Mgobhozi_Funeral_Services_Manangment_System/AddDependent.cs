@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Data;
-using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
@@ -12,11 +10,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {
         private string type;
         private int MemberID;
-        int currentIndex = 0;
+        private int currentIndex = 0;
         private int _maxDependents = 0;
         private int _currentDependentCount = 0;
+        private DataTable dependentDataTable;
 
-        public AddDependent(string type,int MemberID)
+        public AddDependent(string type, int MemberID)
         {
             this.type = type;
             this.MemberID = MemberID;
@@ -25,10 +24,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void AddDependent_Load(object sender, EventArgs e)
         {
-            currentIndex= 0;
+       
+            currentIndex = 0;
+
             if (type == "Dependent")
             {
-
                 btnClear.Visible = true;
                 btnBack.Visible = true;
                 btnDone.Visible = true;
@@ -36,10 +36,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = false;
                 dtpDOD.Visible = false;
                 btnViewPrev.Visible = false;
-                btnViewPrev.Visible = false;
+                btnViewNext.Visible = false;
                 loadSelectedMemberDetails(MemberID);
-
-
             }
             else if (type == "EditDependent")
             {
@@ -51,13 +49,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = true;
                 btnViewPrev.Visible = true;
                 btnViewNext.Visible = true;
-                memberdependentTableAdapter1.FillDependentBymemberID(dSet1.MEMBERDEPENDENT, MemberID);
-                loadSelectedMemberDetails(MemberID);
-                dependentDataTable = memberdependentTableAdapter1.GetData();
                 this.WindowState = FormWindowState.Maximized;
 
+                loadSelectedMemberDetails(MemberID);
+
+                try
+                {
+                    dSet1.DEPENDENT.Clear();
+                    dSet1.EnforceConstraints = false;
+                    dependentTableAdapter1.FillByMemberID(dSet1.DEPENDENT, MemberID);
+                    dependentDataTable = dSet1.DEPENDENT.CopyToDataTable();
+                    dSet1.EnforceConstraints = false;
+
+                    if (dependentDataTable != null && dependentDataTable.Rows.Count > 0)
+                        LoadDependentData(0);
+                    else
+                        MessageBox.Show("No dependents found for this member.", "No Records",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading dependents:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
+
         public void loadSelectedMemberDetails(int memberID)
         {
             memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
@@ -74,24 +91,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // Draws a rounded-rectangle border on white card panels
         private void pnlCard_Paint(object sender, PaintEventArgs e)
         {
             Panel panel = sender as Panel;
             if (panel == null) return;
 
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-
             int radius = 10;
             Rectangle rect = new Rectangle(1, 1, panel.Width - 3, panel.Height - 3);
 
             using (GraphicsPath path = RoundedRect(rect, radius))
             {
-                // Fill white
                 using (SolidBrush brush = new SolidBrush(Color.White))
                     e.Graphics.FillPath(brush, path);
 
-                // Blue border
                 using (Pen pen = new Pen(Color.FromArgb(180, 210, 245), 1.5f))
                     e.Graphics.DrawPath(pen, path);
             }
@@ -109,8 +122,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return path;
         }
 
-        // ─── Optional helpers you can wire to existing logic ───────────
-
         private void ClearForm()
         {
             txtName.Clear();
@@ -121,202 +132,178 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbGender.SelectedIndex = -1;
             cmbStatus.SelectedIndex = -1;
             cmbLifeStatus.SelectedIndex = -1;
-            dtpCoverd.Value = DateTime.Today;
             dtpDOB.Value = DateTime.Today;
-          
-
+            dtpCoverd.Value = DateTime.Today;
+            dtpDOD.Value = DateTime.Today;
+            errorProvider1.Clear();
         }
 
-        // Example: call this after loading member data to populate the side panel
         public void SetMemberDetails(string details)
         {
             lblMemberDetails.Text = details;
+        }
+
+        private bool SaveDependent()
+        {
+            if (!ValidateForm()) return false;
+            if (!validateNumberOfDependents(MemberID)) return false;
+
+            bool isActive = cmbStatus.SelectedItem?.ToString() == "Active";
+            string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+            string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
+
+            dependentTableAdapter1.InsertNewDependent(
+                txtName.Text.Trim(),
+                txtSurname.Text.Trim(),
+                txtRelationship.Text.Trim(),
+                dtpDOB.Value.ToString("yyyy-MM-dd"),
+                idNumber,
+                phoneNumber,
+                cmbLifeStatus.Text.Trim(),
+                cmbLifeStatus.Text.Trim() == "Deceased"
+                    ? dtpDOD.Value.ToString("yyyy-MM-dd")
+                    : null,
+                isActive,
+                cmbGender.Text.Trim()
+            );
+
+            int newDependentID = (int)dependentTableAdapter1.getDependentID(idNumber);
+
+            memberdependentTableAdapter1.InsertMemberDependentLink(
+                MemberID,
+                newDependentID,
+                txtRelationship.Text.Trim(),
+                0
+            );
+
+            return true;
         }
 
         private void btnAddMore_Click(object sender, EventArgs e)
         {
             try
             {
-                if (!ValidateForm()) return;
-
-                if (!validateNumberOfDependents(MemberID)) return;
-
-                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
-
-                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
-                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
-
-                dependentTableAdapter1.InsertNewDependent(
-                    txtName.Text.Trim(),
-                    txtSurname.Text.Trim(),
-                    txtRelationship.Text.Trim(),
-                    dtpDOB.Value.ToString("yyyy-MM-dd"),
-                    idNumber,
-                    phoneNumber,
-                    cmbLifeStatus.Text.Trim(),
-                    dtpDOD.Value.ToString("yyyy-MM-dd"),
-                    isActive,
-                    cmbGender.Text.Trim()
-                );
-
-               
-
-                int newDependentID = (int)dependentTableAdapter1.getDependentID(idNumber );
-
-                memberdependentTableAdapter1.InsertMemberDependentLink(
-                    MemberID,
-                    newDependentID,
-                    txtRelationship.Text.Trim(),
-                    0
-                    );
-
-                MessageBox.Show(
-                    "Dependent saved and linked successfully!",
-                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                ClearForm();
-            }
-            catch (Exception ex)
-            {
-                string fullError = ex.Message;
-                if (ex.InnerException != null)
-                    fullError += "\n\nInner: " + ex.InnerException.Message;
-
-                MessageBox.Show("Error saving dependent:\n\n" + fullError,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        private bool ValidateForm()
-        {
-            bool isValid = true;
-            errorProvider1.Clear();
-            if (string.IsNullOrEmpty(txtName.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtName, "enter the name");
-
-            }
-            if (string.IsNullOrEmpty(txtSurname.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtSurname, "enter the Surname");
-            }
-            if (string.IsNullOrEmpty(dtpDOB.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(dtpDOB, "Enter the DoB");
-            }
-            if (string.IsNullOrEmpty(txtRelationship.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtRelationship, "Enter the Relationship");
-            }
-            if (string.IsNullOrEmpty(cmbGender.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(cmbGender, "Select Gender");
-            }
-            if (maskedId.Text.Length != 13)
-            {
-                errorProvider1.SetError(maskedId, "ID Number must be 13 digits.");
-                isValid = false;
-
-
-            }
-            if (string.IsNullOrEmpty(maskPHONE.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(maskPHONE, "enter the phone number");
-                if (maskPHONE.Text.Length != 10)
+                if (SaveDependent())
                 {
-                    isValid = false;
-                    errorProvider1.SetError(maskPHONE, "Phone number must be 10 digits.");
+                    MessageBox.Show("Dependent saved! You can add another.",
+                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
                 }
-               
             }
-            else if (cmbLifeStatus.Text == "Deceased" && string.IsNullOrEmpty(dtpDOD.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(dtpDOD, "Enter Date of Death for deceased dependents.");
-            }
-
-
-            return isValid; 
+            catch (Exception ex) { ShowError(ex); }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                if (!ValidateForm()) return;
-
-                if (!validateNumberOfDependents(MemberID)) return;
-
-                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
-
-                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
-                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
-
-              
-                dependentTableAdapter1.InsertNewDependent(
-                    txtName.Text.Trim(),
-                    txtSurname.Text.Trim(),
-                    txtRelationship.Text.Trim(),
-                    dtpDOB.Value.ToString("yyyy-MM-dd"),
-                    idNumber,
-                    phoneNumber,
-                    cmbLifeStatus.Text.Trim(),
-                    dtpDOD.Value.ToString("yyyy-MM-dd"),
-                    isActive,
-                    cmbGender.Text.Trim()
-                );
-                dependentTableAdapter1.Fill(dSet1.DEPENDENT);
-
-   
-                int lastIndex = dSet1.DEPENDENT.Rows.Count - 1;
-
-                if (lastIndex < 0)
+                if (SaveDependent())
                 {
-                    MessageBox.Show(
-                        "Dependent was saved but could not be retrieved.",
-                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    MessageBox.Show("Dependent saved and linked successfully!",
+                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
                 }
-                int newDependentID = Convert.ToInt32(dSet1.DEPENDENT.Rows[lastIndex][0]);
-                memberdependentTableAdapter1.InsertMemberDependentLink(
-                    MemberID,
-                    newDependentID,
-                    txtRelationship.Text.Trim(),
-                    0
-                    );
-                memberdependentTableAdapter1.Fill(dSet1.MEMBERDEPENDENT);
-
-                MessageBox.Show(
-                    "Dependent saved and linked successfully!",
-                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                ClearForm();
             }
-            catch (Exception ex)
+            catch (Exception ex) { ShowError(ex); }
+        }
+
+        private void btnDone_Click(object sender, EventArgs e)
+        {
+            try
             {
-                string fullError = ex.Message;
-                if (ex.InnerException != null)
-                    fullError += "\n\nInner: " + ex.InnerException.Message;
-
-                MessageBox.Show("Error saving dependent:\n\n" + fullError,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (SaveDependent())
+                {
+                    MessageBox.Show("Dependent saved successfully!",
+                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    this.Close();
+                }
             }
+            catch (Exception ex) { ShowError(ex); }
+        }
+
+        private bool ValidateForm()
+        {
+            bool isValid = true;
+            errorProvider1.Clear();
+
+            if (string.IsNullOrWhiteSpace(txtName.Text))
+            {
+                errorProvider1.SetError(txtName, "Enter the first name.");
+                isValid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSurname.Text))
+            {
+                errorProvider1.SetError(txtSurname, "Enter the surname.");
+                isValid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtRelationship.Text))
+            {
+                errorProvider1.SetError(txtRelationship, "Enter the relationship.");
+                isValid = false;
+            }
+
+            if (cmbGender.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbGender, "Select a gender.");
+                isValid = false;
+            }
+
+            if (cmbLifeStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbLifeStatus, "Select a life status.");
+                isValid = false;
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Select a status.");
+                isValid = false;
+            }
+
+            string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+            if (idNumber.Length != 13)
+            {
+                errorProvider1.SetError(maskedId, "ID Number must be 13 digits.");
+                isValid = false;
+            }
+
+            string phone = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
+            if (string.IsNullOrWhiteSpace(phone) && type != "EditDependent")
+            {
+                errorProvider1.SetError(maskPHONE, "Enter the phone number.");
+                isValid = false;
+            }
+            else if (phone.Length != 10)
+            {
+                errorProvider1.SetError(maskPHONE, "Phone number must be 10 digits.");
+                isValid = false;
+            }
+
+            if (dtpDOB.Value.Date > DateTime.Today)
+            {
+                errorProvider1.SetError(dtpDOB, "Date of birth cannot be in the future.");
+                isValid = false;
+            }
+
+            if (cmbLifeStatus.Text == "Deceased" && dtpDOD.Value.Date > DateTime.Today)
+            {
+                errorProvider1.SetError(dtpDOD, "Date of death cannot be in the future.");
+                isValid = false;
+            }
+
+            return isValid;
         }
 
         public bool validateNumberOfDependents(int memberId)
         {
-            // ── Get current dependent count ────────────────────────────────────
             object countResult = memberdependentTableAdapter1.getNumDependent(memberId);
             _currentDependentCount = (countResult == null || countResult == DBNull.Value)
                 ? 0
                 : Convert.ToInt32(countResult);
 
-            // ── Get max dependents allowed from member's policy ────────────────
             dSet1.POLICY.Clear();
             policyTableAdapter1.getDepedentsByMemberID(dSet1.POLICY, memberId);
 
@@ -344,61 +331,31 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            ClearForm();
-        }
-
-        private void pnlMain_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-        private DataTable dependentDataTable;
-        private void pnlHeader_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
         private void LoadDependentData(int index)
         {
+            if (dependentDataTable == null || dependentDataTable.Rows.Count == 0) return;
+
             DataRow row = dependentDataTable.Rows[index];
 
-            // PERSONAL DETAILS
-            txtName.Text = row[1]?.ToString() ?? "";   // FirstName
-            txtSurname.Text = row[2]?.ToString() ?? "";   // LastName
-            maskedId.Text = row[5]?.ToString() ?? "";   // IDNumber
-            txtRelationship.Text = row[3]?.ToString() ?? "";   // RelationshipToMember
-            maskPHONE.Text = row[6]?.ToString() ?? "";   // PhoneNumber
-            cmbGender.Text = row[12]?.ToString() ?? "";  // Gender ✅ was missing
+            txtName.Text = row[1]?.ToString() ?? "";
+            txtSurname.Text = row[2]?.ToString() ?? "";
+            maskedId.Text = row[5]?.ToString() ?? "";
+            txtRelationship.Text = row[3]?.ToString() ?? "";
+            maskPHONE.Text = row[6]?.ToString() ?? "";
+            cmbGender.Text = row[12]?.ToString() ?? "";
+            cmbLifeStatus.Text = row[7]?.ToString() ?? "";
 
-            // LIFE / ACTIVE STATUS
-            cmbLifeStatus.Text = row[7]?.ToString() ?? "";   // LifeStatus
-
-            // IsActive (bit) → convert to readable text
             bool isActive = row[11] != DBNull.Value && Convert.ToBoolean(row[11]);
-            cmbStatus.Text = isActive ? "true" : "false"; // IsActive ✅
+            cmbStatus.Text = isActive ? "Yes" : "No";
 
-            // DATE OF BIRTH
-            dtpDOB.Value = row[4] != DBNull.Value
-                ? Convert.ToDateTime(row[4])
-                : DateTime.Now;                                // DateOfBirth
+            dtpDOB.Value = row[4] != DBNull.Value ? Convert.ToDateTime(row[4]) : DateTime.Today;
+            dtpCoverd.Value = row[10] != DBNull.Value ? Convert.ToDateTime(row[10]) : DateTime.Today;
+            dtpDOD.Value = row[9] != DBNull.Value ? Convert.ToDateTime(row[9]) : DateTime.Today;
+            dtpUpdate.Value = row[13] != DBNull.Value ? Convert.ToDateTime(row[13]) : DateTime.Today;
 
-            // DATE COVERED
-            dtpCoverd.Value = row[10] != DBNull.Value
-                ? Convert.ToDateTime(row[10])
-                : DateTime.Now;                                // DateCovered
-
-            // DATE OF DEATH
-            dtpDOD.Value = row[9] != DBNull.Value
-                ? Convert.ToDateTime(row[9])
-                : DateTime.Now;                                // DateOfDeath
-
-            // DATE UPDATED
-            dtpUpdate.Value = row[13] != DBNull.Value
-                ? Convert.ToDateTime(row[13])
-                : DateTime.Now;                                // DateUpdatedAt ✅ was missing
-
-            // NAVIGATION COUNTER
             lblNavigation.Text = $"Record {index + 1} of {dependentDataTable.Rows.Count}";
+            btnViewPrev.Enabled = index > 0;
+            btnViewNext.Enabled = index < dependentDataTable.Rows.Count - 1;
         }
 
         private void btnViewNext_Click(object sender, EventArgs e)
@@ -408,12 +365,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 currentIndex++;
                 LoadDependentData(currentIndex);
             }
-            else
-            {
-                MessageBox.Show("This is the last record.", "Navigation",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-
         }
 
         private void btnViewPrev_Click(object sender, EventArgs e)
@@ -423,74 +374,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 currentIndex--;
                 LoadDependentData(currentIndex);
             }
-            else
-            {
-                MessageBox.Show("This is the first record.", "Navigation",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
         }
 
-        private void btnDone_Click(object sender, EventArgs e)
+        private void btnClear_Click(object sender, EventArgs e) => ClearForm();
+
+        private void ShowError(Exception ex)
         {
-            try
-            {
-                if (!ValidateForm()) return;
-
-                if (!validateNumberOfDependents(MemberID)) return;
-
-                bool isActive = cmbStatus.SelectedItem?.ToString() == "Yes";
-
-                string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
-                string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
-
-
-                dependentTableAdapter1.InsertNewDependent(
-                    txtName.Text.Trim(),
-                    txtSurname.Text.Trim(),
-                    txtRelationship.Text.Trim(),
-                    dtpDOB.Value.ToString("yyyy-MM-dd"),
-                    idNumber,
-                    phoneNumber,
-                    cmbLifeStatus.Text.Trim(),
-                    dtpDOD.Value.ToString("yyyy-MM-dd"),
-                    isActive,
-                    cmbGender.Text.Trim()
-                );
-                dependentTableAdapter1.Fill(dSet1.DEPENDENT);
-
-
-                int lastIndex = dSet1.DEPENDENT.Rows.Count - 1;
-
-                if (lastIndex < 0)
-                {
-                    MessageBox.Show(
-                        "Dependent was added but could not be retrieved.",
-                        "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                int newDependentID = Convert.ToInt32(dSet1.DEPENDENT.Rows[lastIndex][0]);
-                memberdependentTableAdapter1.InsertMemberDependentLink(
-                    MemberID,
-                    newDependentID,
-                    txtRelationship.Text.Trim(),
-                    0
-                    );
-                memberdependentTableAdapter1.Fill(dSet1.MEMBERDEPENDENT);
-
-                MessageBox.Show(
-                    "Dependent saved and linked successfully!",
-                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                ClearForm();
-            }
-            catch (Exception ex)
-            {
-                string fullError = ex.Message;
-                if (ex.InnerException != null)
-                    fullError += "\n\nInner: " + ex.InnerException.Message;
-                MessageBox.Show("Error saving dependent:\n\n" + fullError,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            string msg = ex.Message;
+            if (ex.InnerException != null)
+                msg += "\n\nInner: " + ex.InnerException.Message;
+            MessageBox.Show("Error saving dependent:\n\n" + msg,
+                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+        private void pnlMain_Paint(object sender, PaintEventArgs e) { }
+        private void pnlHeader_Paint(object sender, PaintEventArgs e) { }
     }
 }

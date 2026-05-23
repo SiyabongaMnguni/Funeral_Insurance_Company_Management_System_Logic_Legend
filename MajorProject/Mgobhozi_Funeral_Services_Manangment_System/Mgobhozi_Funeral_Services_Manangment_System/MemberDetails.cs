@@ -15,7 +15,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             @"Data Source=YOUR_SERVER;Initial Catalog=YOUR_DB;Integrated Security=True;";
 
         private string _type;
-        private DataTable _fullTable = new DataTable(); // holds all rows for filtering
+        private DataTable _fullTable = new DataTable(); 
 
         public MemberDetails(string type)
         {
@@ -80,6 +80,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnEdit.Visible = false;
                     btnDel.Visible = false;
                     btnShowDependents.Visible = true;
+                    btnShowBeneficiaries.Visible = true;
                     btnShowMembers.Visible = false;
                     btnDeleted.Visible = false;
                     txtId.Visible = false;
@@ -175,7 +176,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 using (StreamWriter sw = new StreamWriter(sfd.FileName))
                 {
-                    // Header row
+                   
                     for (int i = 0; i < _fullTable.Columns.Count; i++)
                     {
                         sw.Write(_fullTable.Columns[i].ColumnName);
@@ -183,7 +184,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     }
                     sw.WriteLine();
 
-                    // Data rows
+                  
                     foreach (DataRow row in _fullTable.Rows)
                     {
                         for (int i = 0; i < _fullTable.Columns.Count; i++)
@@ -200,7 +201,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Delete member ──────────────────────────────────
+     
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
@@ -264,11 +265,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 				lblUpdate.Text = "Dependents";
 				btnShowMembers.Visible = true;
 				btnShowDependents.Visible = false;
+                btnShowBeneficiaries.Visible = false;
 				lblSelectedID.Visible = true;
 				lblSelectedName.Visible = true;
 				txtId.Visible = true;
 				txtNameSurname.Visible = true;
-				memberdependentTableAdapter1.FillDependentBymemberID(dSet1.MEMBERDEPENDENT, Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
+				dependentTableAdapter1.FillByMemberID(dSet1.DEPENDENT,Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
                 txtNameSurname.Text = dataGridView1.CurrentRow.Cells[1].Value.ToString() + " " + dataGridView1.CurrentRow.Cells[2].Value.ToString();
                 txtId.Text = dataGridView1.CurrentRow.Cells[12].Value.ToString();
 
@@ -289,6 +291,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblType.ForeColor = Color.ForestGreen;
             lblUpdate.Text = "Delete Members";
             btnShowDependents.Visible = true;
+            btnShowBeneficiaries.Visible=true;
             btnShowMembers.Visible = false;
             txtId.Visible = false;
             txtNameSurname.Visible = false;
@@ -297,7 +300,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadData();
         }
 
-        // ── Deleted members ────────────────────────────────
+        
         private void btnDeleted_Click(object sender, EventArgs e)
         {
             DisplayMemberDetails displayMemberDetails =
@@ -305,14 +308,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             displayMemberDetails.Show();
         }
 
-        // ── Back ───────────────────────────────────────────
+       
         private void btnBack_Click(object sender, EventArgs e) => this.Close();
-
-        // ── Unused stubs (keep to avoid errors) ────────────
         private void label3_Click(object sender, EventArgs e) { }
         private void lblType_Click(object sender, EventArgs e) { }
 
-        // ── Helpers ────────────────────────────────────────
         private void UpdateRecordCount()
         {
             lblRecordCount.Text = $"Total Records: {_fullTable.Rows.Count}";
@@ -344,6 +344,33 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ApplyMode();
                 MessageBox.Show("Member deleted successfully.", "Delete Member",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void btnShowBeneficiaries_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow != null)
+            {
+                lblSearchTitle.Text = "Search Beneficiaries By ID:";
+                lblType.Text = "Active Beneficiaries";
+                lblType.ForeColor = Color.DarkOrange;
+                lblUpdate.Text = "Beneficiaries";
+                btnShowMembers.Visible = true;
+                btnShowDependents.Visible = false;
+                btnShowBeneficiaries.Visible = false;
+                lblSelectedID.Visible = true;
+                lblSelectedName.Visible = true;
+                txtId.Visible = true;
+                txtNameSurname.Visible = true;
+                beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
+                txtNameSurname.Text = dataGridView1.CurrentRow.Cells[1].Value.ToString() + " " + dataGridView1.CurrentRow.Cells[2].Value.ToString();
+                txtId.Text = dataGridView1.CurrentRow.Cells[12].Value.ToString();
+
+            }
+            else
+            {
+                MessageBox.Show("Please select a member from the grid first.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

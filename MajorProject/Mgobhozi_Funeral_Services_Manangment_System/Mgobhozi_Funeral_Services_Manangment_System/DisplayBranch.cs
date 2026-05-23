@@ -103,11 +103,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             SetStatus(dSet.BRANCH.Rows.Count + " record(s) match your search.");
         }
 
-        // ── Buttons ──────────────────────────────────────────────────────────────
+     
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            // Open AddBranch inside the MDI container; refresh this form when it closes
+         
             var addForm = new AddBranch("Add");
             addForm.FormClosed += (s, args) => LoadBranches();
             NavigationHelper.OpenInMdiKeepParent(addForm);
@@ -175,7 +175,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadBranches();
         }
 
-        // ── Grid selection ────────────────────────────────────────────────────────
+    
         private void dgvBranches_SelectionChanged(object sender, EventArgs e)
         {
             UpdateButtonStates();
@@ -200,7 +200,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblStatusMsg.Text = message;
         }
 
-        // ── Search placeholder ────────────────────────────────────────────────────
+       
         private void SetupSearchPlaceholder()
         {
             txtSearch.Text = SearchHint;
@@ -229,7 +229,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
         }
 
-        // ── Hover effects ─────────────────────────────────────────────────────────
+       
         private void WireHoverEffects()
         {
             btnAdd.MouseEnter += (s, e) => btnAdd.BackColor = Color.FromArgb(30, 45, 65);

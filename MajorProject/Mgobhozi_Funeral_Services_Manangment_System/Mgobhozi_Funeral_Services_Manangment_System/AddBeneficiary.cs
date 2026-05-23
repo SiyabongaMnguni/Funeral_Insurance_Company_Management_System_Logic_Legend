@@ -12,8 +12,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {
         private string type;
         private int memberID;
-		private int currentIndex = 0;
-		private DataTable beneficiaryTable;
+        private int currentIndex = 0;
+        private DataTable beneficiaryTable;
         private string FirstName;
         private string LastName;
         private string Email;
@@ -29,6 +29,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void AddBeneficiary_Load(object sender, EventArgs e)
         {
+         
             memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
             if (type == "Beneficiary")
             {
@@ -61,41 +62,34 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else if (type == "EditBeneficiary")
             {
-               
                 btnClear.Visible = true;
                 btnDone.Visible = false;
                 btnSave.Visible = true;
                 btnViewPrev.Visible = true;
                 btnViewNext.Visible = true;
 
+                loadSelectedMemberDetails(memberID);
+
                 try
                 {
-                    dSet1.EnforceConstraints = false; 
-
+                    dSet1.BENEFICIARY.Clear();
+                    dSet1.EnforceConstraints = false;
                     beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, memberID);
-                    beneficiaryTable = dSet1.BENEFICIARY;
-                    currentIndex = 0;
+                    beneficiaryTable = dSet1.BENEFICIARY.CopyToDataTable();
+                    dSet1.EnforceConstraints = false;
 
-                    if (beneficiaryTable.Rows.Count > 0)
+                    if (beneficiaryTable != null && beneficiaryTable.Rows.Count > 0)
                         LoadBeneficiaryData(currentIndex);
                     else
-                        MessageBox.Show("No beneficiaries found.", "Info",
+                        MessageBox.Show("No beneficiaries found for this member.", "Info",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Error: {ex.Message}", "Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Error loading beneficiaries:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-                finally
-                {
-                    dSet1.EnforceConstraints = true; 
-                }
-                loadSelectedMemberDetails(memberID);
-				beneficiaryTable = beneficiaryTableAdapter1.GetData();
-				currentIndex = 0;
-
-			}
+            }
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
@@ -107,7 +101,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-       
+
         private void cmbSuburb_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -131,8 +125,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             beneficiaryTableAdapter1.InsertNewBeneficiary(
                 txtFirstName.Text, txtLastName.Text, maskPhone.Text,
                 txtEmail.Text, cmbGender.Text, dtpDoB.Text, maskID.Text,
-                txtRelationship.Text, altPhone, txtResidence.Text,
-                dtpDateAdded.Text, cmbLifeStatus.Text);
+                txtRelationship.Text, altPhone, cmbBeneficiaryStatus.SelectedItem.ToString(),
+                txtResidence.Text, cmbLifeStatus.SelectedItem.ToString());
 
             int ID = (int)beneficiaryTableAdapter1.getBenID(maskID.Text);
             memberbeneficiaryTableAdapter1.InsertNewMemberLink(
@@ -147,22 +141,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Beneficiary added successfully without dependents!",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-               // bool emailSent = await Task.Run(() =>
-               //EmailService.SendWelcomeEmail(
-               //    Email,  // ← use your own email to test
-               //    FirstName,
-               //    IDNumber));
+                // bool emailSent = await Task.Run(() =>
+                //EmailService.SendWelcomeEmail(
+                //    Email,  // ← use your own email to test
+                //    FirstName,
+                //    IDNumber));
 
-               // bool smsSent = await SmsService.TestSmsAsync();
+                // bool smsSent = await SmsService.TestSmsAsync();
 
-               // string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
-               // string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
+                // string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+                // string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
 
-               // MessageBox.Show(
-               //     $"Test Results:\n\n{emailResult}\n{smsResult}",
-               //     "Communication Test",
-               //     MessageBoxButtons.OK,
-               //     MessageBoxIcon.Information);
+                // MessageBox.Show(
+                //     $"Test Results:\n\n{emailResult}\n{smsResult}",
+                //     "Communication Test",
+                //     MessageBoxButtons.OK,
+                //     MessageBoxIcon.Information);
 
             }
         }
@@ -216,18 +210,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnViewNext_Click(object sender, EventArgs e)
         {
-			if (currentIndex < beneficiaryTable.Rows.Count - 1)
-			{
-				currentIndex++;
-				LoadBeneficiaryData(currentIndex);
-			}
-			else
-			{
-				MessageBox.Show("This is the last record.", "Navigation",
-					MessageBoxButtons.OK, MessageBoxIcon.Information);
-			}
+            if (currentIndex < beneficiaryTable.Rows.Count - 1)
+            {
+                currentIndex++;
+                LoadBeneficiaryData(currentIndex);
+            }
+            else
+            {
+                MessageBox.Show("This is the last record.", "Navigation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
 
-		}
+        }
 
         private void btnViewPrev_Click(object sender, EventArgs e)
         {
@@ -263,28 +257,29 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             DataRow row = beneficiaryTable.Rows[index];
 
-            
-            txtFirstName.Text = row[1]?.ToString() ?? "";   
-            txtLastName.Text = row[2]?.ToString() ?? "";   
-            maskID.Text = row[7]?.ToString() ?? "";   
-            dtpDoB.Text = row[6]?.ToString() ?? "";  
-            cmbGender.Text = row[5]?.ToString() ?? "";  
-            txtRelationship.Text = row[8]?.ToString() ?? "";   
+
+            txtFirstName.Text = row[1]?.ToString() ?? "";
+            txtLastName.Text = row[2]?.ToString() ?? "";
+            maskID.Text = row[7]?.ToString() ?? "";
+            dtpDoB.Text = row[6]?.ToString() ?? "";
+            cmbGender.Text = row[5]?.ToString() ?? "";
+            txtRelationship.Text = row[8]?.ToString() ?? "";
 
 
-            maskPhone.Text = row[3]?.ToString() ?? ""; 
-            maskAlternativePhone.Text = row[9]?.ToString() ?? "";  
-            txtEmail.Text = row[4]?.ToString() ?? "";  
+            maskPhone.Text = row[3]?.ToString() ?? "";
+            maskAlternativePhone.Text = row[9]?.ToString() ?? "";
+            txtEmail.Text = row[4]?.ToString() ?? "";
 
-          
+
             cmbBeneficiaryStatus.Text = row[10]?.ToString() ?? "";
-            cmbLifeStatus.Text = row[13]?.ToString() ?? ""; 
-          
-            txtResidence.Text = row[11]?.ToString() ?? ""; 
+            cmbLifeStatus.Text = row[13]?.ToString() ?? "";
+
+            txtResidence.Text = row[11]?.ToString() ?? "";
             dtpDateAdded.Value = row[12] != DBNull.Value
                 ? Convert.ToDateTime(row[12])
-                : DateTime.Now;                                  
+                : DateTime.Now;
 
-            
+
         }
-    } }
+    }
+}

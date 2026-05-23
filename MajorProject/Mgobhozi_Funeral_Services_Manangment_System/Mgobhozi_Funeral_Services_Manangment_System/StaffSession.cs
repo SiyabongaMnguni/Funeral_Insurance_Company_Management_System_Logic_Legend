@@ -45,7 +45,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
        
         public bool IsLoggedIn => StaffID > 0;
 
-        // Role checks - use anywhere in app
+       
         public bool IsAdmin => Role?.Equals("Admin", StringComparison.OrdinalIgnoreCase) == true;
         public bool IsManager => Role?.Equals("Manager", StringComparison.OrdinalIgnoreCase) == true;
 
