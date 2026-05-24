@@ -1,0 +1,71 @@
+﻿using System;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace Mgobhozi_Funeral_Services_Manangment_System
+{
+    public static class PasswordHelper
+    {
+       
+        private static readonly byte[] Key = Encoding.UTF8.GetBytes("MgobhoziF$Key#2026!SecureKey@XYZ");
+        private static readonly byte[] IV = Encoding.UTF8.GetBytes("Mgobhozi@IV#2026");
+
+        public static string Encrypt(string plainText)
+        {
+            if (string.IsNullOrEmpty(plainText))
+                throw new ArgumentException("Password cannot be empty.");
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = Key;
+                aes.IV = IV;
+
+                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+
+                using (MemoryStream ms = new MemoryStream())
+                using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                {
+                    byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+                    cs.Write(plainBytes, 0, plainBytes.Length);
+                    cs.FlushFinalBlock();
+                    return Convert.ToBase64String(ms.ToArray());
+                }
+            }
+        }
+   
+        public static string Decrypt(string encryptedText)
+        {
+            if (string.IsNullOrEmpty(encryptedText))
+                throw new ArgumentException("Encrypted text cannot be empty.");
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = Key;
+                aes.IV = IV;
+
+                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+                using (MemoryStream ms = new MemoryStream(Convert.FromBase64String(encryptedText)))
+                using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                using (StreamReader sr = new StreamReader(cs))
+                {
+                    return sr.ReadToEnd();
+                }
+            }
+        }
+
+       
+        public static bool Verify(string plainText, string encryptedText)
+        {
+            try
+            {
+                return Decrypt(encryptedText) == plainText;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+}

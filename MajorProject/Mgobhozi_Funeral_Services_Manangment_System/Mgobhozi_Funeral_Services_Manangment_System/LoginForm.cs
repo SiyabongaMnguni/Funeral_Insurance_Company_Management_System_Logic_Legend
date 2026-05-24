@@ -109,9 +109,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return isValid;
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Login Button
-        // ─────────────────────────────────────────────────────────────
+      
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!validateForm()) return;
@@ -127,7 +125,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 {
                     DataRow staff = dSet1.STAFF.Rows[0];
 
-                    // ── Load into Global Session ──────────────────────
+                  
                     StaffSession.Current.StaffID = Convert.ToInt32(staff["StaffID"]);
                     StaffSession.Current.BranchID = Convert.ToInt32(staff["BranchID"]);
                     StaffSession.Current.Role = staff["Role"].ToString();
@@ -148,10 +146,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         ? (DateTime?)null
                         : Convert.ToDateTime(staff["DateEmployed"]);
                     staffTableAdapter1.UpdateDate(StaffSession.Current.StaffID);
-                   
-                   
 
-                   
                     this.DialogResult = DialogResult.OK; 
                     this.Close();                     
                 }

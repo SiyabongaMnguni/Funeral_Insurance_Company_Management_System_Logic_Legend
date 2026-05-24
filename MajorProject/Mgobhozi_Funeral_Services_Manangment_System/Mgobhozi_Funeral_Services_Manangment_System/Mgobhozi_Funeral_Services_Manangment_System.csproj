@@ -164,6 +164,7 @@
       <DependentUpon>Menu.cs</DependentUpon>
     </Compile>
     <Compile Include="NavigationHelper.cs" />
+    <Compile Include="PasswordHelper.cs" />
     <Compile Include="Policy.cs">
       <SubType>Form</SubType>
     </Compile>

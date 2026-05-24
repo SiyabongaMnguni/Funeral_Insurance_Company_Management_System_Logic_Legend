@@ -42,9 +42,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         // ✅ Just close WelcomePage - Program.cs handles opening Login
         private async void btnLogin_Click(object sender, EventArgs e)
         {
-            btnLogin.Enabled = false;   // prevent double click
-            await Task.Delay(200);      // brief animation delay
-            this.Close();               // ✅ returns to Program.cs which opens LoginForm
+            btnLogin.Enabled = false;  
+            await Task.Delay(200); 
+            this.Close();              
         }
 
         private void btnRegister_Click(object sender, EventArgs e)
