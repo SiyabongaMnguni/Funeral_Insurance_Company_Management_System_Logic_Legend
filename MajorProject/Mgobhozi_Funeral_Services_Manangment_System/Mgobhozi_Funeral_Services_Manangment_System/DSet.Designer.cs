@@ -20177,10 +20177,12 @@ WHERE  (BranchID = @BranchID) AND (IsActive = 'Active' OR
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BranchID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BranchID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[2].Connection = this.Connection;
-            this._commandCollection[2].CommandText = @"SELECT BranchID, ContuctNumber, DateEmployed, EmailAddress, EmploymentStatus, IDNumber, IsActive, LastLoginDate, LastName, Password, Role, StaffID, StaffName, UpdatedAt, Username FROM STAFF WHERE (Username = @Username) AND (Password = @Password) AND (IsActive = 'Active')";
+            this._commandCollection[2].CommandText = "SELECT BranchID, ContuctNumber, DateEmployed, EmailAddress, EmploymentStatus, IDN" +
+                "umber, IsActive, LastLoginDate, LastName, Password, Role, StaffID, StaffName, Up" +
+                "datedAt, Username FROM STAFF WHERE (Username = @Username)  AND (IsActive = \'Acti" +
+                "ve\')";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Username", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Username", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Password", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "Password", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[3].Connection = this.Connection;
             this._commandCollection[3].CommandText = @"SELECT StaffID, BranchID, Role, StaffName, LastName, Username, Password, ContuctNumber, EmailAddress, LastLoginDate, DateEmployed, IsActive, EmploymentStatus, UpdatedAt, IDNumber
@@ -20320,19 +20322,13 @@ WHERE        (StaffID = @StaffID)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
-        public virtual int FillByCredintials(DSet.STAFFDataTable dataTable, string Username, string Password) {
+        public virtual int FillByCredintials(DSet.STAFFDataTable dataTable, string Username) {
             this.Adapter.SelectCommand = this.CommandCollection[2];
             if ((Username == null)) {
                 throw new global::System.ArgumentNullException("Username");
             }
             else {
                 this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Username));
-            }
-            if ((Password == null)) {
-                throw new global::System.ArgumentNullException("Password");
-            }
-            else {
-                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Password));
             }
             if ((this.ClearBeforeFill == true)) {
                 dataTable.Clear();
@@ -20345,19 +20341,13 @@ WHERE        (StaffID = @StaffID)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
-        public virtual DSet.STAFFDataTable GetDataBy3(string Username, string Password) {
+        public virtual DSet.STAFFDataTable GetDataBy3(string Username) {
             this.Adapter.SelectCommand = this.CommandCollection[2];
             if ((Username == null)) {
                 throw new global::System.ArgumentNullException("Username");
             }
             else {
                 this.Adapter.SelectCommand.Parameters[0].Value = ((string)(Username));
-            }
-            if ((Password == null)) {
-                throw new global::System.ArgumentNullException("Password");
-            }
-            else {
-                this.Adapter.SelectCommand.Parameters[1].Value = ((string)(Password));
             }
             DSet.STAFFDataTable dataTable = new DSet.STAFFDataTable();
             this.Adapter.Fill(dataTable);

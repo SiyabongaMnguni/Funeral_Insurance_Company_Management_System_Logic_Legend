@@ -126,8 +126,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 isactive = "Active";
             }
             
-
-            staffTableAdapter1.InsertNewStaff(chooseBranch(),cmbRole.SelectedItem.ToString(),txtFirstName.Text,txtLastName.Text,txtUsername.Text,txtPassword.Text,maskPhone.Text,txtEmail.Text,dtpDateEmployed.Value.ToString("yyyy-MM-dd"),isactive,cmbStatus.SelectedItem.ToString(),maskID.Text);
+            string encryptedPassword = PasswordHelper.Encrypt(txtPassword.Text);
+            staffTableAdapter1.InsertNewStaff(chooseBranch(),cmbRole.SelectedItem.ToString(),txtFirstName.Text,txtLastName.Text,txtUsername.Text,encryptedPassword,maskPhone.Text,txtEmail.Text,dtpDateEmployed.Value.ToString("yyyy-MM-dd"),isactive,cmbStatus.SelectedItem.ToString(),maskID.Text);
             staffTableAdapter1.Fill(dSet1.STAFF);
             MessageBox.Show("Staff member added successfully!",
                 "Success",
@@ -184,7 +184,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Null checks first
+            
            
             if (cmbRole.SelectedItem == null)
             {

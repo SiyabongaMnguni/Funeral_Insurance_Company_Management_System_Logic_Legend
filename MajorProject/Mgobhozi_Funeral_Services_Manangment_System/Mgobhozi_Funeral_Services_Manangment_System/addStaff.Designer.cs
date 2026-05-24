@@ -79,7 +79,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(40, 20);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(162, 41);
+            this.lblTitle.Size = new System.Drawing.Size(130, 32);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Mgobhozi";
             // 
@@ -90,7 +90,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblSubtitle.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.lblSubtitle.Location = new System.Drawing.Point(43, 55);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(349, 25);
+            this.lblSubtitle.Size = new System.Drawing.Size(270, 20);
             this.lblSubtitle.TabIndex = 1;
             this.lblSubtitle.Text = "Funeral Services - Add New Staff Member";
             // 
@@ -99,7 +99,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblBranch.AutoSize = true;
             this.lblBranch.Location = new System.Drawing.Point(50, 140);
             this.lblBranch.Name = "lblBranch";
-            this.lblBranch.Size = new System.Drawing.Size(54, 20);
+            this.lblBranch.Size = new System.Drawing.Size(44, 15);
             this.lblBranch.TabIndex = 1;
             this.lblBranch.Text = "Branch";
             // 
@@ -118,7 +118,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             "Ladysmith Ezakheni Branch"});
             this.cmbBranch.Location = new System.Drawing.Point(50, 165);
             this.cmbBranch.Name = "cmbBranch";
-            this.cmbBranch.Size = new System.Drawing.Size(420, 28);
+            this.cmbBranch.Size = new System.Drawing.Size(420, 23);
             this.cmbBranch.TabIndex = 2;
             // 
             // lblRole
@@ -126,7 +126,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblRole.AutoSize = true;
             this.lblRole.Location = new System.Drawing.Point(520, 140);
             this.lblRole.Name = "lblRole";
-            this.lblRole.Size = new System.Drawing.Size(39, 20);
+            this.lblRole.Size = new System.Drawing.Size(30, 15);
             this.lblRole.TabIndex = 3;
             this.lblRole.Text = "Role";
             // 
@@ -137,7 +137,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             "Manager"});
             this.cmbRole.Location = new System.Drawing.Point(520, 165);
             this.cmbRole.Name = "cmbRole";
-            this.cmbRole.Size = new System.Drawing.Size(420, 28);
+            this.cmbRole.Size = new System.Drawing.Size(420, 23);
             this.cmbRole.TabIndex = 4;
             // 
             // lblFirstName
@@ -145,7 +145,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblFirstName.AutoSize = true;
             this.lblFirstName.Location = new System.Drawing.Point(50, 230);
             this.lblFirstName.Name = "lblFirstName";
-            this.lblFirstName.Size = new System.Drawing.Size(80, 20);
+            this.lblFirstName.Size = new System.Drawing.Size(64, 15);
             this.lblFirstName.TabIndex = 5;
             this.lblFirstName.Text = "First Name";
             // 
@@ -153,7 +153,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.txtFirstName.Location = new System.Drawing.Point(50, 255);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(420, 27);
+            this.txtFirstName.Size = new System.Drawing.Size(420, 23);
             this.txtFirstName.TabIndex = 6;
             // 
             // lblLastName
@@ -161,7 +161,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblLastName.AutoSize = true;
             this.lblLastName.Location = new System.Drawing.Point(520, 230);
             this.lblLastName.Name = "lblLastName";
-            this.lblLastName.Size = new System.Drawing.Size(79, 20);
+            this.lblLastName.Size = new System.Drawing.Size(63, 15);
             this.lblLastName.TabIndex = 7;
             this.lblLastName.Text = "Last Name";
             // 
@@ -169,7 +169,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.txtLastName.Location = new System.Drawing.Point(520, 255);
             this.txtLastName.Name = "txtLastName";
-            this.txtLastName.Size = new System.Drawing.Size(420, 27);
+            this.txtLastName.Size = new System.Drawing.Size(420, 23);
             this.txtLastName.TabIndex = 8;
             // 
             // lblID
@@ -177,7 +177,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblID.AutoSize = true;
             this.lblID.Location = new System.Drawing.Point(50, 310);
             this.lblID.Name = "lblID";
-            this.lblID.Size = new System.Drawing.Size(82, 20);
+            this.lblID.Size = new System.Drawing.Size(65, 15);
             this.lblID.TabIndex = 9;
             this.lblID.Text = "ID Number";
             // 
@@ -186,7 +186,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblContact.AutoSize = true;
             this.lblContact.Location = new System.Drawing.Point(520, 310);
             this.lblContact.Name = "lblContact";
-            this.lblContact.Size = new System.Drawing.Size(118, 20);
+            this.lblContact.Size = new System.Drawing.Size(96, 15);
             this.lblContact.TabIndex = 11;
             this.lblContact.Text = "Contact Number";
             // 
@@ -195,7 +195,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblEmail.AutoSize = true;
             this.lblEmail.Location = new System.Drawing.Point(50, 390);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(103, 20);
+            this.lblEmail.Size = new System.Drawing.Size(81, 15);
             this.lblEmail.TabIndex = 13;
             this.lblEmail.Text = "Email Address";
             // 
@@ -203,7 +203,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.txtEmail.Location = new System.Drawing.Point(50, 415);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(890, 27);
+            this.txtEmail.Size = new System.Drawing.Size(890, 23);
             this.txtEmail.TabIndex = 14;
             // 
             // lblUsername
@@ -211,7 +211,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblUsername.AutoSize = true;
             this.lblUsername.Location = new System.Drawing.Point(50, 480);
             this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(75, 20);
+            this.lblUsername.Size = new System.Drawing.Size(60, 15);
             this.lblUsername.TabIndex = 15;
             this.lblUsername.Text = "Username";
             // 
@@ -219,7 +219,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.txtUsername.Location = new System.Drawing.Point(50, 505);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(420, 27);
+            this.txtUsername.Size = new System.Drawing.Size(420, 23);
             this.txtUsername.TabIndex = 16;
             // 
             // lblPassword
@@ -227,7 +227,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblPassword.AutoSize = true;
             this.lblPassword.Location = new System.Drawing.Point(520, 480);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(70, 20);
+            this.lblPassword.Size = new System.Drawing.Size(57, 15);
             this.lblPassword.TabIndex = 17;
             this.lblPassword.Text = "Password";
             // 
@@ -235,7 +235,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.txtPassword.Location = new System.Drawing.Point(520, 505);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(420, 27);
+            this.txtPassword.Size = new System.Drawing.Size(420, 23);
             this.txtPassword.TabIndex = 18;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
@@ -244,7 +244,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblDateEmployed.AutoSize = true;
             this.lblDateEmployed.Location = new System.Drawing.Point(50, 565);
             this.lblDateEmployed.Name = "lblDateEmployed";
-            this.lblDateEmployed.Size = new System.Drawing.Size(112, 20);
+            this.lblDateEmployed.Size = new System.Drawing.Size(87, 15);
             this.lblDateEmployed.TabIndex = 19;
             this.lblDateEmployed.Text = "Date Employed";
             // 
@@ -252,7 +252,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.dtpDateEmployed.Location = new System.Drawing.Point(50, 590);
             this.dtpDateEmployed.Name = "dtpDateEmployed";
-            this.dtpDateEmployed.Size = new System.Drawing.Size(420, 27);
+            this.dtpDateEmployed.Size = new System.Drawing.Size(420, 23);
             this.dtpDateEmployed.TabIndex = 20;
             // 
             // lblStatus
@@ -260,7 +260,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblStatus.AutoSize = true;
             this.lblStatus.Location = new System.Drawing.Point(520, 565);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(137, 20);
+            this.lblStatus.Size = new System.Drawing.Size(110, 15);
             this.lblStatus.TabIndex = 21;
             this.lblStatus.Text = "Employment Status";
             // 
@@ -273,7 +273,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             "Retired"});
             this.cmbStatus.Location = new System.Drawing.Point(520, 590);
             this.cmbStatus.Name = "cmbStatus";
-            this.cmbStatus.Size = new System.Drawing.Size(420, 28);
+            this.cmbStatus.Size = new System.Drawing.Size(420, 23);
             this.cmbStatus.TabIndex = 22;
             // 
             // chkActive
@@ -281,7 +281,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.chkActive.AutoSize = true;
             this.chkActive.Location = new System.Drawing.Point(50, 640);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(86, 24);
+            this.chkActive.Size = new System.Drawing.Size(70, 19);
             this.chkActive.TabIndex = 23;
             this.chkActive.Text = "Is Active";
             // 
@@ -290,7 +290,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.chkWelcomeEmail.AutoSize = true;
             this.chkWelcomeEmail.Location = new System.Drawing.Point(200, 640);
             this.chkWelcomeEmail.Name = "chkWelcomeEmail";
-            this.chkWelcomeEmail.Size = new System.Drawing.Size(171, 24);
+            this.chkWelcomeEmail.Size = new System.Drawing.Size(137, 19);
             this.chkWelcomeEmail.TabIndex = 24;
             this.chkWelcomeEmail.Text = "Send Welcome Email";
             // 
@@ -328,7 +328,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.maskPhone.Location = new System.Drawing.Point(520, 335);
             this.maskPhone.Mask = "(999) 000-0000";
             this.maskPhone.Name = "maskPhone";
-            this.maskPhone.Size = new System.Drawing.Size(420, 27);
+            this.maskPhone.Size = new System.Drawing.Size(420, 23);
             this.maskPhone.TabIndex = 27;
             // 
             // maskID
@@ -336,7 +336,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.maskID.Location = new System.Drawing.Point(50, 335);
             this.maskID.Mask = "0000000000000";
             this.maskID.Name = "maskID";
-            this.maskID.Size = new System.Drawing.Size(420, 27);
+            this.maskID.Size = new System.Drawing.Size(420, 23);
             this.maskID.TabIndex = 28;
             // 
             // btnSave
@@ -344,7 +344,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(86)))), ((int)(((byte)(210)))));
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(830, 670);
+            this.btnSave.Location = new System.Drawing.Point(830, 640);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(180, 40);
             this.btnSave.TabIndex = 29;

@@ -109,7 +109,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return isValid;
         }
 
-      
+        // ─────────────────────────────────────────────────────────────
+        // Login Button
+        // ─────────────────────────────────────────────────────────────
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!validateForm()) return;
@@ -118,37 +120,47 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 staffTableAdapter1.FillByCredintials(
                     dSet1.STAFF,
-                    txtUsername.Text.Trim(),
-                    txtPassword.Text.Trim());
+                    txtUsername.Text.Trim());
+                
 
                 if (dSet1.STAFF.Rows.Count > 0)
                 {
+                    string enterdPass = txtPassword.Text.Trim();
+                    
                     DataRow staff = dSet1.STAFF.Rows[0];
+                    string fromDatabase = staff[6].ToString();
+                    if (PasswordHelper.Verify(enterdPass, fromDatabase))
+                    {
+                        StaffSession.Current.StaffID = Convert.ToInt32(staff["StaffID"]);
+                        StaffSession.Current.BranchID = Convert.ToInt32(staff["BranchID"]);
+                        StaffSession.Current.Role = staff["Role"].ToString();
+                        StaffSession.Current.StaffName = staff["StaffName"].ToString();
+                        StaffSession.Current.LastName = staff["LastName"].ToString();
+                        StaffSession.Current.Username = staff["Username"].ToString();
+                        StaffSession.Current.EmailAddress = staff["EmailAddress"].ToString();
+                        StaffSession.Current.IsActive = staff["IsActive"].ToString();
+                        StaffSession.Current.EmploymentStatus = staff["EmploymentStatus"].ToString();
+                        StaffSession.Current.IDNumber = staff["IDNumber"].ToString();
+                        StaffSession.Current.ContactNumber = staff["ContuctNumber"].ToString();
 
-                  
-                    StaffSession.Current.StaffID = Convert.ToInt32(staff["StaffID"]);
-                    StaffSession.Current.BranchID = Convert.ToInt32(staff["BranchID"]);
-                    StaffSession.Current.Role = staff["Role"].ToString();
-                    StaffSession.Current.StaffName = staff["StaffName"].ToString();
-                    StaffSession.Current.LastName = staff["LastName"].ToString();
-                    StaffSession.Current.Username = staff["Username"].ToString();
-                    StaffSession.Current.EmailAddress = staff["EmailAddress"].ToString();
-                    StaffSession.Current.IsActive = staff["IsActive"].ToString();
-                    StaffSession.Current.EmploymentStatus = staff["EmploymentStatus"].ToString();
-                    StaffSession.Current.IDNumber = staff["IDNumber"].ToString();
-                    StaffSession.Current.ContactNumber = staff["ContuctNumber"].ToString();
+                        StaffSession.Current.LastLoginDate = staff["LastLoginDate"] == DBNull.Value
+                            ? (DateTime?)null
+                            : Convert.ToDateTime(staff["LastLoginDate"]);
 
-                    StaffSession.Current.LastLoginDate = staff["LastLoginDate"] == DBNull.Value
-                        ? (DateTime?)null
-                        : Convert.ToDateTime(staff["LastLoginDate"]);
+                        StaffSession.Current.DateEmployed = staff["DateEmployed"] == DBNull.Value
+                            ? (DateTime?)null
+                            : Convert.ToDateTime(staff["DateEmployed"]);
+                        staffTableAdapter1.UpdateDate(StaffSession.Current.StaffID);
 
-                    StaffSession.Current.DateEmployed = staff["DateEmployed"] == DBNull.Value
-                        ? (DateTime?)null
-                        : Convert.ToDateTime(staff["DateEmployed"]);
-                    staffTableAdapter1.UpdateDate(StaffSession.Current.StaffID);
-
-                    this.DialogResult = DialogResult.OK; 
-                    this.Close();                     
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        ShowError("Incorrect Password please wriet the corect pasword !!");
+                        txtPassword.Clear();
+                        txtPassword.Focus();
+                    }                     
                 }
                 else
                 {
