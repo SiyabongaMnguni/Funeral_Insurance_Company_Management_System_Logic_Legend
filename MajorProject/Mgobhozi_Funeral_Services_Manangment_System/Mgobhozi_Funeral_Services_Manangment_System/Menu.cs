@@ -10,17 +10,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
 
-            // Register this form as the global MDI parent
+           
             NavigationHelper.MdiParentForm = this;
         }
 
-        // ── Open a form as the sole MDI child ────────────────────────────────────
         public void PrepareForm(Form form)
         {
             NavigationHelper.OpenInMdi(form);
         }
 
-        // ── Role-based menu visibility ───────────────────────────────────────────
+      
         private void PrepreMenu(string role)
         {
             membertoolStripMenuItem1.Visible = false;
@@ -49,7 +48,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     pOLICYMANAGEMENTToolStripMenuItem.Visible = true;
                     break;
 
-                default: // Cashier, Clerk, other
+                default: 
                     membertoolStripMenuItem1.Visible = true;
                     pAYMENTSToolStripMenuItem.Visible = true;
                     cLAIMSToolStripMenuItem.Visible = true;
@@ -57,7 +56,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Load ─────────────────────────────────────────────────────────────────
+      
         private void Menu_Load(object sender, EventArgs e)
         {
             if (!StaffSession.Current.IsLoggedIn)
@@ -99,7 +98,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Logout ────────────────────────────────────────────────────────────────
+      
         private void button1_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show($"Logout as {StaffSession.Current.FullName}?",
@@ -110,7 +109,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── MEMBER ────────────────────────────────────────────────────────────────
         private void aDDToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddMember("Member"));
 
@@ -123,7 +121,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void dISPLAYToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayMemberDetails("Display"));
 
-        // ── PAYMENTS ──────────────────────────────────────────────────────────────
+   
         private void aDDPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddPayment("Add"));
 
@@ -136,7 +134,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void aRCHIVEToolStripMenuItem1_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayPayments("Delete"));
 
-        // ── STAFF ────────────────────────────────────────────────────────────────
+   
         private void aDDSTAFFToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new addStaff("Add"));
 
@@ -146,7 +144,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void aRCHIVEToolStripMenuItem2_Click(object sender, EventArgs e)
             => PrepareForm(new Archivestaff());
 
-        // ── CLAIMS ───────────────────────────────────────────────────────────────
+    
         private void aDDCLAIMToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddClaim());
 

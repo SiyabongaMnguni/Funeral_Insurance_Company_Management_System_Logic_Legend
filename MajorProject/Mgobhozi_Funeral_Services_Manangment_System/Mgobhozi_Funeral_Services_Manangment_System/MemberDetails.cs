@@ -137,7 +137,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 			
         }
 
-        // ── Row click: show selected member info ───────────
+   
         DataGridViewRow selectedRow=null;
         private void dataGridView1_CellClick(object sender,
             DataGridViewCellEventArgs e)
@@ -150,14 +150,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Refresh ────────────────────────────────────────
+     
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
             LoadData();
         }
 
-        // ── Export to CSV ──────────────────────────────────
+    
         private void btnExport_Click(object sender, EventArgs e)
         {
             if (_fullTable == null || _fullTable.Rows.Count == 0)
@@ -222,7 +222,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 using (SqlConnection conn = new SqlConnection(ConnStr))
                 {
                     conn.Open();
-                    // Soft delete: update a status column instead of removing
+                  
                     string sql = "UPDATE MEMBER SET Status = 'Deleted' WHERE MemberID = @ID";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {

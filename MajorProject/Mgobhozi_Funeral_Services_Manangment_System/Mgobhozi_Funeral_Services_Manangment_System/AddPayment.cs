@@ -205,7 +205,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbPaymentStatus.Enabled = enabled;
             btnSave.Enabled = enabled;
 
-            // Clear only exists in Add mode
+          
             if (btnClear.Visible)
                 btnClear.Enabled = enabled;
         }

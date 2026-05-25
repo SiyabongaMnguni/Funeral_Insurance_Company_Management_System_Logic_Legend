@@ -47,7 +47,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
-        // ── Load ──────────────────────────────────────────────────────────────
+    
         private void AddPolicy_Load(object sender, EventArgs e)
         {
             this.Dock = DockStyle.Fill;
@@ -65,7 +65,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (_mode == "Edit")
             {
-                // Step 1: fill policy by MEMBER ID
+              
                 policyTableAdapter1.FillPolicyByID(dSet1.POLICY, _memberID);
 
             
@@ -80,7 +80,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 DataRow policyRow = dSet1.POLICY.Rows[0];
                 int policyTypeID = Convert.ToInt32(policyRow["PolicyTypeID"]);
 
-                // Step 4: fill policy type
+            
                 policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, policyTypeID);
 
                 if (dSet1.POLICYTYPE.Rows.Count == 0)
@@ -90,7 +90,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     return;
                 }
 
-                // Step 5: load policy types into combo first, then load data
+            
                 LoadPolicyTypes();
                 loadPolicyData(policyID: Convert.ToInt32(policyRow["PolicyNumber"]));
             }
@@ -101,7 +101,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 PositionRightButtons();
         }
 
-        // ── Load policy types from DB ─────────────────────────────────────────
+      
         private void LoadPolicyTypes()
         {
             try
@@ -228,7 +228,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Resize += (s, e) => PositionRightButtons();
         }
 
-        // ── Keep Save & Clear pinned to right on any window size ─────────────
+     
         private void PositionRightButtons()
         {
             int right = pnlFooter.ClientSize.Width - 12;
@@ -246,13 +246,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── BACK ──────────────────────────────────────────────────────────────
+     
         private void btnBack_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        // ── SAVE ──────────────────────────────────────────────────────────────
+     
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (_mode == "Add")
@@ -370,7 +370,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private static void Warn(string msg)
             => MessageBox.Show(msg, "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-        // ── Success ───────────────────────────────────────────────────────────
+ 
         private void ShowSuccessMessage()
         {
             lblSavedMsg.Visible = true;
@@ -379,7 +379,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             t.Start();
         }
 
-        // ── Clear form ────────────────────────────────────────────────────────
+    
         private void ClearForm()
         {
             cmbPolicyType.SelectedIndex = 0;
@@ -493,7 +493,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
 
                 default:
-                    // Reset to placeholder when nothing or "-- Select --" chosen
+                    
                     txtTerms.Text = string.Empty;
                     ShowPlaceholder(txtTerms);
                     break;
@@ -502,7 +502,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         private void ApplyCategoryCalculation()
         {
-            // ── Get base values from the selected policy type ──────────
+          
             if (cmbPolicyType.SelectedIndex <= 0) return;
 
             int rowIndex = cmbPolicyType.SelectedIndex - 1;
@@ -555,7 +555,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtTotalAmount.Text = adjustedCover.ToString("N2");
             txtTotalAmount.ForeColor = NormalTextCol;
 
-            // Show a breakdown tooltip/label so user sees why values changed
+          
             lblSavedMsg.Text = $"Category adjustment applied: Price ×{priceMultiplier}  |  Cover ×{coverMultiplier}";
             lblSavedMsg.Visible = true;
         }
@@ -592,7 +592,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (statusIdx >= 0) cmbStatus.SelectedIndex = statusIdx;
             if (categoryIdx >= 0) cmbCategory.SelectedIndex = categoryIdx;
 
-            // ── Override price/cover with the SAVED values (not recalculated ones) ─
+          
             txtStandardPrice.Text = Convert.ToDecimal(policyRow["StandardPrice"]).ToString("N2");
             txtStandardPrice.ForeColor = NormalTextCol;
             txtTotalAmount.Text = Convert.ToDecimal(policyRow["TotalAmount"]).ToString("N2");

@@ -53,8 +53,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.pnlMainBackground.Controls.Add(this.pnlFooter);
             this.pnlMainBackground.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMainBackground.Location = new System.Drawing.Point(0, 0);
+            this.pnlMainBackground.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlMainBackground.Name = "pnlMainBackground";
-            this.pnlMainBackground.Size = new System.Drawing.Size(1134, 653);
+            this.pnlMainBackground.Size = new System.Drawing.Size(1512, 804);
             this.pnlMainBackground.TabIndex = 0;
             // 
             // pnlTopBar
@@ -65,18 +66,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.pnlTopBar.Controls.Add(this.lblDateTime);
             this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTopBar.Location = new System.Drawing.Point(0, 0);
+            this.pnlTopBar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlTopBar.Name = "pnlTopBar";
-            this.pnlTopBar.Size = new System.Drawing.Size(1134, 70);
+            this.pnlTopBar.Size = new System.Drawing.Size(1512, 86);
             this.pnlTopBar.TabIndex = 1;
+            this.pnlTopBar.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTopBar_Paint);
             // 
             // lblCompanyTitle
             // 
             this.lblCompanyTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblCompanyTitle.Font = new System.Drawing.Font("Georgia", 18F, System.Drawing.FontStyle.Bold);
             this.lblCompanyTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(136)))), ((int)(((byte)(229)))));
-            this.lblCompanyTitle.Location = new System.Drawing.Point(120, 8);
+            this.lblCompanyTitle.Location = new System.Drawing.Point(160, 10);
+            this.lblCompanyTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCompanyTitle.Name = "lblCompanyTitle";
-            this.lblCompanyTitle.Size = new System.Drawing.Size(560, 30);
+            this.lblCompanyTitle.Size = new System.Drawing.Size(747, 37);
             this.lblCompanyTitle.TabIndex = 0;
             this.lblCompanyTitle.Text = "MGOBHOZI FUNERAL SERVICES";
             // 
@@ -85,9 +89,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblTagline.BackColor = System.Drawing.Color.Transparent;
             this.lblTagline.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Italic);
             this.lblTagline.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(144)))), ((int)(((byte)(186)))), ((int)(((byte)(232)))));
-            this.lblTagline.Location = new System.Drawing.Point(122, 40);
+            this.lblTagline.Location = new System.Drawing.Point(163, 49);
+            this.lblTagline.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTagline.Name = "lblTagline";
-            this.lblTagline.Size = new System.Drawing.Size(400, 20);
+            this.lblTagline.Size = new System.Drawing.Size(533, 25);
             this.lblTagline.TabIndex = 1;
             this.lblTagline.Text = "Serving Families with Dignity & Compassion";
             // 
@@ -96,9 +101,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblDateTime.BackColor = System.Drawing.Color.Transparent;
             this.lblDateTime.Font = new System.Drawing.Font("Consolas", 9F);
             this.lblDateTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(140)))), ((int)(((byte)(190)))));
-            this.lblDateTime.Location = new System.Drawing.Point(700, 25);
+            this.lblDateTime.Location = new System.Drawing.Point(933, 31);
+            this.lblDateTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDateTime.Name = "lblDateTime";
-            this.lblDateTime.Size = new System.Drawing.Size(420, 22);
+            this.lblDateTime.Size = new System.Drawing.Size(560, 27);
             this.lblDateTime.TabIndex = 2;
             this.lblDateTime.Text = "Loading…";
             this.lblDateTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -107,9 +113,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.pnlLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.pnlLogo.Controls.Add(this.lblLogoInitials);
-            this.pnlLogo.Location = new System.Drawing.Point(18, 10);
+            this.pnlLogo.Location = new System.Drawing.Point(24, 12);
+            this.pnlLogo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlLogo.Name = "pnlLogo";
-            this.pnlLogo.Size = new System.Drawing.Size(90, 50);
+            this.pnlLogo.Size = new System.Drawing.Size(120, 62);
             this.pnlLogo.TabIndex = 2;
             // 
             // lblLogoInitials
@@ -119,8 +126,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblLogoInitials.Font = new System.Drawing.Font("Georgia", 13F, System.Drawing.FontStyle.Bold);
             this.lblLogoInitials.ForeColor = System.Drawing.Color.White;
             this.lblLogoInitials.Location = new System.Drawing.Point(0, 0);
+            this.lblLogoInitials.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLogoInitials.Name = "lblLogoInitials";
-            this.lblLogoInitials.Size = new System.Drawing.Size(90, 50);
+            this.lblLogoInitials.Size = new System.Drawing.Size(120, 62);
             this.lblLogoInitials.TabIndex = 0;
             this.lblLogoInitials.Text = "MFS";
             this.lblLogoInitials.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -135,9 +143,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.pnlCenterCard.Controls.Add(this.btnRegister);
             this.pnlCenterCard.Controls.Add(this.lblDividerBottom);
             this.pnlCenterCard.Controls.Add(this.btnExit);
-            this.pnlCenterCard.Location = new System.Drawing.Point(317, 110);
+            this.pnlCenterCard.Location = new System.Drawing.Point(423, 135);
+            this.pnlCenterCard.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlCenterCard.Name = "pnlCenterCard";
-            this.pnlCenterCard.Size = new System.Drawing.Size(500, 460);
+            this.pnlCenterCard.Size = new System.Drawing.Size(667, 566);
             this.pnlCenterCard.TabIndex = 3;
             // 
             // lblWelcomeHeading
@@ -145,9 +154,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblWelcomeHeading.BackColor = System.Drawing.Color.Transparent;
             this.lblWelcomeHeading.Font = new System.Drawing.Font("Georgia", 24F, System.Drawing.FontStyle.Bold);
             this.lblWelcomeHeading.ForeColor = System.Drawing.Color.White;
-            this.lblWelcomeHeading.Location = new System.Drawing.Point(30, 35);
+            this.lblWelcomeHeading.Location = new System.Drawing.Point(40, 43);
+            this.lblWelcomeHeading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblWelcomeHeading.Name = "lblWelcomeHeading";
-            this.lblWelcomeHeading.Size = new System.Drawing.Size(440, 44);
+            this.lblWelcomeHeading.Size = new System.Drawing.Size(587, 54);
             this.lblWelcomeHeading.TabIndex = 0;
             this.lblWelcomeHeading.Text = "Welcome";
             this.lblWelcomeHeading.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -157,9 +167,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblWelcomeSubheading.BackColor = System.Drawing.Color.Transparent;
             this.lblWelcomeSubheading.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Italic);
             this.lblWelcomeSubheading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(144)))), ((int)(((byte)(186)))), ((int)(((byte)(232)))));
-            this.lblWelcomeSubheading.Location = new System.Drawing.Point(30, 82);
+            this.lblWelcomeSubheading.Location = new System.Drawing.Point(40, 101);
+            this.lblWelcomeSubheading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblWelcomeSubheading.Name = "lblWelcomeSubheading";
-            this.lblWelcomeSubheading.Size = new System.Drawing.Size(440, 28);
+            this.lblWelcomeSubheading.Size = new System.Drawing.Size(587, 34);
             this.lblWelcomeSubheading.TabIndex = 1;
             this.lblWelcomeSubheading.Text = "Mgobhozi Funeral Services Management System";
             this.lblWelcomeSubheading.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -167,9 +178,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // lblDividerTop
             // 
             this.lblDividerTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.lblDividerTop.Location = new System.Drawing.Point(60, 123);
+            this.lblDividerTop.Location = new System.Drawing.Point(80, 151);
+            this.lblDividerTop.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDividerTop.Name = "lblDividerTop";
-            this.lblDividerTop.Size = new System.Drawing.Size(380, 2);
+            this.lblDividerTop.Size = new System.Drawing.Size(507, 2);
             this.lblDividerTop.TabIndex = 2;
             // 
             // btnLogin
@@ -180,9 +192,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.Font = new System.Drawing.Font("Georgia", 13F, System.Drawing.FontStyle.Bold);
             this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(100, 150);
+            this.btnLogin.Location = new System.Drawing.Point(133, 185);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(300, 52);
+            this.btnLogin.Size = new System.Drawing.Size(400, 64);
             this.btnLogin.TabIndex = 3;
             this.btnLogin.Text = "🔑   Login";
             this.btnLogin.UseVisualStyleBackColor = false;
@@ -199,9 +212,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRegister.Font = new System.Drawing.Font("Georgia", 13F, System.Drawing.FontStyle.Bold);
             this.btnRegister.ForeColor = System.Drawing.Color.White;
-            this.btnRegister.Location = new System.Drawing.Point(100, 225);
+            this.btnRegister.Location = new System.Drawing.Point(133, 277);
+            this.btnRegister.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnRegister.Name = "btnRegister";
-            this.btnRegister.Size = new System.Drawing.Size(300, 52);
+            this.btnRegister.Size = new System.Drawing.Size(400, 64);
             this.btnRegister.TabIndex = 4;
             this.btnRegister.Text = "📋   Register";
             this.btnRegister.UseVisualStyleBackColor = false;
@@ -212,9 +226,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // lblDividerBottom
             // 
             this.lblDividerBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.lblDividerBottom.Location = new System.Drawing.Point(60, 305);
+            this.lblDividerBottom.Location = new System.Drawing.Point(80, 375);
+            this.lblDividerBottom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDividerBottom.Name = "lblDividerBottom";
-            this.lblDividerBottom.Size = new System.Drawing.Size(380, 2);
+            this.lblDividerBottom.Size = new System.Drawing.Size(507, 2);
             this.lblDividerBottom.TabIndex = 5;
             // 
             // btnExit
@@ -225,9 +240,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExit.Font = new System.Drawing.Font("Georgia", 10F);
             this.btnExit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.btnExit.Location = new System.Drawing.Point(175, 340);
+            this.btnExit.Location = new System.Drawing.Point(233, 418);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(150, 38);
+            this.btnExit.Size = new System.Drawing.Size(200, 47);
             this.btnExit.TabIndex = 6;
             this.btnExit.Text = "✕   Exit";
             this.btnExit.UseVisualStyleBackColor = false;
@@ -238,9 +254,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(10)))), ((int)(((byte)(22)))));
             this.pnlFooter.Controls.Add(this.lblFooterText);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 620);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 763);
+            this.pnlFooter.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(1134, 33);
+            this.pnlFooter.Size = new System.Drawing.Size(1512, 41);
             this.pnlFooter.TabIndex = 4;
             // 
             // lblFooterText
@@ -250,8 +267,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblFooterText.Font = new System.Drawing.Font("Georgia", 8F, System.Drawing.FontStyle.Italic);
             this.lblFooterText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(110)))), ((int)(((byte)(165)))));
             this.lblFooterText.Location = new System.Drawing.Point(0, 0);
+            this.lblFooterText.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFooterText.Name = "lblFooterText";
-            this.lblFooterText.Size = new System.Drawing.Size(1134, 33);
+            this.lblFooterText.Size = new System.Drawing.Size(1512, 41);
             this.lblFooterText.TabIndex = 0;
             this.lblFooterText.Text = "© 2024 Mgobhozi Funeral Services  |  All Rights Reserved  |  Serving Families wit" +
     "h Dignity & Compassion";
@@ -259,12 +277,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             // WelcomePage
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(12)))), ((int)(((byte)(28)))));
-            this.ClientSize = new System.Drawing.Size(1134, 653);
+            this.ClientSize = new System.Drawing.Size(1512, 804);
             this.Controls.Add(this.pnlMainBackground);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.Name = "WelcomePage";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

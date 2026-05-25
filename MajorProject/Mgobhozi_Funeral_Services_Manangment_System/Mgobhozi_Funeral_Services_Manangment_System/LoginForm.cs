@@ -10,9 +10,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class LoginForm : Form
     {
-        // ─────────────────────────────────────────────────────────────
-        // Constructor
-        // ─────────────────────────────────────────────────────────────
+     
         public LoginForm()
         {
             InitializeComponent();
@@ -20,9 +18,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadImages();
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Styling
-        // ─────────────────────────────────────────────────────────────
+
         private void ApplyStyling()
         {
             pnlCard.BackColor = Color.FromArgb(250, 255, 255, 255);
@@ -36,9 +32,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             pnlDivider.BackColor = Color.FromArgb(37, 99, 235);
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Load logo + faded background
-        // ─────────────────────────────────────────────────────────────
+      
         private void LoadImages()
         {
             try
@@ -77,9 +71,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             catch { }
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Validation
-        // ─────────────────────────────────────────────────────────────
+     
         private bool validateForm()
         {
             errorProvider1.Clear();
@@ -195,9 +187,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 (this.ClientSize.Height - pnlCard.Height) / 2);
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Helpers
-        // ─────────────────────────────────────────────────────────────
+    
         private static void ShowError(string message)
         {
             MessageBox.Show(message, "Login Error",

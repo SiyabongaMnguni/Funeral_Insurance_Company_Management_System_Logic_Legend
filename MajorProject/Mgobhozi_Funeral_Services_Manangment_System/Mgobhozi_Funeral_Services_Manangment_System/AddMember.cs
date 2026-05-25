@@ -14,11 +14,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             _mode = type;
             InitializeComponent();
-            // Reposition right-anchored buttons after form is ready
+          
             this.Resize += (s, e) => PositionRightButtons();
         }
 
-        // ── Load ─────────────────────────────────────────────────────────────
+       
         private void AddMember_Load(object sender, EventArgs e)
         {
             dtpDJoined.Value = DateTime.Now;
@@ -133,7 +133,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Validation ───────────────────────────────────────────────────────
+    
         private bool ValidateForm()
         {
             bool isValid = true;
@@ -264,7 +264,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── SAVE (Edit mode) ─────────────────────────────────────────────────
+       
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
@@ -273,27 +273,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // ── Edit Beneficiary ──────────────────────────────────────────────────
+
         private void btnEditBeneficiary_Click(object sender, EventArgs e)
         {
             var frm = new AddBeneficiary("EditBeneficiary", id);
             NavigationHelper.OpenInMdiKeepParent(frm);
         }
 
-        // ── Edit Dependent ────────────────────────────────────────────────────
+      
         private void btnEditDependent_Click(object sender, EventArgs e)
         {
             var frm = new AddDependent("EditDependent", id);
             NavigationHelper.OpenInMdiKeepParent(frm);
         }
 
-        // ── Back ──────────────────────────────────────────────────────────────
+
         private void btnBack_Click(object sender, EventArgs e) => this.Close();
 
         private void lblTitle_Click(object sender, EventArgs e) { }
         private void grpContact_Enter(object sender, EventArgs e) { }
 
-        // ── Load member data for edit mode ────────────────────────────────────
+     
         public void LoadMemberData(DataGridViewRow row)
         {
       

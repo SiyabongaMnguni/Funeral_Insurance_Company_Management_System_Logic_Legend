@@ -7,7 +7,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddClaim : Form
     {
-        // ── Connection string – update to match your environment ──────────────────
+      
         private const string ConnStr =
             @"Data Source=WSTISTWEB2;Initial Catalog=GroupWst30;Integrated Security=True;";
 
@@ -16,27 +16,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
         }
 
-        // ── Load ──────────────────────────────────────────────────────────────────
+      
         private void AddClaim_Load(object sender, EventArgs e)
         {
-            // Hover effects for Save button
+        
             btnSave.MouseEnter += (s, _) =>
                 ((Button)s).BackColor = Color.FromArgb(20, 75, 170);
             btnSave.MouseLeave += (s, _) =>
                 ((Button)s).BackColor = Color.FromArgb(30, 100, 210);
 
-            // Hover effects for Cancel button
+         
             btnCancel.MouseEnter += (s, _) =>
                 ((Button)s).BackColor = Color.FromArgb(80, 90, 110);
             btnCancel.MouseLeave += (s, _) =>
                 ((Button)s).BackColor = Color.FromArgb(50, 60, 80);
 
-            // Rejection/payout fields only relevant when a status is chosen
             cmbClaimStatus.SelectedIndexChanged += CmbClaimStatus_SelectedIndexChanged;
             UpdateConditionalFields();
         }
 
-        // ── Status-driven field visibility ────────────────────────────────────────
+    
         private void CmbClaimStatus_SelectedIndexChanged(object sender, EventArgs e)
             => UpdateConditionalFields();
 
@@ -56,7 +55,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 : Color.FromArgb(230, 234, 242);
         }
 
-        // ── Validation ────────────────────────────────────────────────────────────
+    
         private bool ValidateInputs()
         {
             if (string.IsNullOrWhiteSpace(txtPolicyNumber.Text))
@@ -87,7 +86,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             => MessageBox.Show(msg, "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-        // ── Save ──────────────────────────────────────────────────────────────────
+   
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateInputs()) return;
@@ -139,7 +138,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                             cmd.Parameters.AddWithValue("@RejectionDate", DBNull.Value);
                         }
 
-                        // Payout
+            
                         if (grpPayout.Enabled)
                         {
                             cmd.Parameters.AddWithValue("@PayoutDate", dtpPayoutDate.Value.Date);
@@ -166,7 +165,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Cancel ────────────────────────────────────────────────────────────────
+      
         private void btnCancel_Click(object sender, EventArgs e)
         {
             var result = MessageBox.Show(
@@ -179,7 +178,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 this.Close();
         }
 
-        // ── Clear ─────────────────────────────────────────────────────────────────
+     
         private void ClearForm()
         {
             txtPolicyNumber.Clear();

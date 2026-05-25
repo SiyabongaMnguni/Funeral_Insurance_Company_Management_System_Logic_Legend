@@ -10,18 +10,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class Reports : Form
     {
-        // ── Colour constants ────────────────────────────────────────────────────
+     
         private readonly Color NavBg = Color.FromArgb(26, 79, 160);
         private readonly Color AccentBlue = Color.FromArgb(26, 79, 160);
         private readonly Color CardBg = Color.White;
         private readonly Color TextPri = Color.FromArgb(30, 30, 40);
         private readonly Color TextSec = Color.FromArgb(100, 110, 130);
 
-        // ── Connection string ───────────────────────────────────────────────────
+       
         private const string ConnStr =
                 @"Server=WSTISTWEB2;Database=GroupWst30;User Id=GroupWst30;Password=xj9xa;";
 
-        // ── State ───────────────────────────────────────────────────────────────
+       
         private string _currentType = "Members";
         private readonly List<Button> _typeButtons = new List<Button>();
         private readonly Dictionary<string, Control> _filterControls =
@@ -45,9 +45,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 pnlHeader.Width - lblRecordCount.Width - 14, 20);
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  BUTTON EVENTS
-        // ════════════════════════════════════════════════════════════════════════
+        
         private void btnShowResults_Click(object sender, EventArgs e)
         {
             try
@@ -79,9 +77,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ClearMetrics();
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  QUERY BUILDER
-        // ════════════════════════════════════════════════════════════════════════
+       
         private string BuildQuery()
         {
             switch (_currentType)
@@ -144,12 +140,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ORDER BY m.MemberID";
         }
 
-        // ── CLAIMS ──────────────────────────────────────────────────────────────
-        // CLAIM table columns (from DB):
-        // ClaimID, PolicyNumber, StaffID, DateOfClaim, ClaimStatus,
-        // DearThCertificateNumber, AmountClaimed, BaseAmount,
-        // DateOfDearth, BeneficiaryID, CauseOfDeath,
-        // RejectionReason, RejectionDate, PayoutDate, PayoutMethod
+      
         private string BuildClaimsQuery()
         {
             var where = new List<string>();
@@ -194,7 +185,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ORDER BY c.ClaimID";
         }
 
-        // ── PAYMENTS ────────────────────────────────────────────────────────────
+      
         private string BuildPaymentsQuery()
         {
             var where = new List<string>();
@@ -203,7 +194,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (status != "All" && status != null)
                 where.Add($"p.PaymentStatus = '{EscSql(status)}'");
 
-            // NOTE: DB column has typo "PatmentMethod"
+         
             string method = GetCombo("Method");
             if (method != "All" && method != null)
                 where.Add($"p.PatmentMethod = '{EscSql(method)}'");
@@ -239,7 +230,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ORDER BY p.PaymentID";
         }
 
-        // ── BENEFICIARIES ───────────────────────────────────────────────────────
+  
         private string BuildBeneficiariesQuery()
         {
             var where = new List<string>();
@@ -279,7 +270,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ORDER BY bn.BeneficiaryID";
         }
 
-        // ── STAFF ────────────────────────────────────────────────────────────────
+    
         private string BuildStaffQuery()
         {
             var where = new List<string>();
@@ -316,9 +307,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ORDER BY s.StaffID";
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  EXECUTE QUERY
-        // ════════════════════════════════════════════════════════════════════════
+     
         private DataTable ExecuteQuery(string sql)
         {
             DataTable dt = new DataTable();
@@ -330,9 +319,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return dt;
         }
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  FILTER HELPERS
-        // ════════════════════════════════════════════════════════════════════════
+     
         private string GetCombo(string key)
         {
             if (_filterControls.TryGetValue(key, out Control ctrl) && ctrl is ComboBox cb)
@@ -352,9 +339,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private static string EscSql(string val) => val?.Replace("'", "''") ?? "";
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  METRICS
-        // ════════════════════════════════════════════════════════════════════════
+    
         private void RenderMetrics(DataTable dt)
         {
             pnlMetrics.Controls.Clear();
@@ -447,9 +432,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void ClearMetrics() => pnlMetrics.Controls.Clear();
 
-        // ════════════════════════════════════════════════════════════════════════
-        //  GRID / NAV / FILTER UI
-        // ════════════════════════════════════════════════════════════════════════
+       
         private void ApplyGridStyle()
         {
             dgvResults.DefaultCellStyle.Font = new Font("Segoe UI", 9F);

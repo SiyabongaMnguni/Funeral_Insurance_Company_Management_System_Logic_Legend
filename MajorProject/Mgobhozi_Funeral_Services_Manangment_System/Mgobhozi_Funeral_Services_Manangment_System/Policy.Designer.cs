@@ -32,11 +32,13 @@
             // 
             // Policy
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1206, 668);
+            this.ClientSize = new System.Drawing.Size(1608, 822);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Policy";
             this.Text = "Policy";
+            this.Load += new System.EventHandler(this.Policy_Load);
             this.ResumeLayout(false);
 
         }

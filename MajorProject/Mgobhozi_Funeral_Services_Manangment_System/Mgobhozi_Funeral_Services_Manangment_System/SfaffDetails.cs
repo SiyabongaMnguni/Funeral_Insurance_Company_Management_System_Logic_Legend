@@ -66,7 +66,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 e.Graphics.DrawLine(pen, 0, 0, pnlFooter.Width, 0);
         }
 
-        // ── Grid styling ─────────────────────────────────────────────────────────
+      
         private void ApplyGridStyling()
         {
             dgvStaff.EnableHeadersVisualStyles = false;
@@ -93,7 +93,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dgvStaff.BackgroundColor = PageBg;
         }
 
-        // ── Status pill painting ──────────────────────────────────────────────────
+     
         private void dgvStaff_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -148,7 +148,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btnDelete.Enabled = has;
         }
 
-        // ── Search & filter ───────────────────────────────────────────────────────
+      
         private void txtSearch_GotFocus(object sender, EventArgs e)
         {
             if (txtSearch.Text == "Search staff...")
@@ -210,14 +210,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblRecordCount.Text = $"{dgvStaff.RowCount} record(s) found";
         }
 
-        // ── Buttons ───────────────────────────────────────────────────────────────
+      
 
         private void btnAddNew_Click(object sender, EventArgs e)
         {
             var frm = new addStaff("Add");
             frm.FormClosed += (s, args) =>
             {
-                // Refresh grid after the add form closes
+
                 if (branchId == 0) sTAFFTableAdapter.Fill(dSet.STAFF);
                 else sTAFFTableAdapter.FillByBranchID(dSet.STAFF, branchId);
                 UpdateRecordCount();
@@ -273,7 +273,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Hover effects ─────────────────────────────────────────────────────────
+   
         private void btnAddNew_MouseEnter(object sender, EventArgs e) => btnAddNew.BackColor = Color.FromArgb(14, 58, 128);
         private void btnAddNew_MouseLeave(object sender, EventArgs e) => btnAddNew.BackColor = CompanyBlue;
         private void btnEdit_MouseEnter(object sender, EventArgs e) => btnEdit.BackColor = Color.FromArgb(220, 228, 245);

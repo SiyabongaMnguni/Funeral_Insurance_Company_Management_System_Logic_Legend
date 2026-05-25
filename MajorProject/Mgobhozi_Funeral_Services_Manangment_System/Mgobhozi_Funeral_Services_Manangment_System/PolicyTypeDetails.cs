@@ -146,7 +146,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             LoadPolicyTypes();
         }
 
-        // ── Selection ────────────────────────────────────────────────────────────
+      
         private void dgvPolicyTypes_SelectionChanged(object sender, EventArgs e)
         {
             UpdateButtonStates();
@@ -185,7 +185,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void SetStatus(string msg) => lblStatusMsg.Text = msg;
 
-        // ── Search placeholder ────────────────────────────────────────────────────
+      
         private void SetupSearchPlaceholder()
         {
             txtSearch.Text = SearchHint;

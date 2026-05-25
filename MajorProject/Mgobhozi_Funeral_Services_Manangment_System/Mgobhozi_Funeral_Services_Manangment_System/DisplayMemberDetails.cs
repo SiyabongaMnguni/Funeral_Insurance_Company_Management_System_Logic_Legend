@@ -123,7 +123,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dateTimePicker1.Visible = false;
         }
 
-        // ── always loads members into grid ──────────────────────────────────────
+       
         private void LoadMembersGrid()
         {
             try
@@ -185,7 +185,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── SEARCH ──────────────────────────────────────────────────────────────
+    
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string id = txtSearch.Text.Trim();
@@ -220,9 +220,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
         }
 
-        // ── BACK ────────────────────────────────────────────────────────────────
-        // if showing beneficiaries or dependents, go back to members
-        // if already on members, close the form
         private void btnBack_Click(object sender, EventArgs e)
         {
             if (_currentView == GridView.Beneficiaries || _currentView == GridView.Dependents)
@@ -236,7 +233,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── RETURN (restore deleted member) ─────────────────────────────────────
+       
         private void btnReturn_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -263,7 +260,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── EDIT ────────────────────────────────────────────────────────────────
+    
         private void btnEdit_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
@@ -274,7 +271,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
 
             AddMember editForm = new AddMember("EditMember");
-            editForm.LoadMemberData(dataGridView1.CurrentRow); // pass current row directly
+            editForm.LoadMemberData(dataGridView1.CurrentRow); 
             editForm.Show();
         }
 
@@ -284,7 +281,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 selectedRow = dataGridView1.Rows[e.RowIndex];
         }
 
-        // ── SHOW BENEFICIARIES ──────────────────────────────────────────────────
+      
         private void btnShowMembers_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)

@@ -10,7 +10,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     public partial class DisplayPayments : Form
     {
         string mode;
-        // ── Constructor ───────────────────────────────────────────────────────────
+       
         public DisplayPayments(string mode)
         {
             InitializeComponent();

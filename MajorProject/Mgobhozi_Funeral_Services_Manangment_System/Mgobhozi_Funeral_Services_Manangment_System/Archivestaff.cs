@@ -56,22 +56,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── Form Load ─────────────────────────────────────────────────────────
+      
         private void Archivestaff_Load(object sender, EventArgs e)
         {
             LoadArchivedStaff();
         }
 
-        // ── Load data — DataSource builds columns automatically ───────────────
+      
         private void LoadArchivedStaff()
         {
             dSet1.STAFF.Clear();
             staffTableAdapter1.FillByDeleted(dSet1.STAFF);
 
-            // Bind — AutoGenerateColumns=true means columns come from the table
+           
             dgvArchivedStaff.DataSource = dSet1.STAFF;
 
-            // Now that columns exist, configure them
+          
             ConfigureColumns();
             UpdateCount();
         }
@@ -81,7 +81,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             var g = dgvArchivedStaff;
 
-            // ── Hide columns that should not be visible ────────────────────────
+          
             HideCol(g, "Password");
             HideCol(g, "Username");
             HideCol(g, "UserName");
@@ -102,7 +102,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             RenameCol(g, "UpdatedAt", "Updated");
             RenameCol(g, "LastLogin", "Last Login");
 
-            // ── Set display order ─────────────────────────────────────────────
+        
             SetIndex(g, "StaffID", 0);
             SetIndex(g, "FirstName", 1);
             SetIndex(g, "LastName", 2);
@@ -118,7 +118,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             SetIndex(g, "LastLogin", 12);
         }
 
-        // ── Column helpers ────────────────────────────────────────────────────
+      
         private void HideCol(DataGridView g, string name)
         {
             if (g.Columns[name] != null) g.Columns[name].Visible = false;
@@ -135,14 +135,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 g.Columns[name].DisplayIndex = index;
         }
 
-        // ── Record count ──────────────────────────────────────────────────────
+       
         private void UpdateCount()
         {
             int count = dgvArchivedStaff.Rows.Count;
             lblCount.Text = $"Showing {count} record(s)";
         }
 
-        // ── Search ────────────────────────────────────────────────────────────
+    
         private void TxtSearch_TextChanged(object sender, EventArgs e)
         {
             string q = txtSearch.Text.Trim();
@@ -160,7 +160,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             UpdateCount();
         }
 
-        // ── Return staff to active ─────────────────────────────────────────────
+     
         private void BtnReturn_Click(object sender, EventArgs e)
         {
             if (dgvArchivedStaff.SelectedRows.Count == 0)
@@ -180,14 +180,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
-        // ── Double-click shortcut ─────────────────────────────────────────────
+      
         private void DgvArchivedStaff_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
                 BtnReturn_Click(sender, EventArgs.Empty);
         }
 
-        // ── Close ─────────────────────────────────────────────────────────────
+     
         private void BtnBack_Click(object sender, EventArgs e)
         {
             this.Close();

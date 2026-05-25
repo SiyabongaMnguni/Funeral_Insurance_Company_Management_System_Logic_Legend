@@ -81,7 +81,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dgvBranches.Columns[name].FillWeight = weight;
         }
 
-        // ── Search ───────────────────────────────────────────────────────────────
+     
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             if (_searchHasPlaceholder) return;

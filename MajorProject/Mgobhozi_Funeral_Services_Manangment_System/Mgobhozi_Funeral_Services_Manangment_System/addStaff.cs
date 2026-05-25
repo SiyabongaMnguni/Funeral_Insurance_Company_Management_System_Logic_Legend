@@ -167,7 +167,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 
                 txtEmail.Text = row.IsNull("EmailAddress") ? string.Empty : row["EmailAddress"].ToString();
 
-                // Date fields
+              
                 if (!row.IsNull("LastLoginDate"))
                     lastLoginDate = row["LastLoginDate"].ToString();
 
@@ -207,16 +207,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 branchId,                               
                 cmbRole.SelectedItem.ToString(),             
                 txtFirstName.Text,                           
-                txtLastName.Text,                             // @LastName        -- 4
-                txtUsername.Text,                             // @Username        -- 5
-                txtPassword.Text,                             // @Password        -- 6
-                maskPhone.Text,                               // @ContuctNumber   -- 7
-                txtEmail.Text,                                // @EmailAddress    -- 8
-                dtpDateEmployed.Value.ToString("yyyy-MM-dd"), // @DateEmployed    -- 9
-                isactive,                                     // @IsActive        -- 10
-                cmbStatus.SelectedItem.ToString(),            // @EmploymentStatus-- 11
-                maskID.Text,                                  // @IDNumber        -- 12
-                staffId                                      // @StaffID         -- 13 👈 LAST
+                txtLastName.Text,                           
+                txtUsername.Text,                             
+                txtPassword.Text,                            
+                maskPhone.Text,                              
+                txtEmail.Text,                                
+                dtpDateEmployed.Value.ToString("yyyy-MM-dd"), 
+                isactive,                                     
+                cmbStatus.SelectedItem.ToString(),           
+                maskID.Text,                               
+                staffId                                  
             );
 
             staffTableAdapter1.Fill(dSet1.STAFF);

@@ -39,7 +39,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ✅ Just close WelcomePage - Program.cs handles opening Login
+  
         private async void btnLogin_Click(object sender, EventArgs e)
         {
             btnLogin.Enabled = false;  
@@ -101,6 +101,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.WindowState = FormWindowState.Maximized;
             pnlCenterCard.Left = (this.ClientSize.Width - pnlCenterCard.Width) / 2;
             pnlCenterCard.Top = (this.ClientSize.Height - pnlCenterCard.Height) / 2;
+
+        }
+
+        private void pnlTopBar_Paint(object sender, PaintEventArgs e)
+        {
 
         }
     }

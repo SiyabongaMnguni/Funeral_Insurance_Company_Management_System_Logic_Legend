@@ -10,26 +10,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public class SmsService
     {
-        // ── Twilio Credentials ────────────────────────────────────────
-        // Get these from: https://console.twilio.com
-        // Dashboard → Account Info
-        private const string ACCOUNT_SID = "AC68e3c5fbb17b36b5166ac48c54467794"; // Your Account SID
-        private const string AUTH_TOKEN = "2d6a6b741484cf55a8fde263717e6b6f";               // Your Auth Token
-        private const string FROM_NUMBER = "+27631277826";                       // Your Twilio phone number
+        private const string ACCOUNT_SID = "AC68e3c5fbb17b36b5166ac48c54467794";
+        private const string AUTH_TOKEN = "2d6a6b741484cf55a8fde263717e6b6f";
+        private const string FROM_NUMBER = "+27631277826";
 
-        // Twilio REST API URL
         private static string API_URL =>
             $"https://api.twilio.com/2010-04-01/Accounts/{ACCOUNT_SID}/Messages.json";
 
-        // ═════════════════════════════════════════════════════════════
-        // 1. MEMBER ADDED
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> SendMemberAddedSmsAsync(
-            string cellNumber,
-            string firstName,
-            string lastName,
-            string memberNumber,
-            string branchName)
+            string cellNumber, string firstName, string lastName,
+            string memberNumber, string branchName)
         {
             string message =
                 $"Dear {firstName} {lastName},\n\n" +
@@ -44,15 +34,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // 2. MEMBER UPDATED
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> SendMemberUpdatedSmsAsync(
-            string cellNumber,
-            string firstName,
-            string lastName,
-            string memberNumber,
-            string branchName)
+            string cellNumber, string firstName, string lastName,
+            string memberNumber, string branchName)
         {
             string message =
                 $"Dear {firstName} {lastName},\n\n" +
@@ -69,15 +53,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // 3. MEMBER ARCHIVED / DEACTIVATED
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> SendMemberArchivedSmsAsync(
-            string cellNumber,
-            string firstName,
-            string lastName,
-            string memberNumber,
-            string branchName)
+            string cellNumber, string firstName, string lastName,
+            string memberNumber, string branchName)
         {
             string message =
                 $"Dear {firstName} {lastName},\n\n" +
@@ -93,16 +71,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // 4. DEPENDENT UPDATED
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> SendDependentUpdatedSmsAsync(
-            string cellNumber,
-            string memberFirstName,
-            string memberLastName,
-            string dependentFirstName,
-            string dependentLastName,
-            string memberNumber)
+            string cellNumber, string memberFirstName, string memberLastName,
+            string dependentFirstName, string dependentLastName, string memberNumber)
         {
             string message =
                 $"Dear {memberFirstName} {memberLastName},\n\n" +
@@ -119,16 +90,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // 5. BENEFICIARY UPDATED
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> SendBeneficiaryUpdatedSmsAsync(
-            string cellNumber,
-            string memberFirstName,
-            string memberLastName,
-            string beneficiaryFirstName,
-            string beneficiaryLastName,
-            string memberNumber)
+            string cellNumber, string memberFirstName, string memberLastName,
+            string beneficiaryFirstName, string beneficiaryLastName, string memberNumber)
         {
             string message =
                 $"Dear {memberFirstName} {memberLastName},\n\n" +
@@ -145,12 +109,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return await SendSmsAsync(cellNumber, message);
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // TEST METHOD
-        // ═════════════════════════════════════════════════════════════
         public static async Task<bool> TestSmsAsync()
         {
-            // Change this to your own number to test
             string testNumber = "+27631277826";
 
             bool sent = await SendMemberAddedSmsAsync(
@@ -162,40 +122,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (sent)
                 MessageBox.Show(
-                    $"✅ SMS sent successfully to {testNumber}\n\nCheck your phone now.",
+                    "SMS sent successfully to " + testNumber + "\n\nCheck your phone now.",
                     "SMS Test — Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             else
                 MessageBox.Show(
-                    "❌ SMS failed.\n\nCheck your Twilio credentials in SmsService.cs\n\n" +
-                    "Make sure:\n" +
-                    "1. ACCOUNT_SID is correct\n" +
-                    "2. AUTH_TOKEN is correct\n" +
-                    "3. FROM_NUMBER is your Twilio number\n" +
-                    "4. Your Twilio trial account has the recipient number verified",
+                    "SMS failed.\n\nCheck your Twilio credentials in SmsService.cs",
                     "SMS Test — Failed",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             return sent;
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // CORE SEND — Twilio REST API
-        // ═════════════════════════════════════════════════════════════
         private static async Task<bool> SendSmsAsync(string toNumber, string message)
         {
             try
             {
                 using (HttpClient client = new HttpClient())
                 {
-                    // Twilio uses Basic Auth with AccountSid:AuthToken
                     string credentials = Convert.ToBase64String(
                         Encoding.UTF8.GetBytes($"{ACCOUNT_SID}:{AUTH_TOKEN}"));
 
                     client.DefaultRequestHeaders.Authorization =
                         new AuthenticationHeaderValue("Basic", credentials);
 
-                    // Twilio expects form-encoded data (not JSON)
                     var data = new List<KeyValuePair<string, string>>
                     {
                         new KeyValuePair<string, string>("To",   FormatSANumber(toNumber)),
@@ -223,18 +173,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "SMS Error:\n\n" + ex.Message,
-                    "SMS Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageBox.Show("SMS Error:\n\n" + ex.Message,
+                    "SMS Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // FORMAT SA NUMBER  082... → +2782...
-        // ═════════════════════════════════════════════════════════════
         private static string FormatSANumber(string number)
         {
             number = number.Trim().Replace(" ", "").Replace("-", "");
@@ -251,9 +195,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return number;
         }
 
-        // ═════════════════════════════════════════════════════════════
-        // SHARED FEEDBACK
-        // ═════════════════════════════════════════════════════════════
         public static void ShowSmsResult(bool smsSent, string action,
             string memberName, string number)
         {

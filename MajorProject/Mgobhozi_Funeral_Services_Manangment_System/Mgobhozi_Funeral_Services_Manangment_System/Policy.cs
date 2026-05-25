@@ -16,5 +16,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             InitializeComponent();
         }
+
+        private void Policy_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

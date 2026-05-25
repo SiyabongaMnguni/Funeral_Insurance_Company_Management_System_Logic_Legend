@@ -8,14 +8,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPolicyType : Form
     {
-        // ── Brand colours ───────────────────────────────────────────────────────
+     
         private static readonly Color BrandBlue = Color.FromArgb(21, 101, 192);
         private static readonly Color ErrorBack = Color.FromArgb(255, 235, 235);
         private static readonly Color NormalBack = Color.White;
         private static readonly Color PlaceholderCol = Color.FromArgb(160, 160, 160);
         private static readonly Color NormalTextCol = Color.FromArgb(30, 30, 30);
 
-        // ── Placeholder map ─────────────────────────────────────────────────────
+      
         private Dictionary<TextBox, string> _placeholders;
         private string mode;
         public AddPolicyType(string mode)
@@ -90,16 +90,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return tb.ForeColor == PlaceholderCol ? string.Empty : tb.Text.Trim();
         }
 
-        // ── Wire events ─────────────────────────────────────────────────────────
+       
         private void WireEvents()
         {
-            // Button hover effects
+         
             btnSave.MouseEnter += (s, e) => btnSave.BackColor = Color.FromArgb(26, 122, 224);
             btnSave.MouseLeave += (s, e) => btnSave.BackColor = BrandBlue;
             btnClear.MouseEnter += (s, e) => btnClear.BackColor = Color.FromArgb(240, 240, 240);
             btnClear.MouseLeave += (s, e) => btnClear.BackColor = NormalBack;
 
-            // Clear error tint while typing
+        
             foreach (var tb in _placeholders.Keys)
                 tb.TextChanged += (s, e) =>
                 {
@@ -108,7 +108,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         box.BackColor = NormalBack;
                 };
 
-            // Numeric-only key handlers
+            
             txtPolicyPrice.KeyPress += DecimalOnly_KeyPress;
             txtCoverAmount.KeyPress += DecimalOnly_KeyPress;
             txtMaximumDependents.KeyPress += IntegerOnly_KeyPress;
@@ -146,13 +146,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ShowSuccessMessage();
         }
 
-        // ── Clear ───────────────────────────────────────────────────────────────
+      
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearForm();
         }
 
-        // ── Validation ──────────────────────────────────────────────────────────
+       
         private bool ValidateInputs()
         {
             bool valid = true;
@@ -211,7 +211,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(msg, "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        // ── Success feedback ────────────────────────────────────────────────────
+      
         private void ShowSuccessMessage()
         {
             lblSavedMsg.Visible = true;
@@ -221,7 +221,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ClearForm();
         }
 
-        // ── Clear form ──────────────────────────────────────────────────────────
+  
         private void ClearForm()
         {
             foreach (var tb in _placeholders.Keys)
