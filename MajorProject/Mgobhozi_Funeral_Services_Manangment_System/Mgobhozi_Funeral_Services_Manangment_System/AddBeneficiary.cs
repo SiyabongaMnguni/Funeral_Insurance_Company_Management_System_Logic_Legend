@@ -238,9 +238,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             }
         }
-        public void loadSelectedMemberDetails(int memberID)
+     
+        public void loadSelectedMemberDetails(int ID)
         {
-            memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
+            memberID = ID;
+            memberTableAdapter1.FillBySID(dSet1.MEMBER, ID);
             if (dSet1.MEMBER.Rows.Count > 0)
             {
                 var row = dSet1.MEMBER[0];
@@ -280,6 +282,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 : DateTime.Now;
 
 
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            AddMember addMember = new AddMember("Edit");
+            addMember.LoadMemberData(memberID);
+            NavigationHelper.OpenInMdi(addMember);
         }
     }
 }

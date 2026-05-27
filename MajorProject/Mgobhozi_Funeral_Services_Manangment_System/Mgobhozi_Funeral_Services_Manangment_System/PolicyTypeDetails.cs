@@ -73,10 +73,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            if(_searchHasPlaceholder) return;
-            if(txtSearch.Text.Trim() == string.Empty)
+            if (_searchHasPlaceholder) return;
+            if (txtSearch.Text == SearchHint) return;
+
+            if (txtSearch.Text.Trim() == string.Empty)
             {
-                if(btnRecover.Visible)
+                if (btnRecover.Visible)
                     policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
                 else
                     policytypeTableAdapter1.Fill(dSet1.POLICYTYPE);
@@ -84,7 +86,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 SetStatus("Showing all policy types.");
                 return;
             }
-            if(btnRecover.Visible)
+            if (btnRecover.Visible)
                 policytypeTableAdapter1.SearchOnDeleted(dSet1.POLICYTYPE, txtSearch.Text.Trim() + "%","%"+txtSearch.Text+"%");
             else
                 policytypeTableAdapter1.SearchOnActive(dSet1.POLICYTYPE, txtSearch.Text.Trim() + "%","%"+txtSearch.Text+"%");
@@ -200,19 +202,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     _searchHasPlaceholder = false;
                 }
             };
-
             txtSearch.LostFocus += (s, e) =>
             {
                 if (string.IsNullOrWhiteSpace(txtSearch.Text))
                 {
-                    txtSearch.Text = SearchHint;
+                    _searchHasPlaceholder = true;       
+                    txtSearch.Text = SearchHint;         
                     txtSearch.ForeColor = Color.FromArgb(160, 160, 160);
-                    _searchHasPlaceholder = true;
                 }
             };
         }
 
-        // ── Hover effects ─────────────────────────────────────────────────────────
+    
         private void WireHoverEffects()
         {
             btnAdd.MouseEnter += (s, e) => btnAdd.BackColor = Color.FromArgb(30, 45, 65);
@@ -245,8 +246,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            policytypeTableAdapter1.UpdateStatus(true, GetSelectedId());
-            policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
+            DialogResult result = MessageBox.Show("Are you sure you want to recover this policy type?", "Confirm Recovery", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                policytypeTableAdapter1.UpdateStatus(true, GetSelectedId());
+                policytypeTableAdapter1.FillByDeleted(dSet1.POLICYTYPE);
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();   
+
         }
     }
 }

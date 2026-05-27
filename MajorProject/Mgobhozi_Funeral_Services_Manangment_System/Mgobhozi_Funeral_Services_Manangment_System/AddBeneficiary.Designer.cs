@@ -72,7 +72,6 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
-            this.pnlHeader.Controls.Add(this.btnBack);
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
@@ -87,12 +86,13 @@
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnBack.ForeColor = System.Drawing.Color.White;
-            this.btnBack.Location = new System.Drawing.Point(12, 16);
+            this.btnBack.Location = new System.Drawing.Point(34, 18);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(44, 32);
+            this.btnBack.Size = new System.Drawing.Size(64, 32);
             this.btnBack.TabIndex = 0;
-            this.btnBack.Text = "←";
+            this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // lblTitle
             // 
@@ -111,8 +111,8 @@
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(60)))), ((int)(((byte)(110)))));
             this.pnlContent.Controls.Add(this.label7);
             this.pnlContent.Controls.Add(this.cmbPriority);
+            this.pnlContent.Controls.Add(this.btnClear);
             this.pnlContent.Controls.Add(this.cmbLifeStatus);
-            this.pnlContent.Controls.Add(this.btnDone);
             this.pnlContent.Controls.Add(this.label6);
             this.pnlContent.Controls.Add(this.dtpDateAdded);
             this.pnlContent.Controls.Add(this.label5);
@@ -188,9 +188,9 @@
             this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnDone.ForeColor = System.Drawing.Color.White;
-            this.btnDone.Location = new System.Drawing.Point(964, 495);
+            this.btnDone.Location = new System.Drawing.Point(1002, 10);
             this.btnDone.Name = "btnDone";
-            this.btnDone.Size = new System.Drawing.Size(160, 40);
+            this.btnDone.Size = new System.Drawing.Size(119, 40);
             this.btnDone.TabIndex = 22;
             this.btnDone.Text = "✔  DONE";
             this.btnDone.UseVisualStyleBackColor = false;
@@ -486,9 +486,10 @@
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
+            this.pnlFooter.Controls.Add(this.btnBack);
             this.pnlFooter.Controls.Add(this.btnViewNext);
             this.pnlFooter.Controls.Add(this.btnViewPrev);
-            this.pnlFooter.Controls.Add(this.btnClear);
+            this.pnlFooter.Controls.Add(this.btnDone);
             this.pnlFooter.Controls.Add(this.btnSave);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlFooter.Location = new System.Drawing.Point(0, 613);
@@ -523,9 +524,9 @@
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(16, 10);
+            this.btnClear.Location = new System.Drawing.Point(426, 483);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(160, 40);
+            this.btnClear.Size = new System.Drawing.Size(89, 26);
             this.btnClear.TabIndex = 20;
             this.btnClear.Text = "✕  CLEAR";
             this.btnClear.UseVisualStyleBackColor = false;
@@ -537,9 +538,9 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(980, 10);
+            this.btnSave.Location = new System.Drawing.Point(1002, 10);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(160, 40);
+            this.btnSave.Size = new System.Drawing.Size(119, 40);
             this.btnSave.TabIndex = 23;
             this.btnSave.Text = "💾  SAVE";
             this.btnSave.UseVisualStyleBackColor = false;

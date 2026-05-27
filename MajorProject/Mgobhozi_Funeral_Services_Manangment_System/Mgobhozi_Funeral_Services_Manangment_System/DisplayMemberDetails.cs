@@ -1,5 +1,6 @@
 ﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
 using System;
+using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -272,7 +273,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             AddMember editForm = new AddMember("EditMember");
             editForm.LoadMemberData(dataGridView1.CurrentRow); 
-            editForm.Show();
+            NavigationHelper.OpenInMdi(editForm);
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -319,16 +320,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnShowDependents_Click(object sender, EventArgs e)
         {
+
+
             if (dataGridView1.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select a member to view dependents.",
                     "View Dependents", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+            
 
             int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
             _currentMemberID = id;
-
             if (_type == "Edit")
             {
                 AddDependent dependent = new AddDependent("EditDependent", id);
@@ -340,8 +343,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 {
                     dSet1.EnforceConstraints = false;
                     dependentTableAdapter1.FillByMemberID(dSet1.DEPENDENT, id);
+                    foreach (DataRow row in dSet1.DEPENDENT.Rows)
+                    {
+                        System.Diagnostics.Debug.WriteLine(
+                            $"IsActive={row["IsActive"]} | LifeStatus={row["LifeStatus"]}");
+                    }
+                    dataGridView1.DataSource = dSet1.DEPENDENT;
                     dataGridView1.DataSource = dSet1.DEPENDENT;
                     _currentView = GridView.Dependents;
+
                 }
                 catch (Exception ex)
                 {

@@ -389,5 +389,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void pnlMain_Paint(object sender, PaintEventArgs e) { }
         private void pnlHeader_Paint(object sender, PaintEventArgs e) { }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            AddMember addMember = new AddMember("Edit");
+            addMember.LoadMemberData(MemberID);
+            NavigationHelper.OpenInMdi(addMember);
+        }
     }
 }

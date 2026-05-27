@@ -1,6 +1,7 @@
 ﻿// addStaff.cs
 using System;
 using System.Data;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TreeView;
 
@@ -83,7 +84,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            this.Close();
+            txtEmail.Clear();
+            txtFirstName.Clear();
+            txtLastName.Clear();
+            txtPassword.Clear();
+            txtUsername.Clear();
+            maskPhone.Clear();
+            maskID.Clear();
+            cmbBranch.SelectedIndex = -1;
+            cmbRole.SelectedIndex = -1;
+            cmbStatus.SelectedIndex = -1;
+            chkActive.Checked = false;
+            chkWelcomeEmail.Checked = false;
+            dtpDateEmployed.Value=DateTime.Now; 
+
+
         }
         private int chooseBranch()
         {
@@ -227,7 +242,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-
+            if (mode== "Update")
+            {
+                NavigationHelper.OpenInMdi(new StaffDetails());
+            }
+            else if (mode == "Add")
+            {
+                NavigationHelper.OpenInMdi(new Menu());
+            }
         }
 
         private void panelHeader_Paint(object sender, PaintEventArgs e)

@@ -117,19 +117,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void aRCHIVEToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new MemberDetails("DeleteMember"));
-
         private void dISPLAYToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayMemberDetails("Display"));
-
 
         private void aDDPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new AddPayment("Add"));
 
         private void dISPLAYPAYMENTToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayPayments("Display"));
-
-        private void mODIFYToolStripMenuItem_Click(object sender, EventArgs e)
-            => PrepareForm(new DisplayPayments("Update"));
 
         private void aRCHIVEToolStripMenuItem1_Click(object sender, EventArgs e)
             => PrepareForm(new DisplayPayments("Delete"));

@@ -307,7 +307,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             id = Convert.ToInt32(row.Cells[0].Value);
             txtFirstName.Text = row.Cells[1].Value?.ToString() ?? "";
-            // ... rest of your code
+           
         
             txtLastName.Text = row.Cells[2].Value?.ToString() ?? "";
             maskID.Text = row.Cells[12].Value?.ToString() ?? "";
@@ -331,6 +331,40 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtHouseNo.Text = row.Cells[11].Value?.ToString() ?? "";
             txtIncome.Text = row.Cells[6].Value?.ToString() ?? "";
             txtCredit.Text = row.Cells[7].Value?.ToString() ?? "";
+        }
+        public void LoadMemberData(int memberID)
+        {
+            memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
+            if (dSet1.MEMBER.Count == 0)
+            {
+                MessageBox.Show("No member found.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            var m = dSet1.MEMBER[0];
+            id = m.MemberID;
+            txtFirstName.Text = m.FirstName ?? "";
+            txtLastName.Text = m.LastName ?? "";
+            maskID.Text = m.IDNumber ?? "";
+            dtpDOB.Value =  m.DateOfBirth;
+            cmbGender.Text = m.IsGenderNull() ? "" : m.Gender;
+            cmbMaritalStatus.Text = m.IsMaritalStatusNull() ? "" : m.MaritalStatus;
+            cmbEmploymentStatus.Text = m.Occupation;
+            maskPhone.Text = m.PhoneNumber;
+            maskAltPhone.Text = m.IsAlternativePhoneNumberNull() ? "" : m.AlternativePhoneNumber.ToString();
+            txtEmail.Text = m.IsEmailAddressNull() ? "" : m.EmailAddress;
+            cmbMembershipStatus.Text = m.IsMembershipStatusNull() ? "" : m.MembershipStatus;
+            cmbLifeStatus.Text = m.LifeStatus ? "Deceased" : "Alive";
+            dtpDJoined.Value = m.DateJoined;
+            comboProvince.Text = m.Province;
+            txtCity.Text = m.IsCityNull() ? "" : m.City;
+            cmbSuburb.Text = m.Surburb;
+            txtPostalCode.Text = m.PostalCode;
+            txtStreetNumber.Text = m.IsStreetNumberNull() ? "" : m.StreetNumber.ToString(); 
+            txtStreetName.Text = m.IsStreetNameNull() ? "" : m.StreetName;
+            txtHouseNo.Text = m.IsHouseNumberNull() ? "" : m.HouseNumber.ToString();  
+            txtIncome.Text = m.Income.ToString();
+            txtCredit.Text = m.CreditScore.ToString();
         }
 
         private void ClearForm()

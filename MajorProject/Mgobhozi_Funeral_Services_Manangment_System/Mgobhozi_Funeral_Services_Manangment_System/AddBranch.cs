@@ -38,10 +38,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 btnSave.Visible = false;
                 btnUpdate.Visible = true;
-                txtCity.Enabled = false;
-                txtStreetAddress.Enabled = false;
-                cmbProvince.Enabled = false;
-                txtSuburb.Enabled = false;
+             
             }
             else if (type == "Add")
             {
@@ -260,16 +257,41 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbProvince.SelectedIndex = 0;
             cmbProvince.BackColor = NormalBack;
             lblSavedMsg.Visible = false;
+            maskedIDNumber.Text = string.Empty;
+            maskedPhone.Text = string.Empty;
+
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+             if(!ValidateInputs()) return;
+          
+            string status = rdoActive.Checked ? "Active" : "Inactive";
 
+            try
+            {
+                staffTableAdapter1.FillByIDandName(dSet1.STAFF, maskedIDNumber.Text, txtManagerName.Text);
+                int staffID = Convert.ToInt32(dSet1.STAFF.Rows[0]["StaffID"]);
+                branchTableAdapter1.UpdateBranchDetails(txtBranchName.Text.Trim(), txtCity.Text, txtManagerName.Text, maskedPhone.Text, rdoActive.Checked ? "Active" : "Inactive", cmbProvince.SelectedItem.ToString(), txtStreetAddress.Text.Trim(), txtSuburb.Text,staffID, Convert.ToInt32(dSet1.BRANCH[0].BranchID));
+                branchTableAdapter1.Fill(dSet1.BRANCH);
+                ShowSuccessMessage();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                     "An error occurred while saving:\n\n" + ex.Message,
+                     "Save Error",
+                     MessageBoxButtons.OK,
+                     MessageBoxIcon.Error);
+            }
+
+            
         }
         public void LoadBranchData(int branchID)
         {
             branchTableAdapter1.FillByBranchID(dSet1.BRANCH, branchID);
             staffTableAdapter1.FillByStaffID(dSet1.STAFF, Convert.ToInt32(dSet1.BRANCH[0].StaffID));
+
             if (dSet1.BRANCH.Count == 0)
             {
                 MessageBox.Show("Branch not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -279,27 +301,34 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             var branch = dSet1.BRANCH[0];
 
-            txtBranchName.Text = branch.BranchName;
-            txtCity.Text = branch.Address;
-            txtManagerName.Text = branch.ManagerName;
+            
+            SetTextBoxValue(txtBranchName, branch.BranchName);
+            SetTextBoxValue(txtCity, branch.Address);
+            SetTextBoxValue(txtManagerName, branch.ManagerName);
+            SetTextBoxValue(txtStreetAddress, branch.StreetAddress);
+            SetTextBoxValue(txtSuburb, branch.Suburb);
+
             maskedPhone.Text = branch.PhoneNumber;
-            if(branch.IsActive=="Active"|| branch.IsActive=="Yes")               
-                rdoActive.Checked = true;
-            else
-                rdoInactive.Checked = true;
+            maskedIDNumber.Text = dSet1.STAFF.Count > 0 ? dSet1.STAFF[0].IDNumber : "";
+
+            rdoActive.Checked = branch.IsActive == "Active" || branch.IsActive == "Yes";
+            rdoInactive.Checked = !rdoActive.Checked;
 
             cmbProvince.SelectedItem = branch.Province;
-
-         
-            txtSuburb.Text = branch.IsSuburbNull() ? string.Empty : branch.Suburb;
-            txtStreetAddress.Text = branch.IsStreetAddressNull() ? string.Empty : branch.StreetAddress;
-
-            if (dSet1.STAFF.Count > 0)
-            {
-               maskedIDNumber.Text = dSet1.STAFF[0].IDNumber;
-            }
             dtpOpenedAt.Value = branch.OpenedAt;
-             
+        }
+
+        
+        private void SetTextBoxValue(TextBox tb, string value)
+        {
+            tb.Text = value;
+            tb.ForeColor = NormalTextColor;  
+            tb.BackColor = NormalBack;
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            NavigationHelper.OpenInMdi(new DisplayBranch("Display"));
         }
     }
     }

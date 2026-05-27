@@ -212,5 +212,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             this.WindowState = FormWindowState.Maximized;
         }
+
+        private void btnBackHome_Click(object sender, EventArgs e)
+        {
+            StaffSession.Current.Clear();
+            Application.Restart();
+        }
     }
 }

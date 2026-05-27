@@ -15,9 +15,9 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -36,6 +36,7 @@
             this.lblStatusMsg = new System.Windows.Forms.Label();
             this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.branchTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BRANCHTableAdapter();
+            this.btnBack = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
             this.pnlGrid.SuspendLayout();
@@ -51,8 +52,9 @@
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1060, 64);
+            this.pnlHeader.Size = new System.Drawing.Size(795, 52);
             this.pnlHeader.TabIndex = 0;
             // 
             // lblSubtitle
@@ -60,9 +62,10 @@
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(155)))), ((int)(((byte)(213)))));
-            this.lblSubtitle.Location = new System.Drawing.Point(20, 38);
+            this.lblSubtitle.Location = new System.Drawing.Point(15, 31);
+            this.lblSubtitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(174, 20);
+            this.lblSubtitle.Size = new System.Drawing.Size(140, 15);
             this.lblSubtitle.TabIndex = 0;
             this.lblSubtitle.Text = "BRANCH MANAGEMENT";
             // 
@@ -71,15 +74,17 @@
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(18, 10);
+            this.lblTitle.Location = new System.Drawing.Point(14, 8);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(291, 30);
+            this.lblTitle.Size = new System.Drawing.Size(241, 25);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Mgobhozi Funeral Services";
             // 
             // pnlToolbar
             // 
             this.pnlToolbar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(250)))));
+            this.pnlToolbar.Controls.Add(this.btnBack);
             this.pnlToolbar.Controls.Add(this.btnRestore);
             this.pnlToolbar.Controls.Add(this.txtSearch);
             this.pnlToolbar.Controls.Add(this.lblSearch);
@@ -88,10 +93,11 @@
             this.pnlToolbar.Controls.Add(this.btnEdit);
             this.pnlToolbar.Controls.Add(this.btnAdd);
             this.pnlToolbar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlToolbar.Location = new System.Drawing.Point(0, 64);
+            this.pnlToolbar.Location = new System.Drawing.Point(0, 52);
+            this.pnlToolbar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlToolbar.Name = "pnlToolbar";
-            this.pnlToolbar.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-            this.pnlToolbar.Size = new System.Drawing.Size(1060, 52);
+            this.pnlToolbar.Padding = new System.Windows.Forms.Padding(9, 0, 9, 0);
+            this.pnlToolbar.Size = new System.Drawing.Size(795, 42);
             this.pnlToolbar.TabIndex = 1;
             // 
             // btnRestore
@@ -102,9 +108,10 @@
             this.btnRestore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRestore.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnRestore.ForeColor = System.Drawing.Color.White;
-            this.btnRestore.Location = new System.Drawing.Point(878, 12);
+            this.btnRestore.Location = new System.Drawing.Point(644, 10);
+            this.btnRestore.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnRestore.Name = "btnRestore";
-            this.btnRestore.Size = new System.Drawing.Size(80, 28);
+            this.btnRestore.Size = new System.Drawing.Size(74, 23);
             this.btnRestore.TabIndex = 6;
             this.btnRestore.Text = "RESTORE";
             this.btnRestore.UseVisualStyleBackColor = false;
@@ -112,22 +119,25 @@
             // 
             // txtSearch
             // 
-            this.txtSearch.Location = new System.Drawing.Point(77, 14);
+            this.txtSearch.Location = new System.Drawing.Point(238, 12);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(333, 22);
+            this.txtSearch.Size = new System.Drawing.Size(251, 20);
             this.txtSearch.TabIndex = 5;
-            //this.txtSearch.TextChanged += new System.EventHandler(this.textSearch_TextChanged);
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged_1);
             // 
             // lblSearch
             // 
             this.lblSearch.AutoSize = true;
             this.lblSearch.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblSearch.Location = new System.Drawing.Point(14, 17);
+            this.lblSearch.Location = new System.Drawing.Point(98, 14);
+            this.lblSearch.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(56, 20);
+            this.lblSearch.Size = new System.Drawing.Size(136, 15);
             this.lblSearch.TabIndex = 0;
-            this.lblSearch.Text = "Search:";
+            this.lblSearch.Text = "Search by Branch Name:";
+            this.lblSearch.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btnDeleted
             // 
@@ -137,9 +147,10 @@
             this.btnDeleted.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleted.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDeleted.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.btnDeleted.Location = new System.Drawing.Point(968, 12);
+            this.btnDeleted.Location = new System.Drawing.Point(726, 10);
+            this.btnDeleted.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleted.Name = "btnDeleted";
-            this.btnDeleted.Size = new System.Drawing.Size(80, 28);
+            this.btnDeleted.Size = new System.Drawing.Size(60, 23);
             this.btnDeleted.TabIndex = 4;
             this.btnDeleted.Text = "Deleted";
             this.btnDeleted.UseVisualStyleBackColor = false;
@@ -153,9 +164,10 @@
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnDelete.ForeColor = System.Drawing.Color.White;
-            this.btnDelete.Location = new System.Drawing.Point(878, 12);
+            this.btnDelete.Location = new System.Drawing.Point(658, 10);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(80, 28);
+            this.btnDelete.Size = new System.Drawing.Size(60, 23);
             this.btnDelete.TabIndex = 3;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = false;
@@ -169,9 +181,10 @@
             this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnEdit.ForeColor = System.Drawing.Color.White;
-            this.btnEdit.Location = new System.Drawing.Point(790, 12);
+            this.btnEdit.Location = new System.Drawing.Point(580, 10);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(80, 28);
+            this.btnEdit.Size = new System.Drawing.Size(60, 23);
             this.btnEdit.TabIndex = 2;
             this.btnEdit.Text = "Edit";
             this.btnEdit.UseVisualStyleBackColor = false;
@@ -185,9 +198,10 @@
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnAdd.ForeColor = System.Drawing.Color.White;
-            this.btnAdd.Location = new System.Drawing.Point(698, 12);
+            this.btnAdd.Location = new System.Drawing.Point(504, 9);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(84, 28);
+            this.btnAdd.Size = new System.Drawing.Size(63, 23);
             this.btnAdd.TabIndex = 1;
             this.btnAdd.Text = "+ Add Branch";
             this.btnAdd.UseVisualStyleBackColor = false;
@@ -198,10 +212,11 @@
             this.pnlGrid.BackColor = System.Drawing.Color.White;
             this.pnlGrid.Controls.Add(this.dgvBranches);
             this.pnlGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlGrid.Location = new System.Drawing.Point(0, 116);
+            this.pnlGrid.Location = new System.Drawing.Point(0, 94);
+            this.pnlGrid.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlGrid.Name = "pnlGrid";
-            this.pnlGrid.Padding = new System.Windows.Forms.Padding(12, 8, 12, 0);
-            this.pnlGrid.Size = new System.Drawing.Size(1060, 434);
+            this.pnlGrid.Padding = new System.Windows.Forms.Padding(9, 6, 9, 0);
+            this.pnlGrid.Size = new System.Drawing.Size(795, 353);
             this.pnlGrid.TabIndex = 2;
             // 
             // dgvBranches
@@ -209,40 +224,41 @@
             this.dgvBranches.AllowUserToAddRows = false;
             this.dgvBranches.AllowUserToDeleteRows = false;
             this.dgvBranches.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(228)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
-            this.dgvBranches.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(228)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
+            this.dgvBranches.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvBranches.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvBranches.BackgroundColor = System.Drawing.Color.White;
             this.dgvBranches.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvBranches.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvBranches.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle5.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvBranches.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBranches.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvBranches.ColumnHeadersHeight = 36;
             this.dgvBranches.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
-            dataGridViewCellStyle6.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(228)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvBranches.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            dataGridViewCellStyle3.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(228)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvBranches.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvBranches.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvBranches.EnableHeadersVisualStyles = false;
             this.dgvBranches.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dgvBranches.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(240)))));
-            this.dgvBranches.Location = new System.Drawing.Point(12, 8);
+            this.dgvBranches.Location = new System.Drawing.Point(9, 6);
+            this.dgvBranches.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvBranches.MultiSelect = false;
             this.dgvBranches.Name = "dgvBranches";
             this.dgvBranches.ReadOnly = true;
@@ -250,7 +266,7 @@
             this.dgvBranches.RowHeadersWidth = 51;
             this.dgvBranches.RowTemplate.Height = 30;
             this.dgvBranches.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvBranches.Size = new System.Drawing.Size(1036, 426);
+            this.dgvBranches.Size = new System.Drawing.Size(777, 347);
             this.dgvBranches.TabIndex = 0;
             this.dgvBranches.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBranches_CellContentClick);
             this.dgvBranches.SelectionChanged += new System.EventHandler(this.dgvBranches_SelectionChanged);
@@ -261,9 +277,10 @@
             this.pnlStatus.Controls.Add(this.lblRecordCount);
             this.pnlStatus.Controls.Add(this.lblStatusMsg);
             this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStatus.Location = new System.Drawing.Point(0, 550);
+            this.pnlStatus.Location = new System.Drawing.Point(0, 447);
+            this.pnlStatus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(1060, 28);
+            this.pnlStatus.Size = new System.Drawing.Size(795, 23);
             this.pnlStatus.TabIndex = 3;
             // 
             // lblRecordCount
@@ -272,9 +289,10 @@
             this.lblRecordCount.AutoSize = true;
             this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(155)))), ((int)(((byte)(213)))));
-            this.lblRecordCount.Location = new System.Drawing.Point(940, 6);
+            this.lblRecordCount.Location = new System.Drawing.Point(705, 5);
+            this.lblRecordCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRecordCount.Name = "lblRecordCount";
-            this.lblRecordCount.Size = new System.Drawing.Size(70, 20);
+            this.lblRecordCount.Size = new System.Drawing.Size(55, 15);
             this.lblRecordCount.TabIndex = 0;
             this.lblRecordCount.Text = "0 records";
             // 
@@ -283,9 +301,10 @@
             this.lblStatusMsg.AutoSize = true;
             this.lblStatusMsg.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblStatusMsg.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(155)))), ((int)(((byte)(213)))));
-            this.lblStatusMsg.Location = new System.Drawing.Point(12, 6);
+            this.lblStatusMsg.Location = new System.Drawing.Point(9, 5);
+            this.lblStatusMsg.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStatusMsg.Name = "lblStatusMsg";
-            this.lblStatusMsg.Size = new System.Drawing.Size(50, 20);
+            this.lblStatusMsg.Size = new System.Drawing.Size(39, 15);
             this.lblStatusMsg.TabIndex = 1;
             this.lblStatusMsg.Text = "Ready";
             // 
@@ -298,17 +317,35 @@
             // 
             this.branchTableAdapter1.ClearBeforeFill = true;
             // 
+            // btnBack
+            // 
+            this.btnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.btnBack.FlatAppearance.BorderSize = 0;
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnBack.ForeColor = System.Drawing.Color.White;
+            this.btnBack.Location = new System.Drawing.Point(12, 9);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(2);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(60, 23);
+            this.btnBack.TabIndex = 7;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            // 
             // DisplayBranch
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1060, 578);
+            this.ClientSize = new System.Drawing.Size(795, 470);
             this.Controls.Add(this.pnlGrid);
             this.Controls.Add(this.pnlToolbar);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlStatus);
-            this.MinimumSize = new System.Drawing.Size(900, 520);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.MinimumSize = new System.Drawing.Size(679, 430);
             this.Name = "DisplayBranch";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Branch Management - Mgobhozi Funeral Services";
@@ -346,5 +383,6 @@
         private System.Windows.Forms.TextBox txtSearch;
         private DSetTableAdapters.BRANCHTableAdapter branchTableAdapter1;
         private System.Windows.Forms.Button btnRestore;
+        private System.Windows.Forms.Button btnBack;
     }
 }

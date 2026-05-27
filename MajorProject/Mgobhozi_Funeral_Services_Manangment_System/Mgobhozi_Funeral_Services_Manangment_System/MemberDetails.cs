@@ -11,8 +11,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class MemberDetails : Form
     {
-        private const string ConnStr =
-            @"Data Source=YOUR_SERVER;Initial Catalog=YOUR_DB;Integrated Security=True;";
+        
 
         private string _type;
         private DataTable _fullTable = new DataTable(); 
@@ -28,67 +27,36 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             StyleGrid();
             ApplyMode();
-            LoadData();
+            
         }
 
-       
+
         private void ApplyMode()
         {
             switch (_type)
             {
-                case "UpdateMember":
-                    lblSubTitle.Text = "Edit Member Records";
-                    lblUpdate.Text = "Edit Member";
-                    lblSearchTitle.Text = "Search Members By ID:";
-                    lblType.Text = "Active Members";
-                    btnEdit.Visible = true;
-                    btnDel.Visible = false;
-                    btnShowDependents.Visible = false;
-                    btnShowMembers.Visible = false;
-                    btnDeleted.Visible = false;
-                    txtId.Visible = false;
-                    txtNameSurname.Visible = false;
-                    lblSelectedID.Visible = false;
-                    lblSelectedName.Visible = false;
-					memberTableAdapter1.FillByActive(dSet1.MEMBER);
-					dataGridView1.DataSource = dSet1.MEMBER;
-					break;
+
 
                 case "DeleteMember":
                     lblSubTitle.Text = "Delete Member Records";
                     lblUpdate.Text = "Delete Members";
                     lblSearchTitle.Text = "Search Member By ID:";
                     lblType.Text = "Active Members";
-                    btnEdit.Visible = false;
+
                     btnDel.Visible = true;
                     btnShowDependents.Visible = true;
                     btnShowMembers.Visible = false;
                     btnDeleted.Visible = true;
+                    btnDel.Visible = true;
                     txtId.Visible = false;
                     txtNameSurname.Visible = false;
                     lblSelectedID.Visible = false;
                     lblSelectedName.Visible = false;
-					memberTableAdapter1.FillByActive(dSet1.MEMBER);
-					dataGridView1.DataSource = dSet1.MEMBER;
-					break;
-
-                case "Display":
-                    lblSubTitle.Text = "View Member Records";
-                    lblUpdate.Text = "Member Details";
-                    lblSearchTitle.Text = "Search Members By ID:";
-                    lblType.Text = "Active Members";
-                    btnEdit.Visible = false;
-                    btnDel.Visible = false;
-                    btnShowDependents.Visible = true;
-                    btnShowBeneficiaries.Visible = true;
-                    btnShowMembers.Visible = false;
-                    btnDeleted.Visible = false;
-                    txtId.Visible = false;
-                    txtNameSurname.Visible = false;
-                    lblSelectedID.Visible = false;
-                    lblSelectedName.Visible = false;
+                    LoadData();
                     break;
-			}
+
+            }
+        
         }
 
        
@@ -101,7 +69,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
       
         private void StyleGrid()
         {
-            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.EnableHeadersVisualStyles = true;
             dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(21, 101, 192);
             dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
@@ -114,7 +82,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dataGridView1.DefaultCellStyle.SelectionForeColor = Color.FromArgb(21, 101, 192);
 
             dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 247, 255);
-
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
@@ -127,8 +94,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 				lblRecordCount.Text="0";
 			}
 			else
-			{
-                
+			{  
 				memberTableAdapter1.FillMemberByID(dSet1.MEMBER, txtSearch.Text + '%');
                 int recordCount = dataGridView1.Rows.Count;
 				lblRecordCount.Text = $"Records found: {recordCount}";
@@ -144,9 +110,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (e.RowIndex >= 0)
             {
-                selectedRow = dataGridView1.Rows[e.RowIndex];
-               
-                
+                selectedRow = dataGridView1.Rows[e.RowIndex];  
             }
         }
 
@@ -202,48 +166,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
      
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrEmpty(txtId.Text))
-            {
-                MessageBox.Show("Please select a member from the grid first.",
-                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var confirm = MessageBox.Show(
-                $"Are you sure you want to delete member: {txtNameSurname.Text}?",
-                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(ConnStr))
-                {
-                    conn.Open();
-                  
-                    string sql = "UPDATE MEMBER SET Status = 'Deleted' WHERE MemberID = @ID";
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@ID", txtId.Text);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                MessageBox.Show("Member deleted successfully.", "Deleted",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtId.Clear();
-                txtNameSurname.Clear();
-                LoadData();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error deleting member:\n" + ex.Message,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
+       
         private void btnEdit_Click(object sender, EventArgs e)
         {
             if (selectedRow != null)
@@ -303,9 +226,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         
         private void btnDeleted_Click(object sender, EventArgs e)
         {
-            DisplayMemberDetails displayMemberDetails =
-                new DisplayMemberDetails("Deleted");
-            displayMemberDetails.Show();
+            NavigationHelper.OpenInMdi(new DisplayMemberDetails("Deleted"));
         }
 
        
@@ -371,6 +292,35 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Please select a member from the grid first.",
                     "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void pnlFooter_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnDelete_Click_1(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a member to delete.", "Delete Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to delete the selected member?\nThis action cannot be undone.",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+            {
+                memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+                LoadData();
+                MessageBox.Show("Member deleted successfully.", "Delete Member",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
     }

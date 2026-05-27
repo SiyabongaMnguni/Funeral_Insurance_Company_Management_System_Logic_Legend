@@ -49,16 +49,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     txtPolicyNumber.ReadOnly = false;
                     break;
 
-                case "Update":
-                    lblSubTitle.Text = "Update an existing payment record.";
-                    btnSave.Visible = true;
-                    btnClear.Visible = false;
-                    btnCancelUpdate.Visible = true;
-                    btnSearch.Visible = false;
-                    txtPolicyNumber.ReadOnly = true;
-                    txtPolicyNumber.Text = "Policy number will appear here";
-                    cmbPaymentMethod.Enabled = true;   
-                    break;
+                
 
                 case "View":
                     lblSubTitle.Text = "View payment details.";
@@ -256,8 +247,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-            if (_mode == "Add")
-            {
+           
                 paymentTableAdapter1.InsertNewPayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToInt32(StaffSession.Current.StaffID), MemberID, Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), txtPaymentReferenceNumber.Text, Convert.ToInt32(txtReceiptNumber.Text), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), 0, DateTime.Now.ToString("yyyy-MM-dd"), Convert.ToDecimal(txtLatePaymentPenalty.Text), StaffSession.Current.StaffName, Convert.ToDecimal(txtPremiumAmount.Text), txtPaymentPeriod.Text);
 
                 MessageBox.Show(
@@ -268,18 +258,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     _mode == "Update" ? "Update Payment" : "Save Payment",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearAll();
-            }
-            else
-            {
-                paymentTableAdapter1.UpdatePayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), Convert.ToDecimal(txtPremiumAmount.Text), currentPayID);
-                MessageBox.Show(
-                    $"Payment record ready to be updated.\n\n" +
-                    $"Receipt No. : {txtReceiptNumber.Text}\n" +
-                    $"Reference   : {txtPaymentReferenceNumber.Text}\n\n" +
-                    "(Database save will be wired up here.)",
-                    _mode == "Update" ? "Update Payment" : "Save Payment",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+           
+           
             
         }
 

@@ -156,7 +156,7 @@
             // 
             // btnReturn
             // 
-            this.btnReturn.Location = new System.Drawing.Point(443, 9);
+            this.btnReturn.Location = new System.Drawing.Point(444, 9);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(82, 24);
             this.btnReturn.TabIndex = 3;
@@ -186,7 +186,7 @@
             this.btnShowBeneficiary.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnShowBeneficiary.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnShowBeneficiary.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.btnShowBeneficiary.Location = new System.Drawing.Point(799, 7);
+            this.btnShowBeneficiary.Location = new System.Drawing.Point(797, 5);
             this.btnShowBeneficiary.Margin = new System.Windows.Forms.Padding(2);
             this.btnShowBeneficiary.Name = "btnShowBeneficiary";
             this.btnShowBeneficiary.Size = new System.Drawing.Size(158, 28);

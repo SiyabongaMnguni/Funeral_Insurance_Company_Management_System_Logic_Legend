@@ -239,8 +239,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            ClearForm();
-            this.Close();
+            if(mode == "Edit")
+            {
+                    NavigationHelper.OpenInMdi(new PolicyTypeDetails("Edit"));
+            }
+            else
+            {
+                   NavigationHelper.OpenInMdi(new Menu());
+            }
+              
         }
 
         private void btnSaveUpdate_Click(object sender, EventArgs e)

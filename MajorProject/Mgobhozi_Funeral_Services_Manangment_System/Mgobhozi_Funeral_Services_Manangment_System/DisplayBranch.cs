@@ -139,11 +139,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
+
+            DialogResult response = MessageBox.Show(
+                        "Are you sure you want to delete this branch? This action can be undone from the Deleted Branches view.",
+                        "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+
+            if (response!=DialogResult.Yes)  
+                return;
+
             int branchId = Convert.ToInt32(dgvBranches.CurrentRow.Cells["BranchID"].Value);
             dgvBranches.CurrentCell = null;
             dgvBranches.ClearSelection();
 
             branchTableAdapter1.UpdateStatus("Inactive", branchId);
+
+            MessageBox.Show("Branch marked as deleted. You can restore it from the Deleted Branches view.",
+                "Branch Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             LoadBranches();
             UpdateButtonStates();
         }
@@ -243,5 +256,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         private void dgvBranches_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
+
+        private void txtSearch_TextChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            NavigationHelper.OpenInMdi(new Menu());
+        }
     }
 }

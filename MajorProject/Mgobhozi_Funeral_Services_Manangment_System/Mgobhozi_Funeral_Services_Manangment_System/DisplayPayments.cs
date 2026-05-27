@@ -30,15 +30,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnUpdate.Visible=false;
 
             }
-            else if (mode == "Update")
-            {
-                btnReturn.Visible = false;
-                btnUpdate.Visible = true;
-                btnDelete.Visible = false;
-                btnView.Visible = false;
-                btnDeleted.Visible = false;
-
-            }
+            
             else if (mode == "Delete")
             {
                 btnReturn.Visible = false;
@@ -110,7 +102,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnReturn_Click(object sender, EventArgs e)
         {
             if(dgvPayments.SelectedRows.Count == 0) return;
-            paymentTableAdapter1.UpdatePaymentStatus("Payed", Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value));
+            
+            paymentTableAdapter1.UpdatePaymentStatus("Paid", Convert.ToInt32(dgvPayments.SelectedRows[0].Cells[0].Value));
             paymentTableAdapter1.FillByDeleted(dSet1.PAYMENT);
         }
 
@@ -197,6 +190,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 paymentTableAdapter1.SearchByRef(dSet1.PAYMENT,txtSearch.Text);
             }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -24,7 +24,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            // ── Step 3: Run Main Menu (stays open for entire session) ──
+            // ── Step 3: Run Main Menu(stays open for entire session) ──
+            
             Application.Run(new Menu());
         }
     }

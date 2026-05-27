@@ -344,7 +344,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(86)))), ((int)(((byte)(210)))));
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(830, 640);
+            this.btnSave.Location = new System.Drawing.Point(830, 670);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(180, 40);
             this.btnSave.TabIndex = 29;

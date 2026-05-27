@@ -41,6 +41,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.picBackground = new System.Windows.Forms.PictureBox();
             this.pnlCard = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
@@ -55,9 +56,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lnkForgot = new System.Windows.Forms.LinkLabel();
             this.btnLogin = new System.Windows.Forms.Button();
             this.lblFooter = new System.Windows.Forms.Label();
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.btnBackHome = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.picBackground)).BeginInit();
             this.pnlCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -80,6 +82,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // pnlCard
             // 
             this.pnlCard.BackColor = System.Drawing.Color.White;
+            this.pnlCard.Controls.Add(this.btnBackHome);
             this.pnlCard.Controls.Add(this.picLogo);
             this.pnlCard.Controls.Add(this.lblTitle);
             this.pnlCard.Controls.Add(this.lblSubtitle);
@@ -251,6 +254,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.dSet1.DataSetName = "DSet";
             this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
+            // btnBackHome
+            // 
+            this.btnBackHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnBackHome.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBackHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBackHome.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnBackHome.ForeColor = System.Drawing.Color.White;
+            this.btnBackHome.Location = new System.Drawing.Point(30, 452);
+            this.btnBackHome.Name = "btnBackHome";
+            this.btnBackHome.Size = new System.Drawing.Size(360, 44);
+            this.btnBackHome.TabIndex = 14;
+            this.btnBackHome.Text = "BACK TO HOMEPAGE";
+            this.btnBackHome.UseVisualStyleBackColor = false;
+            this.btnBackHome.Click += new System.EventHandler(this.btnBackHome_Click);
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -283,5 +301,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private DSetTableAdapters.STAFFTableAdapter staffTableAdapter1;
         private DSet dSet1;
+        private System.Windows.Forms.Button btnBackHome;
     }
 }

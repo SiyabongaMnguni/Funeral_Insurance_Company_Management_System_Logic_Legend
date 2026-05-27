@@ -172,12 +172,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxIcon.Information);
                 return;
             }
-            int staffId = Convert.ToInt32(dgvArchivedStaff.SelectedRows[0].Cells[0].Value);
-            staffTableAdapter1.UpdateStatus("Active", staffId);
-            LoadArchivedStaff() ;
-            MessageBox.Show("Staff member returned to active list.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-
+            DialogResult response = MessageBox.Show(
+                        "Are you sure you want to return this staff member to the active list?",
+                        "Confirm Return", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (response == DialogResult.Yes)
+            {
+                int staffId = Convert.ToInt32(dgvArchivedStaff.SelectedRows[0].Cells[0].Value);
+                staffTableAdapter1.UpdateStatus("Active", staffId);
+                LoadArchivedStaff();
+                MessageBox.Show("Staff member returned to active list.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }else return;
         }
 
       
