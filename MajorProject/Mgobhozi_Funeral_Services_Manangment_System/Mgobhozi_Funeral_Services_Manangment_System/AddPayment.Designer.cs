@@ -450,10 +450,6 @@
             this.cmbPaymentStatus.Enabled = false;
             this.cmbPaymentStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbPaymentStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cmbPaymentStatus.Items.AddRange(new object[] {
-            "Payed",
-            "Pending",
-            "Deleted"});
             this.cmbPaymentStatus.Location = new System.Drawing.Point(513, 259);
             this.cmbPaymentStatus.Margin = new System.Windows.Forms.Padding(2);
             this.cmbPaymentStatus.Name = "cmbPaymentStatus";
