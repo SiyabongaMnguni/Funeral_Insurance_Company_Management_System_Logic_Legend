@@ -31,6 +31,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEditDependent.Visible = false;
                 btnSave.Visible = false;
                 btnNext.Visible = true;
+                btnEditPolicy.Visible = false;
             }
             else
             {

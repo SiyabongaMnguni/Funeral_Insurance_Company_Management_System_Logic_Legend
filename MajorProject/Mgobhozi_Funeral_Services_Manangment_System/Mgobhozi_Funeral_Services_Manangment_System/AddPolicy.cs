@@ -579,9 +579,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
          
             txtPolicyDescription.Text = policyRow["PolicyDescription"].ToString();
-            txtTerms.Text = policyRow["[TermsAndConditions]"].ToString(); 
+            txtTerms.Text = policyRow[8].ToString(); 
             dtpStartDate.Value = Convert.ToDateTime(policyRow["StartDate"]);
-            dtpExpiryDate.Value = Convert.ToDateTime(policyRow["ExpiryDate"]);
+            dtpExpiryDate.Value = Convert.ToDateTime(policyRow["ExiryDate"]);
 
        
             string savedStatus = policyRow["PolicyStatus"].ToString();

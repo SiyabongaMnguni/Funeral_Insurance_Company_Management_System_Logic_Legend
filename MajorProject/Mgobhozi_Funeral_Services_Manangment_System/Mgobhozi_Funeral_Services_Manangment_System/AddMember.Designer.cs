@@ -19,6 +19,7 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnEditPolicy = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnBack2 = new System.Windows.Forms.Button();
             this.btnEditBeneficiary = new System.Windows.Forms.Button();
@@ -81,7 +82,6 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
-            this.btnEditPolicy = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlStatusBar.SuspendLayout();
@@ -149,6 +149,21 @@
             this.pnlFooter.Padding = new System.Windows.Forms.Padding(16, 12, 16, 12);
             this.pnlFooter.Size = new System.Drawing.Size(1278, 66);
             this.pnlFooter.TabIndex = 3;
+            // 
+            // btnEditPolicy
+            // 
+            this.btnEditPolicy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(100)))), ((int)(((byte)(60)))));
+            this.btnEditPolicy.FlatAppearance.BorderSize = 0;
+            this.btnEditPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditPolicy.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnEditPolicy.ForeColor = System.Drawing.Color.White;
+            this.btnEditPolicy.Location = new System.Drawing.Point(535, 12);
+            this.btnEditPolicy.Name = "btnEditPolicy";
+            this.btnEditPolicy.Size = new System.Drawing.Size(175, 42);
+            this.btnEditPolicy.TabIndex = 6;
+            this.btnEditPolicy.Text = "EDIT POLICY";
+            this.btnEditPolicy.UseVisualStyleBackColor = false;
+            this.btnEditPolicy.Click += new System.EventHandler(this.btnEditPolicy_Click);
             // 
             // btnClear
             // 
@@ -905,21 +920,6 @@
             // notificationTableAdapter1
             // 
             this.notificationTableAdapter1.ClearBeforeFill = true;
-            // 
-            // btnEditPolicy
-            // 
-            this.btnEditPolicy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(100)))), ((int)(((byte)(60)))));
-            this.btnEditPolicy.FlatAppearance.BorderSize = 0;
-            this.btnEditPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditPolicy.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnEditPolicy.ForeColor = System.Drawing.Color.White;
-            this.btnEditPolicy.Location = new System.Drawing.Point(535, 12);
-            this.btnEditPolicy.Name = "btnEditPolicy";
-            this.btnEditPolicy.Size = new System.Drawing.Size(175, 42);
-            this.btnEditPolicy.TabIndex = 6;
-            this.btnEditPolicy.Text = "EDIT POLICY";
-            this.btnEditPolicy.UseVisualStyleBackColor = false;
-            this.btnEditPolicy.Click += new System.EventHandler(this.btnEditPolicy_Click);
             // 
             // AddMember
             // 
