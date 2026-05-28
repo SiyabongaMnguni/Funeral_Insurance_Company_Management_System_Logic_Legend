@@ -129,6 +129,12 @@
     <Compile Include="DisplayBranch.Designer.cs">
       <DependentUpon>DisplayBranch.cs</DependentUpon>
     </Compile>
+    <Compile Include="DisplayClaims.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DisplayClaims.Designer.cs">
+      <DependentUpon>DisplayClaims.cs</DependentUpon>
+    </Compile>
     <Compile Include="DisplayMemberDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -242,6 +248,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DisplayBranch.resx">
       <DependentUpon>DisplayBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DisplayClaims.resx">
+      <DependentUpon>DisplayClaims.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="DisplayMemberDetails.resx">
       <DependentUpon>DisplayMemberDetails.cs</DependentUpon>

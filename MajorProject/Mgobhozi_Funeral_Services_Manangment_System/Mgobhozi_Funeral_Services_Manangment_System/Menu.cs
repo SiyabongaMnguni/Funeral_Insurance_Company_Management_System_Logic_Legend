@@ -170,5 +170,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+
+        private void dISPLAYToolStripMenuItem2_Click(object sender, EventArgs e)
+            =>PrepareForm(new DisplayClaims());
+        
     }
 }

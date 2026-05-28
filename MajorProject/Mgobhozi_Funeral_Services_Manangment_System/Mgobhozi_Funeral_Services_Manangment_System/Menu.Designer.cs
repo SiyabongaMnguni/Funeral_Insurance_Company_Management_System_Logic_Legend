@@ -485,6 +485,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.rEPORTSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button1 = new System.Windows.Forms.Button();
             this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
+            this.dISPLAYToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.aRCHIVEToolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlStaffInfo.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -593,28 +595,28 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // aDDToolStripMenuItem
             // 
             this.aDDToolStripMenuItem.Name = "aDDToolStripMenuItem";
-            this.aDDToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.aDDToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aDDToolStripMenuItem.Text = "ADD";
             this.aDDToolStripMenuItem.Click += new System.EventHandler(this.aDDToolStripMenuItem_Click);
             // 
             // dISPLAYToolStripMenuItem
             // 
             this.dISPLAYToolStripMenuItem.Name = "dISPLAYToolStripMenuItem";
-            this.dISPLAYToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.dISPLAYToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.dISPLAYToolStripMenuItem.Text = "DISPLAY";
             this.dISPLAYToolStripMenuItem.Click += new System.EventHandler(this.dISPLAYToolStripMenuItem_Click);
             // 
             // mODIFYToolStripMenuItem1
             // 
             this.mODIFYToolStripMenuItem1.Name = "mODIFYToolStripMenuItem1";
-            this.mODIFYToolStripMenuItem1.Size = new System.Drawing.Size(124, 22);
+            this.mODIFYToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             this.mODIFYToolStripMenuItem1.Text = "MODIFY";
             this.mODIFYToolStripMenuItem1.Click += new System.EventHandler(this.mODIFYToolStripMenuItem1_Click);
             // 
             // aRCHIVEToolStripMenuItem
             // 
             this.aRCHIVEToolStripMenuItem.Name = "aRCHIVEToolStripMenuItem";
-            this.aRCHIVEToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
+            this.aRCHIVEToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aRCHIVEToolStripMenuItem.Text = "ARCHIVE";
             this.aRCHIVEToolStripMenuItem.Click += new System.EventHandler(this.aRCHIVEToolStripMenuItem_Click);
             // 
@@ -653,7 +655,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // cLAIMSToolStripMenuItem
             // 
             this.cLAIMSToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.aDDCLAIMToolStripMenuItem});
+            this.aDDCLAIMToolStripMenuItem,
+            this.dISPLAYToolStripMenuItem2,
+            this.aRCHIVEToolStripMenuItem5});
             this.cLAIMSToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.cLAIMSToolStripMenuItem.Name = "cLAIMSToolStripMenuItem";
             this.cLAIMSToolStripMenuItem.Size = new System.Drawing.Size(62, 20);
@@ -662,7 +666,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // aDDCLAIMToolStripMenuItem
             // 
             this.aDDCLAIMToolStripMenuItem.Name = "aDDCLAIMToolStripMenuItem";
-            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.aDDCLAIMToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aDDCLAIMToolStripMenuItem.Text = "ADD CLAIM";
             this.aDDCLAIMToolStripMenuItem.Click += new System.EventHandler(this.aDDCLAIMToolStripMenuItem_Click);
             // 
@@ -789,6 +793,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.claimTableAdapter1.ClearBeforeFill = true;
             // 
+            // dISPLAYToolStripMenuItem2
+            // 
+            this.dISPLAYToolStripMenuItem2.Name = "dISPLAYToolStripMenuItem2";
+            this.dISPLAYToolStripMenuItem2.Size = new System.Drawing.Size(180, 22);
+            this.dISPLAYToolStripMenuItem2.Text = "DISPLAY";
+            this.dISPLAYToolStripMenuItem2.Click += new System.EventHandler(this.dISPLAYToolStripMenuItem2_Click);
+            // 
+            // aRCHIVEToolStripMenuItem5
+            // 
+            this.aRCHIVEToolStripMenuItem5.Name = "aRCHIVEToolStripMenuItem5";
+            this.aRCHIVEToolStripMenuItem5.Size = new System.Drawing.Size(180, 22);
+            this.aRCHIVEToolStripMenuItem5.Text = "ARCHIVE";
+            // 
             // Menu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -842,5 +859,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.ToolStripMenuItem aRCHIVEToolStripMenuItem3;
         private System.Windows.Forms.ToolStripMenuItem dISPLAYToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem aRCHIVEToolStripMenuItem4;
+        private System.Windows.Forms.ToolStripMenuItem dISPLAYToolStripMenuItem2;
+        private System.Windows.Forms.ToolStripMenuItem aRCHIVEToolStripMenuItem5;
     }
 }
