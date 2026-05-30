@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MgobhoziFuneralServices;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -9,8 +10,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {
      
         private const decimal PenaltyRate = 0.05m;
-
-     
+        private MemberStatusView _statusPanel = null;
+        
         private string _selectedPolicyNumber = "";
         private decimal _premiumAmount = 0m;
         private string _mode;
@@ -33,9 +34,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         
             SetFormEnabled(false);
+            this.FormClosed += (s, ev) =>
+             {
+                if (_statusPanel != null && !_statusPanel.IsDisposed)
+                   _statusPanel.Close();
+           };
         }
 
-      
+
         private void ConfigureFormForMode()
         {
             switch (_mode)
@@ -195,8 +201,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPaymentPeriod.Enabled = enabled;
             cmbPaymentStatus.Enabled = enabled;
             btnSave.Enabled = enabled;
+            btnStatus.Enabled = enabled;
+            btnStatus.Visible = enabled;
 
-          
+
+
             if (btnClear.Visible)
                 btnClear.Enabled = enabled;
         }
@@ -325,9 +334,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnClear_Click(object sender, EventArgs e) => ClearAll();
         private void btnCancelUpdate_Click(object sender, EventArgs e) => this.Close();
         private void btnBack_Click(object sender, EventArgs e)
-            => NavigationHelper.OpenInMdiKeepParent(new DisplayPayments("Display"));
+        {
+            if (_statusPanel != null && !_statusPanel.IsDisposed)
+            {
+                _statusPanel.Close();
+            }
 
-   
+            NavigationHelper.OpenInMdiKeepParent(new DisplayPayments("Display"));
+        }
+
+
         private static string GenerateReceiptNumber()
             => DateTime.Now.ToString("mmss");
 
@@ -381,5 +397,75 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             }
         }
+
+        private void pnlBody_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+
+        private void btnStatus_Click(object sender, EventArgs e)
+        {
+            if (_statusPanel != null && !_statusPanel.IsDisposed)
+            {
+                _statusPanel.BringToFront();
+                return;
+            }
+
+            Form mdiParent = this.MdiParent;
+            if (mdiParent == null) return;
+
+        
+            System.Windows.Forms.MdiClient mdiClient = null;
+            foreach (Control c in mdiParent.Controls)
+            {
+                if (c is System.Windows.Forms.MdiClient mc)
+                {
+                    mdiClient = mc;
+                    break;
+                }
+            }
+            if (mdiClient == null) return;
+
+            int totalW = mdiClient.ClientSize.Width;
+            int totalH = mdiClient.ClientSize.Height;
+
+  
+            this.WindowState = FormWindowState.Normal;
+            this.Location = new System.Drawing.Point(0, 0);
+            this.Size = new System.Drawing.Size(totalW / 2, totalH);
+
+        
+            _statusPanel = new MemberStatusView();
+            _statusPanel.MdiParent = mdiParent;
+            _statusPanel.WindowState = FormWindowState.Normal;
+            _statusPanel.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            _statusPanel.Location = new System.Drawing.Point(totalW / 2, 0);
+            _statusPanel.Size = new System.Drawing.Size(totalW / 2, totalH);
+            _statusPanel.FormClosed += StatusPanel_Closed;
+            _statusPanel.Show();
+            _statusPanel.BringToFront();
+        }
+
+        private void StatusPanel_Closed(object sender, FormClosedEventArgs e)
+        {
+            _statusPanel = null;
+
+            Form mdiParent = this.MdiParent;
+            if (mdiParent == null || this.IsDisposed) return;
+
+            foreach (Control c in mdiParent.Controls)
+            {
+                if (c is System.Windows.Forms.MdiClient mc)
+                {
+                    this.WindowState = FormWindowState.Normal;
+                    this.Location = new System.Drawing.Point(0, 0);
+                    this.Size = new System.Drawing.Size(mc.ClientSize.Width, mc.ClientSize.Height);
+                    break;
+                }
+            }
+        }
+
+
     }
 }

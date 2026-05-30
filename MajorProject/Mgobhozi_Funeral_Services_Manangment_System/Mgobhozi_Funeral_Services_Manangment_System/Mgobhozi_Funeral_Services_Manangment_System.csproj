@@ -163,6 +163,12 @@
     <Compile Include="MemberDetails.Designer.cs">
       <DependentUpon>MemberDetails.cs</DependentUpon>
     </Compile>
+    <Compile Include="MemberStatusView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MemberStatusView.Designer.cs">
+      <DependentUpon>MemberStatusView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Menu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -263,6 +269,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MemberDetails.resx">
       <DependentUpon>MemberDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MemberStatusView.resx">
+      <DependentUpon>MemberStatusView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>

@@ -156,6 +156,7 @@
             // 
             // btnReturn
             // 
+            this.btnReturn.BackColor = System.Drawing.SystemColors.MenuHighlight;
             this.btnReturn.Location = new System.Drawing.Point(444, 9);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(82, 24);
@@ -214,6 +215,7 @@
             // 
             // btnEdit
             // 
+            this.btnEdit.BackColor = System.Drawing.SystemColors.MenuHighlight;
             this.btnEdit.Location = new System.Drawing.Point(552, 9);
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.Size = new System.Drawing.Size(82, 24);
