@@ -260,6 +260,7 @@
             this.Controls.Add(this.panelSearch);
             this.Controls.Add(this.panelHeader);
             this.Controls.Add(this.panelFooter);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MinimumSize = new System.Drawing.Size(700, 500);
             this.Name = "DisplayMemberDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

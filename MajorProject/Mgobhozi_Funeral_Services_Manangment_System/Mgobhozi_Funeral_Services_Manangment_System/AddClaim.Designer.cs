@@ -597,6 +597,7 @@
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MinimumSize = new System.Drawing.Size(1059, 680);
             this.Name = "AddClaim";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

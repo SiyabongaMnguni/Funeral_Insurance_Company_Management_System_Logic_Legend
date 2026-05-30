@@ -68,6 +68,7 @@
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.pnlMember.SuspendLayout();
@@ -75,6 +76,7 @@
             this.pnlFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -145,6 +147,7 @@
             // pnlMember
             // 
             this.pnlMember.BackColor = System.Drawing.Color.White;
+            this.pnlMember.Controls.Add(this.pictureBox1);
             this.pnlMember.Controls.Add(this.lblMemberDetails);
             this.pnlMember.Controls.Add(this.pnlMemberDivider);
             this.pnlMember.Controls.Add(this.lblMemberTitle);
@@ -632,6 +635,16 @@
             // 
             this.staffTableAdapter1.ClearBeforeFill = true;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
+            this.pictureBox1.Location = new System.Drawing.Point(53, 185);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(254, 175);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
+            // 
             // AddDependent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -658,6 +671,7 @@
             this.pnlFooter.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -716,5 +730,6 @@
         private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
         private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
         private DSetTableAdapters.STAFFTableAdapter staffTableAdapter1;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

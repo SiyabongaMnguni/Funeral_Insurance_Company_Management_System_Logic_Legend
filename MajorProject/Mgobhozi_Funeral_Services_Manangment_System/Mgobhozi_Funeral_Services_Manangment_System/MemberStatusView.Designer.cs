@@ -15,18 +15,18 @@
 
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblAppTitle = new System.Windows.Forms.Label();
             this.lblAppSubtitle = new System.Windows.Forms.Label();
             this.lblStatusPill = new System.Windows.Forms.Label();
-
             this.pnlWarning = new System.Windows.Forms.Panel();
             this.lblWarningIcon = new System.Windows.Forms.Label();
             this.lblWarningText = new System.Windows.Forms.Label();
-
             this.flwMain = new System.Windows.Forms.FlowLayoutPanel();
-
             this.pnlMember = new System.Windows.Forms.Panel();
             this.lblSecMember = new System.Windows.Forms.Label();
             this.lblFullName = new System.Windows.Forms.Label();
@@ -39,7 +39,6 @@
             this.txtPhone = new System.Windows.Forms.TextBox();
             this.lblAddress = new System.Windows.Forms.Label();
             this.txtAddress = new System.Windows.Forms.TextBox();
-
             this.pnlPolicy = new System.Windows.Forms.Panel();
             this.lblSecPolicy = new System.Windows.Forms.Label();
             this.lblPolicyNumber = new System.Windows.Forms.Label();
@@ -54,7 +53,6 @@
             this.txtStartDate = new System.Windows.Forms.TextBox();
             this.lblExpiryDate = new System.Windows.Forms.Label();
             this.txtExpiryDate = new System.Windows.Forms.TextBox();
-
             this.pnlMetrics = new System.Windows.Forms.Panel();
             this.pnlTotalPaid = new System.Windows.Forms.Panel();
             this.lblTotalPaidLbl = new System.Windows.Forms.Label();
@@ -65,7 +63,6 @@
             this.pnlBalance = new System.Windows.Forms.Panel();
             this.lblBalanceLbl = new System.Windows.Forms.Label();
             this.lblBalanceVal = new System.Windows.Forms.Label();
-
             this.pnlPayments = new System.Windows.Forms.Panel();
             this.lblSecPayments = new System.Windows.Forms.Label();
             this.lblRiskLabel = new System.Windows.Forms.Label();
@@ -77,178 +74,149 @@
             this.colMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-
             this.pnlDependents = new System.Windows.Forms.Panel();
             this.lblSecDependents = new System.Windows.Forms.Label();
             this.lblDepCount = new System.Windows.Forms.Label();
             this.dgvDependents = new System.Windows.Forms.DataGridView();
             this.colDepName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDepRelation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-
             this.pnlBeneficiaries = new System.Windows.Forms.Panel();
             this.lblSecBenef = new System.Windows.Forms.Label();
             this.dgvBeneficiaries = new System.Windows.Forms.DataGridView();
             this.colBenefName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colBenefRelation = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colBenefPct = new System.Windows.Forms.DataGridViewTextBoxColumn();
-
+            this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+            this.pnlWarning.SuspendLayout();
+            this.flwMain.SuspendLayout();
+            this.pnlMember.SuspendLayout();
+            this.pnlPolicy.SuspendLayout();
+            this.pnlMetrics.SuspendLayout();
+            this.pnlTotalPaid.SuspendLayout();
+            this.pnlPremium.SuspendLayout();
+            this.pnlBalance.SuspendLayout();
+            this.pnlPayments.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPayments)).BeginInit();
+            this.pnlDependents.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependents)).BeginInit();
+            this.pnlBeneficiaries.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBeneficiaries)).BeginInit();
             this.SuspendLayout();
-
-            // -------------------------------------------------------
+            // 
             // pnlHeader
-            // -------------------------------------------------------
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(18, 33, 58);
-            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.Height = 64;
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(33)))), ((int)(((byte)(58)))));
             this.pnlHeader.Controls.Add(this.picLogo);
             this.pnlHeader.Controls.Add(this.lblAppTitle);
             this.pnlHeader.Controls.Add(this.lblAppSubtitle);
             this.pnlHeader.Controls.Add(this.lblStatusPill);
-
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(506, 64);
+            this.pnlHeader.TabIndex = 1;
+            // 
             // picLogo
+            // 
+            this.picLogo.BackColor = System.Drawing.Color.White;
             this.picLogo.Location = new System.Drawing.Point(12, 12);
+            this.picLogo.Name = "picLogo";
             this.picLogo.Size = new System.Drawing.Size(40, 40);
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picLogo.BackColor = System.Drawing.Color.White;
-
+            this.picLogo.TabIndex = 0;
+            this.picLogo.TabStop = false;
+            // 
             // lblAppTitle
+            // 
             this.lblAppTitle.AutoSize = true;
             this.lblAppTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblAppTitle.ForeColor = System.Drawing.Color.White;
             this.lblAppTitle.Location = new System.Drawing.Point(60, 13);
+            this.lblAppTitle.Name = "lblAppTitle";
+            this.lblAppTitle.Size = new System.Drawing.Size(196, 20);
+            this.lblAppTitle.TabIndex = 1;
             this.lblAppTitle.Text = "Mgobhozi Funeral Services";
-
+            // 
             // lblAppSubtitle
+            // 
             this.lblAppSubtitle.AutoSize = true;
             this.lblAppSubtitle.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblAppSubtitle.Location = new System.Drawing.Point(62, 36);
+            this.lblAppSubtitle.Name = "lblAppSubtitle";
+            this.lblAppSubtitle.Size = new System.Drawing.Size(105, 12);
+            this.lblAppSubtitle.TabIndex = 2;
             this.lblAppSubtitle.Text = "MEMBER STATUS VIEW";
-
+            // 
             // lblStatusPill
-            this.lblStatusPill.AutoSize = false;
-            this.lblStatusPill.Size = new System.Drawing.Size(100, 24);
-            this.lblStatusPill.Location = new System.Drawing.Point(378, 20);
+            // 
+            this.lblStatusPill.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(251)))), ((int)(((byte)(235)))));
             this.lblStatusPill.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.lblStatusPill.ForeColor = System.Drawing.Color.FromArgb(217, 119, 6);
-            this.lblStatusPill.BackColor = System.Drawing.Color.FromArgb(255, 251, 235);
+            this.lblStatusPill.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(119)))), ((int)(((byte)(6)))));
+            this.lblStatusPill.Location = new System.Drawing.Point(378, 20);
+            this.lblStatusPill.Name = "lblStatusPill";
+            this.lblStatusPill.Size = new System.Drawing.Size(100, 24);
+            this.lblStatusPill.TabIndex = 3;
             this.lblStatusPill.Text = "At Risk";
             this.lblStatusPill.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
-            // -------------------------------------------------------
+            // 
             // pnlWarning
-            // -------------------------------------------------------
-            this.pnlWarning.BackColor = System.Drawing.Color.FromArgb(255, 251, 235);
-            this.pnlWarning.Dock = System.Windows.Forms.DockStyle.None;
-            this.pnlWarning.Width = 482;
-            this.pnlWarning.Height = 44;
-            this.pnlWarning.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            // 
+            this.pnlWarning.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(251)))), ((int)(((byte)(235)))));
             this.pnlWarning.Controls.Add(this.lblWarningIcon);
             this.pnlWarning.Controls.Add(this.lblWarningText);
-
+            this.pnlWarning.Location = new System.Drawing.Point(12, 10);
+            this.pnlWarning.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlWarning.Name = "pnlWarning";
+            this.pnlWarning.Size = new System.Drawing.Size(482, 44);
+            this.pnlWarning.TabIndex = 0;
+            // 
             // lblWarningIcon
+            // 
             this.lblWarningIcon.AutoSize = true;
             this.lblWarningIcon.Font = new System.Drawing.Font("Segoe UI", 13F);
-            this.lblWarningIcon.ForeColor = System.Drawing.Color.FromArgb(217, 119, 6);
+            this.lblWarningIcon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(119)))), ((int)(((byte)(6)))));
             this.lblWarningIcon.Location = new System.Drawing.Point(8, 10);
+            this.lblWarningIcon.Name = "lblWarningIcon";
+            this.lblWarningIcon.Size = new System.Drawing.Size(17, 25);
+            this.lblWarningIcon.TabIndex = 0;
             this.lblWarningIcon.Text = "!";
-
+            // 
             // lblWarningText
-            this.lblWarningText.AutoSize = false;
-            this.lblWarningText.Size = new System.Drawing.Size(440, 36);
-            this.lblWarningText.Location = new System.Drawing.Point(32, 4);
+            // 
             this.lblWarningText.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblWarningText.ForeColor = System.Drawing.Color.FromArgb(146, 64, 14);
-            this.lblWarningText.Text = "2 consecutive missed payments — policy will be terminated after a 3rd missed payment.";
-
-            // -------------------------------------------------------
+            this.lblWarningText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(64)))), ((int)(((byte)(14)))));
+            this.lblWarningText.Location = new System.Drawing.Point(32, 4);
+            this.lblWarningText.Name = "lblWarningText";
+            this.lblWarningText.Size = new System.Drawing.Size(440, 36);
+            this.lblWarningText.TabIndex = 1;
+            this.lblWarningText.Text = "2 consecutive missed payments — policy will be terminated after a 3rd missed paym" +
+    "ent.";
+            // 
+            // flwMain
+            // 
+            this.flwMain.AutoScroll = true;
+            this.flwMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(247)))));
+            this.flwMain.Controls.Add(this.pnlWarning);
+            this.flwMain.Controls.Add(this.pnlMember);
+            this.flwMain.Controls.Add(this.pnlPolicy);
+            this.flwMain.Controls.Add(this.pnlMetrics);
+            this.flwMain.Controls.Add(this.pnlPayments);
+            this.flwMain.Controls.Add(this.pnlDependents);
+            this.flwMain.Controls.Add(this.pnlBeneficiaries);
+            this.flwMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flwMain.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flwMain.Location = new System.Drawing.Point(0, 64);
+            this.flwMain.Name = "flwMain";
+            this.flwMain.Padding = new System.Windows.Forms.Padding(12, 10, 12, 12);
+            this.flwMain.Size = new System.Drawing.Size(506, 656);
+            this.flwMain.TabIndex = 0;
+            this.flwMain.WrapContents = false;
+            // 
             // pnlMember
-            // -------------------------------------------------------
+            // 
             this.pnlMember.BackColor = System.Drawing.Color.White;
-            this.pnlMember.Width = 482;
-            this.pnlMember.Height = 192;
-            this.pnlMember.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            this.lblSecMember.AutoSize = true;
-            this.lblSecMember.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblSecMember.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblSecMember.Location = new System.Drawing.Point(14, 12);
-            this.lblSecMember.Text = "MEMBER INFORMATION";
-
-            this.lblFullName.AutoSize = true;
-            this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblFullName.Location = new System.Drawing.Point(14, 36);
-            this.lblFullName.Text = "Full Name";
-
-            this.txtFullName.Location = new System.Drawing.Point(14, 52);
-            this.txtFullName.Size = new System.Drawing.Size(220, 24);
-            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtFullName.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtFullName.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtFullName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtFullName.ReadOnly = true;
-
-            this.lblMemberID.AutoSize = true;
-            this.lblMemberID.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblMemberID.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblMemberID.Location = new System.Drawing.Point(248, 36);
-            this.lblMemberID.Text = "Member ID";
-
-            this.txtMemberID.Location = new System.Drawing.Point(248, 52);
-            this.txtMemberID.Size = new System.Drawing.Size(220, 24);
-            this.txtMemberID.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtMemberID.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtMemberID.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtMemberID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtMemberID.ReadOnly = true;
-
-            this.lblIDNumber.AutoSize = true;
-            this.lblIDNumber.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblIDNumber.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblIDNumber.Location = new System.Drawing.Point(14, 88);
-            this.lblIDNumber.Text = "ID Number";
-
-            this.txtIDNumber.Location = new System.Drawing.Point(14, 104);
-            this.txtIDNumber.Size = new System.Drawing.Size(220, 24);
-            this.txtIDNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtIDNumber.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtIDNumber.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtIDNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtIDNumber.ReadOnly = true;
-
-            this.lblPhone.AutoSize = true;
-            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPhone.Location = new System.Drawing.Point(248, 88);
-            this.lblPhone.Text = "Phone";
-
-            this.txtPhone.Location = new System.Drawing.Point(248, 104);
-            this.txtPhone.Size = new System.Drawing.Size(220, 24);
-            this.txtPhone.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtPhone.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtPhone.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPhone.ReadOnly = true;
-
-            this.lblAddress.AutoSize = true;
-            this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblAddress.Location = new System.Drawing.Point(14, 140);
-            this.lblAddress.Text = "Address";
-
-            this.txtAddress.Location = new System.Drawing.Point(14, 156);
-            this.txtAddress.Size = new System.Drawing.Size(454, 24);
-            this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtAddress.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtAddress.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAddress.ReadOnly = true;
-
             this.pnlMember.Controls.Add(this.lblSecMember);
             this.pnlMember.Controls.Add(this.lblFullName);
             this.pnlMember.Controls.Add(this.txtFullName);
@@ -260,105 +228,141 @@
             this.pnlMember.Controls.Add(this.txtPhone);
             this.pnlMember.Controls.Add(this.lblAddress);
             this.pnlMember.Controls.Add(this.txtAddress);
-
-            // -------------------------------------------------------
+            this.pnlMember.Location = new System.Drawing.Point(12, 60);
+            this.pnlMember.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlMember.Name = "pnlMember";
+            this.pnlMember.Size = new System.Drawing.Size(482, 192);
+            this.pnlMember.TabIndex = 1;
+            // 
+            // lblSecMember
+            // 
+            this.lblSecMember.AutoSize = true;
+            this.lblSecMember.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSecMember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSecMember.Location = new System.Drawing.Point(14, 12);
+            this.lblSecMember.Name = "lblSecMember";
+            this.lblSecMember.Size = new System.Drawing.Size(123, 12);
+            this.lblSecMember.TabIndex = 0;
+            this.lblSecMember.Text = "MEMBER INFORMATION";
+            // 
+            // lblFullName
+            // 
+            this.lblFullName.AutoSize = true;
+            this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblFullName.Location = new System.Drawing.Point(14, 36);
+            this.lblFullName.Name = "lblFullName";
+            this.lblFullName.Size = new System.Drawing.Size(58, 13);
+            this.lblFullName.TabIndex = 1;
+            this.lblFullName.Text = "Full Name";
+            // 
+            // txtFullName
+            // 
+            this.txtFullName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtFullName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtFullName.Location = new System.Drawing.Point(14, 52);
+            this.txtFullName.Name = "txtFullName";
+            this.txtFullName.ReadOnly = true;
+            this.txtFullName.Size = new System.Drawing.Size(220, 23);
+            this.txtFullName.TabIndex = 2;
+            // 
+            // lblMemberID
+            // 
+            this.lblMemberID.AutoSize = true;
+            this.lblMemberID.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblMemberID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblMemberID.Location = new System.Drawing.Point(248, 36);
+            this.lblMemberID.Name = "lblMemberID";
+            this.lblMemberID.Size = new System.Drawing.Size(63, 13);
+            this.lblMemberID.TabIndex = 3;
+            this.lblMemberID.Text = "Member ID";
+            // 
+            // txtMemberID
+            // 
+            this.txtMemberID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtMemberID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMemberID.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtMemberID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtMemberID.Location = new System.Drawing.Point(248, 52);
+            this.txtMemberID.Name = "txtMemberID";
+            this.txtMemberID.ReadOnly = true;
+            this.txtMemberID.Size = new System.Drawing.Size(220, 23);
+            this.txtMemberID.TabIndex = 4;
+            // 
+            // lblIDNumber
+            // 
+            this.lblIDNumber.AutoSize = true;
+            this.lblIDNumber.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblIDNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblIDNumber.Location = new System.Drawing.Point(14, 88);
+            this.lblIDNumber.Name = "lblIDNumber";
+            this.lblIDNumber.Size = new System.Drawing.Size(62, 13);
+            this.lblIDNumber.TabIndex = 5;
+            this.lblIDNumber.Text = "ID Number";
+            // 
+            // txtIDNumber
+            // 
+            this.txtIDNumber.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtIDNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtIDNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtIDNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtIDNumber.Location = new System.Drawing.Point(14, 104);
+            this.txtIDNumber.Name = "txtIDNumber";
+            this.txtIDNumber.ReadOnly = true;
+            this.txtIDNumber.Size = new System.Drawing.Size(220, 23);
+            this.txtIDNumber.TabIndex = 6;
+            // 
+            // lblPhone
+            // 
+            this.lblPhone.AutoSize = true;
+            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblPhone.Location = new System.Drawing.Point(248, 88);
+            this.lblPhone.Name = "lblPhone";
+            this.lblPhone.Size = new System.Drawing.Size(40, 13);
+            this.lblPhone.TabIndex = 7;
+            this.lblPhone.Text = "Phone";
+            // 
+            // txtPhone
+            // 
+            this.txtPhone.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhone.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtPhone.Location = new System.Drawing.Point(248, 104);
+            this.txtPhone.Name = "txtPhone";
+            this.txtPhone.ReadOnly = true;
+            this.txtPhone.Size = new System.Drawing.Size(220, 23);
+            this.txtPhone.TabIndex = 8;
+            // 
+            // lblAddress
+            // 
+            this.lblAddress.AutoSize = true;
+            this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblAddress.Location = new System.Drawing.Point(14, 140);
+            this.lblAddress.Name = "lblAddress";
+            this.lblAddress.Size = new System.Drawing.Size(48, 13);
+            this.lblAddress.TabIndex = 9;
+            this.lblAddress.Text = "Address";
+            // 
+            // txtAddress
+            // 
+            this.txtAddress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAddress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtAddress.Location = new System.Drawing.Point(14, 156);
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.ReadOnly = true;
+            this.txtAddress.Size = new System.Drawing.Size(454, 23);
+            this.txtAddress.TabIndex = 10;
+            // 
             // pnlPolicy
-            // -------------------------------------------------------
+            // 
             this.pnlPolicy.BackColor = System.Drawing.Color.White;
-            this.pnlPolicy.Width = 482;
-            this.pnlPolicy.Height = 192;
-            this.pnlPolicy.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            this.lblSecPolicy.AutoSize = true;
-            this.lblSecPolicy.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblSecPolicy.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblSecPolicy.Location = new System.Drawing.Point(14, 12);
-            this.lblSecPolicy.Text = "POLICY DETAILS";
-
-            this.lblPolicyNumber.AutoSize = true;
-            this.lblPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblPolicyNumber.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPolicyNumber.Location = new System.Drawing.Point(14, 36);
-            this.lblPolicyNumber.Text = "Policy Number";
-
-            this.txtPolicyNumber.Location = new System.Drawing.Point(14, 52);
-            this.txtPolicyNumber.Size = new System.Drawing.Size(220, 24);
-            this.txtPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtPolicyNumber.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtPolicyNumber.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtPolicyNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPolicyNumber.ReadOnly = true;
-
-            this.lblPolicyType.AutoSize = true;
-            this.lblPolicyType.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblPolicyType.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPolicyType.Location = new System.Drawing.Point(248, 36);
-            this.lblPolicyType.Text = "Policy Type";
-
-            this.txtPolicyType.Location = new System.Drawing.Point(248, 52);
-            this.txtPolicyType.Size = new System.Drawing.Size(220, 24);
-            this.txtPolicyType.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtPolicyType.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtPolicyType.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtPolicyType.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPolicyType.ReadOnly = true;
-
-            this.lblCategory.AutoSize = true;
-            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblCategory.Location = new System.Drawing.Point(14, 88);
-            this.lblCategory.Text = "Category";
-
-            this.txtCategory.Location = new System.Drawing.Point(14, 104);
-            this.txtCategory.Size = new System.Drawing.Size(220, 24);
-            this.txtCategory.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtCategory.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtCategory.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtCategory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtCategory.ReadOnly = true;
-
-            this.lblPolicyStatus.AutoSize = true;
-            this.lblPolicyStatus.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblPolicyStatus.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPolicyStatus.Location = new System.Drawing.Point(248, 88);
-            this.lblPolicyStatus.Text = "Status";
-
-            this.txtPolicyStatus.Location = new System.Drawing.Point(248, 104);
-            this.txtPolicyStatus.Size = new System.Drawing.Size(220, 24);
-            this.txtPolicyStatus.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtPolicyStatus.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtPolicyStatus.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtPolicyStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPolicyStatus.ReadOnly = true;
-
-            this.lblStartDate.AutoSize = true;
-            this.lblStartDate.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblStartDate.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblStartDate.Location = new System.Drawing.Point(14, 140);
-            this.lblStartDate.Text = "Start Date";
-
-            this.txtStartDate.Location = new System.Drawing.Point(14, 156);
-            this.txtStartDate.Size = new System.Drawing.Size(220, 24);
-            this.txtStartDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtStartDate.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtStartDate.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtStartDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtStartDate.ReadOnly = true;
-
-            this.lblExpiryDate.AutoSize = true;
-            this.lblExpiryDate.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblExpiryDate.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblExpiryDate.Location = new System.Drawing.Point(248, 140);
-            this.lblExpiryDate.Text = "Expiry Date";
-
-            this.txtExpiryDate.Location = new System.Drawing.Point(248, 156);
-            this.txtExpiryDate.Size = new System.Drawing.Size(220, 24);
-            this.txtExpiryDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtExpiryDate.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.txtExpiryDate.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.txtExpiryDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtExpiryDate.ReadOnly = true;
-
             this.pnlPolicy.Controls.Add(this.lblSecPolicy);
             this.pnlPolicy.Controls.Add(this.lblPolicyNumber);
             this.pnlPolicy.Controls.Add(this.txtPolicyNumber);
@@ -372,157 +376,272 @@
             this.pnlPolicy.Controls.Add(this.txtStartDate);
             this.pnlPolicy.Controls.Add(this.lblExpiryDate);
             this.pnlPolicy.Controls.Add(this.txtExpiryDate);
-
-            // -------------------------------------------------------
-            // pnlMetrics  (3 sub-panels side by side)
-            // -------------------------------------------------------
-            this.pnlMetrics.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.pnlMetrics.Width = 482;
-            this.pnlMetrics.Height = 76;
-            this.pnlMetrics.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            // pnlTotalPaid
-            this.pnlTotalPaid.BackColor = System.Drawing.Color.White;
-            this.pnlTotalPaid.Location = new System.Drawing.Point(8, 8);
-            this.pnlTotalPaid.Size = new System.Drawing.Size(148, 58);
-
-            this.lblTotalPaidLbl.AutoSize = true;
-            this.lblTotalPaidLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblTotalPaidLbl.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblTotalPaidLbl.Location = new System.Drawing.Point(8, 8);
-            this.lblTotalPaidLbl.Text = "Total Paid";
-
-            this.lblTotalPaidVal.AutoSize = true;
-            this.lblTotalPaidVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblTotalPaidVal.ForeColor = System.Drawing.Color.FromArgb(22, 163, 74);
-            this.lblTotalPaidVal.Location = new System.Drawing.Point(8, 24);
-            this.lblTotalPaidVal.Text = "R -";
-
-            this.pnlTotalPaid.Controls.Add(this.lblTotalPaidLbl);
-            this.pnlTotalPaid.Controls.Add(this.lblTotalPaidVal);
-
-            // pnlPremium
-            this.pnlPremium.BackColor = System.Drawing.Color.White;
-            this.pnlPremium.Location = new System.Drawing.Point(164, 8);
-            this.pnlPremium.Size = new System.Drawing.Size(148, 58);
-
-            this.lblPremiumLbl.AutoSize = true;
-            this.lblPremiumLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblPremiumLbl.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPremiumLbl.Location = new System.Drawing.Point(8, 8);
-            this.lblPremiumLbl.Text = "Monthly Premium";
-
-            this.lblPremiumVal.AutoSize = true;
-            this.lblPremiumVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblPremiumVal.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.lblPremiumVal.Location = new System.Drawing.Point(8, 24);
-            this.lblPremiumVal.Text = "R -";
-
-            this.pnlPremium.Controls.Add(this.lblPremiumLbl);
-            this.pnlPremium.Controls.Add(this.lblPremiumVal);
-
-            // pnlBalance
-            this.pnlBalance.BackColor = System.Drawing.Color.White;
-            this.pnlBalance.Location = new System.Drawing.Point(320, 8);
-            this.pnlBalance.Size = new System.Drawing.Size(148, 58);
-
-            this.lblBalanceLbl.AutoSize = true;
-            this.lblBalanceLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblBalanceLbl.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblBalanceLbl.Location = new System.Drawing.Point(8, 8);
-            this.lblBalanceLbl.Text = "Balance Due";
-
-            this.lblBalanceVal.AutoSize = true;
-            this.lblBalanceVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblBalanceVal.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.lblBalanceVal.Location = new System.Drawing.Point(8, 24);
-            this.lblBalanceVal.Text = "R -";
-
-            this.pnlBalance.Controls.Add(this.lblBalanceLbl);
-            this.pnlBalance.Controls.Add(this.lblBalanceVal);
-
+            this.pnlPolicy.Location = new System.Drawing.Point(12, 258);
+            this.pnlPolicy.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlPolicy.Name = "pnlPolicy";
+            this.pnlPolicy.Size = new System.Drawing.Size(482, 192);
+            this.pnlPolicy.TabIndex = 2;
+            // 
+            // lblSecPolicy
+            // 
+            this.lblSecPolicy.AutoSize = true;
+            this.lblSecPolicy.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSecPolicy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSecPolicy.Location = new System.Drawing.Point(14, 12);
+            this.lblSecPolicy.Name = "lblSecPolicy";
+            this.lblSecPolicy.Size = new System.Drawing.Size(80, 12);
+            this.lblSecPolicy.TabIndex = 0;
+            this.lblSecPolicy.Text = "POLICY DETAILS";
+            // 
+            // lblPolicyNumber
+            // 
+            this.lblPolicyNumber.AutoSize = true;
+            this.lblPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPolicyNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblPolicyNumber.Location = new System.Drawing.Point(14, 36);
+            this.lblPolicyNumber.Name = "lblPolicyNumber";
+            this.lblPolicyNumber.Size = new System.Drawing.Size(80, 13);
+            this.lblPolicyNumber.TabIndex = 1;
+            this.lblPolicyNumber.Text = "Policy Number";
+            // 
+            // txtPolicyNumber
+            // 
+            this.txtPolicyNumber.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtPolicyNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPolicyNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtPolicyNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtPolicyNumber.Location = new System.Drawing.Point(14, 52);
+            this.txtPolicyNumber.Name = "txtPolicyNumber";
+            this.txtPolicyNumber.ReadOnly = true;
+            this.txtPolicyNumber.Size = new System.Drawing.Size(220, 23);
+            this.txtPolicyNumber.TabIndex = 2;
+            // 
+            // lblPolicyType
+            // 
+            this.lblPolicyType.AutoSize = true;
+            this.lblPolicyType.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPolicyType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblPolicyType.Location = new System.Drawing.Point(248, 36);
+            this.lblPolicyType.Name = "lblPolicyType";
+            this.lblPolicyType.Size = new System.Drawing.Size(61, 13);
+            this.lblPolicyType.TabIndex = 3;
+            this.lblPolicyType.Text = "Policy Type";
+            // 
+            // txtPolicyType
+            // 
+            this.txtPolicyType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtPolicyType.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPolicyType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtPolicyType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtPolicyType.Location = new System.Drawing.Point(248, 52);
+            this.txtPolicyType.Name = "txtPolicyType";
+            this.txtPolicyType.ReadOnly = true;
+            this.txtPolicyType.Size = new System.Drawing.Size(220, 23);
+            this.txtPolicyType.TabIndex = 4;
+            // 
+            // lblCategory
+            // 
+            this.lblCategory.AutoSize = true;
+            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblCategory.Location = new System.Drawing.Point(14, 88);
+            this.lblCategory.Name = "lblCategory";
+            this.lblCategory.Size = new System.Drawing.Size(53, 13);
+            this.lblCategory.TabIndex = 5;
+            this.lblCategory.Text = "Category";
+            // 
+            // txtCategory
+            // 
+            this.txtCategory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtCategory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtCategory.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtCategory.Location = new System.Drawing.Point(14, 104);
+            this.txtCategory.Name = "txtCategory";
+            this.txtCategory.ReadOnly = true;
+            this.txtCategory.Size = new System.Drawing.Size(220, 23);
+            this.txtCategory.TabIndex = 6;
+            // 
+            // lblPolicyStatus
+            // 
+            this.lblPolicyStatus.AutoSize = true;
+            this.lblPolicyStatus.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPolicyStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblPolicyStatus.Location = new System.Drawing.Point(248, 88);
+            this.lblPolicyStatus.Name = "lblPolicyStatus";
+            this.lblPolicyStatus.Size = new System.Drawing.Size(39, 13);
+            this.lblPolicyStatus.TabIndex = 7;
+            this.lblPolicyStatus.Text = "Status";
+            // 
+            // txtPolicyStatus
+            // 
+            this.txtPolicyStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtPolicyStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPolicyStatus.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtPolicyStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtPolicyStatus.Location = new System.Drawing.Point(248, 104);
+            this.txtPolicyStatus.Name = "txtPolicyStatus";
+            this.txtPolicyStatus.ReadOnly = true;
+            this.txtPolicyStatus.Size = new System.Drawing.Size(220, 23);
+            this.txtPolicyStatus.TabIndex = 8;
+            // 
+            // lblStartDate
+            // 
+            this.lblStartDate.AutoSize = true;
+            this.lblStartDate.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblStartDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblStartDate.Location = new System.Drawing.Point(14, 140);
+            this.lblStartDate.Name = "lblStartDate";
+            this.lblStartDate.Size = new System.Drawing.Size(58, 13);
+            this.lblStartDate.TabIndex = 9;
+            this.lblStartDate.Text = "Start Date";
+            // 
+            // txtStartDate
+            // 
+            this.txtStartDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtStartDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtStartDate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtStartDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtStartDate.Location = new System.Drawing.Point(14, 156);
+            this.txtStartDate.Name = "txtStartDate";
+            this.txtStartDate.ReadOnly = true;
+            this.txtStartDate.Size = new System.Drawing.Size(220, 23);
+            this.txtStartDate.TabIndex = 10;
+            // 
+            // lblExpiryDate
+            // 
+            this.lblExpiryDate.AutoSize = true;
+            this.lblExpiryDate.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblExpiryDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblExpiryDate.Location = new System.Drawing.Point(248, 140);
+            this.lblExpiryDate.Name = "lblExpiryDate";
+            this.lblExpiryDate.Size = new System.Drawing.Size(64, 13);
+            this.lblExpiryDate.TabIndex = 11;
+            this.lblExpiryDate.Text = "Expiry Date";
+            // 
+            // txtExpiryDate
+            // 
+            this.txtExpiryDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            this.txtExpiryDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtExpiryDate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtExpiryDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtExpiryDate.Location = new System.Drawing.Point(248, 156);
+            this.txtExpiryDate.Name = "txtExpiryDate";
+            this.txtExpiryDate.ReadOnly = true;
+            this.txtExpiryDate.Size = new System.Drawing.Size(220, 23);
+            this.txtExpiryDate.TabIndex = 12;
+            // 
+            // pnlMetrics
+            // 
+            this.pnlMetrics.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
             this.pnlMetrics.Controls.Add(this.pnlTotalPaid);
             this.pnlMetrics.Controls.Add(this.pnlPremium);
             this.pnlMetrics.Controls.Add(this.pnlBalance);
-
-            // -------------------------------------------------------
+            this.pnlMetrics.Location = new System.Drawing.Point(12, 456);
+            this.pnlMetrics.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlMetrics.Name = "pnlMetrics";
+            this.pnlMetrics.Size = new System.Drawing.Size(482, 76);
+            this.pnlMetrics.TabIndex = 3;
+            // 
+            // pnlTotalPaid
+            // 
+            this.pnlTotalPaid.BackColor = System.Drawing.Color.White;
+            this.pnlTotalPaid.Controls.Add(this.lblTotalPaidLbl);
+            this.pnlTotalPaid.Controls.Add(this.lblTotalPaidVal);
+            this.pnlTotalPaid.Location = new System.Drawing.Point(8, 8);
+            this.pnlTotalPaid.Name = "pnlTotalPaid";
+            this.pnlTotalPaid.Size = new System.Drawing.Size(148, 58);
+            this.pnlTotalPaid.TabIndex = 0;
+            // 
+            // lblTotalPaidLbl
+            // 
+            this.lblTotalPaidLbl.AutoSize = true;
+            this.lblTotalPaidLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblTotalPaidLbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblTotalPaidLbl.Location = new System.Drawing.Point(8, 8);
+            this.lblTotalPaidLbl.Name = "lblTotalPaidLbl";
+            this.lblTotalPaidLbl.Size = new System.Drawing.Size(47, 12);
+            this.lblTotalPaidLbl.TabIndex = 0;
+            this.lblTotalPaidLbl.Text = "Total Paid";
+            // 
+            // lblTotalPaidVal
+            // 
+            this.lblTotalPaidVal.AutoSize = true;
+            this.lblTotalPaidVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblTotalPaidVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
+            this.lblTotalPaidVal.Location = new System.Drawing.Point(8, 24);
+            this.lblTotalPaidVal.Name = "lblTotalPaidVal";
+            this.lblTotalPaidVal.Size = new System.Drawing.Size(36, 25);
+            this.lblTotalPaidVal.TabIndex = 1;
+            this.lblTotalPaidVal.Text = "R -";
+            // 
+            // pnlPremium
+            // 
+            this.pnlPremium.BackColor = System.Drawing.Color.White;
+            this.pnlPremium.Controls.Add(this.lblPremiumLbl);
+            this.pnlPremium.Controls.Add(this.lblPremiumVal);
+            this.pnlPremium.Location = new System.Drawing.Point(164, 8);
+            this.pnlPremium.Name = "pnlPremium";
+            this.pnlPremium.Size = new System.Drawing.Size(148, 58);
+            this.pnlPremium.TabIndex = 1;
+            // 
+            // lblPremiumLbl
+            // 
+            this.lblPremiumLbl.AutoSize = true;
+            this.lblPremiumLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblPremiumLbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblPremiumLbl.Location = new System.Drawing.Point(8, 8);
+            this.lblPremiumLbl.Name = "lblPremiumLbl";
+            this.lblPremiumLbl.Size = new System.Drawing.Size(85, 12);
+            this.lblPremiumLbl.TabIndex = 0;
+            this.lblPremiumLbl.Text = "Monthly Premium";
+            // 
+            // lblPremiumVal
+            // 
+            this.lblPremiumVal.AutoSize = true;
+            this.lblPremiumVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblPremiumVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblPremiumVal.Location = new System.Drawing.Point(8, 24);
+            this.lblPremiumVal.Name = "lblPremiumVal";
+            this.lblPremiumVal.Size = new System.Drawing.Size(36, 25);
+            this.lblPremiumVal.TabIndex = 1;
+            this.lblPremiumVal.Text = "R -";
+            // 
+            // pnlBalance
+            // 
+            this.pnlBalance.BackColor = System.Drawing.Color.White;
+            this.pnlBalance.Controls.Add(this.lblBalanceLbl);
+            this.pnlBalance.Controls.Add(this.lblBalanceVal);
+            this.pnlBalance.Location = new System.Drawing.Point(320, 8);
+            this.pnlBalance.Name = "pnlBalance";
+            this.pnlBalance.Size = new System.Drawing.Size(148, 58);
+            this.pnlBalance.TabIndex = 2;
+            // 
+            // lblBalanceLbl
+            // 
+            this.lblBalanceLbl.AutoSize = true;
+            this.lblBalanceLbl.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblBalanceLbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblBalanceLbl.Location = new System.Drawing.Point(8, 8);
+            this.lblBalanceLbl.Name = "lblBalanceLbl";
+            this.lblBalanceLbl.Size = new System.Drawing.Size(60, 12);
+            this.lblBalanceLbl.TabIndex = 0;
+            this.lblBalanceLbl.Text = "Balance Due";
+            // 
+            // lblBalanceVal
+            // 
+            this.lblBalanceVal.AutoSize = true;
+            this.lblBalanceVal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblBalanceVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.lblBalanceVal.Location = new System.Drawing.Point(8, 24);
+            this.lblBalanceVal.Name = "lblBalanceVal";
+            this.lblBalanceVal.Size = new System.Drawing.Size(36, 25);
+            this.lblBalanceVal.TabIndex = 1;
+            this.lblBalanceVal.Text = "R -";
+            // 
             // pnlPayments
-            // -------------------------------------------------------
+            // 
             this.pnlPayments.BackColor = System.Drawing.Color.White;
-            this.pnlPayments.Width = 482;
-            this.pnlPayments.Height = 268;
-            this.pnlPayments.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            this.lblSecPayments.AutoSize = true;
-            this.lblSecPayments.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblSecPayments.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblSecPayments.Location = new System.Drawing.Point(14, 12);
-            this.lblSecPayments.Text = "PAYMENT STATUS";
-
-            this.lblRiskLabel.AutoSize = true;
-            this.lblRiskLabel.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblRiskLabel.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.lblRiskLabel.Location = new System.Drawing.Point(14, 34);
-            this.lblRiskLabel.Text = "Termination Risk";
-
-            this.lblRiskValue.AutoSize = true;
-            this.lblRiskValue.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.lblRiskValue.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.lblRiskValue.Location = new System.Drawing.Point(370, 34);
-            this.lblRiskValue.Text = "HIGH - 67%";
-
-            this.progressRisk.Location = new System.Drawing.Point(14, 54);
-            this.progressRisk.Size = new System.Drawing.Size(454, 10);
-            this.progressRisk.Value = 67;
-            this.progressRisk.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.progressRisk.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-
-            this.lblRiskLow.AutoSize = true;
-            this.lblRiskLow.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblRiskLow.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblRiskLow.Location = new System.Drawing.Point(14, 68);
-            this.lblRiskLow.Text = "0 missed";
-
-            this.lblRiskHigh.AutoSize = true;
-            this.lblRiskHigh.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblRiskHigh.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblRiskHigh.Location = new System.Drawing.Point(418, 68);
-            this.lblRiskHigh.Text = "Terminated";
-
-            // dgvPayments
-            this.dgvPayments.Location = new System.Drawing.Point(14, 88);
-            this.dgvPayments.Size = new System.Drawing.Size(454, 164);
-            this.dgvPayments.AllowUserToAddRows = false;
-            this.dgvPayments.AllowUserToDeleteRows = false;
-            this.dgvPayments.ReadOnly = true;
-            this.dgvPayments.RowHeadersVisible = false;
-            this.dgvPayments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPayments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvPayments.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.dgvPayments.BackgroundColor = System.Drawing.Color.White;
-            this.dgvPayments.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvPayments.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.dgvPayments.RowTemplate.Height = 28;
-            this.dgvPayments.EnableHeadersVisualStyles = false;
-            this.dgvPayments.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.dgvPayments.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.dgvPayments.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-
-            this.colMonth.HeaderText = "Month";
-            this.colMonth.Name = "colMonth";
-            this.colMonth.FillWeight = 40;
-
-            this.colAmount.HeaderText = "Amount";
-            this.colAmount.Name = "colAmount";
-            this.colAmount.FillWeight = 30;
-
-            this.colStatus.HeaderText = "Status";
-            this.colStatus.Name = "colStatus";
-            this.colStatus.FillWeight = 30;
-
-            this.dgvPayments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-                this.colMonth, this.colAmount, this.colStatus });
-
             this.pnlPayments.Controls.Add(this.lblSecPayments);
             this.pnlPayments.Controls.Add(this.lblRiskLabel);
             this.pnlPayments.Controls.Add(this.lblRiskValue);
@@ -530,149 +649,320 @@
             this.pnlPayments.Controls.Add(this.lblRiskLow);
             this.pnlPayments.Controls.Add(this.lblRiskHigh);
             this.pnlPayments.Controls.Add(this.dgvPayments);
-
-            // -------------------------------------------------------
+            this.pnlPayments.Location = new System.Drawing.Point(12, 538);
+            this.pnlPayments.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlPayments.Name = "pnlPayments";
+            this.pnlPayments.Size = new System.Drawing.Size(482, 268);
+            this.pnlPayments.TabIndex = 4;
+            // 
+            // lblSecPayments
+            // 
+            this.lblSecPayments.AutoSize = true;
+            this.lblSecPayments.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSecPayments.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSecPayments.Location = new System.Drawing.Point(14, 12);
+            this.lblSecPayments.Name = "lblSecPayments";
+            this.lblSecPayments.Size = new System.Drawing.Size(90, 12);
+            this.lblSecPayments.TabIndex = 0;
+            this.lblSecPayments.Text = "PAYMENT STATUS";
+            // 
+            // lblRiskLabel
+            // 
+            this.lblRiskLabel.AutoSize = true;
+            this.lblRiskLabel.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblRiskLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.lblRiskLabel.Location = new System.Drawing.Point(14, 34);
+            this.lblRiskLabel.Name = "lblRiskLabel";
+            this.lblRiskLabel.Size = new System.Drawing.Size(95, 15);
+            this.lblRiskLabel.TabIndex = 1;
+            this.lblRiskLabel.Text = "Termination Risk";
+            // 
+            // lblRiskValue
+            // 
+            this.lblRiskValue.AutoSize = true;
+            this.lblRiskValue.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblRiskValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.lblRiskValue.Location = new System.Drawing.Point(370, 34);
+            this.lblRiskValue.Name = "lblRiskValue";
+            this.lblRiskValue.Size = new System.Drawing.Size(73, 15);
+            this.lblRiskValue.TabIndex = 2;
+            this.lblRiskValue.Text = "HIGH - 67%";
+            // 
+            // progressRisk
+            // 
+            this.progressRisk.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.progressRisk.Location = new System.Drawing.Point(14, 54);
+            this.progressRisk.Name = "progressRisk";
+            this.progressRisk.Size = new System.Drawing.Size(454, 10);
+            this.progressRisk.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.progressRisk.TabIndex = 3;
+            this.progressRisk.Value = 67;
+            // 
+            // lblRiskLow
+            // 
+            this.lblRiskLow.AutoSize = true;
+            this.lblRiskLow.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblRiskLow.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblRiskLow.Location = new System.Drawing.Point(14, 68);
+            this.lblRiskLow.Name = "lblRiskLow";
+            this.lblRiskLow.Size = new System.Drawing.Size(43, 12);
+            this.lblRiskLow.TabIndex = 4;
+            this.lblRiskLow.Text = "0 missed";
+            // 
+            // lblRiskHigh
+            // 
+            this.lblRiskHigh.AutoSize = true;
+            this.lblRiskHigh.Font = new System.Drawing.Font("Segoe UI", 7.5F);
+            this.lblRiskHigh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblRiskHigh.Location = new System.Drawing.Point(418, 68);
+            this.lblRiskHigh.Name = "lblRiskHigh";
+            this.lblRiskHigh.Size = new System.Drawing.Size(53, 12);
+            this.lblRiskHigh.TabIndex = 5;
+            this.lblRiskHigh.Text = "Terminated";
+            // 
+            // dgvPayments
+            // 
+            this.dgvPayments.AllowUserToAddRows = false;
+            this.dgvPayments.AllowUserToDeleteRows = false;
+            this.dgvPayments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvPayments.BackgroundColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvPayments.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvPayments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMonth,
+            this.colAmount,
+            this.colStatus});
+            this.dgvPayments.EnableHeadersVisualStyles = false;
+            this.dgvPayments.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.dgvPayments.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.dgvPayments.Location = new System.Drawing.Point(14, 88);
+            this.dgvPayments.Name = "dgvPayments";
+            this.dgvPayments.ReadOnly = true;
+            this.dgvPayments.RowHeadersVisible = false;
+            this.dgvPayments.RowTemplate.Height = 28;
+            this.dgvPayments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvPayments.Size = new System.Drawing.Size(454, 164);
+            this.dgvPayments.TabIndex = 6;
+            // 
+            // colMonth
+            // 
+            this.colMonth.FillWeight = 40F;
+            this.colMonth.HeaderText = "Month";
+            this.colMonth.Name = "colMonth";
+            this.colMonth.ReadOnly = true;
+            // 
+            // colAmount
+            // 
+            this.colAmount.FillWeight = 30F;
+            this.colAmount.HeaderText = "Amount";
+            this.colAmount.Name = "colAmount";
+            this.colAmount.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            this.colStatus.FillWeight = 30F;
+            this.colStatus.HeaderText = "Status";
+            this.colStatus.Name = "colStatus";
+            this.colStatus.ReadOnly = true;
+            // 
             // pnlDependents
-            // -------------------------------------------------------
+            // 
             this.pnlDependents.BackColor = System.Drawing.Color.White;
-            this.pnlDependents.Width = 482;
-            this.pnlDependents.Height = 160;
-            this.pnlDependents.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            this.lblSecDependents.AutoSize = true;
-            this.lblSecDependents.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblSecDependents.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblSecDependents.Location = new System.Drawing.Point(14, 12);
-            this.lblSecDependents.Text = "DEPENDENTS";
-
-            this.lblDepCount.AutoSize = true;
-            this.lblDepCount.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblDepCount.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblDepCount.Location = new System.Drawing.Point(110, 13);
-            this.lblDepCount.Text = "3 registered";
-
-            // dgvDependents
-            this.dgvDependents.Location = new System.Drawing.Point(14, 34);
-            this.dgvDependents.Size = new System.Drawing.Size(454, 112);
-            this.dgvDependents.AllowUserToAddRows = false;
-            this.dgvDependents.AllowUserToDeleteRows = false;
-            this.dgvDependents.ReadOnly = true;
-            this.dgvDependents.RowHeadersVisible = false;
-            this.dgvDependents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDependents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDependents.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.dgvDependents.BackgroundColor = System.Drawing.Color.White;
-            this.dgvDependents.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvDependents.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.dgvDependents.RowTemplate.Height = 28;
-            this.dgvDependents.EnableHeadersVisualStyles = false;
-            this.dgvDependents.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.dgvDependents.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.dgvDependents.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-
-            this.colDepName.HeaderText = "Full Name";
-            this.colDepName.Name = "colDepName";
-            this.colDepName.FillWeight = 60;
-
-            this.colDepRelation.HeaderText = "Relationship";
-            this.colDepRelation.Name = "colDepRelation";
-            this.colDepRelation.FillWeight = 40;
-
-            this.dgvDependents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-                this.colDepName, this.colDepRelation });
-
             this.pnlDependents.Controls.Add(this.lblSecDependents);
             this.pnlDependents.Controls.Add(this.lblDepCount);
             this.pnlDependents.Controls.Add(this.dgvDependents);
-
-            // -------------------------------------------------------
+            this.pnlDependents.Location = new System.Drawing.Point(12, 812);
+            this.pnlDependents.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlDependents.Name = "pnlDependents";
+            this.pnlDependents.Size = new System.Drawing.Size(482, 160);
+            this.pnlDependents.TabIndex = 5;
+            // 
+            // lblSecDependents
+            // 
+            this.lblSecDependents.AutoSize = true;
+            this.lblSecDependents.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSecDependents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSecDependents.Location = new System.Drawing.Point(14, 12);
+            this.lblSecDependents.Name = "lblSecDependents";
+            this.lblSecDependents.Size = new System.Drawing.Size(68, 12);
+            this.lblSecDependents.TabIndex = 0;
+            this.lblSecDependents.Text = "DEPENDENTS";
+            // 
+            // lblDepCount
+            // 
+            this.lblDepCount.AutoSize = true;
+            this.lblDepCount.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblDepCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblDepCount.Location = new System.Drawing.Point(110, 13);
+            this.lblDepCount.Name = "lblDepCount";
+            this.lblDepCount.Size = new System.Drawing.Size(68, 13);
+            this.lblDepCount.TabIndex = 1;
+            this.lblDepCount.Text = "3 registered";
+            // 
+            // dgvDependents
+            // 
+            this.dgvDependents.AllowUserToAddRows = false;
+            this.dgvDependents.AllowUserToDeleteRows = false;
+            this.dgvDependents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDependents.BackgroundColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDependents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvDependents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colDepName,
+            this.colDepRelation});
+            this.dgvDependents.EnableHeadersVisualStyles = false;
+            this.dgvDependents.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.dgvDependents.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.dgvDependents.Location = new System.Drawing.Point(14, 34);
+            this.dgvDependents.Name = "dgvDependents";
+            this.dgvDependents.ReadOnly = true;
+            this.dgvDependents.RowHeadersVisible = false;
+            this.dgvDependents.RowTemplate.Height = 28;
+            this.dgvDependents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDependents.Size = new System.Drawing.Size(454, 112);
+            this.dgvDependents.TabIndex = 2;
+            // 
+            // colDepName
+            // 
+            this.colDepName.FillWeight = 60F;
+            this.colDepName.HeaderText = "Full Name";
+            this.colDepName.Name = "colDepName";
+            this.colDepName.ReadOnly = true;
+            // 
+            // colDepRelation
+            // 
+            this.colDepRelation.FillWeight = 40F;
+            this.colDepRelation.HeaderText = "Relationship";
+            this.colDepRelation.Name = "colDepRelation";
+            this.colDepRelation.ReadOnly = true;
+            // 
             // pnlBeneficiaries
-            // -------------------------------------------------------
+            // 
             this.pnlBeneficiaries.BackColor = System.Drawing.Color.White;
-            this.pnlBeneficiaries.Width = 482;
-            this.pnlBeneficiaries.Height = 148;
-            this.pnlBeneficiaries.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-
-            this.lblSecBenef.AutoSize = true;
-            this.lblSecBenef.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblSecBenef.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblSecBenef.Location = new System.Drawing.Point(14, 12);
-            this.lblSecBenef.Text = "BENEFICIARIES";
-
-            // dgvBeneficiaries
-            this.dgvBeneficiaries.Location = new System.Drawing.Point(14, 34);
-            this.dgvBeneficiaries.Size = new System.Drawing.Size(454, 100);
-            this.dgvBeneficiaries.AllowUserToAddRows = false;
-            this.dgvBeneficiaries.AllowUserToDeleteRows = false;
-            this.dgvBeneficiaries.ReadOnly = true;
-            this.dgvBeneficiaries.RowHeadersVisible = false;
-            this.dgvBeneficiaries.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvBeneficiaries.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvBeneficiaries.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.dgvBeneficiaries.BackgroundColor = System.Drawing.Color.White;
-            this.dgvBeneficiaries.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvBeneficiaries.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.dgvBeneficiaries.RowTemplate.Height = 28;
-            this.dgvBeneficiaries.EnableHeadersVisualStyles = false;
-            this.dgvBeneficiaries.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.dgvBeneficiaries.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 253);
-            this.dgvBeneficiaries.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-
-            this.colBenefName.HeaderText = "Full Name";
-            this.colBenefName.Name = "colBenefName";
-            this.colBenefName.FillWeight = 50;
-
-            this.colBenefRelation.HeaderText = "Relationship";
-            this.colBenefRelation.Name = "colBenefRelation";
-            this.colBenefRelation.FillWeight = 30;
-
-            this.colBenefPct.HeaderText = "Share %";
-            this.colBenefPct.Name = "colBenefPct";
-            this.colBenefPct.FillWeight = 20;
-
-            this.dgvBeneficiaries.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-                this.colBenefName, this.colBenefRelation, this.colBenefPct });
-
             this.pnlBeneficiaries.Controls.Add(this.lblSecBenef);
             this.pnlBeneficiaries.Controls.Add(this.dgvBeneficiaries);
-
-            // -------------------------------------------------------
-            // flwMain  (scrollable flow host)
-            // -------------------------------------------------------
-            this.flwMain.AutoScroll = true;
-            this.flwMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flwMain.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flwMain.WrapContents = false;
-            this.flwMain.BackColor = System.Drawing.Color.FromArgb(238, 242, 247);
-            this.flwMain.Padding = new System.Windows.Forms.Padding(12, 10, 12, 12);
-
-            this.flwMain.Controls.Add(this.pnlWarning);
-            this.flwMain.Controls.Add(this.pnlMember);
-            this.flwMain.Controls.Add(this.pnlPolicy);
-            this.flwMain.Controls.Add(this.pnlMetrics);
-            this.flwMain.Controls.Add(this.pnlPayments);
-            this.flwMain.Controls.Add(this.pnlDependents);
-            this.flwMain.Controls.Add(this.pnlBeneficiaries);
-
-            // -------------------------------------------------------
-            // Form
-            // -------------------------------------------------------
+            this.pnlBeneficiaries.Location = new System.Drawing.Point(12, 978);
+            this.pnlBeneficiaries.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.pnlBeneficiaries.Name = "pnlBeneficiaries";
+            this.pnlBeneficiaries.Size = new System.Drawing.Size(482, 148);
+            this.pnlBeneficiaries.TabIndex = 6;
+            // 
+            // lblSecBenef
+            // 
+            this.lblSecBenef.AutoSize = true;
+            this.lblSecBenef.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSecBenef.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSecBenef.Location = new System.Drawing.Point(14, 12);
+            this.lblSecBenef.Name = "lblSecBenef";
+            this.lblSecBenef.Size = new System.Drawing.Size(74, 12);
+            this.lblSecBenef.TabIndex = 0;
+            this.lblSecBenef.Text = "BENEFICIARIES";
+            // 
+            // dgvBeneficiaries
+            // 
+            this.dgvBeneficiaries.AllowUserToAddRows = false;
+            this.dgvBeneficiaries.AllowUserToDeleteRows = false;
+            this.dgvBeneficiaries.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvBeneficiaries.BackgroundColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBeneficiaries.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvBeneficiaries.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colBenefName,
+            this.colBenefRelation,
+            this.colBenefPct});
+            this.dgvBeneficiaries.EnableHeadersVisualStyles = false;
+            this.dgvBeneficiaries.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.dgvBeneficiaries.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.dgvBeneficiaries.Location = new System.Drawing.Point(14, 34);
+            this.dgvBeneficiaries.Name = "dgvBeneficiaries";
+            this.dgvBeneficiaries.ReadOnly = true;
+            this.dgvBeneficiaries.RowHeadersVisible = false;
+            this.dgvBeneficiaries.RowTemplate.Height = 28;
+            this.dgvBeneficiaries.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvBeneficiaries.Size = new System.Drawing.Size(454, 100);
+            this.dgvBeneficiaries.TabIndex = 1;
+            // 
+            // colBenefName
+            // 
+            this.colBenefName.FillWeight = 50F;
+            this.colBenefName.HeaderText = "Full Name";
+            this.colBenefName.Name = "colBenefName";
+            this.colBenefName.ReadOnly = true;
+            // 
+            // colBenefRelation
+            // 
+            this.colBenefRelation.FillWeight = 30F;
+            this.colBenefRelation.HeaderText = "Relationship";
+            this.colBenefRelation.Name = "colBenefRelation";
+            this.colBenefRelation.ReadOnly = true;
+            // 
+            // colBenefPct
+            // 
+            this.colBenefPct.FillWeight = 20F;
+            this.colBenefPct.HeaderText = "Share %";
+            this.colBenefPct.Name = "colBenefPct";
+            this.colBenefPct.ReadOnly = true;
+            // 
+            // MemberStatusView
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(247)))));
             this.ClientSize = new System.Drawing.Size(506, 720);
-            this.MinimumSize = new System.Drawing.Size(506, 500);
-            this.Text = "Member Status View";
-            this.BackColor = System.Drawing.Color.FromArgb(238, 242, 247);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Controls.Add(this.flwMain);
             this.Controls.Add(this.pnlHeader);
-
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MinimumSize = new System.Drawing.Size(506, 500);
+            this.Name = "MemberStatusView";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Member Status View";
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
+            this.pnlWarning.ResumeLayout(false);
+            this.pnlWarning.PerformLayout();
+            this.flwMain.ResumeLayout(false);
+            this.pnlMember.ResumeLayout(false);
+            this.pnlMember.PerformLayout();
+            this.pnlPolicy.ResumeLayout(false);
+            this.pnlPolicy.PerformLayout();
+            this.pnlMetrics.ResumeLayout(false);
+            this.pnlTotalPaid.ResumeLayout(false);
+            this.pnlTotalPaid.PerformLayout();
+            this.pnlPremium.ResumeLayout(false);
+            this.pnlPremium.PerformLayout();
+            this.pnlBalance.ResumeLayout(false);
+            this.pnlBalance.PerformLayout();
+            this.pnlPayments.ResumeLayout(false);
+            this.pnlPayments.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPayments)).EndInit();
+            this.pnlDependents.ResumeLayout(false);
+            this.pnlDependents.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependents)).EndInit();
+            this.pnlBeneficiaries.ResumeLayout(false);
+            this.pnlBeneficiaries.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBeneficiaries)).EndInit();
             this.ResumeLayout(false);
+
         }
 
         #endregion

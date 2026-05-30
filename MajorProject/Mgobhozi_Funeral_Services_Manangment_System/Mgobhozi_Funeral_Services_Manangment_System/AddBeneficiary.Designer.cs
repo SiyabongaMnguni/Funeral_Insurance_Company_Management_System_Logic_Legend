@@ -17,13 +17,13 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHeader = new System.Windows.Forms.Panel();
-            this.btnBack = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.label7 = new System.Windows.Forms.Label();
             this.cmbPriority = new System.Windows.Forms.ComboBox();
+            this.btnClear = new System.Windows.Forms.Button();
             this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
-            this.btnDone = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.dtpDateAdded = new System.Windows.Forms.DateTimePicker();
             this.label5 = new System.Windows.Forms.Label();
@@ -51,22 +51,24 @@
             this.lblPhone = new System.Windows.Forms.Label();
             this.grpMemberLink = new System.Windows.Forms.GroupBox();
             this.lblMemberDetails = new System.Windows.Forms.Label();
+            this.btnDone = new System.Windows.Forms.Button();
             this.pnlFooter = new System.Windows.Forms.Panel();
             this.btnViewNext = new System.Windows.Forms.Button();
             this.btnViewPrev = new System.Windows.Forms.Button();
-            this.btnClear = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.memberbeneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERBENEFICIARYTableAdapter();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.grpMemberLink.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -78,6 +80,18 @@
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(1160, 64);
             this.pnlHeader.TabIndex = 0;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(1160, 64);
+            this.lblTitle.TabIndex = 1;
+            this.lblTitle.Text = "BENEFICIARY DETAILS";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btnBack
             // 
@@ -93,18 +107,6 @@
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
-            // 
-            // lblTitle
-            // 
-            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(0, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1160, 64);
-            this.lblTitle.TabIndex = 1;
-            this.lblTitle.Text = "BENEFICIARY DETAILS";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnlContent
             // 
@@ -170,6 +172,20 @@
             this.cmbPriority.Size = new System.Drawing.Size(230, 23);
             this.cmbPriority.TabIndex = 33;
             // 
+            // btnClear
+            // 
+            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+            this.btnClear.FlatAppearance.BorderSize = 0;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(426, 483);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(89, 26);
+            this.btnClear.TabIndex = 20;
+            this.btnClear.Text = "✕  CLEAR";
+            this.btnClear.UseVisualStyleBackColor = false;
+            // 
             // cmbLifeStatus
             // 
             this.cmbLifeStatus.FormattingEnabled = true;
@@ -180,21 +196,6 @@
             this.cmbLifeStatus.Name = "cmbLifeStatus";
             this.cmbLifeStatus.Size = new System.Drawing.Size(230, 23);
             this.cmbLifeStatus.TabIndex = 32;
-            // 
-            // btnDone
-            // 
-            this.btnDone.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-            this.btnDone.FlatAppearance.BorderSize = 0;
-            this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnDone.ForeColor = System.Drawing.Color.White;
-            this.btnDone.Location = new System.Drawing.Point(1002, 10);
-            this.btnDone.Name = "btnDone";
-            this.btnDone.Size = new System.Drawing.Size(119, 40);
-            this.btnDone.TabIndex = 22;
-            this.btnDone.Text = "✔  DONE";
-            this.btnDone.UseVisualStyleBackColor = false;
-            this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
             // 
             // label6
             // 
@@ -462,6 +463,7 @@
             // grpMemberLink
             // 
             this.grpMemberLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(50)))), ((int)(((byte)(95)))));
+            this.grpMemberLink.Controls.Add(this.pictureBox1);
             this.grpMemberLink.Controls.Add(this.lblMemberDetails);
             this.grpMemberLink.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpMemberLink.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
@@ -482,6 +484,21 @@
             this.lblMemberDetails.Size = new System.Drawing.Size(432, 255);
             this.lblMemberDetails.TabIndex = 0;
             this.lblMemberDetails.Text = "(Member info will appear here)";
+            // 
+            // btnDone
+            // 
+            this.btnDone.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
+            this.btnDone.FlatAppearance.BorderSize = 0;
+            this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnDone.ForeColor = System.Drawing.Color.White;
+            this.btnDone.Location = new System.Drawing.Point(1002, 10);
+            this.btnDone.Name = "btnDone";
+            this.btnDone.Size = new System.Drawing.Size(119, 40);
+            this.btnDone.TabIndex = 22;
+            this.btnDone.Text = "✔  DONE";
+            this.btnDone.UseVisualStyleBackColor = false;
+            this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
             // 
             // pnlFooter
             // 
@@ -516,20 +533,6 @@
             this.btnViewPrev.Text = "<<<";
             this.btnViewPrev.UseVisualStyleBackColor = true;
             this.btnViewPrev.Click += new System.EventHandler(this.btnViewPrev_Click);
-            // 
-            // btnClear
-            // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
-            this.btnClear.FlatAppearance.BorderSize = 0;
-            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(426, 483);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(89, 26);
-            this.btnClear.TabIndex = 20;
-            this.btnClear.Text = "✕  CLEAR";
-            this.btnClear.UseVisualStyleBackColor = false;
             // 
             // btnSave
             // 
@@ -566,6 +569,16 @@
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
+            this.pictureBox1.Location = new System.Drawing.Point(110, 123);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(234, 148);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            // 
             // AddBeneficiary
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -589,6 +602,7 @@
             this.pnlFooter.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -640,5 +654,6 @@
         private System.Windows.Forms.ErrorProvider errorProvider1;
 		private System.Windows.Forms.Button btnViewNext;
 		private System.Windows.Forms.Button btnViewPrev;
-	}
+        private System.Windows.Forms.PictureBox pictureBox1;
+    }
 }

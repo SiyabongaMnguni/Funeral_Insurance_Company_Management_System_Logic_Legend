@@ -411,7 +411,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnAddStaff);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.Name = "addStaff";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

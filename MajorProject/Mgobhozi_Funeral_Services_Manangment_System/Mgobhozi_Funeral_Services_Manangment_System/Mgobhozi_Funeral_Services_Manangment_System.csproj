@@ -290,6 +290,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="Reports.resx">
       <DependentUpon>Reports.cs</DependentUpon>
@@ -324,6 +325,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Properties\logo.png" />
+    <None Include="Resources\images.png" />
     <None Include="App.config" />
     <Content Include="logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
