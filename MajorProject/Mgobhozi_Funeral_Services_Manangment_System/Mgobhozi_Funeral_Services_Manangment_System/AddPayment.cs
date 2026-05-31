@@ -436,7 +436,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Size = new System.Drawing.Size(totalW / 2, totalH);
 
         
-            _statusPanel = new MemberStatusView();
+            _statusPanel = new MemberStatusView(MemberID);
             _statusPanel.MdiParent = mdiParent;
             _statusPanel.WindowState = FormWindowState.Normal;
             _statusPanel.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;

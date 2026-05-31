@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,15 +7,16 @@ namespace MgobhoziFuneralServices
 {
     public partial class MemberStatusView : Form
     {
-        // ── Constructor ───────────────────────────────────────────
-        public MemberStatusView()
+        int MemberID; 
+        public MemberStatusView(int memberID    )
         {
             InitializeComponent();
             this.Load += MemberStatusView_Load;
             dgvPayments.CellFormatting += DgvPayments_CellFormatting;
+            MemberID = memberID;
         }
 
-        // ── Form Load ─────────────────────────────────────────────
+    
         private void MemberStatusView_Load(object sender, EventArgs e)
         {
             LoadLogo();
@@ -27,7 +29,7 @@ namespace MgobhoziFuneralServices
             ApplyPolicyStatus();
         }
 
-        // ── Logo ──────────────────────────────────────────────────
+      
         private void LoadLogo()
         {
             try
@@ -41,22 +43,24 @@ namespace MgobhoziFuneralServices
             catch { /* logo not found — silently skip */ }
         }
 
-        // ── Member Data ───────────────────────────────────────────
-        // Replace these values with your database call, e.g.:
-        //   var member = MemberRepository.GetById(memberId);
-        //   txtFullName.Text = member.FullName;
+    
         private void LoadMemberData()
         {
-            txtFullName.Text = "";   // bind: member.FullName
-            txtMemberID.Text = "";   // bind: member.MemberID
-            txtIDNumber.Text = "";   // bind: member.IDNumber
-            txtPhone.Text = "";   // bind: member.Phone
-            txtAddress.Text = "";   // bind: member.Address
+            if (MemberID > 0)
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
+
+                txtFullName.Text = dSet1.MEMBER.Rows[0][1].ToString();  
+                txtMemberID.Text = dSet1.MEMBER.Rows[0][0].ToString();   
+                txtIDNumber.Text = dSet1.MEMBER.Rows[0][12].ToString();   
+                txtPhone.Text = dSet1.MEMBER.Rows[0][3].ToString();   
+                txtAddress.Text = dSet1.MEMBER.Rows[0][9].ToString()+" "+dSet1.MEMBER.Rows[0][10]+ " "+dSet1.MEMBER.Rows[0][11].ToString();   
+            return;
         }
 
         // ── Policy Data ───────────────────────────────────────────
         private void LoadPolicyData()
         {
+            
             txtPolicyNumber.Text = "";  // bind: policy.PolicyNumber
             txtPolicyType.Text = "";  // bind: policy.PolicyTypeID (resolved name)
             txtCategory.Text = "";  // bind: policy.Category
@@ -68,25 +72,27 @@ namespace MgobhoziFuneralServices
         // ── Summary Metrics ───────────────────────────────────────
         private void LoadMetrics()
         {
-            lblTotalPaidVal.Text = "R —";   // bind: payment.TotalPaid
-            lblPremiumVal.Text = "R —";   // bind: payment.PremiumPerMonth
-            lblBalanceVal.Text = "R —";   // bind: payment.BalanceAmount
+            decimal total = Convert.ToDecimal(paymentTableAdapter1.calculateTotal(MemberID));
+            paymentTableAdapter1.FillByMEMBERID(dSet1.PAYMENT, MemberID);
+            decimal amountDue = Convert.ToDecimal(paymentTableAdapter1.CalculateAmonutDue(MemberID));
+            lblTotalPaidVal.Text = "R"+total.ToString();
+            lblPremiumVal.Text = "R"+dSet1.MEMBER.Rows[0][10].ToString();   
+            lblBalanceVal.Text = "R"+amountDue.ToString();   
         }
 
-        // ── Payment History ───────────────────────────────────────
+      
         private void LoadPaymentHistory()
         {
             dgvPayments.Rows.Clear();
 
-            // Replace with: var payments = PaymentRepository.GetByMember(memberId);
-            // foreach (var p in payments) AddPaymentRow(p.Period, p.AmountPaid, p.PaymentStatus);
-
-            // Sample rows for design reference:
-            AddPaymentRow("January 2025", "R —", "Paid");
-            AddPaymentRow("February 2025", "R —", "Late");
-            AddPaymentRow("March 2025", "R —", "Missed");
-            AddPaymentRow("April 2025", "R —", "Missed");
-            AddPaymentRow("May 2025", "R —", "Pending");
+            var payments = paymentTableAdapter1.FillByMEMBERID(dSet1.PAYMENT, MemberID);
+            for (int i = 0; i < payments; i++)
+            {
+                string month = dSet1.PAYMENT.Rows[i][15].ToString();  
+                string amount = "R" + dSet1.PAYMENT.Rows[i][4].ToString();  
+                string status = dSet1.PAYMENT.Rows[i][9].ToString();  
+                AddPaymentRow(month, amount, status);
+            }
 
             UpdateRiskMeter();
         }
@@ -96,7 +102,7 @@ namespace MgobhoziFuneralServices
             dgvPayments.Rows.Add(month, amount, status);
         }
 
-        // ── Risk Meter ────────────────────────────────────────────
+ 
         private void UpdateRiskMeter()
         {
             int missed = CountMissedPayments();
@@ -129,7 +135,7 @@ namespace MgobhoziFuneralServices
             return count;
         }
 
-        // ── Status Pill ───────────────────────────────────────────
+      
         private void UpdateStatusPill(int missed)
         {
             if (missed == 0)
@@ -158,7 +164,7 @@ namespace MgobhoziFuneralServices
             }
         }
 
-        // ── Warning Banner ────────────────────────────────────────
+       
         private void UpdateWarningBanner(int missed)
         {
             if (missed == 0)
@@ -195,7 +201,7 @@ namespace MgobhoziFuneralServices
             }
         }
 
-        // ── Payment Row Colour Coding ─────────────────────────────
+  
         private void DgvPayments_CellFormatting(object sender,
             DataGridViewCellFormattingEventArgs e)
         {
@@ -233,34 +239,38 @@ namespace MgobhoziFuneralServices
             row.DefaultCellStyle.SelectionBackColor = ControlPaint.Light(bg, 0.1f);
         }
 
-        // ── Dependents ────────────────────────────────────────────
+  
         private void LoadDependents()
         {
             dgvDependents.Rows.Clear();
 
-            // Replace with: var deps = DependentRepository.GetByMember(memberId);
-            // foreach (var d in deps) dgvDependents.Rows.Add(d.FullName, d.Relationship);
+            var deps = dependentTableAdapter1.FillByMemberID(dSet1.DEPENDENT, MemberID);
+          
 
-            dgvDependents.Rows.Add("Nomsa Mthembu", "Spouse");
-            dgvDependents.Rows.Add("Lungelo Mthembu", "Child");
-            dgvDependents.Rows.Add("Sipho Mthembu", "Child");
+            for (int i = 0; i < deps; i++)
+            {
+                string name = dSet1.DEPENDENT.Rows[i][1].ToString() + " " + dSet1.DEPENDENT.Rows[i][2].ToString();  
+                string relationship = dSet1.DEPENDENT.Rows[i][3].ToString();  
+                dgvDependents.Rows.Add(name, relationship);
+            }
+
 
             lblDepCount.Text = $"· {dgvDependents.Rows.Count} registered";
         }
 
-        // ── Beneficiaries ─────────────────────────────────────────
         private void LoadBeneficiaries()
         {
             dgvBeneficiaries.Rows.Clear();
-
-            // Replace with: var bens = BeneficiaryRepository.GetByPolicy(policyId);
-            // foreach (var b in bens) dgvBeneficiaries.Rows.Add(b.FullName, b.Relationship, b.Percentage + "%");
-
-            dgvBeneficiaries.Rows.Add("Nomsa Mthembu", "Spouse", "60%");
-            dgvBeneficiaries.Rows.Add("Lungelo Mthembu", "Child", "40%");
+            var bens = beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, MemberID);
+            for (int i = 0; i < bens; i++)
+            {
+                string name = dSet1.BENEFICIARY.Rows[i][1].ToString() + " " + dSet1.BENEFICIARY.Rows[i][2].ToString();  
+                string relationship = dSet1.BENEFICIARY.Rows[i][8].ToString();  
+                dgvBeneficiaries.Rows.Add(name, relationship);
+            }
         }
 
-        // ── Policy Status (initial paint) ─────────────────────────
+       
         private void ApplyPolicyStatus()
         {
             // Called after all data loads so the pill/banner reflect live data.
@@ -268,6 +278,16 @@ namespace MgobhoziFuneralServices
             int missed = CountMissedPayments();
             UpdateStatusPill(missed);
             UpdateWarningBanner(missed);
+        }
+
+        private void pnlBeneficiaries_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
