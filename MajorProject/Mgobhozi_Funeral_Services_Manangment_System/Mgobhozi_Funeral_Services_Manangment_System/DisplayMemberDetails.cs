@@ -348,7 +348,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         System.Diagnostics.Debug.WriteLine(
                             $"IsActive={row["IsActive"]} | LifeStatus={row["LifeStatus"]}");
                     }
-                    dataGridView1.DataSource = dSet1.DEPENDENT;
+                    if (dataGridView1.Columns["LifeStatus"] is DataGridViewCheckBoxColumn)
+                    {
+                        dataGridView1.Columns.Remove("LifeStatus");
+                        dataGridView1.Columns.Add(new DataGridViewTextBoxColumn()
+                        {
+                            Name = "LifeStatus",
+                            HeaderText = "Life Status",
+                            DataPropertyName = "LifeStatus"
+                        });
+                    }
                     dataGridView1.DataSource = dSet1.DEPENDENT;
                     _currentView = GridView.Dependents;
 
