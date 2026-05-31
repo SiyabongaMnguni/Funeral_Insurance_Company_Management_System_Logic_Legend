@@ -701,6 +701,7 @@
             this.grpAddress.TabIndex = 2;
             this.grpAddress.TabStop = false;
             this.grpAddress.Text = "  ADDRESS && FINANCIAL";
+            this.grpAddress.Enter += new System.EventHandler(this.grpAddress_Enter);
             // 
             // lblProvince
             // 
@@ -932,6 +933,7 @@
             this.Controls.Add(this.pnlStatusBar);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MinimumSize = new System.Drawing.Size(900, 600);
             this.Name = "AddMember";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

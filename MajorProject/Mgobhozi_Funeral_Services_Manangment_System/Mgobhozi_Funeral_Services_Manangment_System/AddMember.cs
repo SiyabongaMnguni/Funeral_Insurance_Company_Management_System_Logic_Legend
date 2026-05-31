@@ -181,7 +181,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 string altPhone = string.IsNullOrWhiteSpace(maskAltPhone.Text.Trim())
                                   ? null : maskAltPhone.Text.Trim();
-
+                if (_mode == "Member") { 
                 memberTableAdapter1.InsertMember(
                     txtFirstName.Text.Trim(),
                     txtLastName.Text.Trim(),
@@ -206,8 +206,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     cmbMembershipStatus.SelectedItem.ToString(),
                     altPhone);
 
-              
-               return true;
+                }
+                else
+                {
+                    memberTableAdapter1.UpdateMember(txtFirstName.Text, txtLastName.Text, maskPhone.Text,txtEmail.Text,decimal.Parse(txtIncome.Text),decimal.Parse(txtCredit.Text),
+                        comboProvince.SelectedItem.ToString(),cmbSuburb.SelectedItem.ToString(), int.Parse(txtStreetNumber.Text.Trim()),
+                    int.Parse(txtHouseNo.Text.Trim()),maskID.Text,cmbLifeStatus.SelectedItem.ToString()=="Alive" ? true : false, dtpDOB.Value.ToString("yyyy-MM-dd"), txtStreetName.Text.Trim(),
+                    cmbGender.SelectedItem.ToString(),cmbMaritalStatus.SelectedItem.ToString(),cmbEmploymentStatus.SelectedItem.ToString(),txtCity.Text,txtPostalCode.Text,cmbMembershipStatus.SelectedItem.ToString(),altPhone,id);
+                }
+                return true;
             }
             catch (FormatException fe)
             {
@@ -242,7 +249,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ── NEXT (Register mode) ─────────────────────────────────────────────
+    
         private async void btnNext_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
@@ -266,12 +273,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
        
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-            txtDateUpdated.Text = DateTime.Now.ToString("yyyy-MM-dd");
-            MessageBox.Show("Member details saved successfully.", "Saved",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+            bool success = await SaveNewMember();
+            if (success)
+            {
+                ClearForm();
+                MessageBox.Show("Member details saved successfully.", "Saved",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Close();
+            }
         }
 
 
@@ -307,7 +319,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             id = Convert.ToInt32(row.Cells[0].Value);
             txtFirstName.Text = row.Cells[1].Value?.ToString() ?? "";
-           
         
             txtLastName.Text = row.Cells[2].Value?.ToString() ?? "";
             maskID.Text = row.Cells[12].Value?.ToString() ?? "";
@@ -365,6 +376,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtHouseNo.Text = m.IsHouseNumberNull() ? "" : m.HouseNumber.ToString();  
             txtIncome.Text = m.Income.ToString();
             txtCredit.Text = m.CreditScore.ToString();
+           
         }
 
         private void ClearForm()
@@ -380,8 +392,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtStreetName.Clear(); txtHouseNo.Clear();
             txtIncome.Clear(); txtCredit.Clear();
         }
-       
 
+        private async void  sendMessage(string email, string firstName, string IDNumber)
+        {
+            bool emailSent = await Task.Run(() =>
+            EmailService.SendWelcomeEmail(
+                 email,
+                 firstName,
+                  IDNumber));
+                    string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
+
+            MessageBox.Show(
+                $"Test Results:\n\n{emailResult}",
+                "Communication Test",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
 
         private async void button1_Click(object sender, EventArgs e)
         {
@@ -409,6 +435,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             var editPolicy = new AddPolicy(id, txtFirstName.Text,txtLastName.Text,"Edit");
             NavigationHelper.OpenInMdiKeepParent(editPolicy);
+        }
+
+        private void grpAddress_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

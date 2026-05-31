@@ -109,14 +109,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnAddDependent_Click(object sender, EventArgs e)
         {
-            AddDependent addDependent = new AddDependent("Dependent", memberID);
-            addDependent.Show();
+
+            NavigationHelper.OpenInMdi(new AddDependent("Dependent", memberID));
+           
         }
 
 
         private async void btnDone_Click(object sender, EventArgs e)
         {
-            if (!validateForm()) return;
+              if (!validateForm()) return;
 
             string altPhone = string.IsNullOrWhiteSpace(maskAlternativePhone?.Text)
                               ? null
@@ -135,31 +136,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (MessageBox.Show("Add Dependents?", "Confirm",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                new AddDependent("Dependent", memberID).Show();
+                MessageBox.Show("Beneficiary added successfully!",
+                   "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                NavigationHelper.OpenInMdi(new AddDependent("Dependent", memberID));
             }
             else
             {
                 MessageBox.Show("Beneficiary added successfully without dependents!",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                // bool emailSent = await Task.Run(() =>
-                //EmailService.SendWelcomeEmail(
-                //    Email,  // ← use your own email to test
-                //    FirstName,
-                //    IDNumber));
-
-                // bool smsSent = await SmsService.TestSmsAsync();
-
-                // string emailResult = emailSent ? "✅ Email sent" : "❌ Email failed";
-                // string smsResult = smsSent ? "✅ SMS sent" : "❌ SMS failed";
-
-                // MessageBox.Show(
-                //     $"Test Results:\n\n{emailResult}\n{smsResult}",
-                //     "Communication Test",
-                //     MessageBoxButtons.OK,
-                //     MessageBoxIcon.Information);
-
+               
             }
         }
+       
 
 
         private bool validateForm()
@@ -192,20 +180,33 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 isValid = false;
                 errorProvider1.SetError(txtRelationship, "Enter the relationship");
             }
-            if (string.IsNullOrEmpty(cmbGender.Text))
+
+            if (string.IsNullOrWhiteSpace(txtEmail.Text)
+               || !txtEmail.Text.Contains("@")) {
+                isValid = false;
+                errorProvider1.SetError(txtEmail,
+                "Valid email address required.");
+            }
+            
+            if (cmbLifeStatus.SelectedIndex == -1)
+            {
+                isValid = false;
+                errorProvider1.SetError(cmbLifeStatus, "please select the life status");
+            }if (cmbGender.SelectedIndex == -1)
             {
                 isValid = false;
                 errorProvider1.SetError(txtFirstName, "Select gender");
-            }
-
-            if (maskAlternativePhone.Text.Length != 10)
+            }if(cmbPriority.SelectedIndex == -1)
             {
-                isValid = false;
-                errorProvider1.SetError(maskAlternativePhone, "Enter the valid ");
+                isValid=false;
+                errorProvider1.SetError(cmbPriority, "Select Priority");
+            }if(cmbBeneficiaryStatus.SelectedIndex == -1)
+            {
+                isValid =false;
+                errorProvider1.SetError(cmbBeneficiaryStatus, "Select Status");
             }
 
-
-            return isValid;
+                return isValid;
         }
 
         private void btnViewNext_Click(object sender, EventArgs e)
@@ -259,28 +260,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             DataRow row = beneficiaryTable.Rows[index];
 
-
+      
             txtFirstName.Text = row[1]?.ToString() ?? "";
             txtLastName.Text = row[2]?.ToString() ?? "";
-            maskID.Text = row[7]?.ToString() ?? "";
-            dtpDoB.Text = row[6]?.ToString() ?? "";
-            cmbGender.Text = row[5]?.ToString() ?? "";
             txtRelationship.Text = row[8]?.ToString() ?? "";
+            txtEmail.Text = row[4]?.ToString() ?? "";
+            txtResidence.Text = row[11]?.ToString() ?? "";
 
-
+            
+            maskID.Text = row[7]?.ToString() ?? "";
             maskPhone.Text = row[3]?.ToString() ?? "";
             maskAlternativePhone.Text = row[9]?.ToString() ?? "";
-            txtEmail.Text = row[4]?.ToString() ?? "";
 
-
-            cmbBeneficiaryStatus.Text = row[10]?.ToString() ?? "";
-            cmbLifeStatus.Text = row[13]?.ToString() ?? "";
-
-            txtResidence.Text = row[11]?.ToString() ?? "";
+            
+            dtpDoB.Text = row[6]?.ToString() ?? "";
             dtpDateAdded.Value = row[12] != DBNull.Value
-                ? Convert.ToDateTime(row[12])
-                : DateTime.Now;
+                                        ? Convert.ToDateTime(row[12])
+                                        : DateTime.Now;
 
+       
+            string gender = row[5]?.ToString();
+            if (gender == "Male")
+                cmbGender.SelectedIndex = 0;
+            else if (gender == "Female")
+                cmbGender.SelectedIndex = 1;
+            else
+                cmbGender.SelectedIndex = 2;
+
+            cmbBeneficiaryStatus.SelectedItem = row[10]?.ToString();
+            cmbLifeStatus.SelectedItem = row[13]?.ToString();
+            cmbLifeStatus.SelectedItem = row[13]?.ToString() == "Alive" 
+                ? "Deceased"
+                : "Alive";
 
         }
 
@@ -289,6 +300,33 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             AddMember addMember = new AddMember("Edit");
             addMember.LoadMemberData(memberID);
             NavigationHelper.OpenInMdi(addMember);
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!validateForm()) return;
+
+            string altPhone = string.IsNullOrWhiteSpace(maskAlternativePhone?.Text)
+                              ? null
+                              : maskAlternativePhone.Text;
+            try
+            {
+               int benID = (int)beneficiaryTableAdapter1.getBenID(maskID.Text);
+               if(benID > 0)
+                {
+                    beneficiaryTableAdapter1.UpdateBeneficiary(txtFirstName.Text, txtLastName.Text,maskPhone.Text,txtEmail.Text,cmbGender.SelectedItem.ToString(),
+                       dtpDoB.Text,maskID.Text,txtRelationship.Text,altPhone,cmbBeneficiaryStatus.SelectedItem.ToString(),txtResidence.Text,cmbLifeStatus.SelectedItem.ToString(),benID);
+                    MessageBox.Show("Beneficiary updated successfully!",
+                  "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Encountered a problem updating Beneficiary details: " + ex.Message,
+                                "Error",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
         }
     }
 }

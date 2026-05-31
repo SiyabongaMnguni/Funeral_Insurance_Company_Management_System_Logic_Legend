@@ -50,6 +50,7 @@
             this.lblDOB = new System.Windows.Forms.Label();
             this.lblPhone = new System.Windows.Forms.Label();
             this.grpMemberLink = new System.Windows.Forms.GroupBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblMemberDetails = new System.Windows.Forms.Label();
             this.btnDone = new System.Windows.Forms.Button();
             this.pnlFooter = new System.Windows.Forms.Panel();
@@ -61,14 +62,13 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.grpMemberLink.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.pnlFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -474,6 +474,16 @@
             this.grpMemberLink.TabStop = false;
             this.grpMemberLink.Text = "  LINKED MEMBER";
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
+            this.pictureBox1.Location = new System.Drawing.Point(110, 123);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(234, 148);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            // 
             // lblMemberDetails
             // 
             this.lblMemberDetails.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -547,6 +557,7 @@
             this.btnSave.TabIndex = 23;
             this.btnSave.Text = "💾  SAVE";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // errorProvider1
             // 
@@ -569,16 +580,6 @@
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
-            this.pictureBox1.Location = new System.Drawing.Point(110, 123);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(234, 148);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            // 
             // AddBeneficiary
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -589,7 +590,7 @@
             this.Controls.Add(this.pnlContent);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.Name = "AddBeneficiary";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -599,10 +600,10 @@
             this.pnlContent.ResumeLayout(false);
             this.pnlContent.PerformLayout();
             this.grpMemberLink.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.pnlFooter.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

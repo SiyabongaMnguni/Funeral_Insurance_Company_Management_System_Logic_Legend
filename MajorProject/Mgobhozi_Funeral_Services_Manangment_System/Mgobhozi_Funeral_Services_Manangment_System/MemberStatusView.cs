@@ -260,14 +260,14 @@ namespace MgobhoziFuneralServices
 
         private void LoadBeneficiaries()
         {
-            dgvBeneficiaries.Rows.Clear();
-            var bens = beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, MemberID);
-            for (int i = 0; i < bens; i++)
-            {
-                string name = dSet1.BENEFICIARY.Rows[i][1].ToString() + " " + dSet1.BENEFICIARY.Rows[i][2].ToString();  
-                string relationship = dSet1.BENEFICIARY.Rows[i][8].ToString();  
-                dgvBeneficiaries.Rows.Add(name, relationship);
-            }
+        //    dgvBeneficiaries.Rows.Clear();
+        //    var bens = beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, MemberID);
+        //    for (int i = 0; i < bens; i++)
+        //    {
+        //        string name = dSet1.BENEFICIARY.Rows[i][1].ToString() + " " + dSet1.BENEFICIARY.Rows[i][2].ToString();  
+        //        string relationship = dSet1.BENEFICIARY.Rows[i][8].ToString();  
+        //        dgvBeneficiaries.Rows.Add(name, relationship);
+        //    }
         }
 
        

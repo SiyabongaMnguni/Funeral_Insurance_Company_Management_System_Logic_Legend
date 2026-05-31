@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -42,7 +43,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             else if (type == "EditDependent")
             {
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
-                btnAddMore.Visible = false;
+                btnAddMore.Visible = true;
                 btnClear.Visible = true;
                 btnBack.Visible = true;
                 btnDone.Visible = false;
@@ -147,11 +148,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (!ValidateForm()) return false;
             if (!validateNumberOfDependents(MemberID)) return false;
-
             bool isActive = cmbStatus.SelectedItem?.ToString() == "Active";
-            string idNumber = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
-            string phoneNumber = maskPHONE.Text.Replace(" ", "").Replace("_", "").Trim();
-
+            string idNumber = maskedId.Text;
+            string phoneNumber = maskPHONE.Text;
             dependentTableAdapter1.InsertNewDependent(
                 txtName.Text.Trim(),
                 txtSurname.Text.Trim(),
@@ -159,10 +158,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpDOB.Value.ToString("yyyy-MM-dd"),
                 idNumber,
                 phoneNumber,
-                cmbLifeStatus.Text.Trim(),
-                cmbLifeStatus.Text.Trim() == "Deceased"
-                    ? dtpDOD.Value.ToString("yyyy-MM-dd")
-                    : null,
+                cmbLifeStatus.Text = "Alive", 
                 isActive,
                 cmbGender.Text.Trim()
             );
@@ -175,19 +171,52 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 txtRelationship.Text.Trim(),
                 0
             );
-
             return true;
+        }
+        private void UpdateDependent()
+        {
+            if (!ValidateForm()) return;
+            try
+            {
+                bool isActive = cmbStatus.SelectedItem?.ToString() == "Active";
+                string idNumber = maskedId.Text;
+                string phoneNumber = maskPHONE.Text;
+                int DependentID = (int)dependentTableAdapter1.getDependentID(idNumber);
+                if(DependentID>0)
+                dependentTableAdapter1.UpdateDependent(txtName.Text, txtSurname.Text, txtRelationship.Text, dtpDOB.Value.ToString("yyyy-MM-dd"), idNumber,
+                    phoneNumber, cmbLifeStatus.SelectedItem.ToString(), isActive, cmbGender.SelectedItem.ToString(), DependentID);
+                MessageBox.Show("Dependent updated successfully!",
+                 "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+             
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Encountered a problem updating Dependent details: " + ex.Message,
+                                "Error",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
+
         }
 
         private void btnAddMore_Click(object sender, EventArgs e)
         {
             try
             {
-                if (SaveDependent())
+                if (type == "Dependent")
                 {
-                    MessageBox.Show("Dependent saved! You can add another.",
-                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (SaveDependent())
+                    {
+                        MessageBox.Show("Dependent saved! You can add another.",
+                            "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        ClearForm();
+                    }
+                }
+                else
+                {
                     ClearForm();
+                    btnSave.Visible = false;
+                    btnDone.Visible = true;
                 }
             }
             catch (Exception ex) { ShowError(ex); }
@@ -197,12 +226,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-                if (SaveDependent())
-                {
-                    MessageBox.Show("Dependent saved and linked successfully!",
-                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ClearForm();
-                }
+                UpdateDependent();
             }
             catch (Exception ex) { ShowError(ex); }
         }
@@ -346,7 +370,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbLifeStatus.Text = row[7]?.ToString() ?? "";
 
             bool isActive = row[11] != DBNull.Value && Convert.ToBoolean(row[11]);
-            cmbStatus.Text = isActive ? "Yes" : "No";
+            cmbStatus.Text = isActive ? "Active" : "Inactive";
 
             dtpDOB.Value = row[4] != DBNull.Value ? Convert.ToDateTime(row[4]) : DateTime.Today;
             dtpCoverd.Value = row[10] != DBNull.Value ? Convert.ToDateTime(row[10]) : DateTime.Today;

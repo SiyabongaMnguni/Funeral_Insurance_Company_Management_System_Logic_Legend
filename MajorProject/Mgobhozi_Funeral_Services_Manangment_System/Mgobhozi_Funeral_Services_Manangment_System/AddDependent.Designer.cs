@@ -22,6 +22,7 @@
             this.pnlMain = new System.Windows.Forms.Panel();
             this.btnClear = new System.Windows.Forms.Button();
             this.pnlMember = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblMemberDetails = new System.Windows.Forms.Label();
             this.pnlMemberDivider = new System.Windows.Forms.Panel();
             this.lblMemberTitle = new System.Windows.Forms.Label();
@@ -68,15 +69,14 @@
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.pnlMember.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.pnlForm.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -156,6 +156,16 @@
             this.pnlMember.Size = new System.Drawing.Size(380, 390);
             this.pnlMember.TabIndex = 0;
             this.pnlMember.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlCard_Paint);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
+            this.pictureBox1.Location = new System.Drawing.Point(53, 185);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(254, 175);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
             // 
             // lblMemberDetails
             // 
@@ -288,8 +298,8 @@
             "Inactive"});
             this.cmbStatus.FormattingEnabled = true;
             this.cmbStatus.Items.AddRange(new object[] {
-            "Yes",
-            "No"});
+            "Active",
+            "Inactive"});
             this.cmbStatus.Location = new System.Drawing.Point(203, 409);
             this.cmbStatus.Name = "cmbStatus";
             this.cmbStatus.Size = new System.Drawing.Size(292, 23);
@@ -546,7 +556,7 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(890, 13);
+            this.btnSave.Location = new System.Drawing.Point(890, 11);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(100, 36);
             this.btnSave.TabIndex = 0;
@@ -566,13 +576,13 @@
             this.btnDone.Name = "btnDone";
             this.btnDone.Size = new System.Drawing.Size(100, 36);
             this.btnDone.TabIndex = 1;
-            this.btnDone.Text = "✔  Done";
+            this.btnDone.Text = "✔  Add";
             this.btnDone.UseVisualStyleBackColor = false;
             this.btnDone.Click += new System.EventHandler(this.btnDone_Click);
             // 
             // btnAddMore
             // 
-            this.btnAddMore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(30)))));
+            this.btnAddMore.BackColor = System.Drawing.Color.DodgerBlue;
             this.btnAddMore.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddMore.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btnAddMore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -635,16 +645,6 @@
             // 
             this.staffTableAdapter1.ClearBeforeFill = true;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::Mgobhozi_Funeral_Services_Manangment_System.Properties.Resources.images;
-            this.pictureBox1.Location = new System.Drawing.Point(53, 185);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(254, 175);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 3;
-            this.pictureBox1.TabStop = false;
-            // 
             // AddDependent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -665,13 +665,13 @@
             this.pnlMain.ResumeLayout(false);
             this.pnlMember.ResumeLayout(false);
             this.pnlMember.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.pnlForm.ResumeLayout(false);
             this.pnlForm.PerformLayout();
             this.pnlFooter.ResumeLayout(false);
             this.pnlFooter.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
