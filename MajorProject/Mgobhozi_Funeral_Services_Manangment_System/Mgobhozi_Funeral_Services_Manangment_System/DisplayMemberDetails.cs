@@ -132,7 +132,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dSet1.EnforceConstraints = false;
 
                 if (_type == "Display" || _type == "Edit")
-                    memberTableAdapter1.FillMemberData(dSet1.MEMBER);
+                    memberTableAdapter1.Fill(dSet1.MEMBER);
                 else if (_type == "Deleted")
                     memberTableAdapter1.FillByStatus(dSet1.MEMBER);
 

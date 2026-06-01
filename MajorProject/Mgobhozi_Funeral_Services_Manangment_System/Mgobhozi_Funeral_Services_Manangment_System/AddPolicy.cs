@@ -584,8 +584,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dtpExpiryDate.Value = Convert.ToDateTime(policyRow["ExiryDate"]);
 
        
-            string savedStatus = policyRow["PolicyStatus"].ToString();
-            string savedCategory = policyRow["PolicyCategory"].ToString(); 
+            string savedStatus = policyRow["Status"].ToString();
+            string savedCategory = policyRow["Category"].ToString(); 
 
             int statusIdx = cmbStatus.Items.IndexOf(savedStatus);
             int categoryIdx = cmbCategory.Items.IndexOf(savedCategory);

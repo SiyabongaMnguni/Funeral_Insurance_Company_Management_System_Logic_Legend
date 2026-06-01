@@ -441,5 +441,55 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+                "MEMBER REGISTRATION GUIDE\n" +
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+
+                "PERSONAL DETAILS\n" +
+                "─────────────────\n" +
+                "• First Name *        — Member's legal first name\n" +
+                "• Last Name *         — Member's legal last name\n" +
+                "• ID Number *         — 13-digit South African ID number\n" +
+                "• Date of Birth       — Format: yyyy-MM-dd (e.g. 1990-05-21)\n" +
+                "• Marital Status      — Single / Married / Divorced / Widowed\n" +
+                "• Employment Status   — Employed / Unemployed / Self-Employed\n" +
+                "• Gender              — Male / Female\n\n" +
+
+                "CONTACT & MEMBERSHIP\n" +
+                "─────────────────────\n" +
+                "• Phone Number *      — 10-digit SA number (e.g. 082 123 4567)\n" +
+                "• Alternative Phone   — Optional second contact number\n" +
+                "• Email Address *     — Valid email (e.g. name@gmail.com)\n" +
+                "• Membership Status * — Active / Inactive / Suspended / Cancelled\n" +
+                "• Life Status *       — Alive / Deceased\n" +
+                "• Date Joined         — Auto-filled with today's date\n\n" +
+
+                "ADDRESS & FINANCIAL\n" +
+                "────────────────────\n" +
+                "• Province *          — Select your province from the list\n" +
+                "• City *              — Town or city name\n" +
+                "• Suburb *            — Select suburb after choosing province\n" +
+                "• Postal Code *       — 4-digit postal code\n" +
+                "• Street Number *     — House/plot number on the street\n" +
+                "• Street Name *       — Name of the street\n" +
+                "• House/Unit Number * — Flat or unit number if applicable\n" +
+                "• Monthly Income (R) *— Gross monthly income in Rands\n" +
+                "• Credit Score *      — Member's credit score\n\n" +
+
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+                "  Fields marked with  *  are MANDATORY.\n" +
+                "  Once all fields are filled, press NEXT\n" +
+                "  to proceed to add a Beneficiary.\n" +
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+
+            MessageBox.Show(
+                info,
+                "How to Register a Member",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
     }
 }

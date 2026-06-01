@@ -36,13 +36,17 @@
             this.lblSearchIcon = new System.Windows.Forms.Label();
             this.pnlGrid = new System.Windows.Forms.Panel();
             this.dgvStaff = new System.Windows.Forms.DataGridView();
+            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.lblFooterBrand = new System.Windows.Forms.Label();
+            this.lblRecordCount = new System.Windows.Forms.Label();
+            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.staffIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.branchIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.roleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.staffNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lastNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.usernameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.passwordDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.contuctNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.emailAddressDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lastLoginDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -51,12 +55,6 @@
             this.employmentStatusDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updatedAtDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.iDNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-            this.pnlFooter = new System.Windows.Forms.Panel();
-            this.lblFooterBrand = new System.Windows.Forms.Label();
-            this.lblRecordCount = new System.Windows.Forms.Label();
-            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlLogoBox.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
@@ -280,7 +278,7 @@
             "Makhabane"});
             this.cmbFilterBranch.Location = new System.Drawing.Point(326, 10);
             this.cmbFilterBranch.Name = "cmbFilterBranch";
-            this.cmbFilterBranch.Size = new System.Drawing.Size(170, 28);
+            this.cmbFilterBranch.Size = new System.Drawing.Size(170, 23);
             this.cmbFilterBranch.TabIndex = 0;
             this.cmbFilterBranch.SelectedIndexChanged += new System.EventHandler(this.cmbFilterBranch_SelectedIndexChanged);
             // 
@@ -302,7 +300,7 @@
             this.txtSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(100)))), ((int)(((byte)(128)))));
             this.txtSearch.Location = new System.Drawing.Point(38, 10);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(220, 29);
+            this.txtSearch.Size = new System.Drawing.Size(220, 24);
             this.txtSearch.TabIndex = 2;
             this.txtSearch.Text = "Search staff...";
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
@@ -343,8 +341,6 @@
             this.roleDataGridViewTextBoxColumn,
             this.staffNameDataGridViewTextBoxColumn,
             this.lastNameDataGridViewTextBoxColumn,
-            this.usernameDataGridViewTextBoxColumn,
-            this.passwordDataGridViewTextBoxColumn,
             this.contuctNumberDataGridViewTextBoxColumn,
             this.emailAddressDataGridViewTextBoxColumn,
             this.lastLoginDateDataGridViewTextBoxColumn,
@@ -366,6 +362,55 @@
             this.dgvStaff.TabIndex = 0;
             this.dgvStaff.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvStaff_CellPainting);
             this.dgvStaff.SelectionChanged += new System.EventHandler(this.dgvStaff_SelectionChanged);
+            // 
+            // sTAFFBindingSource
+            // 
+            this.sTAFFBindingSource.DataMember = "STAFF";
+            this.sTAFFBindingSource.DataSource = this.dSet;
+            // 
+            // dSet
+            // 
+            this.dSet.DataSetName = "DSet";
+            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // pnlFooter
+            // 
+            this.pnlFooter.BackColor = System.Drawing.Color.White;
+            this.pnlFooter.Controls.Add(this.lblFooterBrand);
+            this.pnlFooter.Controls.Add(this.lblRecordCount);
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.Location = new System.Drawing.Point(0, 669);
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.Size = new System.Drawing.Size(1132, 40);
+            this.pnlFooter.TabIndex = 3;
+            this.pnlFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlFooter_Paint);
+            // 
+            // lblFooterBrand
+            // 
+            this.lblFooterBrand.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblFooterBrand.AutoSize = true;
+            this.lblFooterBrand.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblFooterBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
+            this.lblFooterBrand.Location = new System.Drawing.Point(1752, 12);
+            this.lblFooterBrand.Name = "lblFooterBrand";
+            this.lblFooterBrand.Size = new System.Drawing.Size(254, 13);
+            this.lblFooterBrand.TabIndex = 0;
+            this.lblFooterBrand.Text = "Mgobhozi Funeral Services Management System";
+            // 
+            // lblRecordCount
+            // 
+            this.lblRecordCount.AutoSize = true;
+            this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(100)))), ((int)(((byte)(128)))));
+            this.lblRecordCount.Location = new System.Drawing.Point(16, 12);
+            this.lblRecordCount.Name = "lblRecordCount";
+            this.lblRecordCount.Size = new System.Drawing.Size(98, 15);
+            this.lblRecordCount.TabIndex = 1;
+            this.lblRecordCount.Text = "0 record(s) found";
+            // 
+            // sTAFFTableAdapter
+            // 
+            this.sTAFFTableAdapter.ClearBeforeFill = true;
             // 
             // staffIDDataGridViewTextBoxColumn
             // 
@@ -411,24 +456,6 @@
             this.lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
             this.lastNameDataGridViewTextBoxColumn.ReadOnly = true;
             this.lastNameDataGridViewTextBoxColumn.Width = 125;
-            // 
-            // usernameDataGridViewTextBoxColumn
-            // 
-            this.usernameDataGridViewTextBoxColumn.DataPropertyName = "Username";
-            this.usernameDataGridViewTextBoxColumn.HeaderText = "Username";
-            this.usernameDataGridViewTextBoxColumn.MinimumWidth = 6;
-            this.usernameDataGridViewTextBoxColumn.Name = "usernameDataGridViewTextBoxColumn";
-            this.usernameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.usernameDataGridViewTextBoxColumn.Width = 125;
-            // 
-            // passwordDataGridViewTextBoxColumn
-            // 
-            this.passwordDataGridViewTextBoxColumn.DataPropertyName = "Password";
-            this.passwordDataGridViewTextBoxColumn.HeaderText = "Password";
-            this.passwordDataGridViewTextBoxColumn.MinimumWidth = 6;
-            this.passwordDataGridViewTextBoxColumn.Name = "passwordDataGridViewTextBoxColumn";
-            this.passwordDataGridViewTextBoxColumn.ReadOnly = true;
-            this.passwordDataGridViewTextBoxColumn.Width = 125;
             // 
             // contuctNumberDataGridViewTextBoxColumn
             // 
@@ -502,58 +529,9 @@
             this.iDNumberDataGridViewTextBoxColumn.ReadOnly = true;
             this.iDNumberDataGridViewTextBoxColumn.Width = 125;
             // 
-            // sTAFFBindingSource
-            // 
-            this.sTAFFBindingSource.DataMember = "STAFF";
-            this.sTAFFBindingSource.DataSource = this.dSet;
-            // 
-            // dSet
-            // 
-            this.dSet.DataSetName = "DSet";
-            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // pnlFooter
-            // 
-            this.pnlFooter.BackColor = System.Drawing.Color.White;
-            this.pnlFooter.Controls.Add(this.lblFooterBrand);
-            this.pnlFooter.Controls.Add(this.lblRecordCount);
-            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 669);
-            this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(1132, 40);
-            this.pnlFooter.TabIndex = 3;
-            this.pnlFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlFooter_Paint);
-            // 
-            // lblFooterBrand
-            // 
-            this.lblFooterBrand.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblFooterBrand.AutoSize = true;
-            this.lblFooterBrand.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblFooterBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
-            this.lblFooterBrand.Location = new System.Drawing.Point(1752, 12);
-            this.lblFooterBrand.Name = "lblFooterBrand";
-            this.lblFooterBrand.Size = new System.Drawing.Size(306, 19);
-            this.lblFooterBrand.TabIndex = 0;
-            this.lblFooterBrand.Text = "Mgobhozi Funeral Services Management System";
-            // 
-            // lblRecordCount
-            // 
-            this.lblRecordCount.AutoSize = true;
-            this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(100)))), ((int)(((byte)(128)))));
-            this.lblRecordCount.Location = new System.Drawing.Point(16, 12);
-            this.lblRecordCount.Name = "lblRecordCount";
-            this.lblRecordCount.Size = new System.Drawing.Size(123, 20);
-            this.lblRecordCount.TabIndex = 1;
-            this.lblRecordCount.Text = "0 record(s) found";
-            // 
-            // sTAFFTableAdapter
-            // 
-            this.sTAFFTableAdapter.ClearBeforeFill = true;
-            // 
             // StaffDetails
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(251)))));
             this.ClientSize = new System.Drawing.Size(1132, 709);
@@ -562,6 +540,7 @@
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MinimumSize = new System.Drawing.Size(960, 600);
             this.Name = "StaffDetails";
             this.Text = "Staff Details — Mgobhozi Funeral Services";
@@ -619,8 +598,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn roleDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn staffNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn usernameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn passwordDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn contuctNumberDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn emailAddressDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn lastLoginDateDataGridViewTextBoxColumn;
