@@ -598,5 +598,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtTotalAmount.Text = Convert.ToDecimal(policyRow["TotalAmount"]).ToString("N2");
             txtTotalAmount.ForeColor = NormalTextCol;
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

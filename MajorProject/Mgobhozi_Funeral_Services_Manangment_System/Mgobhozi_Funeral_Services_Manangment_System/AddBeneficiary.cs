@@ -328,5 +328,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                                 MessageBoxIcon.Error);
             }
         }
+
+        private void label20_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
