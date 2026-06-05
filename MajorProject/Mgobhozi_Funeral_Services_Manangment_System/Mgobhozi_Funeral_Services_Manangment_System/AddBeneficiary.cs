@@ -18,6 +18,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private string LastName;
         private string Email;
         private string IDNumber;
+        private int numOfBeneficiary = 2;
 
 
         public AddBeneficiary(string type, int ID)

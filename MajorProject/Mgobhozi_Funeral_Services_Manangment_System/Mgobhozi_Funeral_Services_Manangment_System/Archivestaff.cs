@@ -8,7 +8,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class Archivestaff : Form
     {
-        // ── Brand colours ─────────────────────────────────────────────────────
+
         private readonly Color BrandBlue = Color.FromArgb(26, 95, 212);
         private readonly Color BrandBlack = Color.FromArgb(26, 26, 26);
         private readonly Color RowAlt = Color.FromArgb(245, 249, 255);
@@ -20,7 +20,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ApplyGridStyles();
         }
 
-        // ── Apply cell styles (colours, fonts) ────────────────────────────────
+  
         private void ApplyGridStyles()
         {
             dgvArchivedStaff.ColumnHeadersDefaultCellStyle.BackColor = BrandBlue;
@@ -42,7 +42,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             try { picLogo.Image = Image.FromFile("logo.png"); } catch { }
         }
 
-        // ── Header paint: diagonal blue accent stripe ──────────────────────────
         private void PnlHeader_Paint(object sender, PaintEventArgs e)
         {
             using (var stripe = new LinearGradientBrush(
@@ -178,7 +177,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (response == DialogResult.Yes)
             {
                 int staffId = Convert.ToInt32(dgvArchivedStaff.SelectedRows[0].Cells[0].Value);
-                staffTableAdapter1.UpdateStatus("Active", staffId);
+                staffTableAdapter1.UpdateSt("Active", "Employed", staffId);
                 LoadArchivedStaff();
                 MessageBox.Show("Staff member returned to active list.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }else return;

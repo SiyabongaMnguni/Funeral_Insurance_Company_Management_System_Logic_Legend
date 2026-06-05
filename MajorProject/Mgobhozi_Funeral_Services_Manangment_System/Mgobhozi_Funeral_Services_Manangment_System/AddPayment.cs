@@ -27,12 +27,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void AddPayment_Load(object sender, EventArgs e)
         {
+            
             ConfigureFormForMode();
             InitialiseDropdowns();
             InitialiseDates();
             GenerateIdentifiers();
+         
+            this.BeginInvoke(new Action(() =>
+            {
+                CenterGroupBox();
+            }));
 
-        
+            this.Resize += (s, ev) => CenterGroupBox();
+
+
             SetFormEnabled(false);
             this.FormClosed += (s, ev) =>
              {
@@ -40,7 +48,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                    _statusPanel.Close();
            };
         }
-
+        private void CenterGroupBox()
+        {
+            groupBox1.Left = (this.ClientSize.Width - groupBox1.Width) / 2;
+            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2-70;
+      
+        }
 
         private void ConfigureFormForMode()
         {
@@ -78,7 +91,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbPaymentMethod.SelectedIndex = 0;
 
             cmbPaymentStatus.Items.AddRange(
-                new object[] { "Pending", "Paid", "Partial", "Overdue" });
+                new object[] { "Pending", "Paid", "Overdue" });
             cmbPaymentStatus.SelectedIndex = 0;
         }
 
@@ -87,12 +100,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dtpPaymentDate.Value = DateTime.Today;
 
             
-            dtpDueDate.Value = new DateTime(
-                DateTime.Today.Year,
-                DateTime.Today.Month,
-                DateTime.DaysInMonth(DateTime.Today.Year, DateTime.Today.Month));
+            dtpDueDate.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
 
-            txtPaymentPeriod.Text = DateTime.Today.ToString("MMMM yyyy");
+            dtpPaymentPeriod.Value = DateTime.Today;
         }
 
         private void GenerateIdentifiers()
@@ -142,7 +152,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 string lastName = dSet1.MEMBER.Rows[0][2].ToString();
                 string memberID = dSet1.MEMBER.Rows[0][0].ToString();
                 string policyNum = dSet1.POLICY.Rows[0][0].ToString();
-                decimal premium = 350.00m;
+                decimal premium = Convert.ToDecimal(dSet1.POLICY.Rows[0][9]);
                 policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, Convert.ToInt32(dSet1.POLICY.Rows[0][2]));
                 string policyType = dSet1.POLICYTYPE.Rows[0][1].ToString();
                 string policyStatus = dSet1.POLICY.Rows[0][4].ToString();
@@ -198,9 +208,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dtpPaymentDate.Enabled = enabled;
             dtpDueDate.Enabled = enabled;
             cmbPaymentMethod.Enabled = enabled;
-            txtPaymentPeriod.Enabled = enabled;
+            dtpPaymentPeriod.Enabled = enabled;
             cmbPaymentStatus.Enabled = enabled;
             btnSave.Enabled = enabled;
+            btnSave.Visible = enabled;
             btnStatus.Enabled = enabled;
             btnStatus.Visible = enabled;
 
@@ -208,15 +219,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (btnClear.Visible)
                 btnClear.Enabled = enabled;
+                btnClear.Visible = enabled;
         }
 
-      
+
         private void RecalculateStatusAndPenalty()
         {
-            bool isLate = dtpPaymentDate.Value.Date > dtpDueDate.Value.Date;
-            decimal.TryParse(txtAmountPaid.Text, out decimal amountPaid);
+         
+            bool isLate = DateTime.Today > dtpDueDate.Value.Date;
 
-           
             decimal penalty = (isLate && _premiumAmount > 0)
                 ? Math.Round(_premiumAmount * PenaltyRate, 2)
                 : 0m;
@@ -229,16 +240,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ? Color.FromArgb(255, 245, 245)
                 : Color.FromArgb(235, 245, 255);
 
-           
             decimal totalDue = _premiumAmount + penalty;
-            string status;
 
-            if (amountPaid <= 0)
-                status = isLate ? "Overdue" : "Pending";
-            else if (amountPaid >= totalDue)
-                status = "Paid";
-            else
-                status = isLate ? "Overdue" : "Partial";
+         
+            txtAmountPaid.Text = totalDue.ToString("N2");
+            txtAmountPaid.ReadOnly = true;
+            txtAmountPaid.BackColor = Color.FromArgb(235, 245, 255);
+
+         
+            string status = isLate ? "Overdue" : "Paid";
 
             int idx = cmbPaymentStatus.Items.IndexOf(status);
             if (idx >= 0) cmbPaymentStatus.SelectedIndex = idx;
@@ -246,81 +256,111 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void txtAmountPaid_TextChanged(object sender, EventArgs e)
             => RecalculateStatusAndPenalty();
-
+        bool sync=false;
         private void dtpPaymentDate_ValueChanged(object sender, EventArgs e)
             => RecalculateStatusAndPenalty();
 
         private void dtpDueDate_ValueChanged(object sender, EventArgs e)
-            => RecalculateStatusAndPenalty();
+        {
+            RecalculateStatusAndPenalty();
+            if (sync) {
+                return;
+            }
+            sync = true;
+            dtpPaymentPeriod.Value = dtpDueDate.Value;
+            sync = false;
+        }
+
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-           
-                paymentTableAdapter1.InsertNewPayment(Convert.ToInt32(_selectedPolicyNumber), Convert.ToInt32(StaffSession.Current.StaffID), MemberID, Convert.ToDecimal(txtAmountPaid.Text), cmbPaymentMethod.SelectedItem.ToString(), txtPaymentReferenceNumber.Text, Convert.ToInt32(txtReceiptNumber.Text), cmbPaymentStatus.SelectedItem.ToString(), Convert.ToDecimal(txtPremiumAmount.Text), 0, DateTime.Now.ToString("yyyy-MM-dd"), Convert.ToDecimal(txtLatePaymentPenalty.Text), StaffSession.Current.StaffName, Convert.ToDecimal(txtPremiumAmount.Text), txtPaymentPeriod.Text);
 
-                MessageBox.Show(
-                    $"Payment record ready to be added.\n\n" +
-                    $"Receipt No. : {txtReceiptNumber.Text}\n" +
-                    $"Reference   : {txtPaymentReferenceNumber.Text}\n\n" +
-                    "(Database save will be wired up here.)",
-                    _mode == "Update" ? "Update Payment" : "Save Payment",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearAll();
            
-           
-            
+            int idx = cmbPaymentStatus.Items.IndexOf("Paid");
+            if (idx >= 0) cmbPaymentStatus.SelectedIndex = idx;
+
+            paymentTableAdapter1.InsertNewPayment(
+                Convert.ToInt32(_selectedPolicyNumber),
+                Convert.ToInt32(StaffSession.Current.StaffID),
+                MemberID,
+                Convert.ToDecimal(txtAmountPaid.Text),
+                cmbPaymentMethod.SelectedItem.ToString(),
+                txtPaymentReferenceNumber.Text,
+                Convert.ToInt32(txtReceiptNumber.Text),
+                "Paid",   // always Paid at save
+                Convert.ToDecimal(txtPremiumAmount.Text),
+                0,
+                DateTime.Now.ToString("yyyy-MM-dd"),
+                Convert.ToDecimal(txtLatePaymentPenalty.Text),
+                StaffSession.Current.StaffName,
+                Convert.ToDecimal(txtPremiumAmount.Text),
+                dtpPaymentPeriod.Value.ToString("yyyy-MM"));
+
+            MessageBox.Show(
+                $"Payment saved.\n\nReceipt No.: {txtReceiptNumber.Text}\nReference: {txtPaymentReferenceNumber.Text}",
+                "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            ClearAll();
         }
 
-      
+
         private bool ValidateForm()
         {
             bool isValid = true;
             errorProvider1.Clear();
+
             if (string.IsNullOrEmpty(_selectedPolicyNumber))
             {
-                
                 ShowWarning("Please search and select a member before saving.");
                 return false;
             }
 
-            if (!decimal.TryParse(txtAmountPaid.Text.Trim(), out decimal amt) || amt < 0 || Convert.ToDouble(txtAmountPaid.Text.Trim()) != Convert.ToDouble(txtPremiumAmount.Text))
+            if (!decimal.TryParse(txtAmountPaid.Text.Trim(), out decimal amt) || amt <= 0)
             {
                 isValid = false;
-                errorProvider1.SetError(txtAmountPaid, "Amount Paid must be a valid positive number or alowed amount");
-                
-
+                errorProvider1.SetError(txtAmountPaid, "Amount paid is invalid.");
             }
 
-            if (string.IsNullOrWhiteSpace(txtPaymentPeriod.Text))
-            {
-                isValid = false;
-                errorProvider1.SetError(txtPaymentPeriod, "Please enter the Payment Period (e.g. January 2026).");
-            }
             if (cmbPaymentMethod.SelectedIndex < 0)
             {
-                isValid=false;
+                isValid = false;
                 errorProvider1.SetError(cmbPaymentMethod, "Please select a Payment Method.");
             }
+
             if (cmbPaymentStatus.SelectedIndex < 0)
             {
                 isValid = false;
                 errorProvider1.SetError(cmbPaymentStatus, "Please select a Payment Status.");
-               
             }
+
+            // Issue 5 fixed — only reject future dates, not past dates
             if (dtpPaymentDate.Value.Date > DateTime.Today)
             {
                 isValid = false;
                 errorProvider1.SetError(dtpPaymentDate, "Payment Date cannot be in the future.");
-               
             }
+
+            // Issue 3 fixed — removed backwards due date check (due date before payment = late, which is valid)
+
+            // Issue 4 fixed — compare month/year only, not full datetime
+            if (dtpPaymentPeriod.Value.Year > dtpPaymentDate.Value.Year ||
+               (dtpPaymentPeriod.Value.Year == dtpPaymentDate.Value.Year &&
+                dtpPaymentPeriod.Value.Month > dtpPaymentDate.Value.Month))
+            {
+                isValid = false;
+                errorProvider1.SetError(dtpPaymentPeriod, "Payment period cannot be a future month.");
+            }
+
             return isValid;
         }
         private void ClearAll()
         {
             txtPolicyNumber.Clear();
             txtAmountPaid.Clear();
-            txtPaymentPeriod.Text = DateTime.Today.ToString("MMMM yyyy");
+            dtpPaymentPeriod.Value = DateTime.Now;
+            dtpPaymentDate.Value = DateTime.Now;
+            dtpDueDate.Value = DateTime.Now;
             cmbPaymentMethod.SelectedIndex = 0;
             cmbPaymentStatus.SelectedIndex = 0;
             txtLatePaymentPenalty.Text = "0.00";
@@ -329,8 +369,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             HideMemberCard();
             txtPolicyNumber.Focus();
         }
-
- 
         private void btnClear_Click(object sender, EventArgs e) => ClearAll();
         private void btnCancelUpdate_Click(object sender, EventArgs e) => this.Close();
         private void btnBack_Click(object sender, EventArgs e)
@@ -397,6 +435,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             }
         }
+        
 
         private void pnlBody_Paint(object sender, PaintEventArgs e)
         {
@@ -466,6 +505,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
+        private void dtpPaymentPeriod_ValueChanged(object sender, EventArgs e)
+        {
+            if (sync) return;
+            sync = true;
+            dtpDueDate.Value = dtpPaymentPeriod.Value; 
+            sync = false;
+        }
 
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPolicyNumber_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

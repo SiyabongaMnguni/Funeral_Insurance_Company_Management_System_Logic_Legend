@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
@@ -45,10 +46,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = true;
                 btnUpdate.Visible = false;
             }
+            
 
         }
 
-   
+       
+
         private void SetupPlaceholders()
         {
             _placeholders = new Dictionary<TextBox, string>

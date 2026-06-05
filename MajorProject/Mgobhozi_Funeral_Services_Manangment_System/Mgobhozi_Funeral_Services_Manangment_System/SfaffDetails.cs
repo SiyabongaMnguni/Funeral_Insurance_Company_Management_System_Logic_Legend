@@ -259,21 +259,31 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (dgvStaff.CurrentRow == null) return;
 
-            string name = $"{dgvStaff.CurrentRow.Cells[3].Value} {dgvStaff.CurrentRow.Cells[4].Value}";
+            string firstName = dgvStaff.CurrentRow.Cells[3].Value?.ToString();
+            string lastName = dgvStaff.CurrentRow.Cells[4].Value?.ToString();
+            string fullName = $"{firstName} {lastName}".Trim();
+            int staffId = Convert.ToInt32(dgvStaff.CurrentRow.Cells[0].Value);
 
-            if (MessageBox.Show($"Archive {name}?", "Confirm Archive",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+
+            using (var dialog = new ArchiveReasonDialog(fullName))
             {
-                sTAFFTableAdapter.UpdateStatus(
-                    "Inactive",
-                    Convert.ToInt32(dgvStaff.CurrentRow.Cells[0].Value));
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                string reason = dialog.SelectedReason;
+
+                sTAFFTableAdapter.UpdateSt("InActive", reason, staffId);
 
                 if (branchId == 0) sTAFFTableAdapter.Fill(dSet.STAFF);
                 else sTAFFTableAdapter.FillByBranchID(dSet.STAFF, branchId);
+
+                MessageBox.Show(
+                    $"{fullName} has been archived.\nReason: {reason}",
+                    "Staff Archived",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
         }
 
-   
+
         private void btnAddNew_MouseEnter(object sender, EventArgs e) => btnAddNew.BackColor = Color.FromArgb(14, 58, 128);
         private void btnAddNew_MouseLeave(object sender, EventArgs e) => btnAddNew.BackColor = CompanyBlue;
         private void btnEdit_MouseEnter(object sender, EventArgs e) => btnEdit.BackColor = Color.FromArgb(220, 228, 245);

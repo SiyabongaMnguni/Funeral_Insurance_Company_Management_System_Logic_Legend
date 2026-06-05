@@ -13,9 +13,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int id;
 
         // ── Age policy constants ───────────────────────────────────────────────
-        private const int MIN_AGE = 0;
-        private const int MAX_AGE_STANDARD = 65;   // Standard new-member cap
-        private const int MAX_AGE_EXTENDED = 74;   // Extended-cover cap
+        private const int MIN_AGE = 18;
+        private const int MAX_AGE_STANDARD = 65;   
+        private const int MAX_AGE_EXTENDED = 74;   
 
         public AddMember(string type)
         {
@@ -110,7 +110,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             for (int i = 0; i < 13; i++)
             {
                 int digit = id13[i] - '0';
-                if (i % 2 == 1)           // even positions (0-indexed) → double
+                if (i % 2 == 1)          
                 {
                     digit *= 2;
                     if (digit > 9) digit -= 9;
@@ -261,7 +261,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
-            return true;   // passed all checks
+            return true;   
         }
 
      

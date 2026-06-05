@@ -30,6 +30,7 @@
             this.btnSave = new System.Windows.Forms.Button();
             this.pnlBody = new System.Windows.Forms.Panel();
             this.grpPolicyType = new System.Windows.Forms.GroupBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.lblChoosePolicyType = new System.Windows.Forms.Label();
             this.cmbPolicyType = new System.Windows.Forms.ComboBox();
             this.lblAutoID = new System.Windows.Forms.Label();
@@ -43,10 +44,17 @@
             this.lblAutoDesc = new System.Windows.Forms.Label();
             this.lblDescVal = new System.Windows.Forms.Label();
             this.grpPolicyDetails = new System.Windows.Forms.GroupBox();
+            this.label9 = new System.Windows.Forms.Label();
             this.lblStatus = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.cmbStatus = new System.Windows.Forms.ComboBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.lblTotalAmount = new System.Windows.Forms.Label();
             this.txtTotalAmount = new System.Windows.Forms.TextBox();
             this.lblStandardPrice = new System.Windows.Forms.Label();
@@ -56,6 +64,8 @@
             this.lblTerms = new System.Windows.Forms.Label();
             this.txtTerms = new System.Windows.Forms.TextBox();
             this.grpDates = new System.Windows.Forms.GroupBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
             this.lblStartDate = new System.Windows.Forms.Label();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.lblExpiryDate = new System.Windows.Forms.Label();
@@ -63,16 +73,6 @@
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlMemberBanner.SuspendLayout();
             this.pnlFooter.SuspendLayout();
@@ -103,7 +103,7 @@
             this.lblSubtitle.Location = new System.Drawing.Point(15, 31);
             this.lblSubtitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(129, 15);
+            this.lblSubtitle.Size = new System.Drawing.Size(127, 15);
             this.lblSubtitle.TabIndex = 0;
             this.lblSubtitle.Text = "POLICY REGISTRATION";
             // 
@@ -141,7 +141,7 @@
             this.lblMemberIcon.Location = new System.Drawing.Point(10, 8);
             this.lblMemberIcon.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMemberIcon.Name = "lblMemberIcon";
-            this.lblMemberIcon.Size = new System.Drawing.Size(47, 32);
+            this.lblMemberIcon.Size = new System.Drawing.Size(42, 32);
             this.lblMemberIcon.TabIndex = 0;
             this.lblMemberIcon.Text = "👤";
             // 
@@ -302,6 +302,16 @@
             this.grpPolicyType.Text = "Select Policy Type";
             this.grpPolicyType.Enter += new System.EventHandler(this.grpPolicyType_Enter);
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.ForeColor = System.Drawing.Color.Red;
+            this.label7.Location = new System.Drawing.Point(69, 23);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(12, 15);
+            this.label7.TabIndex = 17;
+            this.label7.Text = "*";
+            // 
             // lblChoosePolicyType
             // 
             this.lblChoosePolicyType.AutoSize = true;
@@ -310,7 +320,7 @@
             this.lblChoosePolicyType.Location = new System.Drawing.Point(9, 23);
             this.lblChoosePolicyType.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblChoosePolicyType.Name = "lblChoosePolicyType";
-            this.lblChoosePolicyType.Size = new System.Drawing.Size(69, 13);
+            this.lblChoosePolicyType.Size = new System.Drawing.Size(70, 13);
             this.lblChoosePolicyType.TabIndex = 0;
             this.lblChoosePolicyType.Text = "Policy Type *";
             // 
@@ -479,6 +489,16 @@
             this.grpPolicyDetails.Text = "Policy Details";
             this.grpPolicyDetails.Enter += new System.EventHandler(this.grpPolicyDetails_Enter);
             // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.ForeColor = System.Drawing.Color.Red;
+            this.label9.Location = new System.Drawing.Point(46, 20);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(12, 15);
+            this.label9.TabIndex = 18;
+            this.label9.Text = "*";
+            // 
             // lblStatus
             // 
             this.lblStatus.AutoSize = true;
@@ -490,6 +510,57 @@
             this.lblStatus.Size = new System.Drawing.Size(47, 13);
             this.lblStatus.TabIndex = 0;
             this.lblStatus.Text = "Status *";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.ForeColor = System.Drawing.Color.Red;
+            this.label2.Location = new System.Drawing.Point(46, 20);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(12, 15);
+            this.label2.TabIndex = 12;
+            this.label2.Text = "*";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.Location = new System.Drawing.Point(220, 20);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(12, 15);
+            this.label3.TabIndex = 13;
+            this.label3.Text = "*";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.ForeColor = System.Drawing.Color.Red;
+            this.label4.Location = new System.Drawing.Point(404, 20);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(12, 15);
+            this.label4.TabIndex = 14;
+            this.label4.Text = "*";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.ForeColor = System.Drawing.Color.Red;
+            this.label5.Location = new System.Drawing.Point(557, 20);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(12, 15);
+            this.label5.TabIndex = 15;
+            this.label5.Text = "*";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.ForeColor = System.Drawing.Color.Red;
+            this.label6.Location = new System.Drawing.Point(44, 20);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(12, 15);
+            this.label6.TabIndex = 16;
+            this.label6.Text = "*";
             // 
             // cmbStatus
             // 
@@ -538,6 +609,16 @@
             this.cmbCategory.TabIndex = 3;
             this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(44, 20);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(12, 15);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "*";
+            // 
             // lblTotalAmount
             // 
             this.lblTotalAmount.AutoSize = true;
@@ -546,7 +627,7 @@
             this.lblTotalAmount.Location = new System.Drawing.Point(333, 23);
             this.lblTotalAmount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotalAmount.Name = "lblTotalAmount";
-            this.lblTotalAmount.Size = new System.Drawing.Size(83, 13);
+            this.lblTotalAmount.Size = new System.Drawing.Size(84, 13);
             this.lblTotalAmount.TabIndex = 4;
             this.lblTotalAmount.Text = "Total Amount *";
             // 
@@ -617,7 +698,7 @@
             this.lblTerms.Location = new System.Drawing.Point(9, 136);
             this.lblTerms.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTerms.Name = "lblTerms";
-            this.lblTerms.Size = new System.Drawing.Size(98, 13);
+            this.lblTerms.Size = new System.Drawing.Size(99, 13);
             this.lblTerms.TabIndex = 10;
             this.lblTerms.Text = "Terms & Conditions";
             // 
@@ -654,6 +735,26 @@
             this.grpDates.TabIndex = 2;
             this.grpDates.TabStop = false;
             this.grpDates.Text = "Policy Dates";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.ForeColor = System.Drawing.Color.Red;
+            this.label10.Location = new System.Drawing.Point(66, 22);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(12, 15);
+            this.label10.TabIndex = 19;
+            this.label10.Text = "*";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.ForeColor = System.Drawing.Color.Red;
+            this.label11.Location = new System.Drawing.Point(231, 20);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(12, 15);
+            this.label11.TabIndex = 20;
+            this.label11.Text = "*";
             // 
             // lblStartDate
             // 
@@ -711,107 +812,6 @@
             // 
             this.dSet1.DataSetName = "DSet";
             this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(44, 20);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(12, 15);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "*";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.Red;
-            this.label2.Location = new System.Drawing.Point(46, 20);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(12, 15);
-            this.label2.TabIndex = 12;
-            this.label2.Text = "*";
-            this.label2.Click += new System.EventHandler(this.label2_Click);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.ForeColor = System.Drawing.Color.Red;
-            this.label3.Location = new System.Drawing.Point(220, 20);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(12, 15);
-            this.label3.TabIndex = 13;
-            this.label3.Text = "*";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.ForeColor = System.Drawing.Color.Red;
-            this.label4.Location = new System.Drawing.Point(404, 20);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(12, 15);
-            this.label4.TabIndex = 14;
-            this.label4.Text = "*";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.ForeColor = System.Drawing.Color.Red;
-            this.label5.Location = new System.Drawing.Point(557, 20);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(12, 15);
-            this.label5.TabIndex = 15;
-            this.label5.Text = "*";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.Color.Red;
-            this.label6.Location = new System.Drawing.Point(44, 20);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(12, 15);
-            this.label6.TabIndex = 16;
-            this.label6.Text = "*";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.ForeColor = System.Drawing.Color.Red;
-            this.label7.Location = new System.Drawing.Point(63, 20);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(12, 15);
-            this.label7.TabIndex = 17;
-            this.label7.Text = "*";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.ForeColor = System.Drawing.Color.Red;
-            this.label9.Location = new System.Drawing.Point(46, 20);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(12, 15);
-            this.label9.TabIndex = 18;
-            this.label9.Text = "*";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.ForeColor = System.Drawing.Color.Red;
-            this.label10.Location = new System.Drawing.Point(66, 22);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(12, 15);
-            this.label10.TabIndex = 19;
-            this.label10.Text = "*";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.ForeColor = System.Drawing.Color.Red;
-            this.label11.Location = new System.Drawing.Point(231, 20);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(12, 15);
-            this.label11.TabIndex = 20;
-            this.label11.Text = "*";
             // 
             // AddPolicy
             // 

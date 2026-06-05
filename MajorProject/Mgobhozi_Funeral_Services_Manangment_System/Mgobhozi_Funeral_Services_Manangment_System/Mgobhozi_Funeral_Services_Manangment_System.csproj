@@ -111,6 +111,12 @@
     <Compile Include="Archive.Designer.cs">
       <DependentUpon>Archive.cs</DependentUpon>
     </Compile>
+    <Compile Include="ArchiveReasonDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ArchiveReasonDialog.Designer.cs">
+      <DependentUpon>ArchiveReasonDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Archivestaff.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -245,6 +251,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Archive.resx">
       <DependentUpon>Archive.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ArchiveReasonDialog.resx">
+      <DependentUpon>ArchiveReasonDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Archivestaff.resx">
       <DependentUpon>Archivestaff.cs</DependentUpon>

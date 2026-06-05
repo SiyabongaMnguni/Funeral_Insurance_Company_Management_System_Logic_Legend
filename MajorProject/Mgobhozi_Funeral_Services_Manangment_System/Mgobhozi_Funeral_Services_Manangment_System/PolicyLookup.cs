@@ -86,55 +86,53 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            // ── TODO: replace DemoPopulate() with your real adapter calls ─
-            //
-            // if (hasPolicyInput)
-            //     policyTableAdapter1.FillByPolicyNumber(dSet1.POLICY, parsedPolicyNo);
-            // else
-            //     policyTableAdapter1.FillByMemberIDNumber(dSet1.POLICY, rawID);
-            //
-            // if (dSet1.POLICY.Count == 0)
-            // {
-            //     ShowNotFound(hasPolicyInput ? rawPolicy : rawID);
-            //     return;
-            // }
-            //
-            // var pol = dSet1.POLICY[0];
-            // policyTypeTableAdapter1.FillByPolicyTypeID(dSet1.POLICYTYPE, pol.PolicyTypeID);
-            // memberTableAdapter1.FillBySID(dSet1.MEMBER, pol.MemberID);
-            //
-            // var mem = dSet1.MEMBER[0];
-            // var pt  = dSet1.POLICYTYPE[0];
-            //
-            // bool hasOverdue   = CheckPaymentOverdue(pol.PolicyNumber);   // query PAYMENT table
-            // bool hasOpenClaim = CheckOpenClaim(pol.PolicyNumber);         // query CLAIM table
-            //
-            // PopulateMember(mem.MemberID, mem.FirstName, mem.LastName,
-            //     mem.PhoneNumber, mem.IsEmailAddressNull() ? "" : mem.EmailAddress,
-            //     mem.IDNumber, mem.LifeStatus);
-            //
-            // PopulatePolicy(pol.PolicyNumber, pt.PolicyName, pol.IsStatusNull() ? "" : pol.Status,
-            //     pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
-            //     pol.IsExpiryDateNull() ? (DateTime?)null : pol.ExpiryDate,
-            //     pt.IsCoverAmountNull() ? 0m : pt.CoverAmount,
-            //     pt.IsPolicyPriceNull() ? 0m : pt.PolicyPrice,
-            //     pt.IsMaximumDependentsNull() ? 0 : pt.MaximumDependents);
-            //
-            // RunEligibilityChecks(
-            //     pol.IsStatusNull() ? "" : pol.Status,
-            //     pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
-            //     mem.LifeStatus,
-            //     hasOverdue,
-            //     hasOpenClaim);
-            //
-            // ── END TODO ──────────────────────────────────────────────────
 
-            DemoPopulate();   // remove this line once adapters are wired
+
+            if (hasPolicyInput)
+                policyTableAdapter1.FillByPolicyID(dSet1.POLICY, parsedPolicyNo);
+            else
+                memberTableAdapter1.FillMemberByID(dSet1.MEMBER, rawID);
+                int memberID = policyTableAdapter1.FillByPolicyID(dSet1.POLICY, Convert.ToInt32(dSet1.MEMBER[0][0]));
+                policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
+
+            if (dSet1.POLICY.Count == 0)
+            {
+                ShowNotFound(hasPolicyInput ? rawPolicy : rawID);
+                return;
+            }
+
+            var pol = dSet1.POLICY[0];
+            policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, pol.PolicyTypeID);
+            memberTableAdapter1.FillBySID(dSet1.MEMBER, pol.MemberID);
+
+            var mem = dSet1.MEMBER[0];
+            var pt = dSet1.POLICYTYPE[0];
+
+            bool hasOverdue = CheckPaymentOverdue(pol.PolicyNumber);   
+            bool hasOpenClaim = CheckOpenClaim(pol.PolicyNumber);       
+
+            PopulateMember(mem.MemberID, mem.FirstName, mem.LastName,
+                mem.PhoneNumber, mem.IsEmailAddressNull() ? "" : mem.EmailAddress,
+                mem.IDNumber, mem.LifeStatus);
+
+            PopulatePolicy(pol.PolicyNumber, pt.PolicyName, pol.IsStatusNull() ? "" : pol.Status,
+                pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
+                pol.IsExpiryDateNull() ? (DateTime?)null : pol.ExpiryDate,
+                pt.IsCoverAmountNull() ? 0m : pt.CoverAmount,
+                pt.IsPolicyPriceNull() ? 0m : pt.PolicyPrice,
+                pt.IsMaximumDependentsNull() ? 0 : pt.MaximumDependents);
+
+            RunEligibilityChecks(
+                pol.IsStatusNull() ? "" : pol.Status,
+                pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
+                mem.LifeStatus,
+                hasOverdue,
+                hasOpenClaim);
+
+
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  POPULATE — Member panel
-        // ════════════════════════════════════════════════════════════════
+   
         private void PopulateMember(
             int memberID,
             string firstName,
@@ -166,9 +164,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             grpMember.Visible = true;
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  POPULATE — Policy panel
-        // ════════════════════════════════════════════════════════════════
+       
         private void PopulatePolicy(
             int policyNumber,
             string policyTypeName,
@@ -191,7 +187,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblPremiumVal.Text = "R " + premiumPerMonth.ToString("N0") + " / month";
             lblMaxDepVal.Text = maxDependants.ToString();
 
-            // Status colour — if/else instead of switch expression (C# 7.3 safe)
+           
             string statusUpper = (status ?? "").ToUpper();
             lblStatusVal.Text = string.IsNullOrEmpty(status) ? "-" : status;
 
@@ -210,9 +206,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             grpEligibility.Visible = true;
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  ELIGIBILITY CHECKS
-        // ════════════════════════════════════════════════════════════════
+        
         private void RunEligibilityChecks(
             string policyStatus,
             DateTime policyStartDate,
@@ -293,7 +287,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return pass;
         }
 
-        // ── Visual state for a check row ─────────────────────────────────
+      
         private void ApplyCheck(Label lbl, bool pass, bool warn, string message)
         {
             if (pass)
@@ -339,9 +333,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  PROCEED → open next form
-        // ════════════════════════════════════════════════════════════════
+      
         private void btnProceed_Click(object sender, EventArgs e)
         {
             if (!btnProceed.Enabled || !_policyLoaded) return;
@@ -360,9 +352,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBoxIcon.Information);
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  CLEAR
-        // ════════════════════════════════════════════════════════════════
         private void btnClear_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
@@ -388,9 +377,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnCancel_Click(object sender, EventArgs e) => this.Close();
 
-        // ════════════════════════════════════════════════════════════════
-        //  PLACEHOLDER HELPERS  (all in CS — no Text set in designer)
-        // ════════════════════════════════════════════════════════════════
+
         private void ApplyPlaceholder(TextBox tb, string ph)
         {
             if (string.IsNullOrWhiteSpace(tb.Text) || tb.Text == ph)
@@ -412,7 +399,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private string GetRealText(TextBox tb, string ph) =>
             tb.Text == ph ? string.Empty : tb.Text;
 
-        // ── TextBox events ────────────────────────────────────────────────
+   
         private void txtPolicyNumber_Enter(object sender, EventArgs e) =>
             RemovePlaceholder(txtPolicyNumber, PH_POLICY);
 
@@ -425,7 +412,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void txtIDNumber_Leave(object sender, EventArgs e) =>
             ApplyPlaceholder(txtIDNumber, PH_ID);
 
-        // Mutual exclusion — type in one, the other is disabled
+    
         private void txtPolicyNumber_TextChanged(object sender, EventArgs e)
         {
             errorProvider1.SetError(txtPolicyNumber, string.Empty);
@@ -440,7 +427,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPolicyNumber.Enabled = !hasContent;
         }
 
-        // Press Enter to search
+
         private void txtPolicyNumber_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -459,9 +446,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  RESET
-        // ════════════════════════════════════════════════════════════════
+      
         private void ResetResultPanels()
         {
             grpMember.Visible = false;
@@ -493,44 +478,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBoxIcon.Warning);
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  UTILITY
-        // ════════════════════════════════════════════════════════════════
+        
         private static int MonthsBetween(DateTime from, DateTime to)
         {
             return ((to.Year - from.Year) * 12) + to.Month - from.Month;
         }
-
-        // ════════════════════════════════════════════════════════════════
-        //  DEMO — remove once real table adapters are wired
-        // ════════════════════════════════════════════════════════════════
-        private void DemoPopulate()
+        private void populateData()
         {
-            PopulateMember(
-                memberID: 42,
-                firstName: "Nompumelelo",
-                lastName: "Mthembu",
-                phone: "073 456 7890",
-                email: "n.mthembu@gmail.com",
-                idNumber: "9001015800085",
-                isDeceased: false);
+            
+        }
 
-            PopulatePolicy(
-                policyNumber: 2021042,
-                policyTypeName: "Funeral Plan",
-                status: "Active",
-                startDate: new DateTime(2021, 3, 1),
-                expiryDate: null,
-                coverAmount: 10000m,
-                premiumPerMonth: 105m,
-                maxDependants: 4);
-
-            RunEligibilityChecks(
-                policyStatus: "Active",
-                policyStartDate: new DateTime(2021, 3, 1),
-                memberDeceased: false,
-                hasOverduePayment: false,
-                hasOpenClaim: false);
+        private void btnSearch_Click_1(object sender, EventArgs e)
+        {
+           policyTableAdapter1
         }
     }
 }

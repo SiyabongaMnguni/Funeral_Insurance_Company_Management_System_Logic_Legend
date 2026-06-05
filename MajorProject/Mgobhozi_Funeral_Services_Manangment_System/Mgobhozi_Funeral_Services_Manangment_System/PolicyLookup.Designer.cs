@@ -69,6 +69,11 @@
             this.btnProceed = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.lblFooterInfo = new System.Windows.Forms.Label();
+            this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
+            this.memberbeneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERBENEFICIARYTableAdapter();
+            this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
+            this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpEligibility.SuspendLayout();
@@ -77,6 +82,7 @@
             this.grpSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -627,6 +633,7 @@
             this.btnSearch.TabIndex = 2;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click_1);
             // 
             // btnClear
             // 
@@ -707,6 +714,27 @@
             this.lblFooterInfo.Text = "Proceed is enabled only when all five eligibility checks pass.";
             this.lblFooterInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // policyTableAdapter1
+            // 
+            this.policyTableAdapter1.ClearBeforeFill = true;
+            // 
+            // memberbeneficiaryTableAdapter1
+            // 
+            this.memberbeneficiaryTableAdapter1.ClearBeforeFill = true;
+            // 
+            // dSet1
+            // 
+            this.dSet1.DataSetName = "DSet";
+            this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // memberTableAdapter1
+            // 
+            this.memberTableAdapter1.ClearBeforeFill = true;
+            // 
+            // policytypeTableAdapter1
+            // 
+            this.policytypeTableAdapter1.ClearBeforeFill = true;
+            // 
             // PolicyLookup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -732,6 +760,7 @@
             this.grpSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.pnlFooter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dSet1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -791,5 +820,10 @@
         private System.Windows.Forms.Button btnProceed;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Label lblFooterInfo;
+        private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
+        private DSetTableAdapters.MEMBERBENEFICIARYTableAdapter memberbeneficiaryTableAdapter1;
+        private DSet dSet1;
+        private DSetTableAdapters.MEMBERTableAdapter memberTableAdapter1;
+        private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
     }
 }

@@ -67,6 +67,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
+            this.branchTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BRANCHTableAdapter();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
@@ -337,7 +338,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // maskPhone
             // 
             this.maskPhone.Location = new System.Drawing.Point(520, 335);
-            this.maskPhone.Mask = "(999) 000-0000";
+            this.maskPhone.Mask = "0000000000";
             this.maskPhone.Name = "maskPhone";
             this.maskPhone.Size = new System.Drawing.Size(420, 23);
             this.maskPhone.TabIndex = 27;
@@ -392,7 +393,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.label8.AutoSize = true;
             this.label8.ForeColor = System.Drawing.Color.Red;
-            this.label8.Location = new System.Drawing.Point(536, 358);
+            this.label8.Location = new System.Drawing.Point(137, 390);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(12, 15);
             this.label8.TabIndex = 31;
@@ -497,6 +498,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.label12.Size = new System.Drawing.Size(12, 15);
             this.label12.TabIndex = 42;
             this.label12.Text = "*";
+            // 
+            // branchTableAdapter1
+            // 
+            this.branchTableAdapter1.ClearBeforeFill = true;
             // 
             // addStaff
             // 
@@ -620,5 +625,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label8;
+        private DSetTableAdapters.BRANCHTableAdapter branchTableAdapter1;
     }
 }
