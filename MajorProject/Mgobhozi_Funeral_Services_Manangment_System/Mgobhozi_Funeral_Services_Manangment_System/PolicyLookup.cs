@@ -6,7 +6,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class PolicyLookup : Form
     {
-        // ── Theme colours (all defined here, never in designer) ───────────
+        
         private static readonly Color COL_PASS = Color.FromArgb(27, 94, 32);
         private static readonly Color COL_PASS_BG = Color.FromArgb(232, 245, 233);
         private static readonly Color COL_FAIL = Color.FromArgb(183, 28, 28);
@@ -15,38 +15,34 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private static readonly Color COL_WARN_BG = Color.FromArgb(255, 243, 224);
         private static readonly Color COL_NEUTRAL = Color.FromArgb(130, 140, 160);
 
-        // ── Placeholder text (managed here — designer never sets Text) ────
-        private const string PH_POLICY = "e.g. 2021042";
+
+        private const string PH_POLICY = "e.g.4242";
         private const string PH_ID = "e.g. 9001015800085";
 
-        // ── State ─────────────────────────────────────────────────────────
+      
         private int _foundMemberID = 0;
         private int _foundPolicyNumber = 0;
         private bool _policyLoaded = false;
+        private string memberName;
 
-        // ════════════════════════════════════════════════════════════════
-        //  CONSTRUCTOR
-        // ════════════════════════════════════════════════════════════════
+   
         public PolicyLookup()
         {
             InitializeComponent();
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  FORM LOAD
-        // ════════════════════════════════════════════════════════════════
+    
         private void PolicyLookup_Load(object sender, EventArgs e)
         {
             ApplyPlaceholder(txtPolicyNumber, PH_POLICY);
             ApplyPlaceholder(txtIDNumber, PH_ID);
             ResetResultPanels();
             ResetAllCheckLabels();
+            btnProceed.Visible = false;
             btnProceed.Enabled = false;
         }
 
-        // ════════════════════════════════════════════════════════════════
-        //  SEARCH BUTTON
-        // ════════════════════════════════════════════════════════════════
+      
         private void btnSearch_Click(object sender, EventArgs e)
         {
             errorProvider1.Clear();
@@ -107,20 +103,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             var mem = dSet1.MEMBER[0];
             var pt = dSet1.POLICYTYPE[0];
-
-            bool hasOverdue = CheckPaymentOverdue(pol.PolicyNumber);   
-            bool hasOpenClaim = CheckOpenClaim(pol.PolicyNumber);       
-
+            int numOverDue = (int)paymentTableAdapter1.calcNumOfOverDue(Convert.ToInt32(mem.MemberID));
+            bool hasOverdue = (numOverDue > 0);
+            int numOpenClaims = (int)claimTableAdapter1.calcCurrentActiveClaim(Convert.ToInt32(mem.MemberID));
+            bool hasOpenClaim = numOpenClaims > 0;       
+            memberName = mem.FirstName + mem.LastName;
             PopulateMember(mem.MemberID, mem.FirstName, mem.LastName,
                 mem.PhoneNumber, mem.IsEmailAddressNull() ? "" : mem.EmailAddress,
                 mem.IDNumber, mem.LifeStatus);
 
             PopulatePolicy(pol.PolicyNumber, pt.PolicyName, pol.IsStatusNull() ? "" : pol.Status,
                 pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
-                pol.IsExpiryDateNull() ? (DateTime?)null : pol.ExpiryDate,
-                pt.IsCoverAmountNull() ? 0m : pt.CoverAmount,
-                pt.IsPolicyPriceNull() ? 0m : pt.PolicyPrice,
-                pt.IsMaximumDependentsNull() ? 0 : pt.MaximumDependents);
+              
+                pol.ExiryDate,
+                pt.CoverAmount,
+                pt.PolicyPrice,
+                pt.MaximumDependents);
 
             RunEligibilityChecks(
                 pol.IsStatusNull() ? "" : pol.Status,
@@ -128,6 +126,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 mem.LifeStatus,
                 hasOverdue,
                 hasOpenClaim);
+           
 
 
         }
@@ -220,8 +219,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             bool chk4 = CheckMemberAlive(memberDeceased);
             bool chk5 = CheckPayments(hasOverduePayment);
 
-            bool allPass = chk1 && chk2 && chk3 && chk4 && chk5;
+            bool allPass = chk1  && chk3 && chk4;
             _policyLoaded = true;
+            btnProceed.Visible = true;
             btnProceed.Enabled = allPass;
 
             if (allPass)
@@ -249,10 +249,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private bool CheckWaitingPeriod(DateTime startDate)
         {
             int months = MonthsBetween(startDate, DateTime.Today);
-            bool pass = months >= 3;
+            bool pass = months >= 6;
             string msg = pass
                 ? "Waiting Period - satisfied (" + months + " months active)"
-                : "Waiting Period - only " + months + " month(s) active. Minimum 3 months required.";
+                : "Waiting Period - only " + months + " month(s) active. Minimum 6 months required.";
             ApplyCheck(lblChkWaiting, pass, !pass && months > 0, msg);
             return pass;
         }
@@ -337,11 +337,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnProceed_Click(object sender, EventArgs e)
         {
             if (!btnProceed.Enabled || !_policyLoaded) return;
-
-            // TODO: open your ClaimType form here, e.g.:
-            // var frm = new ClaimType(_foundPolicyNumber, _foundMemberID);
-            // NavigationHelper.OpenInMdiKeepParent(frm);
-            // this.Close();
+            memberTableAdapter1.FillBySID(dSet1.MEMBER,_foundMemberID);
+            var frm = new PaymentCheck(_foundPolicyNumber, _foundMemberID, dSet1.MEMBER.Rows[0][1].ToString()+" " + dSet1.MEMBER.Rows[0][2].ToString());
+            NavigationHelper.OpenInMdiKeepParent(frm);
+            //this.Close();
 
             MessageBox.Show(
                 "Proceeding to claim type selection.\n\n" +
@@ -351,30 +350,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
-
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            errorProvider1.Clear();
-            _policyLoaded = false;
-            _foundMemberID = 0;
-            _foundPolicyNumber = 0;
-
-            txtPolicyNumber.Text = string.Empty;
-            txtIDNumber.Text = string.Empty;
-            txtPolicyNumber.Enabled = true;
-            txtIDNumber.Enabled = true;
-
-            ApplyPlaceholder(txtPolicyNumber, PH_POLICY);
-            ApplyPlaceholder(txtIDNumber, PH_ID);
-
-            ResetResultPanels();
-            ResetAllCheckLabels();
-
-            btnProceed.Enabled = false;
-            lblFooterInfo.Text = "Proceed is enabled only when all five eligibility checks pass.";
-            lblFooterInfo.ForeColor = COL_NEUTRAL;
-        }
-
         private void btnCancel_Click(object sender, EventArgs e) => this.Close();
 
 
@@ -395,7 +370,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 tb.ForeColor = Color.FromArgb(30, 40, 60);
             }
         }
-
         private string GetRealText(TextBox tb, string ph) =>
             tb.Text == ph ? string.Empty : tb.Text;
 
@@ -445,7 +419,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSearch_Click(null, EventArgs.Empty);
             }
         }
-
       
         private void ResetResultPanels()
         {
@@ -490,7 +463,114 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnSearch_Click_1(object sender, EventArgs e)
         {
-           policyTableAdapter1
+            errorProvider1.Clear();
+            _policyLoaded = false;
+            btnProceed.Enabled = false;
+            ResetResultPanels();
+            ResetAllCheckLabels();
+
+            string rawPolicy = GetRealText(txtPolicyNumber, PH_POLICY).Trim();
+            string rawID = GetRealText(txtIDNumber, PH_ID).Trim();
+
+            bool hasPolicyInput = rawPolicy.Length > 0;
+            bool hasIDInput = rawID.Length > 0;
+
+            if (!hasPolicyInput && !hasIDInput)
+            {
+                errorProvider1.SetError(txtPolicyNumber,
+                    "Enter a policy number or a member ID number to search.");
+                txtPolicyNumber.Focus();
+                return;
+            }
+
+            int parsedPolicyNo = 0;
+            if (hasPolicyInput && !int.TryParse(rawPolicy, out parsedPolicyNo))
+            {
+                errorProvider1.SetError(txtPolicyNumber,
+                    "Policy number must be a whole number (e.g. 2021042).");
+                txtPolicyNumber.Focus();
+                return;
+            }
+
+            if (hasIDInput && rawID.Length != 13)
+            {
+                errorProvider1.SetError(txtIDNumber,
+                    "SA ID Number must be exactly 13 digits.");
+                txtIDNumber.Focus();
+                return;
+            }
+
+
+
+            if (hasPolicyInput)
+                policyTableAdapter1.FillByPolicyID(dSet1.POLICY, parsedPolicyNo);
+                
+            else
+                memberTableAdapter1.FillMemberByID(dSet1.MEMBER, rawID);
+                if (dSet1.MEMBER.Rows.Count > 0) {
+                    policyTableAdapter1.FillPolicyByID(dSet1.POLICY,Convert.ToInt32(dSet1.MEMBER.Rows[0][0]));
+                }
+                
+                
+
+            if (dSet1.POLICY.Count == 0)
+            {
+                ShowNotFound(hasPolicyInput ? rawPolicy : rawID);
+                return;
+            }
+            var pol = dSet1.POLICY[0];
+            policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, pol.PolicyTypeID);
+            memberTableAdapter1.FillBySID(dSet1.MEMBER, pol.MemberID);
+
+            var mem = dSet1.MEMBER[0];
+            var pt = dSet1.POLICYTYPE[0];
+            int numOverDue = (int)paymentTableAdapter1.calcNumOfOverDue(Convert.ToInt32(mem.MemberID));
+            bool hasOverdue = (numOverDue > 0);
+            int numOpenClaims = (int)claimTableAdapter1.calcCurrentActiveClaim(Convert.ToInt32(mem.MemberID));
+            bool hasOpenClaim = numOpenClaims > 0;
+
+            PopulateMember(mem.MemberID, mem.FirstName, mem.LastName,
+                mem.PhoneNumber, mem.IsEmailAddressNull() ? "" : mem.EmailAddress,
+                mem.IDNumber, mem.LifeStatus);
+
+            PopulatePolicy(pol.PolicyNumber, pt.PolicyName, pol.IsStatusNull() ? "" : pol.Status,
+                pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
+
+                pol.ExiryDate,
+                pt.CoverAmount,
+                pt.PolicyPrice,
+                pt.MaximumDependents);
+
+            RunEligibilityChecks(
+                pol.IsStatusNull() ? "" : pol.Status,
+                pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
+                mem.LifeStatus,
+                hasOverdue,
+                hasOpenClaim);
+
+        }
+
+        private void btnClear_Click_1(object sender, EventArgs e)
+        {
+            errorProvider1.Clear();
+            _policyLoaded = false;
+            _foundMemberID = 0;
+            _foundPolicyNumber = 0;
+
+            txtPolicyNumber.Text = string.Empty;
+            txtIDNumber.Text = string.Empty;
+            txtPolicyNumber.Enabled = true;
+            txtIDNumber.Enabled = true;
+
+            ApplyPlaceholder(txtPolicyNumber, PH_POLICY);
+            ApplyPlaceholder(txtIDNumber, PH_ID);
+
+            ResetResultPanels();
+            ResetAllCheckLabels();
+
+            btnProceed.Enabled = false;
+            lblFooterInfo.Text = "Proceed is enabled only when all five eligibility checks pass.";
+            lblFooterInfo.ForeColor = COL_NEUTRAL;
         }
     }
 }

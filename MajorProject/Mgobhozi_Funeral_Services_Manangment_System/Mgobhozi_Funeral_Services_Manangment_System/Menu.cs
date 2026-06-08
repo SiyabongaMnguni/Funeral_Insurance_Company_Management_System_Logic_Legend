@@ -311,7 +311,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         // ── Claims ────────────────────────────────────────────────────────────
         private void aDDCLAIMToolStripMenuItem_Click(object sender, EventArgs e)
-           => PrepareForm(new PolicyLookup());
+           //=> PrepareForm(new PolicyLookup());
+           => NavigationHelper.OpenInMdi(new PolicyLookup());
+           
+           
             
 
         private void dISPLAYToolStripMenuItem2_Click(object sender, EventArgs e)

@@ -123,6 +123,18 @@
     <Compile Include="Archivestaff.Designer.cs">
       <DependentUpon>Archivestaff.cs</DependentUpon>
     </Compile>
+    <Compile Include="ClaimDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClaimDetails.Designer.cs">
+      <DependentUpon>ClaimDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClaimType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClaimType.Designer.cs">
+      <DependentUpon>ClaimType.cs</DependentUpon>
+    </Compile>
     <Compile Include="DisplayBranch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -177,11 +189,11 @@
     </Compile>
     <Compile Include="NavigationHelper.cs" />
     <Compile Include="PasswordHelper.cs" />
-    <Compile Include="Policy.cs">
+    <Compile Include="PaymentCheck.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Policy.Designer.cs">
-      <DependentUpon>Policy.cs</DependentUpon>
+    <Compile Include="PaymentCheck.Designer.cs">
+      <DependentUpon>PaymentCheck.cs</DependentUpon>
     </Compile>
     <Compile Include="PolicyLookup.cs">
       <SubType>Form</SubType>
@@ -258,6 +270,12 @@
     <EmbeddedResource Include="Archivestaff.resx">
       <DependentUpon>Archivestaff.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ClaimDetails.resx">
+      <DependentUpon>ClaimDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClaimType.resx">
+      <DependentUpon>ClaimType.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="DisplayBranch.resx">
       <DependentUpon>DisplayBranch.cs</DependentUpon>
     </EmbeddedResource>
@@ -282,8 +300,8 @@
     <EmbeddedResource Include="Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Policy.resx">
-      <DependentUpon>Policy.cs</DependentUpon>
+    <EmbeddedResource Include="PaymentCheck.resx">
+      <DependentUpon>PaymentCheck.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="PolicyLookup.resx">
       <DependentUpon>PolicyLookup.cs</DependentUpon>

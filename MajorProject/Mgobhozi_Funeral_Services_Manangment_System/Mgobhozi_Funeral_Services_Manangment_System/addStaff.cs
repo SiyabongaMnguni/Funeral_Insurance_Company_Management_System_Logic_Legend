@@ -437,7 +437,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return 0;
             }
             for (int i = 0; i < dSet1.BRANCH.Count; i++) {
-                if (dSet1.BRANCH[i][1] == cmbBranch.SelectedItem.ToString())
+                if (dSet1.BRANCH[i][1].ToString() == cmbBranch.SelectedItem.ToString())
                 {
                     return Convert.ToInt32(dSet1.BRANCH[i][0]);
                 }

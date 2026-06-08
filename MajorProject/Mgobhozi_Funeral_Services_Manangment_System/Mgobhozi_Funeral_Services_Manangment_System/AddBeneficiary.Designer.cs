@@ -74,6 +74,7 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
+            this.btnAddMore = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.grpMemberLink.SuspendLayout();
@@ -647,9 +648,9 @@
             this.btnDone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDone.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnDone.ForeColor = System.Drawing.Color.White;
-            this.btnDone.Location = new System.Drawing.Point(1002, 10);
+            this.btnDone.Location = new System.Drawing.Point(1065, 10);
             this.btnDone.Name = "btnDone";
-            this.btnDone.Size = new System.Drawing.Size(119, 40);
+            this.btnDone.Size = new System.Drawing.Size(80, 40);
             this.btnDone.TabIndex = 22;
             this.btnDone.Text = "✔  DONE";
             this.btnDone.UseVisualStyleBackColor = false;
@@ -658,6 +659,7 @@
             // pnlFooter
             // 
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(28)))), ((int)(((byte)(60)))));
+            this.pnlFooter.Controls.Add(this.btnAddMore);
             this.pnlFooter.Controls.Add(this.btnBack);
             this.pnlFooter.Controls.Add(this.btnViewNext);
             this.pnlFooter.Controls.Add(this.btnViewPrev);
@@ -677,7 +679,7 @@
             this.btnViewNext.TabIndex = 25;
             this.btnViewNext.Text = ">>>";
             this.btnViewNext.UseVisualStyleBackColor = true;
-            this.btnViewNext.Click += new System.EventHandler(this.btnViewNext_Click);
+            this.btnViewNext.Click += new System.EventHandler(this.btnViewNext_Click_1);
             // 
             // btnViewPrev
             // 
@@ -696,9 +698,9 @@
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(1002, 10);
+            this.btnSave.Location = new System.Drawing.Point(1065, 10);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(119, 40);
+            this.btnSave.Size = new System.Drawing.Size(80, 40);
             this.btnSave.TabIndex = 23;
             this.btnSave.Text = "💾  SAVE";
             this.btnSave.UseVisualStyleBackColor = false;
@@ -724,6 +726,21 @@
             // beneficiaryTableAdapter1
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
+            // 
+            // btnAddMore
+            // 
+            this.btnAddMore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
+            this.btnAddMore.FlatAppearance.BorderSize = 0;
+            this.btnAddMore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddMore.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnAddMore.ForeColor = System.Drawing.Color.White;
+            this.btnAddMore.Location = new System.Drawing.Point(931, 10);
+            this.btnAddMore.Name = "btnAddMore";
+            this.btnAddMore.Size = new System.Drawing.Size(96, 40);
+            this.btnAddMore.TabIndex = 26;
+            this.btnAddMore.Text = "ADD MORE";
+            this.btnAddMore.UseVisualStyleBackColor = false;
+            this.btnAddMore.Click += new System.EventHandler(this.btnAddMore_Click);
             // 
             // AddBeneficiary
             // 
@@ -813,5 +830,6 @@
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Button btnAddMore;
     }
 }

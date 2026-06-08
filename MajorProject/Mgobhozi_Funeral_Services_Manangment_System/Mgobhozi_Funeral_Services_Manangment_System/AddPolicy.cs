@@ -559,7 +559,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblSavedMsg.Text = $"Category adjustment applied: Price ×{priceMultiplier}  |  Cover ×{coverMultiplier}";
             lblSavedMsg.Visible = true;
         }
-        int policyTypeID;
+     
         public void loadPolicyData(int policyID)
         {
             DataRow policyRow = dSet1.POLICY.Rows[0];
