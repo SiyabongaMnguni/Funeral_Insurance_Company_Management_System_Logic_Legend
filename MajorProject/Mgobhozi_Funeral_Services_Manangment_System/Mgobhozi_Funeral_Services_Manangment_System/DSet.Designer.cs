@@ -11849,7 +11849,7 @@ SELECT ClaimID, PolicyNumber, StaffID, DateOfClaim, ClaimStatus, DearthCertifica
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[2];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[3];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT ClaimID, PolicyNumber, StaffID, DateOfClaim, ClaimStatus, DearthCertificat" +
@@ -11862,6 +11862,25 @@ SELECT ClaimID, PolicyNumber, StaffID, DateOfClaim, ClaimStatus, DearthCertifica
                 "ID = @BeneficiaryID) AND (ClaimStatus = \'Pending\')";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[2].Connection = this.Connection;
+            this._commandCollection[2].CommandText = @"INSERT INTO [dbo].[CLAIM] ([PolicyNumber], [StaffID], [DateOfClaim], [ClaimStatus], [DearthCertificateNumber], [AmountClaimed], [BaseAmount], [DateOfDearth], [BeneficiaryID], [CauseOfDeath], [RejectionReason], [RejectionDate], [PayoutDate], [PayoutMethod]) VALUES (@PolicyNumber, @StaffID, @DateOfClaim, @ClaimStatus, @DearthCertificateNumber, @AmountClaimed, @BaseAmount, @DateOfDearth, @BeneficiaryID, @CauseOfDeath, @RejectionReason, @RejectionDate, @PayoutDate, @PayoutMethod);
+";
+            this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PolicyNumber", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "PolicyNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StaffID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StaffID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateOfClaim", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfClaim", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ClaimStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ClaimStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DearthCertificateNumber", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "DearthCertificateNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@AmountClaimed", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 18, 0, "AmountClaimed", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BaseAmount", global::System.Data.SqlDbType.Decimal, 9, global::System.Data.ParameterDirection.Input, 18, 0, "BaseAmount", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DateOfDearth", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "DateOfDearth", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CauseOfDeath", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "CauseOfDeath", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@RejectionReason", global::System.Data.SqlDbType.Text, 2147483647, global::System.Data.ParameterDirection.Input, 0, 0, "RejectionReason", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@RejectionDate", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "RejectionDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PayoutDate", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "PayoutDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PayoutMethod", global::System.Data.SqlDbType.VarChar, 20, global::System.Data.ParameterDirection.Input, 0, 0, "PayoutMethod", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -12257,6 +12276,88 @@ SELECT ClaimID, PolicyNumber, StaffID, DateOfClaim, ClaimStatus, DearthCertifica
             else {
                 return ((object)(returnValue));
             }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
+        public virtual int InsertNewClaim(int PolicyNumber, int StaffID, string DateOfClaim, string ClaimStatus, string DearthCertificateNumber, decimal AmountClaimed, decimal BaseAmount, string DateOfDearth, int BeneficiaryID, string CauseOfDeath, string RejectionReason, string RejectionDate, string PayoutDate, string PayoutMethod) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[2];
+            command.Parameters[0].Value = ((int)(PolicyNumber));
+            command.Parameters[1].Value = ((int)(StaffID));
+            if ((DateOfClaim == null)) {
+                throw new global::System.ArgumentNullException("DateOfClaim");
+            }
+            else {
+                command.Parameters[2].Value = ((string)(DateOfClaim));
+            }
+            if ((ClaimStatus == null)) {
+                throw new global::System.ArgumentNullException("ClaimStatus");
+            }
+            else {
+                command.Parameters[3].Value = ((string)(ClaimStatus));
+            }
+            if ((DearthCertificateNumber == null)) {
+                throw new global::System.ArgumentNullException("DearthCertificateNumber");
+            }
+            else {
+                command.Parameters[4].Value = ((string)(DearthCertificateNumber));
+            }
+            command.Parameters[5].Value = ((decimal)(AmountClaimed));
+            command.Parameters[6].Value = ((decimal)(BaseAmount));
+            if ((DateOfDearth == null)) {
+                throw new global::System.ArgumentNullException("DateOfDearth");
+            }
+            else {
+                command.Parameters[7].Value = ((string)(DateOfDearth));
+            }
+            command.Parameters[8].Value = ((int)(BeneficiaryID));
+            if ((CauseOfDeath == null)) {
+                command.Parameters[9].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[9].Value = ((string)(CauseOfDeath));
+            }
+            if ((RejectionReason == null)) {
+                command.Parameters[10].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[10].Value = ((string)(RejectionReason));
+            }
+            if ((RejectionDate == null)) {
+                command.Parameters[11].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[11].Value = ((string)(RejectionDate));
+            }
+            if ((PayoutDate == null)) {
+                command.Parameters[12].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[12].Value = ((string)(PayoutDate));
+            }
+            if ((PayoutMethod == null)) {
+                command.Parameters[13].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[13].Value = ((string)(PayoutMethod));
+            }
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
         }
     }
     
@@ -17256,7 +17357,7 @@ WHERE        (PaymentID = @Original_PaymentID);
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
-        public virtual DSet.PAYMENTDataTable GetDataBy2() {
+        public virtual DSet.PAYMENTDataTable GetDataBy21() {
             this.Adapter.SelectCommand = this.CommandCollection[4];
             DSet.PAYMENTDataTable dataTable = new DSet.PAYMENTDataTable();
             this.Adapter.Fill(dataTable);

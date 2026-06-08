@@ -84,6 +84,9 @@
             this.memberdependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERDEPENDENTTableAdapter();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
             this.paymentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.PAYMENTTableAdapter();
+            this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
+            this.cmbPayMethod = new System.Windows.Forms.ComboBox();
+            this.lblPayMethod = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpContext.SuspendLayout();
@@ -603,6 +606,8 @@
             this.grpDeath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpDeath.BackColor = System.Drawing.Color.White;
+            this.grpDeath.Controls.Add(this.lblPayMethod);
+            this.grpDeath.Controls.Add(this.cmbPayMethod);
             this.grpDeath.Controls.Add(this.lblDODLbl);
             this.grpDeath.Controls.Add(this.dtpDateOfDeath);
             this.grpDeath.Controls.Add(this.lblCauseLbl);
@@ -791,6 +796,7 @@
             this.btnProceed.TabIndex = 2;
             this.btnProceed.Text = "Proceed  >";
             this.btnProceed.UseVisualStyleBackColor = false;
+            this.btnProceed.Click += new System.EventHandler(this.btnProceed_Click_1);
             // 
             // errorProvider1
             // 
@@ -832,6 +838,34 @@
             // paymentTableAdapter1
             // 
             this.paymentTableAdapter1.ClearBeforeFill = true;
+            // 
+            // claimTableAdapter1
+            // 
+            this.claimTableAdapter1.ClearBeforeFill = true;
+            // 
+            // cmbPayMethod
+            // 
+            this.cmbPayMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPayMethod.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbPayMethod.Items.AddRange(new object[] {
+            "EFT",
+            "Card",
+            "Cash",
+            "Mobile"});
+            this.cmbPayMethod.Location = new System.Drawing.Point(623, 50);
+            this.cmbPayMethod.Name = "cmbPayMethod";
+            this.cmbPayMethod.Size = new System.Drawing.Size(300, 25);
+            this.cmbPayMethod.TabIndex = 10;
+            // 
+            // lblPayMethod
+            // 
+            this.lblPayMethod.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPayMethod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(90)))), ((int)(((byte)(110)))));
+            this.lblPayMethod.Location = new System.Drawing.Point(623, 29);
+            this.lblPayMethod.Name = "lblPayMethod";
+            this.lblPayMethod.Size = new System.Drawing.Size(300, 18);
+            this.lblPayMethod.TabIndex = 11;
+            this.lblPayMethod.Text = "Payment Method";
             // 
             // ClaimDetails
             // 
@@ -934,5 +968,8 @@
         private DSetTableAdapters.MEMBERDEPENDENTTableAdapter memberdependentTableAdapter1;
         private DSetTableAdapters.BENEFICIARYTableAdapter beneficiaryTableAdapter1;
         private DSetTableAdapters.PAYMENTTableAdapter paymentTableAdapter1;
+        private DSetTableAdapters.CLAIMTableAdapter claimTableAdapter1;
+        private System.Windows.Forms.Label lblPayMethod;
+        private System.Windows.Forms.ComboBox cmbPayMethod;
     }
 }

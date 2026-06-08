@@ -129,6 +129,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
            
             lblAmountHint.Text = "Cannot exceed R " + _coverAmount.ToString("N0") + ". Digits only.";
+            
         }
 
     
@@ -264,7 +265,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             finally
             {
-                // Clear tables before re-enabling so no constraint violations remain
+               
                 dSet1.MEMBERBENEFICIARY.Clear();
                 dSet1.BENEFICIARY.Clear();
                 dSet1.EnforceConstraints = true;
@@ -374,15 +375,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 {
                     if (totalOwing > 0)
                     {
-                        totalClaim = (_coverAmount * 0.7m - totalOwing) - 0.1m * (_coverAmount * 0.7m);
+                        totalclaim = (_coverAmount * 0.7m - totalOwing) - 0.1m * (_coverAmount * 0.7m);
 
                     }
                     else
                     {
-                        totaclaim = _coverAmount;
+                        totalclaim = _coverAmount;
                     }
                 }
-                txtAmountClaimed.Text = totaclaim.ToString();
+                txtAmountClaimed.Text = totalclaim.ToString();
               
 
             }
@@ -531,15 +532,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                                 ? _selectedBeneficiaryID
                                 : GetPrimaryBeneficiaryID();
 
-                // TODO: replace with real adapter
-                // claimTableAdapter1.InsertClaim(
-                //     _policyNumber,
-                //     StaffSession.Current.StaffID,
-                //     DateTime.Today,
-                //     "Submitted",
-                //     txtDeathCertNumber.Text.Trim(),
-                //     decimal.Parse(txtAmountClaimed.Text.Trim()),
-                //     _effectiveCover,
+                
+                claimTableAdapter1.InsertNewClaim(
+                _policyNumber,
+                StaffSession.Current.StaffID,
+                DateTime.Today.ToString("yyyy-MM-dd"),
+                "Submitted",
+                txtDeathCertNumber.Text.Trim(),
+                decimal.Parse(txtAmountClaimed.Text.Trim()),
+                _effectiveCover,_coverAmount,
+                dtpDateOfDeath.Value.ToString("yyyy-MM-dd"),benID,
+                null,null,
+              
+                 cmbCauseOfDeath.SelectedItem.ToString(), DateTime.Today.ToString("yyyy-MM-dd"),
+                 cmbPayMethod.SelectedItem.ToString()
+                );
                 //     dtpDateOfDeath.Value,
                 //     benID,
                 //     cmbCauseOfDeath.SelectedItem.ToString());
@@ -575,24 +582,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
       
         private bool ConfirmFraudCheck()
         {
-          
             DateTime joined = _policyStartDate;
             int daysSince = (DateTime.Today - joined).Days;
-
-            if (daysSince < 30)
+            if (daysSince < 180)
             {
                 var result = MessageBox.Show(
                     "FRAUD FLAG\n\n" +
                     "This policy was activated only " + daysSince + " day(s) ago.\n" +
-                    "Claims submitted within 30 days of registration are automatically flagged.\n\n" +
+                    "Claims submitted within 6 months of registration are automatically flagged.\n\n" +
                     "Do you confirm this claim is legitimate and wish to continue?",
                     "Fraud Warning",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning);
-
                 return result == DialogResult.Yes;
             }
-
             return true;
         }
 
@@ -627,6 +630,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblDepCoverVal.Text = "-";
             lblBaseVal.Text = "R " + _effectiveCover.ToString("N0");
             lblAmountHint.Text = "Cannot exceed R " + _effectiveCover.ToString("N0") + ". Digits only.";
+        }
+
+        private void btnProceed_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 
