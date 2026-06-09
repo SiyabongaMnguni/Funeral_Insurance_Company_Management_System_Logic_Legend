@@ -820,7 +820,7 @@
             this.btnProceed.TabIndex = 2;
             this.btnProceed.Text = "Proceed  >";
             this.btnProceed.UseVisualStyleBackColor = false;
-            this.btnProceed.Click += new System.EventHandler(this.btnProceed_Click_1);
+            this.btnProceed.Click += new System.EventHandler(this.btnProceed_Click);
             // 
             // errorProvider1
             // 

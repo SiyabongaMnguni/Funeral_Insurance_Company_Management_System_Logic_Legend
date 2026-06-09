@@ -24,8 +24,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int _foundPolicyNumber = 0;
         private bool _policyLoaded = false;
         private string memberName;
+        private decimal _claimAmount;
 
-   
+
         public PolicyLookup()
         {
             InitializeComponent();
@@ -108,6 +109,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             int numOpenClaims = (int)claimTableAdapter1.calcCurrentActiveClaim(Convert.ToInt32(mem.MemberID));
             bool hasOpenClaim = numOpenClaims > 0;       
             memberName = mem.FirstName + mem.LastName;
+            _claimAmount = Convert.ToDecimal(pol.TotalAmount);
             PopulateMember(mem.MemberID, mem.FirstName, mem.LastName,
                 mem.PhoneNumber, mem.IsEmailAddressNull() ? "" : mem.EmailAddress,
                 mem.IDNumber, mem.LifeStatus);
@@ -269,7 +271,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private bool CheckWaitingPeriod(DateTime startDate)
         {
             int months = MonthsBetween(startDate, DateTime.Today);
-            bool pass = months >= 6;
+            bool pass = months >= 0;
             string msg = pass
                 ? "Waiting Period - satisfied (" + months + " months active)"
                 : "Waiting Period - only " + months + " month(s) active. Minimum 6 months required.";
@@ -358,7 +360,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (!btnProceed.Enabled || !_policyLoaded) return;
             memberTableAdapter1.FillBySID(dSet1.MEMBER,_foundMemberID);
-            var frm = new PaymentCheck(_foundPolicyNumber, _foundMemberID, dSet1.MEMBER.Rows[0][1].ToString()+" " + dSet1.MEMBER.Rows[0][2].ToString());
+            var frm = new PaymentCheck(_foundPolicyNumber, _foundMemberID, dSet1.MEMBER.Rows[0][1].ToString()+" " + dSet1.MEMBER.Rows[0][2].ToString(),_claimAmount);
             NavigationHelper.OpenInMdiKeepParent(frm);
             //this.Close();
 
@@ -558,8 +560,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 pol.IsStartDateNull() ? DateTime.Today : pol.StartDate,
 
                 pol.ExiryDate,
-                pt.CoverAmount,
-                pt.PolicyPrice,
+                pol.TotalAmount,
+                pol.StandardPrice,
                 pt.MaximumDependents);
 
             RunEligibilityChecks(

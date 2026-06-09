@@ -26,13 +26,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly int _memberID;
         private readonly string _memberName;
         private DateTime _startDate;
-       
-     
-        public PaymentCheck(int policyNumber, int memberID, string memberName)
+        private decimal _coverAmount;
+
+        public PaymentCheck(int policyNumber, int memberID, string memberName,decimal coverAmount)
         {
             _policyNumber = policyNumber;
             _memberID = memberID;
             _memberName = memberName;
+            _coverAmount = coverAmount;
             InitializeComponent();
         }
 
@@ -321,7 +322,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!btnProceed.Enabled) return;
 
 
-            var frm = new ClaimType(_policyNumber, _memberID, _memberName);
+            var frm = new ClaimType(_policyNumber, _memberID, _memberName,_coverAmount);
             NavigationHelper.OpenInMdiKeepParent(frm);
            // this.Close();
 
@@ -346,7 +347,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!btnProceed.Enabled) return;
 
 
-            var frm = new ClaimType(_policyNumber, _memberID, _memberName);
+            var frm = new ClaimType(_policyNumber, _memberID, _memberName,_coverAmount);
             NavigationHelper.OpenInMdiKeepParent(frm);
             // this.Close();
 

@@ -27,14 +27,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
      
         private string _claimType = "";   
-        private decimal _coverAmount = 0m;
+        private decimal _coverAmount;
 
     
-        public ClaimType(int policyNumber, int memberID, string memberName)
+        public ClaimType(int policyNumber, int memberID, string memberName,decimal coverAmount)
         {
             _policyNumber = policyNumber;
             _memberID = memberID;
             _memberName = memberName;
+            _coverAmount = coverAmount;
             InitializeComponent();
         }
 
@@ -59,15 +60,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, pol.PolicyTypeID);
                 if (dSet1.POLICYTYPE.Rows.Count > 0)
                 {
-                    _coverAmount = dSet1.POLICYTYPE[0].CoverAmount;
+                    _coverAmount = Convert.ToDecimal( dSet1.POLICY.Rows[0][3]);
                     lblCoverVal.Text = "R " + _coverAmount.ToString("N0");
                 }
                 lblStartVal.Text = pol.IsStartDateNull()
                     ? "-" : pol.StartDate.ToString("yyyy-MM-dd");
             }
-            
-            _coverAmount = 10000m;
-            lblCoverVal.Text = "R " + _coverAmount.ToString("N0");
             lblStartVal.Text = Convert.ToDateTime(dSet1.POLICY.Rows[0][5]).ToString("yyyy-MM-dd");
         }
 
