@@ -60,6 +60,8 @@
             this.lblDepCoverLbl = new System.Windows.Forms.Label();
             this.lblDepCoverVal = new System.Windows.Forms.Label();
             this.grpDeath = new System.Windows.Forms.GroupBox();
+            this.lblPayMethod = new System.Windows.Forms.Label();
+            this.cmbPayMethod = new System.Windows.Forms.ComboBox();
             this.lblDODLbl = new System.Windows.Forms.Label();
             this.dtpDateOfDeath = new System.Windows.Forms.DateTimePicker();
             this.lblCauseLbl = new System.Windows.Forms.Label();
@@ -85,8 +87,6 @@
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
             this.paymentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.PAYMENTTableAdapter();
             this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
-            this.cmbPayMethod = new System.Windows.Forms.ComboBox();
-            this.lblPayMethod = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpContext.SuspendLayout();
@@ -117,7 +117,7 @@
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(1072, 28);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "CLAIM DETAILS  -  STEP 4 OF 6";
+            this.lblTitle.Text = "CLAIM DETAILS  -  STEP 4 OF 5";
             // 
             // lblSubtitle
             // 
@@ -627,6 +627,30 @@
             this.grpDeath.TabStop = false;
             this.grpDeath.Text = "  Death Details  (manual capture — staff types these)";
             // 
+            // lblPayMethod
+            // 
+            this.lblPayMethod.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblPayMethod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(90)))), ((int)(((byte)(110)))));
+            this.lblPayMethod.Location = new System.Drawing.Point(623, 29);
+            this.lblPayMethod.Name = "lblPayMethod";
+            this.lblPayMethod.Size = new System.Drawing.Size(300, 18);
+            this.lblPayMethod.TabIndex = 11;
+            this.lblPayMethod.Text = "Payment Method";
+            // 
+            // cmbPayMethod
+            // 
+            this.cmbPayMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPayMethod.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbPayMethod.Items.AddRange(new object[] {
+            "EFT",
+            "Card",
+            "Cash",
+            "Mobile"});
+            this.cmbPayMethod.Location = new System.Drawing.Point(623, 50);
+            this.cmbPayMethod.Name = "cmbPayMethod";
+            this.cmbPayMethod.Size = new System.Drawing.Size(300, 25);
+            this.cmbPayMethod.TabIndex = 10;
+            // 
             // lblDODLbl
             // 
             this.lblDODLbl.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
@@ -842,30 +866,6 @@
             // claimTableAdapter1
             // 
             this.claimTableAdapter1.ClearBeforeFill = true;
-            // 
-            // cmbPayMethod
-            // 
-            this.cmbPayMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbPayMethod.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cmbPayMethod.Items.AddRange(new object[] {
-            "EFT",
-            "Card",
-            "Cash",
-            "Mobile"});
-            this.cmbPayMethod.Location = new System.Drawing.Point(623, 50);
-            this.cmbPayMethod.Name = "cmbPayMethod";
-            this.cmbPayMethod.Size = new System.Drawing.Size(300, 25);
-            this.cmbPayMethod.TabIndex = 10;
-            // 
-            // lblPayMethod
-            // 
-            this.lblPayMethod.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.lblPayMethod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(90)))), ((int)(((byte)(110)))));
-            this.lblPayMethod.Location = new System.Drawing.Point(623, 29);
-            this.lblPayMethod.Name = "lblPayMethod";
-            this.lblPayMethod.Size = new System.Drawing.Size(300, 18);
-            this.lblPayMethod.TabIndex = 11;
-            this.lblPayMethod.Text = "Payment Method";
             // 
             // ClaimDetails
             // 

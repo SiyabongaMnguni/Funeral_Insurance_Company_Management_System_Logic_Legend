@@ -949,7 +949,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(860, 28);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "POLICY LOOKUP  -  STEP 1 OF 6";
+            this.lblTitle.Text = "POLICY LOOKUP  -  STEP 1 OF 5";
             // 
             // lblSubtitle
             // 

@@ -68,6 +68,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.branchTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BRANCHTableAdapter();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.txtConfirm = new System.Windows.Forms.TextBox();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
@@ -117,17 +120,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             // cmbBranch
             // 
-            this.cmbBranch.Items.AddRange(new object[] {
-            "Ladysmith Main Branch",
-            "Weenen Branch",
-            "Estcourt Branch",
-            "Bergville Branch",
-            "Winterton Branch",
-            "Tugela Ferry Branch",
-            "Pomeroy Branch",
-            "Uitval Branch",
-            "Colenso Branch",
-            "Ladysmith Ezakheni Branch"});
             this.cmbBranch.Location = new System.Drawing.Point(50, 165);
             this.cmbBranch.Name = "cmbBranch";
             this.cmbBranch.Size = new System.Drawing.Size(420, 23);
@@ -270,7 +262,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // lblStatus
             // 
             this.lblStatus.AutoSize = true;
-            this.lblStatus.Location = new System.Drawing.Point(520, 565);
+            this.lblStatus.Location = new System.Drawing.Point(520, 590);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(110, 15);
             this.lblStatus.TabIndex = 21;
@@ -278,12 +270,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             // cmbStatus
             // 
-            this.cmbStatus.Items.AddRange(new object[] {
-            "Employed",
-            "Unemployed",
-            "Suspended",
-            "Retired"});
-            this.cmbStatus.Location = new System.Drawing.Point(520, 590);
+            this.cmbStatus.Location = new System.Drawing.Point(520, 615);
             this.cmbStatus.Name = "cmbStatus";
             this.cmbStatus.Size = new System.Drawing.Size(420, 23);
             this.cmbStatus.TabIndex = 22;
@@ -413,7 +400,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.Color.Red;
-            this.label3.Location = new System.Drawing.Point(636, 565);
+            this.label3.Location = new System.Drawing.Point(636, 590);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(12, 15);
             this.label3.TabIndex = 34;
@@ -503,10 +490,40 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.branchTableAdapter1.ClearBeforeFill = true;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(583, 539);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(12, 15);
+            this.label1.TabIndex = 45;
+            this.label1.Text = "*";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(520, 539);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(51, 15);
+            this.label13.TabIndex = 43;
+            this.label13.Text = "Confirm";
+            // 
+            // txtConfirm
+            // 
+            this.txtConfirm.Location = new System.Drawing.Point(520, 557);
+            this.txtConfirm.Name = "txtConfirm";
+            this.txtConfirm.Size = new System.Drawing.Size(420, 23);
+            this.txtConfirm.TabIndex = 44;
+            this.txtConfirm.UseSystemPasswordChar = true;
+            // 
             // addStaff
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(242)))), ((int)(((byte)(245)))));
             this.ClientSize = new System.Drawing.Size(1085, 730);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.label13);
+            this.Controls.Add(this.txtConfirm);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.label10);
@@ -626,5 +643,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label8;
         private DSetTableAdapters.BRANCHTableAdapter branchTableAdapter1;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.TextBox txtConfirm;
     }
 }

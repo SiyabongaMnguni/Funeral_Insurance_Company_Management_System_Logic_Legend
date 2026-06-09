@@ -66,6 +66,7 @@
             this.lblMemberDetails = new System.Windows.Forms.Label();
             this.btnDone = new System.Windows.Forms.Button();
             this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnAddMore = new System.Windows.Forms.Button();
             this.btnViewNext = new System.Windows.Forms.Button();
             this.btnViewPrev = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -74,7 +75,6 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
-            this.btnAddMore = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.grpMemberLink.SuspendLayout();
@@ -105,6 +105,7 @@
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "BENEFICIARY DETAILS";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // btnBack
             // 
@@ -335,9 +336,6 @@
             // cmbLifeStatus
             // 
             this.cmbLifeStatus.FormattingEnabled = true;
-            this.cmbLifeStatus.Items.AddRange(new object[] {
-            "Alive",
-            "Deceased"});
             this.cmbLifeStatus.Location = new System.Drawing.Point(719, 170);
             this.cmbLifeStatus.Name = "cmbLifeStatus";
             this.cmbLifeStatus.Size = new System.Drawing.Size(230, 23);
@@ -378,9 +376,6 @@
             "True",
             "False"});
             this.cmbBeneficiaryStatus.FormattingEnabled = true;
-            this.cmbBeneficiaryStatus.Items.AddRange(new object[] {
-            "Active",
-            "Inactive"});
             this.cmbBeneficiaryStatus.Location = new System.Drawing.Point(719, 30);
             this.cmbBeneficiaryStatus.Name = "cmbBeneficiaryStatus";
             this.cmbBeneficiaryStatus.Size = new System.Drawing.Size(230, 23);
@@ -671,6 +666,21 @@
             this.pnlFooter.Size = new System.Drawing.Size(1160, 62);
             this.pnlFooter.TabIndex = 2;
             // 
+            // btnAddMore
+            // 
+            this.btnAddMore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
+            this.btnAddMore.FlatAppearance.BorderSize = 0;
+            this.btnAddMore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddMore.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnAddMore.ForeColor = System.Drawing.Color.White;
+            this.btnAddMore.Location = new System.Drawing.Point(931, 10);
+            this.btnAddMore.Name = "btnAddMore";
+            this.btnAddMore.Size = new System.Drawing.Size(96, 40);
+            this.btnAddMore.TabIndex = 26;
+            this.btnAddMore.Text = "ADD MORE";
+            this.btnAddMore.UseVisualStyleBackColor = false;
+            this.btnAddMore.Click += new System.EventHandler(this.btnAddMore_Click);
+            // 
             // btnViewNext
             // 
             this.btnViewNext.Location = new System.Drawing.Point(395, 27);
@@ -726,21 +736,6 @@
             // beneficiaryTableAdapter1
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
-            // 
-            // btnAddMore
-            // 
-            this.btnAddMore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-            this.btnAddMore.FlatAppearance.BorderSize = 0;
-            this.btnAddMore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddMore.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnAddMore.ForeColor = System.Drawing.Color.White;
-            this.btnAddMore.Location = new System.Drawing.Point(931, 10);
-            this.btnAddMore.Name = "btnAddMore";
-            this.btnAddMore.Size = new System.Drawing.Size(96, 40);
-            this.btnAddMore.TabIndex = 26;
-            this.btnAddMore.Text = "ADD MORE";
-            this.btnAddMore.UseVisualStyleBackColor = false;
-            this.btnAddMore.Click += new System.EventHandler(this.btnAddMore_Click);
             // 
             // AddBeneficiary
             // 

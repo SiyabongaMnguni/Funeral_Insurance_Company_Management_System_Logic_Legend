@@ -87,7 +87,7 @@
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(1072, 28);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "SELECT CLAIM TYPE  -  STEP 3 OF 6";
+            this.lblTitle.Text = "SELECT CLAIM TYPE  -  STEP 3 OF 5";
             // 
             // lblSubtitle
             // 

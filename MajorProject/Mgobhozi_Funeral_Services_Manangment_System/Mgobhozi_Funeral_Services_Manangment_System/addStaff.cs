@@ -12,21 +12,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private string mode;
         private int staffId;
         int branchId;
+        string encryptedPasswordOriginal;
 
         public addStaff(string mode)
         {
             this.mode = mode;
+
             InitializeComponent();
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // SECTION 1 — VALIDATION HELPERS
-        // ─────────────────────────────────────────────────────────────────────
-
-        /// <summary>
-        /// Luhn algorithm check for a 13-digit SA ID number.
-        /// Rule 1.1 — Check digit: result of Luhn on all 13 digits must equal 0.
-        /// </summary>
+        
         private static bool LuhnCheck(string id13)
         {
             int total = 0;
@@ -39,10 +34,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return total % 10 == 0;
         }
 
-        /// <summary>
-        /// Validates a South African ID number per Rule 1.1.
-        /// Returns true if valid; outputs a reason string on failure.
-        /// </summary>
+     
         private static bool IsValidSAID(string raw, out string reason, out DateTime dob)
         {
             dob = DateTime.MinValue;
@@ -93,7 +85,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
-            // Luhn check
+          
             if (!LuhnCheck(id))
             {
                 reason = "ID number failed the Luhn check digit validation.";
@@ -104,11 +96,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-        /// <summary>
-        /// Validates age derived from the SA ID number.
-        /// Staff policy: must be between 18 and 35 years old (inclusive).
-        /// Returns: 0 = OK, 1 = warning, 2 = hard block.
-        /// </summary>
+        
         private static int CheckAgePolicy(DateTime dob, out string message)
         {
             int age = DateTime.Today.Year - dob.Year;
@@ -129,11 +117,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return 0; // OK — age is within 18–35
         }
 
-        /// <summary>
-        /// Validates a name field per Rule 1.3.
-        /// Allowed: letters (including Unicode for Zulu/Xhosa), spaces, hyphens, apostrophes.
-        /// Min 2 chars, max 50 chars; no digits or special symbols.
-        /// </summary>
+    
         private static bool IsValidName(string name, out string reason)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -168,10 +152,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-        /// <summary>
-        /// Validates a South African phone number per Rule 1.4.
-        /// Must be 10 digits, start with 0 (not 00x), no all-same or sequential digits.
-        /// </summary>
         private static bool IsValidSAPhone(string raw, out string reason)
         {
             // Strip spaces and dashes
@@ -209,10 +189,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-        /// <summary>
-        /// Validates an email address per Rule 1.5.
-        /// Must have exactly one @, domain with at least one dot, no spaces, max 254 chars.
-        /// </summary>
+      
         private static bool IsValidEmail(string email, out string reason)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -239,20 +216,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-        /// <summary>
-        /// Validates a password per Rule 2.2.
-        /// Min 12 chars; must contain uppercase, lowercase, digit, and special character.
-        /// </summary>
-        private static bool IsValidPassword(string password, out string reason)
+      
+        private static bool IsValidPassword(string password,string confirm, out string reason)
         {
             if (string.IsNullOrWhiteSpace(password))
             {
                 reason = "Password is required.";
                 return false;
             }
-            if (password.Length < 12)
+            if (password.Length < 8)
             {
-                reason = "Password must be at least 12 characters.";
+                reason = "Password must be at least 8 characters.";
                 return false;
             }
             if (!Regex.IsMatch(password, @"[A-Z]"))
@@ -275,69 +249,72 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 reason = "Password must contain at least one special character (e.g. @, #, !, $).";
                 return false;
             }
+            if (password != confirm)
+            {
+                reason = "Password and confirmation do not match.";
+                return false;
+            }
+
             reason = "";
             return true;
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // SECTION 2 — FORM VALIDATION (calls all helpers above)
-        // ─────────────────────────────────────────────────────────────────────
-
+        
         private bool ValidateForm()
         {
             errorProvider1.Clear();
             bool isValid = true;
 
-            // ── First Name (Rule 1.3) ─────────────────────────────────────
+          
             if (!IsValidName(txtFirstName.Text, out string firstNameErr))
             {
                 errorProvider1.SetError(txtFirstName, firstNameErr);
                 isValid = false;
             }
 
-            // ── Last Name (Rule 1.3) ──────────────────────────────────────
+           
             if (!IsValidName(txtLastName.Text, out string lastNameErr))
             {
                 errorProvider1.SetError(txtLastName, lastNameErr);
                 isValid = false;
             }
 
-            // ── Email (Rule 1.5) ──────────────────────────────────────────
+          
             if (!IsValidEmail(txtEmail.Text, out string emailErr))
             {
                 errorProvider1.SetError(txtEmail, emailErr);
                 isValid = false;
             }
 
-            // ── Phone Number (Rule 1.4) ───────────────────────────────────
+           
             if (!IsValidSAPhone(maskPhone.Text, out string phoneErr))
             {
                 errorProvider1.SetError(maskPhone, phoneErr);
                 isValid = false;
             }
 
-            // ── Role / Position ───────────────────────────────────────────
+           
             if (string.IsNullOrWhiteSpace(cmbRole.Text))
             {
                 errorProvider1.SetError(cmbRole, "Position is required.");
                 isValid = false;
             }
 
-            // ── Password (Rule 2.2) ───────────────────────────────────────
-            if (!IsValidPassword(txtPassword.Text, out string passwordErr))
+           
+            if (!IsValidPassword(txtPassword.Text,txtConfirm.Text, out string passwordErr))
             {
                 errorProvider1.SetError(txtPassword, passwordErr);
                 isValid = false;
             }
 
-            // ── Username ──────────────────────────────────────────────────
+         
             if (string.IsNullOrWhiteSpace(txtUsername.Text))
             {
                 errorProvider1.SetError(txtUsername, "Username is required.");
                 isValid = false;
             }
 
-            // ── SA ID Number (Rule 1.1) ───────────────────────────────────
+          
             if (!IsValidSAID(maskID.Text, out string idErr, out DateTime parsedDob))
             {
                 errorProvider1.SetError(maskID, idErr);
@@ -345,7 +322,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else
             {
-                // Auto-fill Date Employed / DOB from ID if in Add mode
+               
                 if (mode == "Add")
                 {
                     dtpDateEmployed.Value = DateTime.Today; // Date Employed = today
@@ -353,11 +330,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     // dtpDOB.Value = parsedDob;
                 }
 
-                // Age policy check (Rule 1.2)
+               
                 int agePolicy = CheckAgePolicy(parsedDob, out string ageMsg);
                 if (agePolicy == 2)
                 {
-                    // Hard block — cannot save
+                   
                     errorProvider1.SetError(maskID, ageMsg);
                     MessageBox.Show(ageMsg, "Age Policy — Registration Blocked",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -365,7 +342,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
                 else if (agePolicy == 1)
                 {
-                    // Warning — ask staff to confirm before continuing
+                   
                     DialogResult confirm = MessageBox.Show(
                         ageMsg + "\n\nDo you want to continue?",
                         "Age Policy Warning",
@@ -404,7 +381,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnBack.Visible = true;
                 maskID.Enabled = false;
                 dtpDateEmployed.Enabled = false;
-              
+                cmbStatus.Items.Add("Employed");
+                cmbStatus.Items.Add("Terminated");
+                cmbStatus.Items.Add("Retired");
+
             }
             else if (mode == "Add")
             {
@@ -416,6 +396,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbStatus.Visible = false;
                 lblStatus.Visible = false;
                 chkActive.Checked = true;
+                cmbStatus.Text = "Employed";
+
             }
             branchTableAdapter1.Fill(dSet1.BRANCH);
             for (int i = 0; i < dSet1.BRANCH.Count; i++) {
@@ -453,14 +435,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             string isactive = chkActive.Checked ? "Active" : "Inactive";
 
             string encryptedPassword = PasswordHelper.Encrypt(txtPassword.Text);
-
-         
             string firstName = txtFirstName.Text.Trim();
             string lastName = txtLastName.Text.Trim();
 
        
             string email = txtEmail.Text.Trim().ToLowerInvariant();
-
+            txtPassword.Text = encryptedPassword;
             staffTableAdapter1.InsertNewStaff(
                 chooseBranch(),
                 cmbRole.SelectedItem.ToString(),
@@ -504,7 +484,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 txtFirstName.Text = row["StaffName"].ToString();
                 txtLastName.Text = row["LastName"].ToString();
                 txtUsername.Text = row["Username"].ToString();
-                txtPassword.Text = row["Password"].ToString();
+                txtPassword.Text = PasswordHelper.Decrypt(row["Password"].ToString());
+                txtConfirm.Text = PasswordHelper.Decrypt(row["Password"].ToString());
+             
+                encryptedPasswordOriginal = row["Password"].ToString();
                 maskPhone.Text = row["ContuctNumber"].ToString();
                 maskID.Text = row["IDNumber"].ToString();
 
@@ -543,7 +526,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
+            if (!PasswordHelper.Verify(txtPassword.Text.Trim(), encryptedPasswordOriginal))
+            {
+                string encryptedPassword = PasswordHelper.Encrypt(txtPassword.Text);
+                txtPassword.Text = encryptedPassword;
+            }
+            if(cmbStatus.SelectedItem.ToString() == "Terminated" || cmbStatus.SelectedItem.ToString() == "Retired")
+            {
+                chkActive.Checked = false;
+            }
             string isactive = chkActive.Checked ? "Active" : "Inactive";
             staffTableAdapter1.UpdateStaff(
                 chooseBranch(),
@@ -571,7 +562,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (mode == "Update")
                 NavigationHelper.OpenInMdi(new StaffDetails());
             else if (mode == "Add")
-                NavigationHelper.OpenInMdi(new Menu());
+                this.Close();
         }
 
         private void panelHeader_Paint(object sender, PaintEventArgs e) { }
@@ -590,6 +581,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             maskPhone.Clear();
             dtpDateEmployed.Value = DateTime.Now;
             errorProvider1.Clear();
+            txtConfirm.Clear();
         }
     }
 }

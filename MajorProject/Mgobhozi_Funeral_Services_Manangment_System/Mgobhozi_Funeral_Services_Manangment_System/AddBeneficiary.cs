@@ -15,7 +15,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int currentIndex = 0;
         private DataTable beneficiaryTable;
 
-        // ─── Constructor ──────────────────────────────────────────────────────
+
         public AddBeneficiary(string type, int ID)
         {
             this.type = type;
@@ -23,9 +23,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             InitializeComponent();
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  FORM LOAD
-        // ══════════════════════════════════════════════════════════════════════
+  
         private void AddBeneficiary_Load(object sender, EventArgs e)
         {
             try
@@ -34,29 +32,34 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 if (type == "Beneficiary")
                 {
-                    // "Add" mode — only Done and Clear are relevant
+
                     btnClear.Visible = true;
                     btnDone.Visible = true;
                     btnSave.Visible = false;
-                    btnAddMore.Visible = false;   // shown AFTER first successful save
-                    btnBack.Visible = false;
+                    btnAddMore.Visible = false;  
                     btnViewNext.Visible = false;
                     btnViewPrev.Visible = false;
 
                     SetMemberLabel();
+                    cmbBeneficiaryStatus.Text="Active";
+                    cmbLifeStatus.Text = "Alive";
                 }
                 else if (type == "EditBeneficiary")
                 {
-                    // "Edit" mode — Save, navigation, and Add More are all relevant
+                   
                     btnClear.Visible = true;
                     btnSave.Visible = true;
                     btnDone.Visible = false;
                     btnViewPrev.Visible = true;
                     btnViewNext.Visible = true;
 
-                    // Show Add More only when there is still room for another beneficiary
+                
                     btnAddMore.Visible = validateNumBen();
-
+                    cmbBeneficiaryStatus.Items.Add("Active");
+                    cmbBeneficiaryStatus.Items.Add("Inactive");
+                    cmbLifeStatus.Items.Add("Alive");
+                    cmbLifeStatus.Items.Add("Deceased");
+                    
                     loadSelectedMemberDetails(memberID);
                     LoadBeneficiaryTable();
                 }
@@ -113,9 +116,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  SAVE BUTTON  (Update – "EditBeneficiary" mode only)
-        // ══════════════════════════════════════════════════════════════════════
+       
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!validateForm()) return;
@@ -132,7 +133,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-
+                 
                 beneficiaryTableAdapter1.UpdateBeneficiary(
                     txtFirstName.Text.Trim(),
                     txtLastName.Text.Trim(),
@@ -151,7 +152,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("Beneficiary updated successfully!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Refresh Add More visibility after a successful save
+              
                 btnAddMore.Visible = validateNumBen();
             }
             catch (Exception ex)
@@ -161,31 +162,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  ADD MORE BUTTON
-        //  Visible in BOTH modes whenever the current DB count is below 2.
-        //  Always re-checks the live count so the button cannot be used to
-        //  bypass the limit.
-        // ══════════════════════════════════════════════════════════════════════
+      
         private void btnAddMore_Click(object sender, EventArgs e)
         {
-            // Always re-query the DB — never rely on the button's own visibility
+          
             if (!validateBen())
             {
-                btnAddMore.Visible = false;   // hide it now that the limit is hit
+                btnAddMore.Visible = false;
+              
                 return;
             }
 
             ClearForm();
 
-            // Switch to insert mode regardless of which type opened the form
+       
             btnDone.Visible = true;
             btnSave.Visible = false;
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  NAVIGATION  (EditBeneficiary mode)
-        // ══════════════════════════════════════════════════════════════════════
+
         private void btnViewPrev_Click(object sender, EventArgs e)
         {
             try
@@ -255,11 +250,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             ClearForm();
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  DATA HELPERS
-        // ══════════════════════════════════════════════════════════════════════
-
-        /// <summary>Fills the beneficiary table and loads the first record.</summary>
+ 
         private void LoadBeneficiaryTable()
         {
             dSet1.BENEFICIARY.Clear();
@@ -327,13 +318,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpDoB.Text = row[6]?.ToString() ?? "";
                 dtpDateAdded.Value = row[12] != DBNull.Value
                     ? Convert.ToDateTime(row[12]) : DateTime.Now;
-
+                 
                 string gender = row[5]?.ToString();
                 cmbGender.SelectedIndex = gender == "Male" ? 0
                                         : gender == "Female" ? 1 : 2;
 
                 cmbBeneficiaryStatus.SelectedItem = row[10]?.ToString();
                 cmbLifeStatus.SelectedItem = row[13]?.ToString();
+                
             }
             catch (Exception ex)
             {
@@ -342,10 +334,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        /// <summary>
-        /// Shared insert logic used by both btnDone and the Add More flow.
-        /// Caller must have already called validateBen() and validateForm().
-        /// </summary>
+       
         private void InsertBeneficiary()
         {
             string altPhone = GetAltPhone();
@@ -390,17 +379,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             maskAlternativePhone.Text = "";
             cmbGender.SelectedIndex = -1;
             cmbPriority.SelectedIndex = -1;
-            cmbBeneficiaryStatus.SelectedIndex = -1;
-            cmbLifeStatus.SelectedIndex = -1;
+            cmbBeneficiaryStatus.Text = "Active";
+            cmbLifeStatus.Text="Alive";
             dtpDoB.Value = DateTime.Now;
             errorProvider1.Clear();
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  SMALL UTILITIES
-        // ══════════════════════════════════════════════════════════════════════
-
-        /// <summary>Strips everything except digits — safe for masked textboxes.</summary>
+     
         private static string CleanDigits(string raw)
             => Regex.Replace(raw ?? "", @"\D", "");
 
@@ -410,14 +395,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return string.IsNullOrWhiteSpace(CleanDigits(raw)) ? null : CleanDigits(raw);
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  VALIDATION — BENEFICIARY COUNT
-        // ══════════════════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// True  = still room (count is 0 or 1).
-        /// False = limit reached (count is 2 or more).
-        /// </summary>
+    
         private bool validateNumBen()
         {
             try
@@ -429,14 +407,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Error checking beneficiary count:\n\n" + ex.Message,
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;   // fail-safe: block the add rather than allow an overrun
+                return false;   
             }
         }
 
-        /// <summary>
-        /// Shows the policy message when the limit is hit and returns false.
-        /// Every insert entry-point calls this instead of validateNumBen() directly.
-        /// </summary>
         private bool validateBen()
         {
             if (!validateNumBen())
@@ -455,7 +429,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             errorProvider1.Clear();
             bool isValid = true;
 
-            // ── 1. First Name ──────────────────────────────────────────────
             string firstName = txtFirstName.Text.Trim();
             if (firstName.Length < 2)
             {
@@ -473,7 +446,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 errorProvider1.SetError(txtFirstName, "First name contains invalid characters.");
             }
 
-            // ── 2. Last Name ───────────────────────────────────────────────
+      
             string lastName = txtLastName.Text.Trim();
             if (lastName.Length < 2)
             {
@@ -491,8 +464,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 errorProvider1.SetError(txtLastName, "Last name contains invalid characters.");
             }
 
-            // ── 3. SA ID Number ────────────────────────────────────────────
-            // Strip mask characters first so the checks always work on pure digits
+        
             string idNumber = CleanDigits(maskID.Text);
             if (idNumber.Length != 13)
             {
@@ -514,16 +486,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
                 else
                 {
-                    // Auto-fill DOB from ID (source of truth)
+                    
                     dtpDoB.Value = idDob;
 
-                    // Auto-set or cross-check gender from digits 7–10 (1-based index 6, length 4)
+                   
                     int genderSeq = int.Parse(idNumber.Substring(6, 4));
                     string expectedGender = genderSeq >= 5000 ? "Male" : "Female";
 
                     if (cmbGender.SelectedIndex == -1)
                     {
-                        // Nothing chosen yet — auto-select to save the user a click
+                        
                         cmbGender.SelectedItem = expectedGender;
                     }
                     else if (!cmbGender.SelectedItem.ToString().Equals(
@@ -662,5 +634,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
    
         private void cmbSuburb_SelectedIndexChanged(object sender, EventArgs e) { }
         private void label20_Click(object sender, EventArgs e) { }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

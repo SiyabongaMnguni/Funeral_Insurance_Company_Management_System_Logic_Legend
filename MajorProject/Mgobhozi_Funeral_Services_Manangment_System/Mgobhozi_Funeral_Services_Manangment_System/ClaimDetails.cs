@@ -540,10 +540,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 "Submitted",
                 txtDeathCertNumber.Text.Trim(),
                 decimal.Parse(txtAmountClaimed.Text.Trim()),
-                _effectiveCover,_coverAmount,
+                _coverAmount,
                 dtpDateOfDeath.Value.ToString("yyyy-MM-dd"),benID,
                 null,null,
-              
                  cmbCauseOfDeath.SelectedItem.ToString(), DateTime.Today.ToString("yyyy-MM-dd"),
                  cmbPayMethod.SelectedItem.ToString()
                 );
