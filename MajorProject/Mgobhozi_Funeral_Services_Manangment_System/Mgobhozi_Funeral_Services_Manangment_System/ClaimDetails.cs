@@ -1592,23 +1592,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                                 ? _selectedBeneficiaryID
                                 : GetPrimaryBeneficiaryID();
 
-                claimTableAdapter1.InsertQuery(
+                claimTableAdapter1.InsertNewClaim(
                     _policyNumber,
                     StaffSession.Current.StaffID,  
                     "Under review",
                     txtDeathCertNumber.Text.Trim(),
                     decimal.Parse(txtAmountClaimed.Text.Trim()),
-                    _coverAmount,
+                    _coverAmount,dtpDateOfDeath.Value.ToString("yyyy-MM-dd"),
                     benID,
-                    null, null,
-                    cmbCauseOfDeath.SelectedItem.ToString(),
+                     cmbCauseOfDeath.SelectedItem.ToString(),
+                    null,
+                    DateTime.Now.ToString("yyyy-MM-dd")
+                   ,
                     cmbPayMethod.SelectedItem.ToString()
                 );
 
                 claimTableAdapter1.FillByPolicyID(dSet1.CLAIM, _policyNumber);
                 int lastRow = dSet1.CLAIM.Rows.Count - 1;
                 int newClaimID = (int)dSet1.CLAIM.Rows[lastRow][0];
-                newClaimIdentity = "CLM-" + newClaimID.ToString();
+                newClaimIdentity = newClaimID.ToString();
                 if (_claimType == "MemberDeath")
                 {
                     beneficiaryTableAdapter1.FillByBeneficiaryID(dSet1.BENEFICIARY, benID);

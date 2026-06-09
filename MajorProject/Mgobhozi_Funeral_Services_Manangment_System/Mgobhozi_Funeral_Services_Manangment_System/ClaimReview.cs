@@ -237,17 +237,46 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
    
-        private void btnSubmit_Click(object sender, EventArgs e)
+        private bool sendNotification()
+        {
+            try
+            {
+                EmailService.SendEmail(
+                    _claimantEmail,
+                    "Claim CLM-" + _claimID + " Submitted and aproved",
+                    "Dear " + _claimantName + ",\n\n"
+                    + "Your claim (CLM-" + _claimID + ") for " + _claimType
+                    + " has been submitted successfully and is now under review.\n\n"
+                    + "Claim details:\n"
+                    + "- Policy Number: " + _policyNumber + "\n"
+                    + "- Member Name: " + _memberName + "\n"
+                    + "- Date of Death: " + _dateOfDeath.ToString("yyyy-MM-dd") + "\n"
+                    + "- Amount Claimed: R " + _amountClaimed.ToString("N2") + "\n\n"
+                    + "We will keep you updated on the status of your claim.\n\n"
+                    + "Best regards,\n"
+                    + "Mgobhozi Funeral Services ");
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+
+        private void btnBack_Click(object sender, EventArgs e) => this.Close();
+
+        private void btnSubmit_Click_1(object sender, EventArgs e)
         {
             var confirm = MessageBox.Show(
-                "You are about to submit Claim CLM-" + _claimID + ".\n\n"
-                + (_claimType == "MemberDeath"
-                    ? "WARNING: This will CLOSE the policy and mark the member as Deceased. This cannot be undone.\n\n"
-                    : "The dependent will be marked as Deceased and removed from active cover.\n\n")
-                + "Are you sure you want to submit?",
-                "Confirm Submission",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
+              "You are about to submit Claim CLM-" + _claimID + ".\n\n"
+              + (_claimType == "MemberDeath"
+                  ? "WARNING: This will CLOSE the policy and mark the member as Deceased. This cannot be undone.\n\n"
+                  : "The dependent will be marked as Deceased and removed from active cover.\n\n")
+              + "Are you sure you want to submit?",
+              "Confirm Submission",
+              MessageBoxButtons.YesNo,
+              MessageBoxIcon.Warning);
 
             if (confirm != DialogResult.Yes) return;
 
@@ -267,12 +296,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
                 else
                 {
-                    // 2c. Mark dependent as deceased
+
                     if (_dependentID > 0)
                     {
 
 
-                        
+
 
                     }
                 }
@@ -280,7 +309,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     _memberID,
                     "Claim Aproved",
                     DateTime.Now,
-                    "Claim CLM-" + _claimID + " has been submitted for review. "
+                    "Claim CLM-" + _claimID + " has been aproved. "
                     + "Claim type: " + _claimType + ". "
                     + "Amount: R " + _amountClaimed.ToString("N2") + ".",
                     StaffSession.Current.StaffID,
@@ -300,11 +329,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         "Claim SUBMITTED successfully but failed to send email notification to CLAIMANT.\n\nThe claim is aproved.",
                         "Claim Saved with Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
-               
 
 
-                    lblAudit3.Text = "[OK]  Submitted — status updated to 'Under Review' on "
-                                    + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ".";
+
+                lblAudit3.Text = "[OK]  Submitted — status updated to 'Under Review' on "
+                                + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ".";
                 lblAudit3.ForeColor = COL_PASS;
 
                 lblFooterInfo.Text = "Claim CLM-" + _claimID
@@ -330,39 +359,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("Error submitting claim:\n" + ex.Message,
                     "Submit Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private bool sendNotification()
-        {
-            try
-            {
-                EmailService.SendEmail(
-                    _claimantEmail,
-                    "Claim CLM-" + _claimID + " Submitted and aproved",
-                    "Dear " + _claimantName + ",\n\n"
-                    + "Your claim (CLM-" + _claimID + ") for " + _claimType
-                    + " has been submitted successfully and is now under review.\n\n"
-                    + "Claim details:\n"
-                    + "- Policy Number: " + _policyNumber + "\n"
-                    + "- Member Name: " + _memberName + "\n"
-                    + "- Date of Death: " + _dateOfDeath.ToString("yyyy-MM-dd") + "\n"
-                    + "- Amount Claimed: R " + _amountClaimed.ToString("N2") + "\n\n"
-                    + "We will keep you updated on the status of your claim.\n\n"
-                    + "Best regards,\n"
-                    + "Mgobhozi Funeral Services Management System");
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-
-        private void btnBack_Click(object sender, EventArgs e) => this.Close();
-
-        private void btnSubmit_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
