@@ -219,7 +219,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             bool chk4 = CheckMemberAlive(memberDeceased);
             bool chk5 = CheckPayments(hasOverduePayment);
 
-            bool allPass = chk1  && chk3 && chk4;
+            bool allPass = chk1 &&chk2 && chk3 && chk4;
             _policyLoaded = true;
             btnProceed.Visible = true;
             btnProceed.Enabled = allPass;
@@ -232,6 +232,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             else
             {
                 lblFooterInfo.Text = "One or more checks failed. The claim cannot proceed until all checks pass.";
+                MessageBox.Show(
+                       "We were unable to process this claim at this time.\n\n" +
+                       "Please review the following requirements and ensure all conditions are met:\n\n" +
+                       "  !! Policy Status       —  Policy must be Active. Lapsed, Suspended\n" +
+                       "                                    or Cancelled policies are not eligible.\n\n" +
+                       "  !! Waiting Period      —  A minimum of 6 months must have passed\n" +
+                       "                                    since the policy start date.\n\n" +
+                       "  !! Existing Claim      —  An open claim already exists for this\n" +
+                       "                                    policy. Only one active claim is permitted.\n\n" +
+                       "  !!  Member Status      —  The member on record has been marked\n" +
+                       "                                    as Deceased and cannot submit a claim.\n\n" +
+                       "  !!  Outstanding Balance —  Overdue premiums or an outstanding\n" +
+                       "                                    balance has been detected on this policy. If so ,the total amount to claim will be affected.\n\n" +
+                       "─────────────────────────────────────────\n" +
+                       "If you believe this is an error or need assistance,\n" +
+                       "please contact your administrator or support team.\n" +
+                       "We are here to help you through this process.",
+                       "!! Eligibility Check Failed  —  Action Required",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
                 lblFooterInfo.ForeColor = COL_FAIL;
             }
         }
@@ -526,6 +546,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             var pt = dSet1.POLICYTYPE[0];
             int numOverDue = (int)paymentTableAdapter1.calcNumOfOverDue(Convert.ToInt32(mem.MemberID));
             bool hasOverdue = (numOverDue > 0);
+            paymentTableAdapter1.FillByMEMBERID(dSet1.PAYMENT, Convert.ToInt32(mem.MemberID));
             int numOpenClaims = (int)claimTableAdapter1.calcCurrentActiveClaim(Convert.ToInt32(mem.MemberID));
             bool hasOpenClaim = numOpenClaims > 0;
 

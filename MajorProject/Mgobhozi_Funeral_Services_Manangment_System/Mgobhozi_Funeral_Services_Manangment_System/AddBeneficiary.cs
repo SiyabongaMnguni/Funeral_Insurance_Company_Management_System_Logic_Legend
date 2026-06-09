@@ -41,8 +41,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnViewPrev.Visible = false;
 
                     SetMemberLabel();
-                    cmbBeneficiaryStatus.Text="Active";
-                    cmbLifeStatus.Text = "Alive";
+                    cmbBeneficiaryStatus.Items.Add("Active");   
+                    cmbLifeStatus.Items.Add("Alive");
                 }
                 else if (type == "EditBeneficiary")
                 {
@@ -134,20 +134,39 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     return;
                 }
                  
-                beneficiaryTableAdapter1.UpdateBeneficiary(
+                //beneficiaryTableAdapter1.UpdateBeneficiary(
+                //    txtFirstName.Text.Trim(),
+                //    txtLastName.Text.Trim(),
+                //    CleanDigits(maskPhone.Text),
+                //    txtEmail.Text.Trim().ToLower(),
+                //    cmbGender.SelectedItem.ToString(),
+                //    dtpDoB.Value.ToString("yyyy-MM-dd"),
+                //    CleanDigits(maskID.Text),
+                //    txtRelationship.Text.Trim(),
+                //    altPhone,
+                //    cmbBeneficiaryStatus.SelectedItem.ToString(),
+                //    txtResidence.Text.Trim(),
+                //    cmbLifeStatus.SelectedItem.ToString(),
+                //    benID);
+                if(cmbBeneficiaryStatus.SelectedItem == null || cmbLifeStatus.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select valid options for Beneficiary Status and Life Status.",
+                        "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                beneficiaryTableAdapter1.UpdateBeneficiary2(
                     txtFirstName.Text.Trim(),
                     txtLastName.Text.Trim(),
                     CleanDigits(maskPhone.Text),
                     txtEmail.Text.Trim().ToLower(),
                     cmbGender.SelectedItem.ToString(),
-                    dtpDoB.Value.ToString("yyyy-MM-dd"),
-                    CleanDigits(maskID.Text),
                     txtRelationship.Text.Trim(),
                     altPhone,
                     cmbBeneficiaryStatus.SelectedItem.ToString(),
                     txtResidence.Text.Trim(),
                     cmbLifeStatus.SelectedItem.ToString(),
-                    benID);
+                    benID
+                    );
 
                 MessageBox.Show("Beneficiary updated successfully!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -168,14 +187,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
           
             if (!validateBen())
             {
+                
                 btnAddMore.Visible = false;
-              
+                cmbBeneficiaryStatus.Items.Add("Inactive");
+                cmbLifeStatus.Items.Add("Deceased");
+            
                 return;
             }
-
+            cmbBeneficiaryStatus.Items.Remove("Inactive");
+            cmbLifeStatus.Items.Remove("Deceased");
             ClearForm();
-
-       
             btnDone.Visible = true;
             btnSave.Visible = false;
         }
@@ -300,32 +321,87 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
+        //private void LoadBeneficiaryData(int index)
+        //{
+        //    try
+        //    {
+        //        memberbeneficiaryTableAdapter1.FillBybeneficaryAndmemberID(dSet1.MEMBERBENEFICIARY, memberID, (int)dSet1.BENEFICIARY.Rows[index][0]);
+
+        //        DataRow row = beneficiaryTable.Rows[index];
+
+        //        txtFirstName.Text = row[1]?.ToString() ?? "";
+        //        txtLastName.Text = row[2]?.ToString() ?? "";
+        //        maskPhone.Text = row[3]?.ToString() ?? "";
+        //        txtEmail.Text = row[4]?.ToString() ?? "";
+        //        txtRelationship.Text = row[8]?.ToString() ?? "";
+        //        txtResidence.Text = row[11]?.ToString() ?? "";
+        //        maskID.Text = row[7]?.ToString();
+        //        maskAlternativePhone.Text = row[9]?.ToString() ?? "";
+
+        //        dtpDoB.Text = row[6]?.ToString() ?? "";
+        //        dtpDateAdded.Value = row[12] != DBNull.Value
+        //            ? Convert.ToDateTime(row[12]) : DateTime.Now;
+
+        //        string gender = row[5]?.ToString();
+        //        cmbGender.SelectedIndex = gender == "Male" ? 0
+        //                                : gender == "Female" ? 1 : 2;
+
+        //        cmbBeneficiaryStatus.SelectedItem = row[10]?.ToString();
+        //        cmbLifeStatus.SelectedItem = row[13].ToString() == "Alive" ? "Alive" :"Deceased";
+        //        cmbPriority.SelectedItem = dSet1.MEMBERBENEFICIARY[index].IsPrimaryBeneficiary == true ? "True" : "False";
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("Error loading beneficiary data:\n\n" + ex.Message,
+        //            "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //    }
+        //}
         private void LoadBeneficiaryData(int index)
         {
             try
             {
+                memberbeneficiaryTableAdapter1.FillBybeneficaryAndmemberID(
+                    dSet1.MEMBERBENEFICIARY, memberID, (int)dSet1.BENEFICIARY.Rows[index][0]);
+
                 DataRow row = beneficiaryTable.Rows[index];
 
-                txtFirstName.Text = row[1]?.ToString() ?? "";
-                txtLastName.Text = row[2]?.ToString() ?? "";
-                maskPhone.Text = row[3]?.ToString() ?? "";
-                txtEmail.Text = row[4]?.ToString() ?? "";
-                txtRelationship.Text = row[8]?.ToString() ?? "";
-                txtResidence.Text = row[11]?.ToString() ?? "";
-                maskID.Text = row[7]?.ToString() ?? "";
-                maskAlternativePhone.Text = row[9]?.ToString() ?? "";
+                txtFirstName.Text = row[1] != DBNull.Value ? row[1].ToString() : "";
+                txtLastName.Text = row[2] != DBNull.Value ? row[2].ToString() : "";
+                maskPhone.Text = row[3] != DBNull.Value ? row[3].ToString() : "";
+                txtEmail.Text = row[4] != DBNull.Value ? row[4].ToString() : "";
+                txtRelationship.Text = row[8] != DBNull.Value ? row[8].ToString() : "";
+                txtResidence.Text = row[11] != DBNull.Value ? row[11].ToString() : "";
+                maskID.Text = row[7] != DBNull.Value ? row[7].ToString() : "";
+                maskAlternativePhone.Text = row[9] != DBNull.Value ? row[9].ToString() : "";
 
-                dtpDoB.Text = row[6]?.ToString() ?? "";
+              
+                if (row[6] != DBNull.Value && DateTime.TryParse(row[6].ToString(), out DateTime dob))
+                    dtpDoB.Value = dob;
+                else
+                    dtpDoB.Value = DateTime.Today; 
+
+              
                 dtpDateAdded.Value = row[12] != DBNull.Value
                     ? Convert.ToDateTime(row[12]) : DateTime.Now;
-                 
-                string gender = row[5]?.ToString();
+
+                // Gender
+                string gender = row[5] != DBNull.Value ? row[5].ToString() : "";
                 cmbGender.SelectedIndex = gender == "Male" ? 0
                                         : gender == "Female" ? 1 : 2;
 
-                cmbBeneficiaryStatus.SelectedItem = row[10]?.ToString();
-                cmbLifeStatus.SelectedItem = row[13]?.ToString();
-                
+                string benStatus = row[10] != DBNull.Value ? row[10].ToString() : "";
+                int benIdx = cmbBeneficiaryStatus.Items.IndexOf(benStatus);
+                cmbBeneficiaryStatus.SelectedIndex = benIdx >= 0 ? benIdx : 0;
+
+                string lifeStatus = row[13] != DBNull.Value ? row[13].ToString() : "Alive";
+                int lifeIdx = cmbLifeStatus.Items.IndexOf(lifeStatus == "Alive" ? "Alive" : "Deceased");
+                cmbLifeStatus.SelectedIndex = lifeIdx >= 0 ? lifeIdx : 0;
+
+           
+                bool isPrimary = dSet1.MEMBERBENEFICIARY[index].IsPrimaryBeneficiary == true;
+                int priIdx = cmbPriority.Items.IndexOf(isPrimary ? "True" : "False");
+                cmbPriority.SelectedIndex = priIdx >= 0 ? priIdx : 0;
             }
             catch (Exception ex)
             {
@@ -334,7 +410,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-       
+
         private void InsertBeneficiary()
         {
             string altPhone = GetAltPhone();

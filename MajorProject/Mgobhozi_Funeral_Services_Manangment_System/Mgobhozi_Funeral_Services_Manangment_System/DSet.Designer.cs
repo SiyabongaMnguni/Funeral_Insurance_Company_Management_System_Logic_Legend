@@ -9866,7 +9866,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[6];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[7];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Dat" +
@@ -9921,7 +9921,7 @@ SELECT BeneficiaryID, FirstName, LastName, PhoneNumber, EmailAddress, Gender, Da
             this._commandCollection[5].CommandText = @"UPDATE       BENEFICIARY
 SET                FirstName = @FirstName, LastName = @LastName, PhoneNumber = @PhoneNumber, EmailAddress = @EmailAddress, Gender = @Gender, DateOfBirth = @DateOfBirth, IDNumber = @IDNumber, 
                          RelationshipToMember = @RelationshipToMember, AlternativePhoneNumber = @AlternativePhoneNumber, BeneficiaryStatus = @BeneficiaryStatus, ResidentialAddress = @ResidentialAddress, LifeStatus = @LifeStatus
-WHERE        (BeneficiaryID = @Original_BeneficiaryID);  
+WHERE        (BeneficiaryID = @Original_BeneficiaryID);    
 ";
             this._commandCollection[5].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FirstName", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -9937,6 +9937,25 @@ WHERE        (BeneficiaryID = @Original_BeneficiaryID);
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ResidentialAddress", global::System.Data.SqlDbType.VarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "ResidentialAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._commandCollection[6] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[6].Connection = this.Connection;
+            this._commandCollection[6].CommandText = @"UPDATE       BENEFICIARY
+SET                FirstName = @FirstName, LastName = @LastName, PhoneNumber = @PhoneNumber, EmailAddress = @EmailAddress, Gender = @Gender, 
+                         RelationshipToMember = @RelationshipToMember, AlternativePhoneNumber = @AlternativePhoneNumber, BeneficiaryStatus = @BeneficiaryStatus, ResidentialAddress = @ResidentialAddress, LifeStatus = @LifeStatus
+WHERE        (BeneficiaryID = @Original_BeneficiaryID);  
+";
+            this._commandCollection[6].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FirstName", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "FirstName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LastName", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "LastName", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PhoneNumber", global::System.Data.SqlDbType.VarChar, 20, global::System.Data.ParameterDirection.Input, 0, 0, "PhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EmailAddress", global::System.Data.SqlDbType.VarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "EmailAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Gender", global::System.Data.SqlDbType.VarChar, 10, global::System.Data.ParameterDirection.Input, 0, 0, "Gender", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@RelationshipToMember", global::System.Data.SqlDbType.VarChar, 100, global::System.Data.ParameterDirection.Input, 0, 0, "RelationshipToMember", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@AlternativePhoneNumber", global::System.Data.SqlDbType.VarChar, 20, global::System.Data.ParameterDirection.Input, 0, 0, "AlternativePhoneNumber", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ResidentialAddress", global::System.Data.SqlDbType.VarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "ResidentialAddress", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@LifeStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "LifeStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -10661,6 +10680,90 @@ WHERE        (BeneficiaryID = @Original_BeneficiaryID);
                 command.Parameters[11].Value = ((string)(LifeStatus));
             }
             command.Parameters[12].Value = ((int)(Original_BeneficiaryID));
+            global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
+            if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                command.Connection.Open();
+            }
+            int returnValue;
+            try {
+                returnValue = command.ExecuteNonQuery();
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    command.Connection.Close();
+                }
+            }
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
+        public virtual int UpdateBeneficiary2(string FirstName, string LastName, string PhoneNumber, string EmailAddress, string Gender, string RelationshipToMember, string AlternativePhoneNumber, string BeneficiaryStatus, string ResidentialAddress, string LifeStatus, int Original_BeneficiaryID) {
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[6];
+            if ((FirstName == null)) {
+                throw new global::System.ArgumentNullException("FirstName");
+            }
+            else {
+                command.Parameters[0].Value = ((string)(FirstName));
+            }
+            if ((LastName == null)) {
+                throw new global::System.ArgumentNullException("LastName");
+            }
+            else {
+                command.Parameters[1].Value = ((string)(LastName));
+            }
+            if ((PhoneNumber == null)) {
+                throw new global::System.ArgumentNullException("PhoneNumber");
+            }
+            else {
+                command.Parameters[2].Value = ((string)(PhoneNumber));
+            }
+            if ((EmailAddress == null)) {
+                command.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[3].Value = ((string)(EmailAddress));
+            }
+            if ((Gender == null)) {
+                throw new global::System.ArgumentNullException("Gender");
+            }
+            else {
+                command.Parameters[4].Value = ((string)(Gender));
+            }
+            if ((RelationshipToMember == null)) {
+                throw new global::System.ArgumentNullException("RelationshipToMember");
+            }
+            else {
+                command.Parameters[5].Value = ((string)(RelationshipToMember));
+            }
+            if ((AlternativePhoneNumber == null)) {
+                command.Parameters[6].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[6].Value = ((string)(AlternativePhoneNumber));
+            }
+            if ((BeneficiaryStatus == null)) {
+                throw new global::System.ArgumentNullException("BeneficiaryStatus");
+            }
+            else {
+                command.Parameters[7].Value = ((string)(BeneficiaryStatus));
+            }
+            if ((ResidentialAddress == null)) {
+                throw new global::System.ArgumentNullException("ResidentialAddress");
+            }
+            else {
+                command.Parameters[8].Value = ((string)(ResidentialAddress));
+            }
+            if ((LifeStatus == null)) {
+                throw new global::System.ArgumentNullException("LifeStatus");
+            }
+            else {
+                command.Parameters[9].Value = ((string)(LifeStatus));
+            }
+            command.Parameters[10].Value = ((int)(Original_BeneficiaryID));
             global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
             if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -15320,7 +15423,7 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[5];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[6];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, StartD" +
@@ -15338,26 +15441,35 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
             this._commandCollection[2].Connection = this.Connection;
             this._commandCollection[2].CommandText = "SELECT        MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember," +
                 " StartDate, EndDate, IsPrimaryBeneficiary, IsActive, UpdatedAt\r\nFROM            " +
-                "MEMBERBENEFICIARY\r\nWHERE        (BeneficiaryID = @MemberID)";
+                "MEMBERBENEFICIARY\r\nWHERE        (MemberID = @memberID) AND (BeneficiaryID = @Ben" +
+                "eficiaryID)";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@memberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[3].Connection = this.Connection;
             this._commandCollection[3].CommandText = "SELECT        MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember," +
                 " StartDate, EndDate, IsPrimaryBeneficiary, IsActive, UpdatedAt\r\nFROM            " +
-                "MEMBERBENEFICIARY\r\nWHERE        (MemberID = @memberID)";
+                "MEMBERBENEFICIARY\r\nWHERE        (BeneficiaryID = @MemberID)";
             this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@memberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[4].Connection = this.Connection;
-            this._commandCollection[4].CommandText = @"INSERT INTO MEMBERBENEFICIARY
+            this._commandCollection[4].CommandText = "SELECT        MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember," +
+                " StartDate, EndDate, IsPrimaryBeneficiary, IsActive, UpdatedAt\r\nFROM            " +
+                "MEMBERBENEFICIARY\r\nWHERE        (MemberID = @memberID)";
+            this._commandCollection[4].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@memberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[5].Connection = this.Connection;
+            this._commandCollection[5].CommandText = @"INSERT INTO MEMBERBENEFICIARY
                   (MemberID, BeneficiaryID, RelationshipToMember, StartDate, EndDate, IsPrimaryBeneficiary, IsActive, UpdatedAt)
 VALUES (@MemberID,@BeneficiaryID, 'Specifyied in  Beneficiary Details', GETDATE(), NULL,@IsPrimaryBeneficiary, 1, NULL);  
 SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, StartDate, EndDate, IsPrimaryBeneficiary, IsActive, UpdatedAt FROM MEMBERBENEFICIARY WHERE (MemberBeneficiaryID = SCOPE_IDENTITY())";
-            this._commandCollection[4].CommandType = global::System.Data.CommandType.Text;
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsPrimaryBeneficiary", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "IsPrimaryBeneficiary", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@BeneficiaryID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "BeneficiaryID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsPrimaryBeneficiary", global::System.Data.SqlDbType.Bit, 1, global::System.Data.ParameterDirection.Input, 0, 0, "IsPrimaryBeneficiary", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -15388,8 +15500,36 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
-        public virtual int FillByBeneficiaryID(DSet.MEMBERBENEFICIARYDataTable dataTable, int MemberID) {
+        public virtual int FillBybeneficaryAndmemberID(DSet.MEMBERBENEFICIARYDataTable dataTable, int memberID, int BeneficiaryID) {
             this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(memberID));
+            this.Adapter.SelectCommand.Parameters[1].Value = ((int)(BeneficiaryID));
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual DSet.MEMBERBENEFICIARYDataTable GetDataBy4(int memberID, int BeneficiaryID) {
+            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((int)(memberID));
+            this.Adapter.SelectCommand.Parameters[1].Value = ((int)(BeneficiaryID));
+            DSet.MEMBERBENEFICIARYDataTable dataTable = new DSet.MEMBERBENEFICIARYDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByBeneficiaryID(DSet.MEMBERBENEFICIARYDataTable dataTable, int MemberID) {
+            this.Adapter.SelectCommand = this.CommandCollection[3];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(MemberID));
             if ((this.ClearBeforeFill == true)) {
                 dataTable.Clear();
@@ -15403,7 +15543,7 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
         public virtual DSet.MEMBERBENEFICIARYDataTable GetDataBy3(int MemberID) {
-            this.Adapter.SelectCommand = this.CommandCollection[2];
+            this.Adapter.SelectCommand = this.CommandCollection[3];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(MemberID));
             DSet.MEMBERBENEFICIARYDataTable dataTable = new DSet.MEMBERBENEFICIARYDataTable();
             this.Adapter.Fill(dataTable);
@@ -15415,7 +15555,7 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
         public virtual int FillByMemberID(DSet.MEMBERBENEFICIARYDataTable dataTable, int memberID) {
-            this.Adapter.SelectCommand = this.CommandCollection[3];
+            this.Adapter.SelectCommand = this.CommandCollection[4];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(memberID));
             if ((this.ClearBeforeFill == true)) {
                 dataTable.Clear();
@@ -15429,7 +15569,7 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
         public virtual DSet.MEMBERBENEFICIARYDataTable GetDataBy2(int memberID) {
-            this.Adapter.SelectCommand = this.CommandCollection[3];
+            this.Adapter.SelectCommand = this.CommandCollection[4];
             this.Adapter.SelectCommand.Parameters[0].Value = ((int)(memberID));
             DSet.MEMBERBENEFICIARYDataTable dataTable = new DSet.MEMBERBENEFICIARYDataTable();
             this.Adapter.Fill(dataTable);
@@ -15708,7 +15848,7 @@ SELECT MemberBeneficiaryID, MemberID, BeneficiaryID, RelationshipToMember, Start
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
         public virtual int InsertNewMemberLink(int MemberID, int BeneficiaryID, bool IsPrimaryBeneficiary) {
-            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[4];
+            global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[5];
             command.Parameters[0].Value = ((int)(MemberID));
             command.Parameters[1].Value = ((int)(BeneficiaryID));
             command.Parameters[2].Value = ((bool)(IsPrimaryBeneficiary));

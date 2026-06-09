@@ -129,6 +129,12 @@
     <Compile Include="ClaimDetails.Designer.cs">
       <DependentUpon>ClaimDetails.cs</DependentUpon>
     </Compile>
+    <Compile Include="ClaimReview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClaimReview.Designer.cs">
+      <DependentUpon>ClaimReview.cs</DependentUpon>
+    </Compile>
     <Compile Include="ClaimType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -272,6 +278,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ClaimDetails.resx">
       <DependentUpon>ClaimDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClaimReview.resx">
+      <DependentUpon>ClaimReview.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ClaimType.resx">
       <DependentUpon>ClaimType.cs</DependentUpon>

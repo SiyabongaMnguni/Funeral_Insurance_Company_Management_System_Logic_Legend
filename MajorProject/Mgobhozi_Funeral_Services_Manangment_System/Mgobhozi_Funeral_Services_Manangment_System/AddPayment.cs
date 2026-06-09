@@ -288,7 +288,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbPaymentMethod.SelectedItem.ToString(),
                 txtPaymentReferenceNumber.Text,
                 Convert.ToInt32(txtReceiptNumber.Text),
-                "Paid",   // always Paid at save
+                "Paid",   
                 Convert.ToDecimal(txtPremiumAmount.Text),
                 0,
                 DateTime.Now.ToString("yyyy-MM-dd"),

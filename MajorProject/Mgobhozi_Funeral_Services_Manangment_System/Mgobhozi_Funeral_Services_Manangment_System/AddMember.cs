@@ -37,6 +37,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = false;
                 btnNext.Visible = true;
                 btnEditPolicy.Visible = false;
+                cmbLifeStatus.Items.Add("Alive");
+                cmbMembershipStatus.Items.Add("Active");
             }
             else
             {
@@ -45,6 +47,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEditDependent.Visible = true;
                 btnSave.Visible = true;
                 btnNext.Visible = false;
+                //cmbLifeStatus.Items.Add("Alive");
+                //cmbLifeStatus.Items.Add("Deceased");
+                cmbLifeStatus.Items.AddRange(new object[] { "Alive", "Deceased" });
+                cmbMembershipStatus.Items.AddRange(new object[] { "Active", "Inactive", "Suspended" });
             }
 
             PositionRightButtons();
