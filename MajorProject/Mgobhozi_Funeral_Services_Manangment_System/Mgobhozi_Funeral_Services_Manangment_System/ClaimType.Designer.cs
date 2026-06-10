@@ -320,6 +320,7 @@
             this.pnlDepDeath.Size = new System.Drawing.Size(500, 256);
             this.pnlDepDeath.TabIndex = 1;
             this.pnlDepDeath.Click += new System.EventHandler(this.pnlDepDeath_Click);
+            this.pnlDepDeath.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlDepDeath_Paint);
             // 
             // lblDDIcon
             // 

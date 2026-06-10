@@ -271,7 +271,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private bool CheckWaitingPeriod(DateTime startDate)
         {
             int months = MonthsBetween(startDate, DateTime.Today);
-            bool pass = months >= 0;
+            bool pass = months >= 6;
             string msg = pass
                 ? "Waiting Period - satisfied (" + months + " months active)"
                 : "Waiting Period - only " + months + " month(s) active. Minimum 6 months required.";

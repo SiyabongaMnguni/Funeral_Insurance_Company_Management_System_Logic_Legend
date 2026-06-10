@@ -5,46 +5,7 @@ using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
-    // ════════════════════════════════════════════════════════════════════════
-    //  ClaimReview.cs  —  Step 5 of 5  (final step)
-    //
-    //  RECEIVES FROM ClaimDetails
-    //  ───────────────────────────
-    //    _claimID        int      — the ClaimID just inserted into CLAIM table
-    //    _policyNumber   int
-    //    _memberID       int
-    //    _memberName     string
-    //    _claimType      string   "MemberDeath" | "DependentDeath"
-    //    _claimantName   string   — beneficiary or member name
-    //    _claimantID     string   — ID number of claimant
-    //    _claimantPhone  string
-    //    _relationship   string
-    //    _amountClaimed  decimal
-    //    _coverAmount    decimal
-    //
-    //  ON SUBMIT
-    //  ──────────
-    //  UPDATE CLAIM SET ClaimStatus = 'Under Review' WHERE ClaimID = _claimID
-    //
-    //  IF MemberDeath:
-    //    UPDATE MEMBER SET LifeStatus = 1,
-    //                      DeathCertificateNumber = _certNumber
-    //    WHERE MemberID = _memberID
-    //
-    //    UPDATE POLICY SET Status = 'Closed'
-    //    WHERE PolicyNumber = _policyNumber
-    //
-    //  IF DependentDeath:
-    //    UPDATE DEPENDENT SET LifeStatus = 'Deceased',
-    //                         DateOfDeath = _dateOfDeath,
-    //                         DeathCertificateNumber = _certNumber
-    //    WHERE DependentID = _dependentID
-    //
-    //    UPDATE MEMBERDEPENDENT SET IsActive = 0, RemovedDate = TODAY
-    //    WHERE MemberID = _memberID AND DependentID = _dependentID
-    //
-    //  THEN: Send notification + close form
-    // ════════════════════════════════════════════════════════════════════════
+
 
     public partial class ClaimReview : Form
     {
@@ -72,9 +33,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly string _certNumber;
         private readonly DateTime _dateOfDeath;
         private readonly string _causeOfDeath;
-        private readonly int _dependentID; 
+        private readonly int _dependentID;
+        
 
-     
+
         public ClaimReview(
             int claimID,
             int policyNumber,
@@ -100,7 +62,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             _claimantName = claimantName;
             _claimantIDNumber = claimantIDNumber;
             _claimantEmail = claimantEmail;
-         
             _amountClaimed = amountClaimed;
             _coverAmount = coverAmount;
             _certNumber = certNumber;
@@ -164,12 +125,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-                
 
-                DateTime startDate = DateTime.Today;
 
-                
-
+                policyTableAdapter1.FillByPolicyID(dSet1.POLICY, _policyNumber);
+                DateTime startDate = Convert.ToDateTime(dSet1.POLICY.Rows[0]["StartDate"]);
                 int daysSince = (_dateOfDeath.Date - startDate.Date).Days;
 
                 if (daysSince < 180)
@@ -246,7 +205,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "Claim CLM-" + _claimID + " Submitted and aproved",
                     "Dear " + _claimantName + ",\n\n"
                     + "Your claim (CLM-" + _claimID + ") for " + _claimType
-                    + " has been submitted successfully and is now under review.\n\n"
+                    + " has been submitted successfully and is now aproved.\n\n"
                     + "Claim details:\n"
                     + "- Policy Number: " + _policyNumber + "\n"
                     + "- Member Name: " + _memberName + "\n"
@@ -283,7 +242,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             try
             {
 
-                claimTableAdapter1.UpdateClaimStatus("Supbmitted", _claimID);
+                claimTableAdapter1.UpdateClaimStatus("Submitted", _claimID);
 
                 if (_claimType == "MemberDeath")
                 {
@@ -299,10 +258,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                     if (_dependentID > 0)
                     {
-
-
-
-
+                        dependentTableAdapter1.DropDependent("Deceased",_certNumber, _dateOfDeath.ToString("yyyy-MM-dd"),false,Convert.ToInt32( _dependentID));
+                        memberdependentTableAdapter1.updateStatus(false, _memberID, Convert.ToInt32(_dependentID));
                     }
                 }
                 notificationTableAdapter1.CreateNotification(
@@ -318,7 +275,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "Delivered");
                 if (sendNotification())
                 {
-
                     MessageBox.Show(
                         "Claim SUBMITTED successfully and email notification sent to CLAIMENT.\n\nThe claim is aproved now.",
                         "Claim Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);

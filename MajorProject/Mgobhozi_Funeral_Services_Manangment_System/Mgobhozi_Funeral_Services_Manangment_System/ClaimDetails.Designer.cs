@@ -118,6 +118,7 @@
             this.lblTitle.Size = new System.Drawing.Size(1072, 28);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "CLAIM DETAILS  -  STEP 4 OF 5";
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // lblSubtitle
             // 
@@ -801,6 +802,7 @@
             this.btnBack.TabIndex = 1;
             this.btnBack.Text = "< Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click_1);
             // 
             // btnProceed
             // 

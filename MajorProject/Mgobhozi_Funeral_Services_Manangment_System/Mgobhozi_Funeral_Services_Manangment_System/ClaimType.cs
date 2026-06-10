@@ -162,5 +162,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             this.Close();
         }
+
+        private void pnlDepDeath_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

@@ -76,6 +76,8 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
+            this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
+            this.memberdependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERDEPENDENTTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpContext.SuspendLayout();
@@ -739,6 +741,14 @@
             // 
             this.notificationTableAdapter1.ClearBeforeFill = true;
             // 
+            // dependentTableAdapter1
+            // 
+            this.dependentTableAdapter1.ClearBeforeFill = true;
+            // 
+            // memberdependentTableAdapter1
+            // 
+            this.memberdependentTableAdapter1.ClearBeforeFill = true;
+            // 
             // ClaimReview
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -833,5 +843,7 @@
         private DSetTableAdapters.MEMBERTableAdapter memberTableAdapter1;
         private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
         private DSetTableAdapters.NOTIFICATIONTableAdapter notificationTableAdapter1;
+        private DSetTableAdapters.DEPENDENTTableAdapter dependentTableAdapter1;
+        private DSetTableAdapters.MEMBERDEPENDENTTableAdapter memberdependentTableAdapter1;
     }
 }
