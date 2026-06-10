@@ -592,5 +592,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "How to Add a Payment Record",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void lblMemberID_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

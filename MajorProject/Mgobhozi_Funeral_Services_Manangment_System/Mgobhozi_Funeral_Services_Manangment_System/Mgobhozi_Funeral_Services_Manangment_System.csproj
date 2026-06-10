@@ -123,6 +123,9 @@
     <Compile Include="Archivestaff.Designer.cs">
       <DependentUpon>Archivestaff.cs</DependentUpon>
     </Compile>
+    <Compile Include="ChartPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="ClaimDetails.cs">
       <SubType>Form</SubType>
     </Compile>
