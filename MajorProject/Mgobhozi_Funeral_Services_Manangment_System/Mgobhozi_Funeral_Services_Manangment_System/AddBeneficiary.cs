@@ -403,7 +403,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (memberID <= 0) return false;
                 policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
-                string benDetails = "";
+             
                 
                 string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
                 string subject = "Member Registration Confirmation";
@@ -414,8 +414,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                                  $"Policy Number: {dSet1.POLICY.Rows[0][0]}\n" +
                                  $"Standard Cover Amount: R{dSet1.POLICY.Rows[0][3]}\n" +
                                  $"Premium Amount: R{dSet1.POLICY.Rows[0][9]}\n\n" +
-                              "Your beneficiary details:\n" +
-                               benDetails+ "\n" +
                               "Note that you registerd without dependets coverd under the policy.\n\n" +
                               "Thank you for choosing Mgobhozi Funeral Services.\n\n" +
                               "Best regards,\nMgobhozi Team";

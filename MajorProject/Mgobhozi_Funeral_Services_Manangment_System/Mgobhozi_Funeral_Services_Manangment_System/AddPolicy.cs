@@ -420,86 +420,240 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             switch (selected)
             {
-                case "Individual":
+               
+                case "Basic Funeral Cover":
                     txtTerms.ForeColor = NormalTextCol;
                     txtTerms.Text =
-                        "1. This policy covers the main member only.\n" +
-                        "2. The member must be between the ages of 18 and 65 at the time of registration.\n" +
-                        "3. Monthly premiums must be paid on or before the 1st of each month.\n" +
-                        "4. A waiting period of 6 months applies before any claim can be submitted.\n" +
-                        "5. The policy lapses after 3 consecutive missed premium payments.\n" +
-                        "6. Claims must be submitted within 30 days of the member's passing.\n" +
-                        "7. Valid proof of death (death certificate) is required for all claims.\n" +
-                        "8. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                        "BASIC FUNERAL COVER  —  R 150/month  |  Cover: R 10 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Entry-level funeral cover for the main member only.\n" +
+                        "2. A standard wooden coffin is provided.\n" +
+                        "3. Basic burial or cremation service is included.\n" +
+                        "4. A total payout of R 10 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "5. Catering, tombstone, and transport are not included in this plan.\n" +
+                        "6. Repatriation of remains is not covered.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "7. Monthly premium of R 150 is due on or before the 1st of each month.\n" +
+                        "8. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "9. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "10. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "11. A certified death certificate is required for all claims.";
                     break;
 
-                case "Family":
+               
+                case "Standard Family Cover":
                     txtTerms.ForeColor = NormalTextCol;
                     txtTerms.Text =
-                        "1. This policy covers the main member and up to 3 immediate family dependents.\n" +
-                        "2. Dependents include spouse and biological or legally adopted children.\n" +
-                        "3. Children are covered up to the age of 21 years.\n" +
-                        "4. Monthly premiums must be paid on or before the 1st of each month.\n" +
-                        "5. A waiting period of 6 months applies before any claim can be submitted.\n" +
-                        "6. The policy lapses after 3 consecutive missed premium payments.\n" +
-                        "7. Claims must be submitted within 30 days of the deceased's passing.\n" +
-                        "8. Valid proof of death and proof of relationship are required for all dependent claims.\n" +
-                        "9. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                        "STANDARD FAMILY COVER  —  R 299/month  |  Cover: R 25 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Covers the main member and up to 3 registered dependants.\n" +
+                        "2. A quality lined coffin with handles is provided.\n" +
+                        "3. Funeral service and burial or cremation are included.\n" +
+                        "4. A tombstone allowance is included in the payout.\n" +
+                        "5. A total payout of R 25 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "6. Catering and long-distance transport are not included in this plan.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "7. Monthly premium of R 299 is due on or before the 1st of each month.\n" +
+                        "8. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "9. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "10. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "11. Proof of relationship is required for all dependant claims.";
                     break;
 
-                case "Group":
+              
+                case "Premium Family Cover":
                     txtTerms.ForeColor = NormalTextCol;
                     txtTerms.Text =
-                        "1. This policy covers a registered group of individuals under one account.\n" +
-                        "2. A minimum of 5 members is required to qualify for group cover.\n" +
-                        "3. All group members must be registered and approved before cover commences.\n" +
-                        "4. Monthly premiums are calculated per member and billed to the group account.\n" +
-                        "5. A waiting period of 3 months applies for group policies.\n" +
-                        "6. The group administrator is responsible for premium payments and member updates.\n" +
-                        "7. Claims must be submitted within 30 days of the member's passing.\n" +
-                        "8. Removal of a member from the group terminates their individual cover immediately.\n" +
-                        "9. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                        "PREMIUM FAMILY COVER  —  R 450/month  |  Cover: R 50 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Covers the main member and up to 3 registered dependants.\n" +
+                        "2. A premium hardwood coffin with full interior lining is provided.\n" +
+                        "3. Complete funeral service, burial or cremation are included.\n" +
+                        "4. Tombstone supply and erection are included.\n" +
+                        "5. Grocery hamper for the bereaved family is included.\n" +
+                        "6. Local transport of remains is included.\n" +
+                        "7. A total payout of R 50 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "8. Monthly premium of R 450 is due on or before the 1st of each month.\n" +
+                        "9. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "10. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "11. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "12. Proof of death and proof of relationship are required for all claims.";
                     break;
 
-                case "Corporate":
+             
+                case "Extended Family Cover":
                     txtTerms.ForeColor = NormalTextCol;
                     txtTerms.Text =
-                        "1. This policy is available to registered companies and organisations only.\n" +
-                        "2. All employees listed under the company account are covered.\n" +
-                        "3. Each employee may register up to 4 dependents under the corporate plan.\n" +
-                        "4. Premiums are invoiced monthly to the company and must be settled within 7 days.\n" +
-                        "5. A waiting period of 3 months applies before any claim can be submitted.\n" +
-                        "6. The company HR or administrator is responsible for adding and removing members.\n" +
-                        "7. Claims must be submitted within 30 days of the deceased's passing.\n" +
-                        "8. Termination of employment does not automatically cancel cover — the company must notify Mgobhozi Funeral Services.\n" +
-                        "9. A signed corporate agreement is required before cover commences.\n" +
-                        "10. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                        "EXTENDED FAMILY COVER  —  R 650/month  |  Cover: R 75 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Covers the main member and up to 8 extended family members.\n" +
+                        "2. Extended family includes parents, in-laws, and siblings.\n" +
+                        "3. A luxury coffin with full interior finish is provided.\n" +
+                        "4. Full funeral ceremony, burial or cremation are included.\n" +
+                        "5. Tombstone supply, engraving, and erection are included.\n" +
+                        "6. Full catering for the funeral service is included.\n" +
+                        "7. Provincial transport of remains is covered.\n" +
+                        "8. A grocery hamper for the family is included.\n" +
+                        "9. A total payout of R 75 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "10. Monthly premium of R 650 is due on or before the 1st of each month.\n" +
+                        "11. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "12. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "13. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "14. Affidavit or birth certificate required for extended family claims.";
                     break;
 
-                case "Senior":
+          
+                case "Senior Citizen Cover":
                     txtTerms.ForeColor = NormalTextCol;
                     txtTerms.Text =
-                        "1. This policy is designed for members aged 60 years and above.\n" +
-                        "2. The maximum entry age for this policy is 75 years.\n" +
-                        "3. A medical declaration may be required at the time of registration.\n" +
-                        "4. Monthly premiums must be paid on or before the 1st of each month.\n" +
-                        "5. A waiting period of 12 months applies for members aged 70 and above.\n" +
-                        "6. A waiting period of 6 months applies for members aged 60 to 69.\n" +
-                        "7. The policy lapses after 2 consecutive missed premium payments.\n" +
-                        "8. Claims must be submitted within 30 days of the member's passing.\n" +
-                        "9. Valid proof of death and proof of age are required for all claims.\n" +
-                        "10. Mgobhozi Funeral Services reserves the right to amend these terms with 30 days notice.";
+                        "SENIOR CITIZEN COVER  —  R 180/month  |  Cover: R 15 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Designed for members aged 60 years and above.\n" +
+                        "2. A dignified coffin appropriate for the occasion is provided.\n" +
+                        "3. Full funeral service and burial or cremation are included.\n" +
+                        "4. Local transport of remains is included.\n" +
+                        "5. A total payout of R 15 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "6. Catering and tombstone are not included in this plan.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "7. Monthly premium of R 180 is due on or before the 1st of each month.\n" +
+                        "8. The maximum entry age for this policy is 75 years.\n" +
+                        "9. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "10. The policy lapses after 2 consecutive missed premium payments.\n" +
+                        "11. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "12. Proof of age and certified death certificate are required.";
                     break;
 
+              
+                case "Child Funeral Cover":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "CHILD FUNERAL COVER  —  R 80/month  |  Cover: R 8 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Affordable cover designed specifically for children aged 1 to 17.\n" +
+                        "2. This plan can be added to any existing Mgobhozi policy.\n" +
+                        "3. A child-appropriate coffin is provided.\n" +
+                        "4. Full funeral service and burial or cremation are included.\n" +
+                        "5. A total payout of R 8 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "6. Catering, tombstone, and transport are not included.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "7. Monthly premium of R 80 is due on or before the 1st of each month.\n" +
+                        "8. Cover applies to children between ages 1 and 17 only.\n" +
+                        "9. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "10. Claims must be submitted within 30 days of the child's passing.\n" +
+                        "11. Certified birth certificate and death certificate are required.";
+                    break;
+
+               
+                case "Corporate Group Cover":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "CORPORATE GROUP COVER  —  R 220/member/month  |  Cover: R 30 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Designed for companies and organisations.\n" +
+                        "2. Each employee and up to 4 registered dependants are covered.\n" +
+                        "3. A quality coffin with full interior lining is provided.\n" +
+                        "4. Full funeral service and burial or cremation are included.\n" +
+                        "5. Tombstone allowance is included.\n" +
+                        "6. Local transport of remains is covered.\n" +
+                        "7. A total payout of R 30 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "8. Premiums are billed per employee per month at R 220.\n" +
+                        "9. A minimum of 5 employees is required to qualify.\n" +
+                        "10. A waiting period of 3 months applies for group policies.\n" +
+                        "11. The company administrator is responsible for updating the member list.\n" +
+                        "12. Termination of employment must be reported within 30 days.\n" +
+                        "13. A signed corporate agreement is required before cover commences.";
+                    break;
+
+               
+                case "Repatriation Cover":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "REPATRIATION COVER  —  R 350/month  |  Cover: R 20 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Covers the full cost of transporting the deceased back to their home province or country of origin.\n" +
+                        "2. Cross-border repatriation within Southern Africa is included.\n" +
+                        "3. A standard coffin suitable for transport is provided.\n" +
+                        "4. Coordination with receiving funeral parlours is handled by Mgobhozi.\n" +
+                        "5. A total payout of R 20 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "6. Catering, tombstone, and local burial service at the destination are not covered.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "7. Monthly premium of R 350 is due on or before the 1st of each month.\n" +
+                        "8. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "9. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "10. Claims must be submitted within 30 days of the member's passing.\n" +
+                        "11. Proof of origin and certified death certificate are required.";
+                    break;
+
+            
+                case "Tombstone Package":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "TOMBSTONE PACKAGE  —  R 120/month  |  Cover: R 12 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. Covers the full cost of a tombstone or memorial stone for the member or covered dependants.\n" +
+                        "2. Tombstone design, engraving, and erection at the burial site are included.\n" +
+                        "3. This plan can be held alongside any existing Mgobhozi funeral policy.\n" +
+                        "4. A total payout of R 12 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "WHAT IS NOT INCLUDED\n" +
+                        "6. Coffin, funeral service, catering, and transport are not included.\n" +
+                        "7. This plan does not cover the cost of burial or cremation.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "8. Monthly premium of R 120 is due on or before the 1st of each month.\n" +
+                        "9. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "10. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "11. Claims must be submitted within 30 days of the member's passing.";
+                    break;
+
+            
+                case "Platinum Whole Family Cover":
+                    txtTerms.ForeColor = NormalTextCol;
+                    txtTerms.Text =
+                        "PLATINUM WHOLE FAMILY COVER  —  R 850/month  |  Cover: R 100 000\n" +
+                        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+                        "WHAT THIS PLAN COVERS\n" +
+                        "1. All-inclusive top-tier cover for the main member and up to 10 dependants.\n" +
+                        "2. A premium solid wood coffin with full luxury interior is provided.\n" +
+                        "3. Full funeral ceremony with professional MC service is included.\n" +
+                        "4. Tombstone supply, engraving, and erection are included.\n" +
+                        "5. Full catering for up to 200 guests at the funeral service is included.\n" +
+                        "6. Nationwide transport of remains including cross-provincial delivery is covered.\n" +
+                        "7. Grocery hamper and household essentials for the bereaved family are included.\n" +
+                        "8. Accommodation assistance for out-of-town family members is included.\n" +
+                        "9. A total payout of R 100 000 is paid to the registered beneficiary on approval.\n\n" +
+                        "GENERAL CONDITIONS\n" +
+                        "10. Monthly premium of R 850 is due on or before the 1st of each month.\n" +
+                        "11. A waiting period of 6 months applies before any claim can be submitted.\n" +
+                        "12. The policy lapses after 3 consecutive missed premium payments.\n" +
+                        "13. Claims must be submitted within 30 days of the deceased's passing.\n" +
+                        "14. All supporting documents must be submitted together with the claim form.";
+                    break;
 
                 default:
-                    
                     txtTerms.Text = string.Empty;
                     ShowPlaceholder(txtTerms);
                     break;
             }
+
             ApplyCategoryCalculation();
         }
+
         private void ApplyCategoryCalculation()
         {
           
@@ -635,6 +789,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
             MessageBox.Show(info, "How to Register a Policy",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void pnlMemberBanner_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
