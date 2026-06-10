@@ -360,6 +360,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     }
                     dataGridView1.DataSource = dSet1.DEPENDENT;
                     _currentView = GridView.Dependents;
+                    lblActiveMembers.Text = "Dependents of Member ID: " + id;
 
                 }
                 catch (Exception ex)
@@ -373,5 +374,41 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnDelete_Click(object sender, EventArgs e) { }
         private void lblTitle_Click(object sender, EventArgs e) { }
         private void panelFooter_Paint(object sender, PaintEventArgs e) { }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "MEMBERS INFORMATION DISPLAY GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search by ID Number  — Type a member's ID number to filter\n" +
+        "                         the list in real time\n" +
+        "• Clear                — Resets the search and shows all\n" +
+        "                         active members\n" +
+        "• Date picker          — Filter members by a specific date\n\n" +
+        "MEMBER LIST\n" +
+        "────────────\n" +
+        "• Displays all Active Members by default\n" +
+        "• Click a row to select a member before using\n" +
+        "  any of the action buttons below\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• Edit             — Opens the selected member's record\n" +
+        "                     for editing\n" +
+        "• Recover          — Restores a previously archived or\n" +
+        "                     inactive member record\n" +
+        "• Show Dependents  — Opens the dependents registered\n" +
+        "                     under the selected member\n" +
+        "• Show Beneficiary — Opens the beneficiaries registered\n" +
+        "                     under the selected member\n" +
+        "• Back             — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a member row before clicking\n" +
+        "  Edit, Show Dependents or Show Beneficiary.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Members Information Display",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

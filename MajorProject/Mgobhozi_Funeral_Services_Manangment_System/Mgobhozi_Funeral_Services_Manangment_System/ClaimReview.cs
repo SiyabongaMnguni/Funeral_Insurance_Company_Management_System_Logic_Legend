@@ -316,5 +316,55 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "Submit Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+       "CLAIM REVIEW GUIDE\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+       "CLAIM CONTEXT  (read-only)\n" +
+       "───────────────────────────\n" +
+       "• Policy Number       — Policy linked to this claim\n" +
+       "• Member              — Member the claim was submitted for\n" +
+       "• Claim Type          — Member Death / Dependent Death\n" +
+       "• Claim Status        — Current status of the claim\n\n" +
+       "CLAIM SUMMARY  (read-only)\n" +
+       "───────────────────────────\n" +
+       "• Claim ID            — Unique system ID for this claim\n" +
+       "• Processed By        — Staff ID of who submitted the claim\n" +
+       "• Date of Claim       — Date the claim was submitted\n" +
+       "• Date of Death       — Date of death recorded on the claim\n" +
+       "• Cause of Death      — Cause recorded on the claim\n" +
+       "• Death Certificate No.— Certificate number provided at submission\n" +
+       "• Base Amount         — Cover amount from the linked policy\n" +
+       "• Amount Claimed      — Amount requested by the claimant\n\n" +
+       "CLAIMANT DETAILS  (read-only)\n" +
+       "──────────────────────────────\n" +
+       "• Role                — Whether claimant is Member or Beneficiary\n" +
+       "• Full Name           — Claimant's full name\n" +
+       "• ID Number           — Claimant's SA ID number\n" +
+       "• Phone Number        — Claimant's contact number\n" +
+       "• Relationship        — Claimant's relationship to the member\n\n" +
+       "FRAUD CHECK  (auto-run)\n" +
+       "────────────────────────\n" +
+       "• Runs automatically when the claim is loaded\n" +
+       "• Checks for duplicate claims, waiting period violations,\n" +
+       "  and policy status issues\n" +
+       "• Result is displayed before approval is allowed\n\n" +
+       "POLICY OUTCOME ON APPROVAL\n" +
+       "───────────────────────────\n" +
+       "• Shows what will happen to the policy if this claim\n" +
+       "  is approved (e.g. policy will be closed / suspended)\n\n" +
+       "AUDIT TRAIL\n" +
+       "────────────\n" +
+       "• A timestamped log of every status change and action\n" +
+       "  taken on this claim since submission\n\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+       "  This screen is for review only.\n" +
+       "  No fields can be edited here.\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Review a Claim",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

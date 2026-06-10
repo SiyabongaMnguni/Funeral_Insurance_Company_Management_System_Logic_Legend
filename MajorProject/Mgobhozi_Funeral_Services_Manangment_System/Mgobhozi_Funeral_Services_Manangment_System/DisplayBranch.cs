@@ -266,5 +266,40 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             NavigationHelper.OpenInMdi(new Menu());
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "BRANCH MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search by Branch Name  — Type to filter the branch list\n" +
+        "                           in real time\n" +
+        "• Records count          — Shows the total number of branches\n" +
+        "                           currently displayed\n\n" +
+        "BRANCH LIST\n" +
+        "────────────\n" +
+        "• Displays all active branches by default\n" +
+        "• Click a row to select a branch before using\n" +
+        "  any of the action buttons\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• + Add    — Opens the Branch Registration form to\n" +
+        "             create a new branch\n" +
+        "• Edit     — Opens the selected branch record\n" +
+        "             for editing\n" +
+        "• Restore  — Restores a previously deleted branch\n" +
+        "             record\n" +
+        "• Deleted  — Switches the view to show only deleted /\n" +
+        "             archived branch records\n" +
+        "• Back     — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a row before clicking\n" +
+        "  Edit or Restore.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Branch Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

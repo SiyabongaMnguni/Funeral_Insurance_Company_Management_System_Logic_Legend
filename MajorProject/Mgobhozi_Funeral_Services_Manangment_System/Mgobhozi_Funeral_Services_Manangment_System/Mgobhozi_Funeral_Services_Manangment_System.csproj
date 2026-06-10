@@ -223,6 +223,7 @@
     </Compile>
     <!-- Assembly & app properties -->
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReceiptData.cs" />
     <Compile Include="Reports.cs">
       <SubType>Form</SubType>
     </Compile>

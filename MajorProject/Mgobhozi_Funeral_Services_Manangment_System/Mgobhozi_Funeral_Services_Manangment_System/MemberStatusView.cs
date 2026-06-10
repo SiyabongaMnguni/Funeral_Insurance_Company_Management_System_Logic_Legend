@@ -8,7 +8,7 @@ namespace MgobhoziFuneralServices
     public partial class MemberStatusView : Form
     {
         int MemberID; 
-        public MemberStatusView(int memberID    )
+        public MemberStatusView(int memberID)
         {
             InitializeComponent();
             this.Load += MemberStatusView_Load;
@@ -57,27 +57,31 @@ namespace MgobhoziFuneralServices
             return;
         }
 
-        // ── Policy Data ───────────────────────────────────────────
+       
         private void LoadPolicyData()
         {
-            
-            txtPolicyNumber.Text = "";  // bind: policy.PolicyNumber
-            txtPolicyType.Text = "";  // bind: policy.PolicyTypeID (resolved name)
-            txtCategory.Text = "";  // bind: policy.Category
-            txtPolicyStatus.Text = "";  // bind: policy.Status
-            txtStartDate.Text = "";  // bind: policy.StartDate.ToShortDateString()
-            txtExpiryDate.Text = "";  // bind: policy.ExpiryDate.ToShortDateString()
+            policyTableAdapter1.FillPolicyByID(dSet1.POLICY, MemberID);
+            policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, Convert.ToInt32(dSet1.POLICY.Rows[0][2]));
+            txtPolicyNumber.Text = dSet1.POLICY.Rows[0][0].ToString();  
+            txtPolicyType.Text = dSet1.POLICYTYPE.Rows[0][1].ToString();  
+            txtCategory.Text = dSet1.POLICY.Rows[0][10].ToString();  
+            txtPolicyStatus.Text = dSet1.POLICY.Rows[0][4].ToString();  
+            txtStartDate.Text = dSet1.POLICY.Rows[0][5].ToString();
+            txtExpiryDate.Text = dSet1.POLICY.Rows[0][6].ToString();
         }
 
-        // ── Summary Metrics ───────────────────────────────────────
+      
         private void LoadMetrics()
         {
             decimal total = Convert.ToDecimal(paymentTableAdapter1.calculateTotal(MemberID));
             paymentTableAdapter1.FillByMEMBERID(dSet1.PAYMENT, MemberID);
-            decimal amountDue = Convert.ToDecimal(paymentTableAdapter1.CalculateAmonutDue(MemberID));
+            DateTime _startDate = Convert.ToDateTime(dSet1.POLICY.Rows[0][5].ToString());
+          
+            decimal standardPrice = Convert.ToDecimal(dSet1.POLICY.Rows[0]["StandardPrice"]);
+            decimal totalOwing = CountMissedPayments() * standardPrice+0.1m * (CountMissedPayments() * standardPrice);
             lblTotalPaidVal.Text = "R"+total.ToString();
-            lblPremiumVal.Text = "R"+dSet1.MEMBER.Rows[0][10].ToString();   
-            lblBalanceVal.Text = "R"+amountDue.ToString();   
+            lblPremiumVal.Text = "R"+standardPrice;   
+            lblBalanceVal.Text = "R"+totalOwing.ToString();   
         }
 
       
@@ -117,6 +121,7 @@ namespace MgobhoziFuneralServices
             lblRiskValue.ForeColor = missed == 0 ? Color.FromArgb(22, 163, 74) :
                                      missed == 1 ? Color.FromArgb(217, 119, 6) :
                                                    Color.FromArgb(220, 38, 38);
+            lblRiskLow.Text=missed  +" Missed";
 
             UpdateStatusPill(missed);
             UpdateWarningBanner(missed);
@@ -125,13 +130,12 @@ namespace MgobhoziFuneralServices
         private int CountMissedPayments()
         {
             int count = 0;
-            foreach (DataGridViewRow row in dgvPayments.Rows)
-            {
-                if (row.IsNewRow) continue;
-                string status = row.Cells["colStatus"].Value?.ToString() ?? "";
-                if (status.Equals("Missed", StringComparison.OrdinalIgnoreCase))
-                    count++;
-            }
+            paymentTableAdapter1.FillByMEMBERID(dSet1.PAYMENT, MemberID);
+            DateTime _startDate = Convert.ToDateTime(dSet1.POLICY.Rows[0][5].ToString());
+            int numPayments = dSet1.PAYMENT.Rows.Count;
+            int numOfMonths = ((DateTime.Now.Year - _startDate.Year) * 12)
+                                 + DateTime.Now.Month - _startDate.Month;
+            count = (numOfMonths - numPayments);
             return count;
         }
 
@@ -258,23 +262,39 @@ namespace MgobhoziFuneralServices
             lblDepCount.Text = $"· {dgvDependents.Rows.Count} registered";
         }
 
+      
         private void LoadBeneficiaries()
         {
-        //    dgvBeneficiaries.Rows.Clear();
-        //    var bens = beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, MemberID);
-        //    for (int i = 0; i < bens; i++)
-        //    {
-        //        string name = dSet1.BENEFICIARY.Rows[i][1].ToString() + " " + dSet1.BENEFICIARY.Rows[i][2].ToString();  
-        //        string relationship = dSet1.BENEFICIARY.Rows[i][8].ToString();  
-        //        dgvBeneficiaries.Rows.Add(name, relationship);
-        //    }
+            dgvBeneficiaries.Rows.Clear();
+
+            try
+            {
+                dSet1.EnforceConstraints = false;
+                dSet1.BENEFICIARY.Clear();
+
+                var bens = beneficiaryTableAdapter1.FillByMemberID(
+                    dSet1.BENEFICIARY, MemberID);
+
+                for (int i = 0; i < bens; i++)
+                {
+                    string name = dSet1.BENEFICIARY.Rows[i][1].ToString()
+                                        + " "
+                                        + dSet1.BENEFICIARY.Rows[i][2].ToString();
+                    string relationship = dSet1.BENEFICIARY.Rows[i][8].ToString();
+                    dgvBeneficiaries.Rows.Add(name, relationship);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading beneficiaries:\n" + ex.Message,
+                    "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
         }
 
-       
+
         private void ApplyPolicyStatus()
         {
-            // Called after all data loads so the pill/banner reflect live data.
-            // If you bind from DB, pass the real missed count here.
             int missed = CountMissedPayments();
             UpdateStatusPill(missed);
             UpdateWarningBanner(missed);

@@ -1045,6 +1045,50 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             this.Close();
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "CLAIM SUBMISSION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "CLAIM CONTEXT  (passed from previous steps)\n" +
+        "────────────────────────────────────────────\n" +
+        "• Policy Number       — Auto-filled from the selected policy\n" +
+        "• Member              — Auto-filled from the selected member\n" +
+        "• Claim Type          — Auto-filled (Member Death / Dependent Death)\n" +
+        "• Max Cover Amount    — Auto-filled from the linked policy\n\n" +
+        "AUTO-FILLED FIELDS  (locked — never editable by staff)\n" +
+        "────────────────────────────────────────────────────────\n" +
+        "• Staff ID            — Auto-filled from the logged-in staff account\n" +
+        "• Date of Claim       — Auto-filled with today's date\n" +
+        "• Base Amount         — Auto-filled from the policy cover amount\n" +
+        "• Claim Status        — Always starts as Submitted\n\n" +
+        "CLAIMANT DETAILS\n" +
+        "─────────────────\n" +
+        "• Claimant Role       — Shows who is claiming (Member or Beneficiary)\n" +
+        "• Select Beneficiary *— Choose the beneficiary from the list;\n" +
+        "                        only applies to Member Death claims\n" +
+        "• Relationship        — Auto-filled from the selected beneficiary\n" +
+        "• ID Number           — Auto-filled from the selected beneficiary\n" +
+        "• Phone               — Auto-filled from the selected beneficiary\n" +
+        "• Email               — Auto-filled from the selected beneficiary\n\n" +
+        "DEATH DETAILS  (manual capture — staff types these)\n" +
+        "─────────────────────────────────────────────────────\n" +
+        "• Date of Death *          — Date the deceased passed away\n" +
+        "• Cause of Death *         — Select the cause from the list\n" +
+        "• Payment Method           — Cash / EFT / Card\n" +
+        "• Death Certificate No. *  — Official certificate reference number\n" +
+        "• Amount Claimed (R) *     — Cannot exceed the max cover amount;\n" +
+        "                             digits only\n" +
+        "• Waiting Period Check     — Auto-checked when Date of Death\n" +
+        "                             is selected; claim may be rejected\n" +
+        "                             if within the waiting period\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Submit a Claim",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 
     // ── ComboItem helper ─────────────────────────────────────────────────────

@@ -603,5 +603,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "POLICY REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SELECT POLICY TYPE\n" +
+        "───────────────────\n" +
+        "• Policy Type *        — Select a policy type from the list\n" +
+        "                         The following auto-populate on selection:\n" +
+        "                         · Policy Type ID\n" +
+        "                         · Monthly Price (R)\n" +
+        "                         · Cover Amount (R)\n" +
+        "                         · Max Dependents allowed\n" +
+        "                         · Policy Description\n\n" +
+        "POLICY DETAILS\n" +
+        "───────────────\n" +
+        "• Status *             — Active / Inactive / Suspended / Cancelled\n" +
+        "• Category *           — Type/category of the policy\n" +
+        "• Total Amount *       — Total value of the policy (R)\n" +
+        "• Standard Price *     — Standard monthly premium amount (R)\n" +
+        "• Policy Description   — Auto-filled from selected policy type\n" +
+        "• Terms & Conditions   — Auto-filled from selected policy type\n\n" +
+        "POLICY DATES\n" +
+        "─────────────\n" +
+        "• Start Date *         — Auto-filled with today's date\n" +
+        "• Expiry Date *        — Date the policy cover ends\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Register a Policy",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

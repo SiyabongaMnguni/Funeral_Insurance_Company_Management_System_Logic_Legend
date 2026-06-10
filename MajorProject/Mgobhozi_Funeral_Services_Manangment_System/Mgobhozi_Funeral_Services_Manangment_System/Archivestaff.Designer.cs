@@ -16,7 +16,6 @@
         private void InitializeComponent()
         {
             this.pnlHeader = new System.Windows.Forms.Panel();
-            this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.pnlSearchBar = new System.Windows.Forms.Panel();
@@ -31,7 +30,6 @@
             this.staffTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.pnlHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlSearchBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvArchivedStaff)).BeginInit();
             this.pnlFooter.SuspendLayout();
@@ -40,8 +38,7 @@
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.pnlHeader.Controls.Add(this.picLogo);
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Controls.Add(this.lblSubtitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -51,33 +48,23 @@
             this.pnlHeader.TabIndex = 0;
             this.pnlHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.PnlHeader_Paint);
             // 
-            // picLogo
-            // 
-            this.picLogo.BackColor = System.Drawing.Color.Transparent;
-            this.picLogo.Location = new System.Drawing.Point(16, 10);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(180, 70);
-            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picLogo.TabIndex = 0;
-            this.picLogo.TabStop = false;
-            // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(208, 18);
+            this.lblTitle.Location = new System.Drawing.Point(14, 9);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(272, 32);
+            this.lblTitle.Size = new System.Drawing.Size(322, 32);
             this.lblTitle.TabIndex = 1;
-            this.lblTitle.Text = "Archived Staff Records";
+            this.lblTitle.Text = "Mgobhozi Funeral Services";
             // 
             // lblSubtitle
             // 
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(210)))), ((int)(((byte)(255)))));
-            this.lblSubtitle.Location = new System.Drawing.Point(210, 54);
+            this.lblSubtitle.Location = new System.Drawing.Point(17, 54);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(278, 15);
             this.lblSubtitle.TabIndex = 2;
@@ -154,7 +141,7 @@
             // 
             // pnlFooter
             // 
-            this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.pnlFooter.Controls.Add(this.btnReturn);
             this.pnlFooter.Controls.Add(this.lblTip);
             this.pnlFooter.Controls.Add(this.btnBack);
@@ -166,7 +153,7 @@
             // 
             // btnReturn
             // 
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(95)))), ((int)(((byte)(212)))));
+            this.btnReturn.BackColor = System.Drawing.Color.Navy;
             this.btnReturn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnReturn.FlatAppearance.BorderSize = 0;
             this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -235,7 +222,6 @@
             this.Load += new System.EventHandler(this.Archivestaff_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlSearchBar.ResumeLayout(false);
             this.pnlSearchBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvArchivedStaff)).EndInit();
@@ -249,7 +235,6 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblSubtitle;
         private System.Windows.Forms.Panel pnlSearchBar;

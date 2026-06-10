@@ -918,6 +918,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.paymentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.PAYMENTTableAdapter();
             this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpEligibility.SuspendLayout();
@@ -932,6 +933,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(52)))), ((int)(((byte)(96)))));
+            this.pnlHeader.Controls.Add(this.linkLabel1);
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Controls.Add(this.lblSubtitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -1598,6 +1600,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.claimTableAdapter1.ClearBeforeFill = true;
             // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(820, 27);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(37, 15);
+            this.linkLabel1.TabIndex = 2;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
             // PolicyLookup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -1608,7 +1623,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "PolicyLookup";
@@ -1616,6 +1631,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Text = "Mgobhozi Funeral Services - Policy Lookup";
             this.Load += new System.EventHandler(this.PolicyLookup_Load);
             this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             this.pnlBody.ResumeLayout(false);
             this.grpEligibility.ResumeLayout(false);
             this.grpPolicy.ResumeLayout(false);
@@ -1691,5 +1707,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
         private DSetTableAdapters.PAYMENTTableAdapter paymentTableAdapter1;
         private DSetTableAdapters.CLAIMTableAdapter claimTableAdapter1;
+        private System.Windows.Forms.LinkLabel linkLabel1;
     }
 }

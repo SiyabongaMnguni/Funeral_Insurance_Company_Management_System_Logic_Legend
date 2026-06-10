@@ -39,7 +39,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dgvArchivedStaff.AlternatingRowsDefaultCellStyle.SelectionBackColor = BrandBlue;
             dgvArchivedStaff.AlternatingRowsDefaultCellStyle.SelectionForeColor = White;
 
-            try { picLogo.Image = Image.FromFile("logo.png"); } catch { }
+            //try { picLogo.Image = Image.FromFile("logo.png"); } catch { }
         }
 
         private void PnlHeader_Paint(object sender, PaintEventArgs e)

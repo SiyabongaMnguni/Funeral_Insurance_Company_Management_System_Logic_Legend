@@ -263,5 +263,39 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Close();   
 
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "POLICY TYPE MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search by Name or Description — Type to filter policy types\n" +
+        "                                  in real time\n" +
+        "• Records count                 — Shows the total number of\n" +
+        "                                  records currently displayed\n\n" +
+        "POLICY TYPE LIST\n" +
+        "─────────────────\n" +
+        "• Displays all active policy types by default\n" +
+        "• Click a row to select a policy type before\n" +
+        "  using any of the action buttons\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• + Add    — Opens the Policy Type Registration form\n" +
+        "             to create a new policy type\n" +
+        "• Deleted  — Switches the view to show only deleted /\n" +
+        "             archived policy type records\n" +
+        "• Delete   — Soft-deletes the selected policy type\n" +
+        "             (can be recovered)\n" +
+        "• Recover  — Restores a previously deleted policy type\n" +
+        "• Back     — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a row before clicking\n" +
+        "  Delete or Recover.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Policy Type Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

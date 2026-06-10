@@ -20,7 +20,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
   
         private void DisplayPayments_Load(object sender, EventArgs e)
         {
-            TryLoadLogo();
+            //TryLoadLogo();
             if (mode == "Display")
             {
                 btnReturn.Visible = false;
@@ -43,18 +43,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dgvPayments.DataSource = dSet1.PAYMENT;
         }
 
-        private void TryLoadLogo()
-        {
-            try
-            {
-                string logoPath = Path.Combine(
-                    Application.StartupPath, "Resources", "company_logo.png");
+        //private void TryLoadLogo()
+        //{
+        //    try
+        //    {
+        //        string logoPath = Path.Combine(
+        //            Application.StartupPath, "Resources", "company_logo.png");
 
-                if (File.Exists(logoPath))
-                    picLogo.Image = Image.FromFile(logoPath);
-            }
-            catch { /* logo is decorative — continue without it */ }
-        }
+        //        if (File.Exists(logoPath))
+        //            picLogo.Image = Image.FromFile(logoPath);
+        //    }
+        //    catch { /* logo is decorative — continue without it */ }
+        //}
 
       
         private void btnSearch_Click(object sender, EventArgs e)
@@ -195,6 +195,51 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnBack_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "PAYMENT MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search by        — Select a field to search by from\n" +
+        "                     the dropdown (e.g. Member ID,\n" +
+        "                     Receipt Number, Payment Status)\n" +
+        "• Search box       — Type your search term to filter\n" +
+        "                     the payment records in real time\n" +
+        "• Clear            — Resets the search and shows all\n" +
+        "                     payment records\n" +
+        "• Total records    — Shows the count of records currently\n" +
+        "                     displayed in the list\n\n" +
+        "PAYMENT LIST\n" +
+        "─────────────\n" +
+        "• Displays all payment records by default\n" +
+        "• Click a row to select a record before using\n" +
+        "  any of the action buttons below\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• Update   — Opens the selected payment record\n" +
+        "             for editing\n" +
+        "• Deleted  — Switches the view to show only\n" +
+        "             deleted/archived payment records\n" +
+        "• Delete   — Soft-deletes the selected payment\n" +
+        "             record (can be recovered)\n" +
+        "• Recover  — Restores a previously deleted\n" +
+        "             payment record\n" +
+        "• Back     — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a record row before clicking\n" +
+        "  Update, Delete or Recover.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Payment Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void lblFormTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

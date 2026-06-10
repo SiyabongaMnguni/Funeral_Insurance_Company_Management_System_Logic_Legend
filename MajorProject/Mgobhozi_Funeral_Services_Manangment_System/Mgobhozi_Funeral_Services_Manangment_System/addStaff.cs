@@ -637,5 +637,42 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             errorProvider1.Clear();
             txtConfirm.Clear();
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "STAFF REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "ASSIGNMENT\n" +
+        "───────────\n" +
+        "• Branch *             — Select the branch this staff member\n" +
+        "                         will be assigned to\n" +
+        "• Role *               — Select the staff member's system role\n" +
+        "                         (e.g. Admin / Clerk / Manager)\n\n" +
+        "PERSONAL DETAILS\n" +
+        "─────────────────\n" +
+        "• First Name *         — Staff member's legal first name\n" +
+        "• Last Name *          — Staff member's legal last name\n" +
+        "• ID Number *          — 13-digit SA ID number\n" +
+        "• Contact Number *     — Valid 10-digit SA number (no 0000000000)\n" +
+        "• Email Address *      — Valid email (e.g. name@gmail.com)\n\n" +
+        "SYSTEM ACCESS\n" +
+        "──────────────\n" +
+        "• Username *           — Unique login username for this staff member\n" +
+        "• Password *           — Must be a strong password\n" +
+        "• Confirm *            — Must exactly match the password above\n\n" +
+        "EMPLOYMENT\n" +
+        "───────────\n" +
+        "• Date Employed *      — Auto-filled with today's date\n" +
+        "• Employment Status *  — Full-Time / Part-Time / Contract\n" +
+        "• Is Active            — Tick to activate the staff account\n" +
+        "• Send Welcome Email   — Tick to email login details to the\n" +
+        "                         staff member on save\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Add a Staff Member",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

@@ -56,6 +56,7 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.policyTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTableAdapter();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpContext.SuspendLayout();
@@ -71,6 +72,7 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(52)))), ((int)(((byte)(96)))));
+            this.pnlHeader.Controls.Add(this.linkLabel1);
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Controls.Add(this.lblSubtitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -440,6 +442,7 @@
             this.lblRule3.TabIndex = 3;
             this.lblRule3.Text = "[ 3 ]  Amount claimed cannot exceed the cover amount from POLICYTYPE.CoverAmount " +
     "(or DependentCoverAmount for dependents).";
+            this.lblRule3.Click += new System.EventHandler(this.lblRule3_Click);
             // 
             // lblRule5
             // 
@@ -449,7 +452,7 @@
             this.lblRule5.Name = "lblRule5";
             this.lblRule5.Size = new System.Drawing.Size(1030, 20);
             this.lblRule5.TabIndex = 5;
-            this.lblRule5.Text = "[ 5 ]  Fraud check: claim submitted within 30 days of registration will be flagge" +
+            this.lblRule5.Text = "[ 4 ]  Fraud check: claim submitted within 30 days of registration will be flagge" +
     "d automatically.";
             // 
             // pnlFooter
@@ -531,6 +534,19 @@
             // 
             this.policytypeTableAdapter1.ClearBeforeFill = true;
             // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(1004, 26);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(37, 15);
+            this.linkLabel1.TabIndex = 2;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
             // ClaimType
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -541,7 +557,7 @@
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ClaimType";
@@ -549,6 +565,7 @@
             this.Text = "Mgobhozi Funeral Services - Select Claim Type";
             this.Load += new System.EventHandler(this.ClaimType_Load);
             this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             this.pnlBody.ResumeLayout(false);
             this.grpContext.ResumeLayout(false);
             this.grpSelectType.ResumeLayout(false);
@@ -604,5 +621,6 @@
         private Mgobhozi_Funeral_Services_Manangment_System.DSet dSet1;
         private DSetTableAdapters.POLICYTableAdapter policyTableAdapter1;
         private DSetTableAdapters.POLICYTYPETableAdapter policytypeTableAdapter1;
+        private System.Windows.Forms.LinkLabel linkLabel1;
     }
 }

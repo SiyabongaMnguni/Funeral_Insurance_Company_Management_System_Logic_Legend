@@ -144,7 +144,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void SimulateMemberFound(string idInput)
         {
             policyTableAdapter1.FillPolicyByID(dSet1.POLICY, Convert.ToInt32(idInput));
-            if (dSet1.POLICY.Rows.Count > 0)
+            if (dSet1.POLICY.Rows.Count > 0 && dSet1.POLICY.Rows[0][4].ToString()=="Active")
             {
                 MemberID = Convert.ToInt32(dSet1.POLICY.Rows[0][1]);
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
@@ -158,6 +158,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 string policyStatus = dSet1.POLICY.Rows[0][4].ToString();
                 PopulateMemberCard(firstName, lastName, memberID,
                                    policyNum, policyType, policyStatus, premium);
+            }
+            else if (dSet1.POLICY.Rows.Count > 0 && dSet1.POLICY.Rows[0][4].ToString() != "Active")
+            {
+                MessageBox.Show("The policy associated with this ID is not active. Please check the ID and try again.", "Inactive Policy", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
             }
             else
             {
@@ -304,6 +308,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 MessageBox.Show("Failed to send email notification.", "Email Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+            var receipt = new ReceiptData
+            {
+                ReceiptNumber = Convert.ToInt32(txtReceiptNumber.Text),
+                MemberName = lblMemberName.Text,
+                MemberID = MemberID,
+                PolicyNumber = Convert.ToInt32(_selectedPolicyNumber),
+                AmountPaid = decimal.Parse(txtAmountPaid.Text),
+                PaymentDate = dtpPaymentDate.Value,
+                PaymentMethod = cmbPaymentMethod.SelectedItem.ToString(),
+                Reference = txtPaymentReferenceNumber.Text.Trim(),
+                PremiumPerMonth = decimal.Parse(txtPremiumAmount.Text),
+                Balance = Convert.ToDecimal(0),
+                CapturedBy = StaffSession.Current.FullName
+            };
+            ReceiptGenerator.ShowPreview(receipt);
+
             MessageBox.Show(
                 $"Payment saved.\n\nReceipt No.: {txtReceiptNumber.Text}\nReference: {txtPaymentReferenceNumber.Text}",
                 "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -354,16 +374,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 errorProvider1.SetError(cmbPaymentStatus, "Please select a Payment Status.");
             }
 
-            // Issue 5 fixed — only reject future dates, not past dates
+          
             if (dtpPaymentDate.Value.Date > DateTime.Today)
             {
                 isValid = false;
                 errorProvider1.SetError(dtpPaymentDate, "Payment Date cannot be in the future.");
             }
 
-            // Issue 3 fixed — removed backwards due date check (due date before payment = late, which is valid)
-
-            // Issue 4 fixed — compare month/year only, not full datetime
+          
             if (dtpPaymentPeriod.Value.Year > dtpPaymentDate.Value.Year ||
                (dtpPaymentPeriod.Value.Year == dtpPaymentDate.Value.Year &&
                 dtpPaymentPeriod.Value.Month > dtpPaymentDate.Value.Month))
@@ -541,6 +559,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void txtPolicyNumber_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "PAYMENT RECORD GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "MEMBER LOOKUP\n" +
+        "──────────────\n" +
+        "• Member ID *              — Enter the member's ID and click Search\n" +
+        "                             Member name and status will appear below\n\n" +
+        "PAYMENT INFORMATION\n" +
+        "────────────────────\n" +
+        "• Amount Paid (R) *        — Actual amount paid by the member (≥ 0)\n" +
+        "• Payment Method *         — Cash / EFT / Card / Debit Order\n" +
+        "• Payment Date             — Auto-filled with today's date\n" +
+        "• Due Date                 — Date the payment was due\n" +
+        "• Payment Period *         — Month and year this payment covers\n" +
+        "• Payment Status           — Paid / Unpaid / Partial / Overdue\n" +
+        "• Premium Amount (R)       — Expected monthly premium for the member\n" +
+        "• Late Payment Penalty (R) — Auto-calculated if payment is overdue\n" +
+        "• Staff ID                 — ID of the staff capturing this record\n" +
+        "• Receipt Number           — Reference number from the receipt issued\n\n" +
+        "REFERENCE\n" +
+        "──────────\n" +
+        "• Payment Reference Number — Unique reference for this transaction\n" +
+        "• Status button            — Check current payment status for member\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Add a Payment Record",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

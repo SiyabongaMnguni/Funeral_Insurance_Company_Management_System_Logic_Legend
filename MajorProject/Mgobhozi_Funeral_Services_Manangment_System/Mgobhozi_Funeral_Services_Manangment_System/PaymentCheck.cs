@@ -197,11 +197,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 row.DefaultCellStyle.BackColor = ROW_OVERDUE;
                 row.DefaultCellStyle.ForeColor = COL_FAIL;
             }
-            else if (s == "PARTIAL")
-            {
-                row.DefaultCellStyle.BackColor = ROW_PARTIAL;
-                row.DefaultCellStyle.ForeColor = COL_WARN;
-            }
             else if (s == "PAID")
             {
                 row.DefaultCellStyle.BackColor = ROW_PAID;
@@ -358,6 +353,52 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 "Proceed - Step 3",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "PAYMENT STATUS GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "PAYMENT SUMMARY  (read-only)\n" +
+        "─────────────────────────────\n" +
+        "• Policy Number          — Policy this payment summary is for\n" +
+        "• Member                 — Member linked to the policy\n" +
+        "• Premium Per Month      — Expected monthly premium amount (R)\n" +
+        "• Last Due Date          — Date the most recent payment was due\n" +
+        "• Late Payment Penalty   — Total penalties currently outstanding\n" +
+        "• Total Amount Owing     — Full outstanding balance on the policy\n" +
+        "• Latest Payment Status  — Most recent payment status recorded\n\n" +
+        "PAYMENT VALIDATION CHECKS  (auto-run)\n" +
+        "──────────────────────────────────────\n" +
+        "Checks run automatically when this screen loads.\n" +
+        "A tick [ ✓ ] means the check passed.\n" +
+        "A cross [ ✗ ] means action is required.\n\n" +
+        "• Overdue status       — Fails if any payment record has\n" +
+        "                         PaymentStatus = Overdue\n" +
+        "• Outstanding balance  — Fails if any BalanceAmount across\n" +
+        "                         all records is not R 0.00\n" +
+        "• Late payment penalty — Fails if LatePaymentPenalty is\n" +
+        "                         not R 0.00 or waived by Admin\n" +
+        "• Partial payment      — Fails if any payment record with\n" +
+        "                         PaymentStatus = Partial is still open\n\n" +
+        "FULL PAYMENT HISTORY  (read-only)\n" +
+        "──────────────────────────────────\n" +
+        "• Payment ID      — Unique ID for each payment record\n" +
+        "• Payment Date    — Date the payment was captured\n" +
+        "• Payment Period  — Month and year the payment covers\n" +
+        "• Amount Paid     — Actual amount paid by the member (R)\n" +
+        "• Premium         — Expected premium for that period (R)\n" +
+        "• Balance         — Remaining balance after payment (R)\n" +
+        "• Method          — Payment method used\n" +
+        "• Reference No.   — Unique transaction reference number\n" +
+        "• Status          — Paid / Unpaid / Partial / Overdue\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  This screen is for viewing only.\n" +
+        "  No fields can be edited here.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Payment Status",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

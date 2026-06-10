@@ -595,5 +595,54 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblFooterInfo.Text = "Proceed is enabled only when all five eligibility checks pass.";
             lblFooterInfo.ForeColor = COL_NEUTRAL;
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "CLAIM ELIGIBILITY CHECK GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH POLICY\n" +
+        "──────────────\n" +
+        "• Policy Number        — Enter the policy number directly, OR\n" +
+        "• Member SA ID Number  — Enter the member's 13-digit SA ID\n" +
+        "• Search               — Loads the member and policy details\n" +
+        "                         for the matched record\n" +
+        "• Clear                — Resets all fields and results\n\n" +
+        "MEMBER DETAILS  (auto-filled on search)\n" +
+        "────────────────────────────────────────\n" +
+        "• Member ID       — Unique system ID for the member\n" +
+        "• Full Name       — Member's registered full name\n" +
+        "• Phone Number    — Member's contact number on record\n" +
+        "• SA ID Number    — Member's 13-digit SA ID number\n" +
+        "• Email Address   — Member's email address on record\n" +
+        "• Life Status     — Alive / Deceased\n\n" +
+        "POLICY DETAILS  (auto-filled on search)\n" +
+        "────────────────────────────────────────\n" +
+        "• Policy Number    — Unique policy reference number\n" +
+        "• Policy Type      — Type of policy held by the member\n" +
+        "• Status           — Current policy status\n" +
+        "• Cover Amount     — Maximum payout value of the policy\n" +
+        "• Monthly Premium  — Expected monthly premium amount (R)\n" +
+        "• Start Date       — Date the policy became active\n" +
+        "• Expiry Date      — Date the policy cover ends\n" +
+        "• Max Dependants   — Maximum dependants allowed on policy\n\n" +
+        "ELIGIBILITY CHECKS  (auto-run after search)\n" +
+        "────────────────────────────────────────────\n" +
+        "All five checks must pass before Proceed is enabled.\n" +
+        "A tick [ ✓ ] means the check passed.\n" +
+        "A cross [ ✗ ] means the policy is not eligible.\n\n" +
+        "• Policy Status    — Policy must be Active; not Lapsed,\n" +
+        "                     Suspended or Cancelled\n" +
+        "• Waiting Period   — Policy must be active for 6+ months\n" +
+        "                     from the start date\n" +
+        "• Open Claims      — No existing open claim for this\n" +
+        "                     policy number\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Proceed is enabled only when all\n" +
+        "  eligibility checks pass.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Claim Eligibility Check",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

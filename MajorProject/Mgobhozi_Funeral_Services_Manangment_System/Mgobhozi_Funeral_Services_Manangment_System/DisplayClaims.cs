@@ -217,5 +217,39 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             btnBack.MouseEnter += (s, e) => btnBack.BackColor = Color.FromArgb(70, 75, 110);
             btnBack.MouseLeave += (s, e) => btnBack.BackColor = Color.FromArgb(55, 60, 90);
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "CLAIMS MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search       — Type a claim ID, member name, policy\n" +
+        "                 number, or status to filter the claims\n" +
+        "                 list in real time\n" +
+        "• Records      — Shows the total number of claims\n" +
+        "                 currently displayed\n\n" +
+        "CLAIMS LIST\n" +
+        "────────────\n" +
+        "• Displays all claims in the system by default\n" +
+        "• Click a row to select a claim before using\n" +
+        "  any of the action buttons\n" +
+        "• Claims are colour-coded by status:\n" +
+        "  · Submitted  — Awaiting review\n" +
+        "  · Approved   — Claim has been approved\n" +
+        "  · Rejected   — Claim has been rejected\n" +
+        "  · Closed     — Claim has been finalised\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• Refresh  — Reloads the claims list from the database\n" +
+        "• Back     — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Double-click a claim row to open it\n" +
+        "  for review or processing.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Claims Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

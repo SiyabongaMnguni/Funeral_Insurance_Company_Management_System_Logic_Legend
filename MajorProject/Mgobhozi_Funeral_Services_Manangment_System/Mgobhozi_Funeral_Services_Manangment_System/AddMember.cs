@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
@@ -12,7 +13,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly string _mode;
         private int id;
 
-        // ── Age policy constants ───────────────────────────────────────────────
+      
         private const int MIN_AGE = 18;
         private const int MAX_AGE_STANDARD = 65;   
         private const int MAX_AGE_EXTENDED = 74;   
@@ -67,14 +68,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (btnSave.Visible) btnSave.Location = new Point(rightEdge - btnSave.Width, top);
         }
 
-        // ════════════════════════════════════════════════════════════════════
-        //  SA ID NUMBER PARSING
-        // ════════════════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// Returns the raw 13-digit string (digits only) from the masked field,
-        /// or null if the mask is not yet complete.
-        /// </summary>
+       
         private string GetRawID()
         {
             string raw = maskID.Text.Replace(" ", "").Replace("_", "");
@@ -93,7 +87,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!int.TryParse(id13.Substring(2, 2), out int mm)) return null;
             if (!int.TryParse(id13.Substring(4, 2), out int dd)) return null;
 
-            // SA IDs: year ≤ current two-digit year → 2000s, else 1900s
+          
             int century = (yy <= DateTime.Now.Year % 100) ? 2000 : 1900;
             int fullYear = century + yy;
 
@@ -107,9 +101,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        /// <summary>
-        /// Validates the Luhn check-digit of a 13-digit SA ID.
-        /// </summary>
+        
         private static bool LuhnCheck(string id13)
         {
             int total = 0;
@@ -287,7 +279,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
-
+        private bool isAvailableID()
+        {
+            memberTableAdapter1.FillMemberByID(dSet1.MEMBER, maskID.Text);
+            if (dSet1.MEMBER.Count > 0)
+            {
+                errorProvider1.SetError(maskID, "This ID Number is already registered to another member.");
+                return false;
+            }
+            return true;
+        }
 
         private bool ValidateForm()
         {
@@ -340,7 +341,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     }
                     else
                     {
-                        // ── Age policy ────────────────────────────────────────
+                     
                         int age = CalculateAge(parsedDOB.Value);
 
                         if (age < MIN_AGE)
@@ -355,14 +356,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         }
                         else if (age > MAX_AGE_STANDARD)
                         {
-                            // 66–74: warn but allow registration under extended plan
-                            // We show a non-blocking advisory via a balloon tooltip
+                      
                             errorProvider1.SetError(maskID,
                                 $"Member is {age} years old (standard limit is {MAX_AGE_STANDARD}). " +
                                 $"Only extended-cover plans (up to age {MAX_AGE_EXTENDED}) are available.");
-                            // NOTE: we do NOT set isValid = false here — staff can still proceed.
+                            
                         }
-                        // else age 0–65: fully valid, no message
+                        
                     }
                 }
             }
@@ -423,15 +423,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!decimal.TryParse(txtIncome.Text.Trim(), out decimal income) || income < 0)
                 Flag(txtIncome, "Enter a valid monthly income (e.g. 5000.00).");
 
-            if (!decimal.TryParse(txtCredit.Text.Trim(), out decimal credit) || credit < 0 || credit > 999)
-                Flag(txtCredit, "Enter a valid credit score (0–999).");
+            if (!decimal.TryParse(txtCredit.Text.Trim(), out decimal credit) || credit < 600 || credit > 999)
+                Flag(txtCredit, "Required  credit score is : (600–999).");
 
             first?.Focus();
             return isValid;
         }
 
       
-
+        
         private async Task<bool> SaveNewMember()
         {
             try
@@ -500,8 +500,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private async void btnNext_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
+            if(isAvailableID() == false)
+            {
+                MessageBox.Show("The ID Number entered is already registered to another member. Please use a different ID Number.", "Duplicate ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                maskID.Focus();
+                return;
+            }
 
-            // Extra age confirmation for 66–74 bracket
             int age = CalculateAge(dtpDOB.Value.Date);
             if (age > MAX_AGE_STANDARD && age <= MAX_AGE_EXTENDED)
             {

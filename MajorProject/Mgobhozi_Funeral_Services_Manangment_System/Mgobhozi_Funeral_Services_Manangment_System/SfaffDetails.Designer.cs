@@ -18,10 +18,6 @@
             this.components = new System.ComponentModel.Container();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblPageTitle = new System.Windows.Forms.Label();
-            this.lblBrandSub = new System.Windows.Forms.Label();
-            this.lblBrandName = new System.Windows.Forms.Label();
-            this.pnlLogoBox = new System.Windows.Forms.Panel();
-            this.lblDove = new System.Windows.Forms.Label();
             this.pnlToolbar = new System.Windows.Forms.Panel();
             this.pnlRightButtons = new System.Windows.Forms.Panel();
             this.btnDeleted = new System.Windows.Forms.Button();
@@ -36,12 +32,6 @@
             this.lblSearchIcon = new System.Windows.Forms.Label();
             this.pnlGrid = new System.Windows.Forms.Panel();
             this.dgvStaff = new System.Windows.Forms.DataGridView();
-            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-            this.pnlFooter = new System.Windows.Forms.Panel();
-            this.lblFooterBrand = new System.Windows.Forms.Label();
-            this.lblRecordCount = new System.Windows.Forms.Label();
-            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
             this.staffIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.branchIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.roleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -55,8 +45,16 @@
             this.employmentStatusDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updatedAtDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.iDNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTAFFBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dSet = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.lblFooterBrand = new System.Windows.Forms.Label();
+            this.lblRecordCount = new System.Windows.Forms.Label();
+            this.sTAFFTableAdapter = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.STAFFTableAdapter();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
-            this.pnlLogoBox.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
             this.pnlRightButtons.SuspendLayout();
             this.pnlLeftTools.SuspendLayout();
@@ -69,11 +67,11 @@
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.White;
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
+            this.pnlHeader.Controls.Add(this.label2);
+            this.pnlHeader.Controls.Add(this.label1);
+            this.pnlHeader.Controls.Add(this.linkLabel1);
             this.pnlHeader.Controls.Add(this.lblPageTitle);
-            this.pnlHeader.Controls.Add(this.lblBrandSub);
-            this.pnlHeader.Controls.Add(this.lblBrandName);
-            this.pnlHeader.Controls.Add(this.pnlLogoBox);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
@@ -93,47 +91,6 @@
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "STAFF DIRECTORY";
             this.lblPageTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblBrandSub
-            // 
-            this.lblBrandSub.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.lblBrandSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
-            this.lblBrandSub.Location = new System.Drawing.Point(77, 42);
-            this.lblBrandSub.Name = "lblBrandSub";
-            this.lblBrandSub.Size = new System.Drawing.Size(200, 18);
-            this.lblBrandSub.TabIndex = 1;
-            this.lblBrandSub.Text = "FUNERAL SERVICES";
-            // 
-            // lblBrandName
-            // 
-            this.lblBrandName.Font = new System.Drawing.Font("Georgia", 14F, System.Drawing.FontStyle.Bold);
-            this.lblBrandName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            this.lblBrandName.Location = new System.Drawing.Point(76, 16);
-            this.lblBrandName.Name = "lblBrandName";
-            this.lblBrandName.Size = new System.Drawing.Size(160, 26);
-            this.lblBrandName.TabIndex = 2;
-            this.lblBrandName.Text = "Mgobhozi";
-            // 
-            // pnlLogoBox
-            // 
-            this.pnlLogoBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
-            this.pnlLogoBox.Controls.Add(this.lblDove);
-            this.pnlLogoBox.Location = new System.Drawing.Point(20, 17);
-            this.pnlLogoBox.Name = "pnlLogoBox";
-            this.pnlLogoBox.Size = new System.Drawing.Size(46, 46);
-            this.pnlLogoBox.TabIndex = 0;
-            // 
-            // lblDove
-            // 
-            this.lblDove.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblDove.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblDove.ForeColor = System.Drawing.Color.White;
-            this.lblDove.Location = new System.Drawing.Point(0, 0);
-            this.lblDove.Name = "lblDove";
-            this.lblDove.Size = new System.Drawing.Size(46, 46);
-            this.lblDove.TabIndex = 0;
-            this.lblDove.Text = "✦";
-            this.lblDove.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnlToolbar
             // 
@@ -363,55 +320,6 @@
             this.dgvStaff.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvStaff_CellPainting);
             this.dgvStaff.SelectionChanged += new System.EventHandler(this.dgvStaff_SelectionChanged);
             // 
-            // sTAFFBindingSource
-            // 
-            this.sTAFFBindingSource.DataMember = "STAFF";
-            this.sTAFFBindingSource.DataSource = this.dSet;
-            // 
-            // dSet
-            // 
-            this.dSet.DataSetName = "DSet";
-            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // pnlFooter
-            // 
-            this.pnlFooter.BackColor = System.Drawing.Color.White;
-            this.pnlFooter.Controls.Add(this.lblFooterBrand);
-            this.pnlFooter.Controls.Add(this.lblRecordCount);
-            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 669);
-            this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(1132, 40);
-            this.pnlFooter.TabIndex = 3;
-            this.pnlFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlFooter_Paint);
-            // 
-            // lblFooterBrand
-            // 
-            this.lblFooterBrand.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblFooterBrand.AutoSize = true;
-            this.lblFooterBrand.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblFooterBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
-            this.lblFooterBrand.Location = new System.Drawing.Point(1752, 12);
-            this.lblFooterBrand.Name = "lblFooterBrand";
-            this.lblFooterBrand.Size = new System.Drawing.Size(254, 13);
-            this.lblFooterBrand.TabIndex = 0;
-            this.lblFooterBrand.Text = "Mgobhozi Funeral Services Management System";
-            // 
-            // lblRecordCount
-            // 
-            this.lblRecordCount.AutoSize = true;
-            this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(100)))), ((int)(((byte)(128)))));
-            this.lblRecordCount.Location = new System.Drawing.Point(16, 12);
-            this.lblRecordCount.Name = "lblRecordCount";
-            this.lblRecordCount.Size = new System.Drawing.Size(98, 15);
-            this.lblRecordCount.TabIndex = 1;
-            this.lblRecordCount.Text = "0 record(s) found";
-            // 
-            // sTAFFTableAdapter
-            // 
-            this.sTAFFTableAdapter.ClearBeforeFill = true;
-            // 
             // staffIDDataGridViewTextBoxColumn
             // 
             this.staffIDDataGridViewTextBoxColumn.DataPropertyName = "StaffID";
@@ -529,6 +437,90 @@
             this.iDNumberDataGridViewTextBoxColumn.ReadOnly = true;
             this.iDNumberDataGridViewTextBoxColumn.Width = 125;
             // 
+            // sTAFFBindingSource
+            // 
+            this.sTAFFBindingSource.DataMember = "STAFF";
+            this.sTAFFBindingSource.DataSource = this.dSet;
+            // 
+            // dSet
+            // 
+            this.dSet.DataSetName = "DSet";
+            this.dSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // pnlFooter
+            // 
+            this.pnlFooter.BackColor = System.Drawing.Color.White;
+            this.pnlFooter.Controls.Add(this.lblFooterBrand);
+            this.pnlFooter.Controls.Add(this.lblRecordCount);
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.Location = new System.Drawing.Point(0, 669);
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.Size = new System.Drawing.Size(1132, 40);
+            this.pnlFooter.TabIndex = 3;
+            this.pnlFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlFooter_Paint);
+            // 
+            // lblFooterBrand
+            // 
+            this.lblFooterBrand.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblFooterBrand.AutoSize = true;
+            this.lblFooterBrand.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblFooterBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(91)))), ((int)(((byte)(196)))));
+            this.lblFooterBrand.Location = new System.Drawing.Point(1752, 12);
+            this.lblFooterBrand.Name = "lblFooterBrand";
+            this.lblFooterBrand.Size = new System.Drawing.Size(254, 13);
+            this.lblFooterBrand.TabIndex = 0;
+            this.lblFooterBrand.Text = "Mgobhozi Funeral Services Management System";
+            // 
+            // lblRecordCount
+            // 
+            this.lblRecordCount.AutoSize = true;
+            this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(100)))), ((int)(((byte)(128)))));
+            this.lblRecordCount.Location = new System.Drawing.Point(16, 12);
+            this.lblRecordCount.Name = "lblRecordCount";
+            this.lblRecordCount.Size = new System.Drawing.Size(98, 15);
+            this.lblRecordCount.TabIndex = 1;
+            this.lblRecordCount.Text = "0 record(s) found";
+            // 
+            // sTAFFTableAdapter
+            // 
+            this.sTAFFTableAdapter.ClearBeforeFill = true;
+            // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(1052, 28);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(37, 15);
+            this.linkLabel1.TabIndex = 3;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label1.Location = new System.Drawing.Point(16, 19);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(267, 28);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "Mgobhozi Funeral Services";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(21, 51);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(106, 15);
+            this.label2.TabIndex = 5;
+            this.label2.Text = "Staff Management";
+            // 
             // StaffDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -546,7 +538,7 @@
             this.Text = "Staff Details — Mgobhozi Funeral Services";
             this.Load += new System.EventHandler(this.StaffDetails_Load);
             this.pnlHeader.ResumeLayout(false);
-            this.pnlLogoBox.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             this.pnlToolbar.ResumeLayout(false);
             this.pnlRightButtons.ResumeLayout(false);
             this.pnlLeftTools.ResumeLayout(false);
@@ -565,10 +557,6 @@
 
         // ── Control fields ───────────────────────────────────────
         private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.Panel pnlLogoBox;
-        private System.Windows.Forms.Label lblDove;
-        private System.Windows.Forms.Label lblBrandName;
-        private System.Windows.Forms.Label lblBrandSub;
         private System.Windows.Forms.Label lblPageTitle;
 
         private System.Windows.Forms.Panel pnlToolbar;
@@ -606,5 +594,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn employmentStatusDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn updatedAtDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn iDNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
     }
 }

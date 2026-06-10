@@ -9,7 +9,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddBeneficiary : Form
     {
-        // ─── Fields ───────────────────────────────────────────────────────────
+        
         private string type;
         private int memberID;
         private int currentIndex = 0;
@@ -71,7 +71,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-     
         private void btnDone_Click(object sender, EventArgs e)
         {
            
@@ -90,7 +89,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 if (stillHasRoom)
                 {
-                    // There is still room for one more — ask the user
+                   
                     DialogResult addAnother = MessageBox.Show(
                         "Would you like to add another beneficiary?",
                         "Add Another", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -98,13 +97,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     if (addAnother == DialogResult.Yes)
                     {
                         ClearForm();
-                       
                         return;   
                     }
                 }
-
-             
                 AskAboutDependents();
+               
             }
             catch (Exception ex)
             {
@@ -122,7 +119,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 string altPhone = GetAltPhone();
 
-                int benID = (int)beneficiaryTableAdapter1.getBenID(CleanDigits(maskID.Text));
+                int benID = (int)beneficiaryTableAdapter1.getBenIDSN(CleanDigits(maskID.Text), txtFirstName.Text.Trim(), txtLastName.Text.Trim());
                 if (benID <= 0)
                 {
                     MessageBox.Show(
@@ -167,8 +164,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 MessageBox.Show("Beneficiary updated successfully!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+               
 
-              
                 btnAddMore.Visible = validateNumBen();
             }
             catch (Exception ex)
@@ -188,7 +185,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnAddMore.Visible = false;
                 cmbBeneficiaryStatus.Items.Add("Inactive");
                 cmbLifeStatus.Items.Add("Deceased");
-            
                 return;
             }
             cmbBeneficiaryStatus.Items.Remove("Inactive");
@@ -379,33 +375,82 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void InsertBeneficiary()
         {
-            string altPhone = GetAltPhone();
+            
+                string altPhone = GetAltPhone();
+                beneficiaryTableAdapter1.InsertNewBeneficiary(
+                    txtFirstName.Text.Trim(),
+                    txtLastName.Text.Trim(),
+                    CleanDigits(maskPhone.Text),
+                    txtEmail.Text.Trim().ToLower(),
+                    cmbGender.Text,
+                    dtpDoB.Value.ToString("yyyy-MM-dd"),
+                    CleanDigits(maskID.Text),
+                    txtRelationship.Text.Trim(),
+                    altPhone,
+                    cmbBeneficiaryStatus.SelectedItem.ToString(),
+                    txtResidence.Text.Trim(),
+                    cmbLifeStatus.SelectedItem.ToString());
 
-            beneficiaryTableAdapter1.InsertNewBeneficiary(
-                txtFirstName.Text.Trim(),
-                txtLastName.Text.Trim(),
-                CleanDigits(maskPhone.Text),
-                txtEmail.Text.Trim().ToLower(),
-                cmbGender.Text,
-                dtpDoB.Value.ToString("yyyy-MM-dd"),
-                CleanDigits(maskID.Text),
-                txtRelationship.Text.Trim(),
-                altPhone,
-                cmbBeneficiaryStatus.SelectedItem.ToString(),
-                txtResidence.Text.Trim(),
-                cmbLifeStatus.SelectedItem.ToString());
-
-            int newBenID = (int)beneficiaryTableAdapter1.getBenID(CleanDigits(maskID.Text));
-            memberbeneficiaryTableAdapter1.InsertNewMemberLink(
-                memberID, newBenID, Convert.ToBoolean(cmbPriority.SelectedItem));
+                int newBenID = (int)beneficiaryTableAdapter1.getBenIDSN(CleanDigits(maskID.Text),txtFirstName.Text.Trim(),txtLastName.Text.Trim());
+                memberbeneficiaryTableAdapter1.InsertNewMemberLink(
+                    memberID, newBenID, Convert.ToBoolean(cmbPriority.SelectedItem));
+            
         }
-
+        private bool sendemail()
+        {
+            try
+            {
+                if (memberID <= 0) return false;
+                policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
+                string benDetails = "";
+                
+                string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
+                string subject = "Member Registration Confirmation";
+                string body = $"Dear {lblMemberDetails.Text},\n\n" +
+                              "You have been successfully under the Policy.\n\n" +
+                              "PolicyDetails:\n" +
+                                $"Policy Name: {dSet1.POLICY.Rows[0][1]}\n" +
+                                 $"Policy Number: {dSet1.POLICY.Rows[0][0]}\n" +
+                                 $"Standard Cover Amount: R{dSet1.POLICY.Rows[0][3]}\n" +
+                                 $"Premium Amount: R{dSet1.POLICY.Rows[0][9]}\n\n" +
+                              "Your beneficiary details:\n" +
+                               benDetails+ "\n" +
+                              "Note that you registerd without dependets coverd under the policy.\n\n" +
+                              "Thank you for choosing Mgobhozi Funeral Services.\n\n" +
+                              "Best regards,\nMgobhozi Team";
+                EmailService.SendWelcomeEmail(toEmail, subject, body);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error sending confirmation email:\n\n" + ex.Message,
+                    "Email Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
         private void AskAboutDependents()
         {
             if (MessageBox.Show("Would you like to add dependents now?", "Dependents",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 NavigationHelper.OpenInMdi(new AddDependent("Dependent", memberID));
+            }
+            else
+            {
+                if (sendemail())
+                {
+                    MessageBox.Show("Confirmation email sent successfully!", "Email Sent",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Failed to send confirmation email.", "Email Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                MessageBox.Show("Beneficiary registration complete. Returning to member details.", "Done",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Close();
             }
         }
 
@@ -680,6 +725,39 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void lblTitle_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "BENEFICIARY REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "PERSONAL DETAILS\n" +
+        "─────────────────\n" +
+        "• First Name *           — Beneficiary's legal first name\n" +
+        "• Last Name *            — Beneficiary's legal last name\n" +
+        "• ID Number *            — 13-digit SA ID number\n" +
+        "• Date of Birth *        — Auto-filled from ID; must match ID\n" +
+        "• Gender *               — Male / Female\n" +
+        "• Relationship *         — Relation to the linked member\n\n" +
+        "CONTACT & STATUS\n" +
+        "─────────────────\n" +
+        "• Phone Number *         — Valid 10-digit SA number (no 0000000000)\n" +
+        "• Alternative Number     — Optional; same validation rules\n" +
+        "• Email Address          — Valid email (e.g. name@gmail.com)\n" +
+        "• Life Status *          — Alive / Deceased\n" +
+        "• Beneficiary Status *   — Active / Inactive / Suspended / Cancelled\n" +
+        "• Date Added *           — Auto-filled with today's date\n\n" +
+        "ADDRESS & MEMBERSHIP\n" +
+        "─────────────────────\n" +
+        "• Place of Residence *   — Town or city where beneficiary lives\n" +
+        "• Primary Beneficiary? * — Yes / No; only one primary allowed per member\n" +
+        "• Linked Member          — Auto-populated after selecting a member\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Register a Beneficiary",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

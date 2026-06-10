@@ -167,5 +167,54 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 
         }
+
+        private void lblRule3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+       "SELECT CLAIM TYPE GUIDE  —  STEP 3 OF 5\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+       "WHAT THIS STEP DOES\n" +
+       "────────────────────\n" +
+       "Select who has passed away. This determines who\n" +
+       "the claimant is and what happens to the policy\n" +
+       "on approval.\n\n" +
+       "POLICY CONTEXT  (read-only)\n" +
+       "────────────────────────────\n" +
+       "• Policy Number      — Policy this claim is being submitted on\n" +
+       "• Member             — Member linked to the policy\n" +
+       "• Cover Amount       — Maximum payout for this policy\n" +
+       "• Policy Start Date  — Used to calculate the waiting period\n\n" +
+       "CLAIM TYPES\n" +
+       "────────────\n" +
+       "• Member Death\n" +
+       "  — The primary member has passed away\n" +
+       "  — Claimant: a registered beneficiary\n" +
+       "  — Payout: goes to the selected beneficiary\n" +
+       "  — Policy outcome: CLOSED on approval\n\n" +
+       "• Dependent Death\n" +
+       "  — A registered dependent has passed away\n" +
+       "  — Claimant: the member themselves (alive)\n" +
+       "  — Payout: capped at the dependent cover amount\n" +
+       "  — Policy outcome: STAYS OPEN after approval\n\n" +
+       "RULES ENFORCED ON THE NEXT SCREEN\n" +
+       "───────────────────────────────────\n" +
+       "[ 1 ] Waiting period — date of death must be 3+ months\n" +
+       "      after the policy start date for natural-death claims\n" +
+       "[ 2 ] Death certificate number is mandatory\n" +
+       "[ 3 ] Amount claimed cannot exceed the policy cover amount\n" +
+       "      (or the dependent cover amount for dependent claims)\n" +
+       "[ 4 ] Fraud check — claims submitted within 30 days of\n" +
+       "      registration will be flagged automatically\n\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+       "  Select a claim type above to continue.\n" +
+       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Select Claim Type — Step 3 of 5",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

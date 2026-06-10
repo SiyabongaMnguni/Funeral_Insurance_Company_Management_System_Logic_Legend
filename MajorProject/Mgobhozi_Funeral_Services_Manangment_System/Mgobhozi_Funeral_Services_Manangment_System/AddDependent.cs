@@ -39,6 +39,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnViewPrev.Visible = false;
                 btnViewNext.Visible = false;
                 loadSelectedMemberDetails(MemberID);
+                cmbLifeStatus.Items.Add("Alive");
+                cmbStatus.Items.Add("Active");
             }
             else if (type == "EditDependent")
             {
@@ -50,9 +52,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = true;
                 btnViewPrev.Visible = true;
                 btnViewNext.Visible = true;
+                cmbStatus.Items.AddRange(new string[] { "Active", "Inactive" } );
+                cmbLifeStatus.Items.AddRange (new string[] { "Alive", "Deceased" });
                 this.WindowState = FormWindowState.Maximized;
 
                 loadSelectedMemberDetails(MemberID);
+
 
                 try
                 {
@@ -217,6 +222,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     ClearForm();
                     btnSave.Visible = false;
                     btnDone.Visible = true;
+                    cmbLifeStatus.Items.Remove("Deceased");
+                    cmbStatus.Items.Remove("Inactive");
                 }
             }
             catch (Exception ex) { ShowError(ex); }
@@ -235,12 +242,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
+               
                 if (SaveDependent())
                 {
                     MessageBox.Show("Dependent saved successfully!",
                         "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ClearForm();
                     this.Close();
+                }if(type == "EditDepenedent")
+                {
+                    cmbStatus.Items.Add("Inactive");
+                    cmbLifeStatus.Items.Add("Deceased");
                 }
             }
             catch (Exception ex) { ShowError(ex); }
@@ -419,6 +431,37 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             AddMember addMember = new AddMember("Edit");
             addMember.LoadMemberData(MemberID);
             NavigationHelper.OpenInMdi(addMember);
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "DEPENDENT REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "PERSONAL DETAILS\n" +
+        "─────────────────\n" +
+        "• First Name *        — Dependent's legal first name\n" +
+        "• Last Name *         — Dependent's legal last name\n" +
+        "• ID Number *         — 13-digit SA ID number\n" +
+        "• Date of Birth *     — Auto-filled from ID; must match ID\n" +
+        "• Relationship *      — Relation to the linked member\n" +
+        "• Gender *            — Male / Female\n" +
+        "• Phone Number        — Valid 10-digit SA number (no 0000000000)\n\n" +
+        "STATUS & COVERAGE\n" +
+        "──────────────────\n" +
+        "• Active Status *     — Active / Inactive / Suspended / Cancelled\n" +
+        "• Date Covered *      — Auto-filled with today's date\n" +
+        "• Life Status *       — Alive / Deceased\n\n" +
+        "DATES\n" +
+        "──────\n" +
+        "• Date of Death       — Only filled if Life Status is Deceased\n" +
+        "• Date Updated        — Auto-filled when record is saved\n" +
+        "• Linked Member       — Auto-populated after selecting a member\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Register a Dependent",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

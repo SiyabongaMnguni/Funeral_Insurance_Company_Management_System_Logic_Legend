@@ -281,5 +281,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             rdoActive.Checked = (bool)dt.Rows[0]["IsActive"];
 
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "POLICY TYPE REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "POLICY TYPE INFORMATION\n" +
+        "────────────────────────\n" +
+        "• Policy Name *             — Unique name for this policy type\n" +
+        "• Is Active *               — Active / Inactive\n" +
+        "• Policy Type Description * — Full description of what this\n" +
+        "                              policy type covers\n\n" +
+        "FINANCIAL DETAILS\n" +
+        "──────────────────\n" +
+        "• Policy Price (R) *        — Monthly premium amount (≥ 0)\n" +
+        "• Cover Amount (R) *        — Total payout value of the policy (≥ 0)\n" +
+        "• Maximum Dependents *      — Max number of dependents allowed\n" +
+        "                              under this policy type (≥ 0)\n\n" +
+        "REGISTRATION DATE\n" +
+        "──────────────────\n" +
+        "• Created At *              — Auto-filled with current date and time\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Register a Policy Type",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

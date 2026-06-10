@@ -34,6 +34,7 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.panelSearch.SuspendLayout();
@@ -45,6 +46,7 @@
             // 
             // panelHeader
             // 
+            this.panelHeader.Controls.Add(this.linkLabel1);
             this.panelHeader.Controls.Add(this.dateTimePicker1);
             this.panelHeader.Controls.Add(this.lblTitle);
             this.panelHeader.Controls.Add(this.picLogo);
@@ -251,6 +253,19 @@
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
             // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(978, 49);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(35, 13);
+            this.linkLabel1.TabIndex = 4;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
             // DisplayMemberDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -267,6 +282,7 @@
             this.Text = "Mgobhozi Funeral Services - Member Details";
             this.Load += new System.EventHandler(this.DisplayMemberDetails_Load);
             this.panelHeader.ResumeLayout(false);
+            this.panelHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.panelSearch.ResumeLayout(false);
             this.panelSearch.PerformLayout();
@@ -299,5 +315,6 @@
         private System.Windows.Forms.Button btnShowDependents;
         private DSetTableAdapters.DEPENDENTTableAdapter dependentTableAdapter1;
         private DSetTableAdapters.BENEFICIARYTableAdapter beneficiaryTableAdapter1;
+        private System.Windows.Forms.LinkLabel linkLabel1;
     }
 }

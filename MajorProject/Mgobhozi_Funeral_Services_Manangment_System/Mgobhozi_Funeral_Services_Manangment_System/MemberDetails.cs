@@ -726,5 +726,45 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 listForm.ShowDialog();
             }
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "MEMBER MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH\n" +
+        "───────\n" +
+        "• Search by ID Number  — Type a member's ID number to filter\n" +
+        "                         the list in real time\n" +
+        "• Selected ID          — Shows the ID number of the currently\n" +
+        "                         selected member row\n" +
+        "• Name                 — Shows the full name of the currently\n" +
+        "                         selected member row\n" +
+        "• Total Records        — Count of members currently displayed\n" +
+        "• Active Members       — Indicates the list is showing only\n" +
+        "                         active member records\n\n" +
+        "MEMBER LIST\n" +
+        "────────────\n" +
+        "• Displays all Active Members by default\n" +
+        "• Click a row to select a member before using\n" +
+        "  any of the action buttons below\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• Beneficiaries    — Opens the beneficiaries registered\n" +
+        "                     under the selected member\n" +
+        "• Dependents       — Opens the dependents registered\n" +
+        "                     under the selected member\n" +
+        "• Deleted Members  — Switches the view to show only\n" +
+        "                     deleted / archived member records\n" +
+        "• Delete           — Soft-deletes the selected member\n" +
+        "                     record (can be recovered)\n" +
+        "• Back             — Returns to the previous screen\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a member row before clicking\n" +
+        "  Beneficiaries, Dependents or Delete.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Member Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

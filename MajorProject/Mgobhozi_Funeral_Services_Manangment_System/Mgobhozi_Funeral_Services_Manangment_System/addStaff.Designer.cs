@@ -71,6 +71,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.label1 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.txtConfirm = new System.Windows.Forms.TextBox();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dSet1)).BeginInit();
@@ -79,6 +80,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // panelHeader
             // 
             this.panelHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(42)))), ((int)(((byte)(90)))));
+            this.panelHeader.Controls.Add(this.linkLabel1);
             this.panelHeader.Controls.Add(this.lblTitle);
             this.panelHeader.Controls.Add(this.lblSubtitle);
             this.panelHeader.Location = new System.Drawing.Point(0, 0);
@@ -94,9 +96,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(40, 20);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(130, 32);
+            this.lblTitle.Size = new System.Drawing.Size(322, 32);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "Mgobhozi";
+            this.lblTitle.Text = "Mgobhozi Funeral Services";
             // 
             // lblSubtitle
             // 
@@ -105,9 +107,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblSubtitle.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.lblSubtitle.Location = new System.Drawing.Point(43, 55);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(270, 20);
+            this.lblSubtitle.Size = new System.Drawing.Size(155, 20);
             this.lblSubtitle.TabIndex = 1;
-            this.lblSubtitle.Text = "Funeral Services - Add New Staff Member";
+            this.lblSubtitle.Text = "Add New Staff Member";
             // 
             // lblBranch
             // 
@@ -517,6 +519,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.txtConfirm.TabIndex = 44;
             this.txtConfirm.UseSystemPasswordChar = true;
             // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(989, 37);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(37, 15);
+            this.linkLabel1.TabIndex = 2;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
             // addStaff
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(242)))), ((int)(((byte)(245)))));
@@ -646,5 +661,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox txtConfirm;
+        private System.Windows.Forms.LinkLabel linkLabel1;
     }
 }

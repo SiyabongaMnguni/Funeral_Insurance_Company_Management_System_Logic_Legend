@@ -295,5 +295,46 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnDeleted_Click(object sender, EventArgs e) { }
         private void panelHeader_Paint(object sender, PaintEventArgs e) { }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "STAFF MANAGEMENT GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "SEARCH & FILTER\n" +
+        "────────────────\n" +
+        "• Search staff     — Type a name or keyword to filter\n" +
+        "                     the staff list in real time\n" +
+        "• Branch           — Filter the list to show only staff\n" +
+        "                     assigned to a specific branch\n" +
+        "• Records count    — Shows the total number of staff\n" +
+        "                     records currently displayed\n\n" +
+        "STAFF LIST COLUMNS\n" +
+        "───────────────────\n" +
+        "• Staff ID         — Unique system ID for the staff member\n" +
+        "• Branch ID        — ID of the branch they are assigned to\n" +
+        "• Role             — System role (e.g. Admin / Clerk / Manager)\n" +
+        "• Staff Name       — Staff member's first name\n" +
+        "• Last Name        — Staff member's last name\n" +
+        "• Contact Number   — Staff member's phone number\n" +
+        "• Email Address    — Staff member's email address\n" +
+        "• Last Login Date  — Date and time of their last system login\n" +
+        "• Date Employed    — Date the staff member was registered\n\n" +
+        "ACTION BUTTONS\n" +
+        "───────────────\n" +
+        "• + Add Staff  — Opens the Add New Staff Member form\n" +
+        "• Edit         — Opens the selected staff record for editing\n" +
+        "• Delete       — Soft-deletes the selected staff record\n" +
+        "                 (can be recovered)\n" +
+        "• Deleted      — Switches the view to show only deleted /\n" +
+        "                 archived staff records\n" +
+        "• Refresh      — Reloads the staff list from the database\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Select a row before clicking\n" +
+        "  Edit or Delete.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "Staff Management",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

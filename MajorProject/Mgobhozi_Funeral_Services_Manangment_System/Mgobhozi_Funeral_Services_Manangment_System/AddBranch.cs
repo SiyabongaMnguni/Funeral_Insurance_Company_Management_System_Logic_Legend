@@ -333,5 +333,33 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             NavigationHelper.OpenInMdi(new DisplayBranch("Display"));
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string info =
+        "BRANCH REGISTRATION GUIDE\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n" +
+        "BRANCH DETAILS\n" +
+        "───────────────\n" +
+        "• Branch Name *    — Unique name of the branch\n" +
+        "• Phone Number *   — Valid 10-digit SA number (no 0000000000)\n" +
+        "• Opened At *      — Auto-filled with today's date\n" +
+        "• Status *         — Active / Inactive\n\n" +
+        "LOCATION\n" +
+        "─────────\n" +
+        "• Street Address   — Full street address of the branch\n" +
+        "• Suburb           — Suburb where the branch is located\n" +
+        "• Town / City *    — Town or city name\n" +
+        "• Province *       — Select your province from the list\n\n" +
+        "STAFF ASSIGNMENT\n" +
+        "─────────────────\n" +
+        "• Manager Name *   — Full name of the branch manager\n" +
+        "• Staff ID Number *— ID number of the assigned staff member\n\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "  Fields marked with  *  are MANDATORY.\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+            MessageBox.Show(info, "How to Register a Branch",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
     }
