@@ -300,27 +300,430 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
+        //private void btnDelete_Click_1(object sender, EventArgs e)
+        //{
+        //    if (dataGridView1.SelectedRows.Count == 0)
+        //    {
+        //        MessageBox.Show("Please select a member to delete.", "Delete Member",
+        //            MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //        return;
+        //    }
+
+
+        //    DialogResult confirm = MessageBox.Show(
+        //        "Are you sure you want to delete the selected member?\nThis action cannot be undone.",
+        //        "Confirm Delete",
+        //        MessageBoxButtons.YesNo,
+        //        MessageBoxIcon.Warning);
+
+        //    if (confirm == DialogResult.Yes)
+        //    {
+        //        memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+        //        LoadData();
+        //        MessageBox.Show("Member deleted successfully.", "Delete Member",
+        //            MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //    }
+        //}
         private void btnDelete_Click_1(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a member to delete.", "Delete Member",
+                MessageBox.Show("Please select a member to archive.", "Archive",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            DialogResult confirm = MessageBox.Show(
-                "Are you sure you want to delete the selected member?\nThis action cannot be undone.",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
+            int memberID = int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+            string memberName = dataGridView1.SelectedRows[0].Cells[1].Value.ToString()
+                              + " " + dataGridView1.SelectedRows[0].Cells[2].Value.ToString();
 
-            if (confirm == DialogResult.Yes)
+            // ── Step 1: Ask what they want to archive ────────────────────────────
+            using (var pickForm = new Form())
             {
-                memberTableAdapter1.updateMembershipStatus("Inactive", int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+                pickForm.Text = "Archive — What to remove?";
+                pickForm.Size = new Size(380, 220);
+                pickForm.StartPosition = FormStartPosition.CenterParent;
+                pickForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                pickForm.MaximizeBox = false;
+
+                var lbl = new Label
+                {
+                    Text = "What would you like to archive for\n\"" + memberName + "\"?",
+                    Location = new Point(20, 20),
+                    Size = new Size(340, 40),
+                    Font = new Font("Segoe UI", 9.5f)
+                };
+
+                var btnMember = new Button
+                {
+                    Text = "Archive Member",
+                    Location = new Point(20, 75),
+                    Size = new Size(150, 40),
+                    BackColor = Color.FromArgb(183, 28, 28),
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f, FontStyle.Bold)
+                };
+
+                var btnBeneficiary = new Button
+                {
+                    Text = "Remove Beneficiary",
+                    Location = new Point(20, 125),
+                    Size = new Size(150, 40),
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f)
+                };
+
+                var btnDependent = new Button
+                {
+                    Text = "Remove Dependent",
+                    Location = new Point(185, 125),
+                    Size = new Size(150, 40),
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f)
+                };
+
+                var btnCancel = new Button
+                {
+                    Text = "Cancel",
+                    Location = new Point(185, 75),
+                    Size = new Size(150, 40),
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f)
+                };
+
+                string choice = "";
+                btnMember.Click += (s, ev) => { choice = "Member"; pickForm.Close(); };
+                btnBeneficiary.Click += (s, ev) => { choice = "Beneficiary"; pickForm.Close(); };
+                btnDependent.Click += (s, ev) => { choice = "Dependent"; pickForm.Close(); };
+                btnCancel.Click += (s, ev) => { choice = "Cancel"; pickForm.Close(); };
+
+                pickForm.Controls.AddRange(new Control[]
+                    { lbl, btnMember, btnBeneficiary, btnDependent, btnCancel });
+                pickForm.ShowDialog();
+
+                if (choice == "Cancel" || choice == "") return;
+                if (choice == "Member")
+                {
+                    ArchiveMember(memberID, memberName);
+                }
+                else if (choice == "Beneficiary")
+                {
+                    ArchiveLinkedRecord(memberID, memberName, "Beneficiary");
+                }
+                else if (choice == "Dependent")
+                {
+                    ArchiveLinkedRecord(memberID, memberName, "Dependent");
+                }
+            }
+        }
+        private void ArchiveMember(int memberID, string memberName)
+        {
+            using (var reasonForm = new Form())
+            {
+                reasonForm.Text = "Archive Staff Member";
+                reasonForm.Size = new Size(400, 220);
+                reasonForm.StartPosition = FormStartPosition.CenterParent;
+                reasonForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                reasonForm.MaximizeBox = false;
+
+                var lbl = new Label
+                {
+                    Text = "Select a reason for archiving:\n\"" + memberName + "\"",
+                    Location = new Point(20, 20),
+                    Size = new Size(360, 40),
+                    Font = new Font("Segoe UI", 9.5f)
+                };
+
+                var cmb = new ComboBox
+                {
+                    Location = new Point(20, 70),
+                    Size = new Size(340, 30),
+                    DropDownStyle = ComboBoxStyle.DropDownList,
+                    Font = new Font("Segoe UI", 9f)
+                };
+                cmb.Items.AddRange(new object[]
+                {
+            "Deceased",
+            "Resigned / Left organisation",
+            "Policy lapsed",
+            "Duplicate record",
+            "Other"
+                });
+
+                var btnArchive = new Button
+                {
+                    Text = "Archive Member",
+                    Location = new Point(220, 130),
+                    Size = new Size(140, 38),
+                    BackColor = Color.FromArgb(183, 28, 28),
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f, FontStyle.Bold)
+                };
+
+                var btnCancel = new Button
+                {
+                    Text = "Cancel",
+                    Location = new Point(70, 130),
+                    Size = new Size(140, 38),
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f)
+                };
+
+                bool confirmed = false;
+                btnArchive.Click += (s, ev) =>
+                {
+                    if (cmb.SelectedIndex == -1)
+                    {
+                        MessageBox.Show("Please select a reason.", "Required",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    confirmed = true;
+                    reasonForm.Close();
+                };
+                btnCancel.Click += (s, ev) => reasonForm.Close();
+
+                reasonForm.Controls.AddRange(new Control[] { lbl, cmb, btnArchive, btnCancel });
+                reasonForm.ShowDialog();
+
+                if (!confirmed) return;
+
+                memberTableAdapter1.updateMembershipStatus("Inactive", memberID);
                 LoadData();
-                MessageBox.Show("Member deleted successfully.", "Delete Member",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Member \"" + memberName + "\" archived successfully.",
+                    "Archived", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+    
+        private void ArchiveLinkedRecord(int memberID, string memberName, string recordType)
+        {
+            
+            DataTable table = new DataTable();
+
+            dSet1.EnforceConstraints = false;
+
+            if (recordType == "Beneficiary")
+            {
+                dSet1.BENEFICIARY.Clear();
+                beneficiaryTableAdapter1.FillByMemberID(dSet1.BENEFICIARY, memberID);
+                if (dSet1.BENEFICIARY.Rows.Count == 0)
+                {
+                    MessageBox.Show("No active beneficiaries linked to this member.",
+                        "None Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                table = dSet1.BENEFICIARY.CopyToDataTable();
+            }
+            else
+            {
+                dSet1.MEMBERDEPENDENT.Clear();
+                dSet1.DEPENDENT.Clear();
+                memberdependentTableAdapter1.FillDependentBymemberID(dSet1.MEMBERDEPENDENT, memberID);
+                dependentTableAdapter1.Fill(dSet1.DEPENDENT);
+
+                if (dSet1.MEMBERDEPENDENT.Rows.Count == 0)
+                {
+                    MessageBox.Show("No active dependents linked to this member.",
+                        "None Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+              
+                table.Columns.Add("DependentID", typeof(int));
+                table.Columns.Add("Name", typeof(string));
+                table.Columns.Add("Relationship", typeof(string));
+
+                foreach (var row in dSet1.MEMBERDEPENDENT)
+                {
+                    if (!row.IsActive) continue;
+                    var dep = dSet1.DEPENDENT.FindByDependentID(row.DependentID);
+                    if (dep == null) continue;
+                    table.Rows.Add(
+                        row.DependentID,
+                        Convert.ToString(dep["FirstName"]) + " " + Convert.ToString(dep["LastName"]),
+                        Convert.ToString(row["RelationshipToMember"]));
+                }
+
+                if (table.Rows.Count == 0)
+                {
+                    MessageBox.Show("No active dependents linked to this member.",
+                        "None Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            }
+
+            
+            using (var listForm = new Form())
+            {
+                listForm.Text = "Remove " + recordType + " — " + memberName;
+                listForm.Size = new Size(500, 380);
+                listForm.StartPosition = FormStartPosition.CenterParent;
+                listForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                listForm.MaximizeBox = false;
+
+                var lbl = new Label
+                {
+                    Text = "Select the " + recordType.ToLower()
+                         + " to remove from \"" + memberName + "\":",
+                    Location = new Point(15, 15),
+                    Size = new Size(460, 25),
+                    Font = new Font("Segoe UI", 9.5f)
+                };
+
+                var dgv = new DataGridView
+                {
+                    Location = new Point(15, 45),
+                    Size = new Size(460, 230),
+                    ReadOnly = true,
+                    SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                    MultiSelect = false,
+                    AllowUserToAddRows = false,
+                    RowHeadersVisible = false,
+                    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+                };
+
+                if (recordType == "Beneficiary")
+                {
+                    DataTable display = new DataTable();
+                    display.Columns.Add("ID", typeof(int));
+                    display.Columns.Add("ID Number", typeof(string));
+                    display.Columns.Add("First Name", typeof(string));
+                    display.Columns.Add("Last Name", typeof(string));
+
+                    foreach (DataRow r in table.Rows)
+                    {
+                        display.Rows.Add(
+                            r[0],   // BeneficiaryID
+                            r[7],   // IDNumber      — column index from your BENEFICIARY table
+                            r[1],   // FirstName
+                            r[2]    // LastName
+                        );
+                    }
+
+                    dgv.DataSource = display;
+                }
+                //}
+                else
+                {
+                    dSet1.MEMBERDEPENDENT.Clear();
+                    dSet1.DEPENDENT.Clear();
+                    memberdependentTableAdapter1.FillDependentBymemberID(dSet1.MEMBERDEPENDENT, memberID);
+                    dependentTableAdapter1.Fill(dSet1.DEPENDENT);
+
+                    if (dSet1.MEMBERDEPENDENT.Rows.Count == 0)
+                    {
+                        MessageBox.Show("No active dependents linked to this member.",
+                            "None Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    DataTable depTable = new DataTable();
+                    depTable.Columns.Add("ID", typeof(int));
+                    depTable.Columns.Add("ID Number", typeof(string));
+                    depTable.Columns.Add("First Name", typeof(string));
+                    depTable.Columns.Add("Last Name", typeof(string));
+                    depTable.Columns.Add("Relationship", typeof(string));
+
+                    foreach (var row in dSet1.MEMBERDEPENDENT)
+                    {
+                        if (!row.IsActive) continue;
+                        var dep = dSet1.DEPENDENT.FindByDependentID(row.DependentID);
+                        if (dep == null) continue;
+
+                        DataRow newRow = depTable.NewRow();
+                        newRow["ID"] = row.DependentID;
+                        newRow["ID Number"] = Convert.ToString(dep["IDNumber"]);
+                        newRow["First Name"] = Convert.ToString(dep["FirstName"]);
+                        newRow["Last Name"] = Convert.ToString(dep["LastName"]);
+                        newRow["Relationship"] = Convert.ToString(row["RelationshipToMember"]);
+                        depTable.Rows.Add(newRow);
+                    }
+
+                    if (depTable.Rows.Count == 0)
+                    {
+                        MessageBox.Show("No active dependents linked to this member.",
+                            "None Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    table = depTable;
+                    dgv.DataSource = table;
+                }
+
+                var btnRemove = new Button
+                {
+                    Text = "Remove Selected",
+                    Location = new Point(290, 295),
+                    Size = new Size(185, 38),
+                    BackColor = Color.FromArgb(183, 28, 28),
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f, FontStyle.Bold)
+                };
+
+                var btnCancel = new Button
+                {
+                    Text = "Cancel",
+                    Location = new Point(95, 295),
+                    Size = new Size(185, 38),
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9f)
+                };
+
+                btnCancel.Click += (s, ev) => listForm.Close();
+
+                btnRemove.Click += (s, ev) =>
+                {
+                    if (dgv.SelectedRows.Count == 0)
+                    {
+                        MessageBox.Show("Please select a record to remove.", "Required",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    int selectedID = Convert.ToInt32(dgv.SelectedRows[0].Cells[0].Value);
+                    string selectedName = dgv.SelectedRows[0].Cells[1].Value?.ToString() ?? "";
+
+                    var confirm = MessageBox.Show(
+                        "Remove " + recordType.ToLower() + " \"" + selectedName
+                        + "\" from member \"" + memberName + "\"?\n\nThis cannot be undone.",
+                        "Confirm Remove",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning);
+
+                    if (confirm != DialogResult.Yes) return;
+
+                    try
+                    {
+                        if (recordType == "Beneficiary")
+                        {
+                          
+                            memberbeneficiaryTableAdapter1.UpdateStatus(false ,memberID,selectedID);
+                            beneficiaryTableAdapter1.UpdateStatus("Inactive", selectedID);
+                        }
+                        else
+                        {
+                         
+                            memberdependentTableAdapter1.updateStatus(false, memberID, selectedID);
+                        }
+
+                        MessageBox.Show(recordType + " removed successfully.",
+                            "Done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        listForm.Close();
+                        LoadData();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error removing " + recordType.ToLower()
+                            + ":\n\n" + ex.Message,
+                            "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                };
+
+                listForm.Controls.AddRange(new Control[] { lbl, dgv, btnRemove, btnCancel });
+                listForm.ShowDialog();
             }
         }
     }

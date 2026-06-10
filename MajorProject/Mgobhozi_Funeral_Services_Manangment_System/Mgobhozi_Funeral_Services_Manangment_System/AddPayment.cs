@@ -296,12 +296,32 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 StaffSession.Current.StaffName,
                 Convert.ToDecimal(txtPremiumAmount.Text),
                 dtpPaymentPeriod.Value.ToString("yyyy-MM"));
-
+            if (sendEmailNotification(dSet1.MEMBER.Rows[0][4].ToString(), "Payment Received", "Thank you for your payment."))
+            {
+               MessageBox.Show("Email notification sent successfully.", "Email Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Failed to send email notification.", "Email Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             MessageBox.Show(
                 $"Payment saved.\n\nReceipt No.: {txtReceiptNumber.Text}\nReference: {txtPaymentReferenceNumber.Text}",
                 "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             ClearAll();
+        }
+        public bool sendEmailNotification(string memberEmail, string subject, string body)
+        {
+            try
+            {
+                EmailService.SendPaymentReceivedEmail(dSet1.MEMBER.Rows[0][4].ToString(), dSet1.MEMBER.Rows[0][1]+ " "+dSet1.MEMBER.Rows[0][2], txtAmountPaid.Text,dtpPaymentDate.Value.ToString("yyyy-MM-dd"), txtPaymentReferenceNumber.Text);
+                return true;    
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Failed to send email: {ex.Message}");
+                return false;
+            }
         }
 
 

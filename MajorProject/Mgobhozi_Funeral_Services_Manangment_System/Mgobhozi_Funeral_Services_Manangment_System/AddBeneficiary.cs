@@ -71,13 +71,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        // ══════════════════════════════════════════════════════════════════════
-        //  DONE BUTTON  (Insert – "Beneficiary" mode only)
-        // ══════════════════════════════════════════════════════════════════════
+     
         private void btnDone_Click(object sender, EventArgs e)
         {
-            // Check the limit BEFORE validating the form so the user sees the
-            // cap message immediately if they somehow reach this state.
+           
             if (!validateBen()) return;
             if (!validateForm()) return;
 
@@ -88,7 +85,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("Beneficiary added successfully!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Refresh the live count after the insert
+               
                 bool stillHasRoom = validateNumBen();
 
                 if (stillHasRoom)
@@ -101,12 +98,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     if (addAnother == DialogResult.Yes)
                     {
                         ClearForm();
-                        // Keep btnDone visible; btnAddMore stays hidden in this flow
-                        return;   // stop here — do NOT ask about dependents yet
+                       
+                        return;   
                     }
                 }
 
-                // Limit reached OR user chose not to add another → ask about dependents
+             
                 AskAboutDependents();
             }
             catch (Exception ex)
@@ -321,48 +318,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        //private void LoadBeneficiaryData(int index)
-        //{
-        //    try
-        //    {
-        //        memberbeneficiaryTableAdapter1.FillBybeneficaryAndmemberID(dSet1.MEMBERBENEFICIARY, memberID, (int)dSet1.BENEFICIARY.Rows[index][0]);
 
-        //        DataRow row = beneficiaryTable.Rows[index];
-
-        //        txtFirstName.Text = row[1]?.ToString() ?? "";
-        //        txtLastName.Text = row[2]?.ToString() ?? "";
-        //        maskPhone.Text = row[3]?.ToString() ?? "";
-        //        txtEmail.Text = row[4]?.ToString() ?? "";
-        //        txtRelationship.Text = row[8]?.ToString() ?? "";
-        //        txtResidence.Text = row[11]?.ToString() ?? "";
-        //        maskID.Text = row[7]?.ToString();
-        //        maskAlternativePhone.Text = row[9]?.ToString() ?? "";
-
-        //        dtpDoB.Text = row[6]?.ToString() ?? "";
-        //        dtpDateAdded.Value = row[12] != DBNull.Value
-        //            ? Convert.ToDateTime(row[12]) : DateTime.Now;
-
-        //        string gender = row[5]?.ToString();
-        //        cmbGender.SelectedIndex = gender == "Male" ? 0
-        //                                : gender == "Female" ? 1 : 2;
-
-        //        cmbBeneficiaryStatus.SelectedItem = row[10]?.ToString();
-        //        cmbLifeStatus.SelectedItem = row[13].ToString() == "Alive" ? "Alive" :"Deceased";
-        //        cmbPriority.SelectedItem = dSet1.MEMBERBENEFICIARY[index].IsPrimaryBeneficiary == true ? "True" : "False";
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show("Error loading beneficiary data:\n\n" + ex.Message,
-        //            "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //    }
-        //}
         private void LoadBeneficiaryData(int index)
         {
             try
             {
+               
                 memberbeneficiaryTableAdapter1.FillBybeneficaryAndmemberID(
-                    dSet1.MEMBERBENEFICIARY, memberID, (int)dSet1.BENEFICIARY.Rows[index][0]);
+                    dSet1.MEMBERBENEFICIARY, memberID, (int)beneficiaryTable.Rows[index][0]);
 
                 DataRow row = beneficiaryTable.Rows[index];
 
@@ -375,17 +338,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 maskID.Text = row[7] != DBNull.Value ? row[7].ToString() : "";
                 maskAlternativePhone.Text = row[9] != DBNull.Value ? row[9].ToString() : "";
 
-              
                 if (row[6] != DBNull.Value && DateTime.TryParse(row[6].ToString(), out DateTime dob))
                     dtpDoB.Value = dob;
                 else
-                    dtpDoB.Value = DateTime.Today; 
+                    dtpDoB.Value = DateTime.Today;
 
-              
                 dtpDateAdded.Value = row[12] != DBNull.Value
                     ? Convert.ToDateTime(row[12]) : DateTime.Now;
 
-                // Gender
                 string gender = row[5] != DBNull.Value ? row[5].ToString() : "";
                 cmbGender.SelectedIndex = gender == "Male" ? 0
                                         : gender == "Female" ? 1 : 2;
@@ -399,9 +359,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbLifeStatus.SelectedIndex = lifeIdx >= 0 ? lifeIdx : 0;
 
            
-                bool isPrimary = dSet1.MEMBERBENEFICIARY[index].IsPrimaryBeneficiary == true;
-                int priIdx = cmbPriority.Items.IndexOf(isPrimary ? "True" : "False");
-                cmbPriority.SelectedIndex = priIdx >= 0 ? priIdx : 0;
+                if (dSet1.MEMBERBENEFICIARY.Count > 0)
+                {
+                    bool isPrimary = dSet1.MEMBERBENEFICIARY[0].IsPrimaryBeneficiary == true;
+                    int priIdx = cmbPriority.Items.IndexOf(isPrimary ? "True" : "False");
+                    cmbPriority.SelectedIndex = priIdx >= 0 ? priIdx : 0;
+                }
+
+                lblMemberDetails.Text = $"Record {index + 1} of {beneficiaryTable.Rows.Count}  |  "
+                    + txtFirstName.Text + " " + txtLastName.Text;
             }
             catch (Exception ex)
             {

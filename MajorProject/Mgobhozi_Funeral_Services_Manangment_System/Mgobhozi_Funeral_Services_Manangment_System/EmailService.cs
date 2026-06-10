@@ -296,5 +296,54 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
+        public static bool SendStaffAddedEmail(
+        string toEmail, string staffName,
+        string staffID, string role, string tempPassword)
+            {
+                string subject = "Welcome to Mgobhozi Funeral Services — Staff Account Created";
+                string content = Header("Staff Account Registration")
+                    + $@"<div style='padding:24px;'>
+                {Greeting(staffName)}
+                <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                Your staff account has been successfully created on the
+                Mgobhozi Funeral Services Management System.
+                Please find your login details below.
+            </p>
+            {InfoBox("Staff ID", staffID)}
+            {InfoBox("Role", role)}
+            {InfoBox("Temporary Password", tempPassword)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                Please log in and change your password immediately.
+                If you did not expect this email, please contact your
+                system administrator immediately.
+            </p>
+            {Regards()}
+        </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+        public static bool SendStaffUpdatedEmail(
+            string toEmail, string staffName,
+            string staffID, string updatedDate)
+        {
+            string subject = "Your Staff Account Details Have Been Updated";
+            string content = Header("Staff Account Update Notification")
+                + $@"<div style='padding:24px;'>
+            {Greeting(staffName)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                We would like to inform you that your staff account details
+                have been updated on the Mgobhozi Funeral Services
+                Management System.
+            </p>
+            {InfoBox("Staff ID", staffID)}
+            {InfoBox("Date Updated", updatedDate)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                If you did not request this change or believe this is an
+                error, please contact your system administrator immediately.
+            </p>
+            {Regards()}
+        </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
     }
 }

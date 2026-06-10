@@ -39,20 +39,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             dob = DateTime.MinValue;
             string id = raw.Trim();
-
-            // Must be exactly 13 numeric digits
             if (id.Length != 13 || !Regex.IsMatch(id, @"^\d{13}$"))
             {
                 reason = "ID number must be exactly 13 numeric digits.";
                 return false;
             }
 
-            // Parse DOB (digits 1–6: YYMMDD)
+            
             int yy = int.Parse(id.Substring(0, 2));
             int mm = int.Parse(id.Substring(2, 2));
             int dd = int.Parse(id.Substring(4, 2));
 
-            // Reject impossible month/day values
+            
             if (mm < 1 || mm > 12)
             {
                 reason = "ID number contains an invalid month (digits 3–4).";
@@ -64,7 +62,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
-            // Century logic: YY ≤ current 2-digit year → 2000s; else → 1900s
             int currentYY = DateTime.Now.Year % 100;
             int century = (yy <= currentYY) ? 2000 : 1900;
 
@@ -77,8 +74,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 reason = "ID number contains an invalid date of birth.";
                 return false;
             }
-
-            // DOB cannot be in the future
             if (dob > DateTime.Today)
             {
                 reason = "Date of birth derived from ID is in the future.";
@@ -384,6 +379,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbStatus.Items.Add("Employed");
                 cmbStatus.Items.Add("Terminated");
                 cmbStatus.Items.Add("Retired");
+                chkWelcomeEmail.Visible = false;
 
             }
             else if (mode == "Add")
@@ -456,6 +452,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 maskID.Text.Trim());
 
             staffTableAdapter1.Fill(dSet1.STAFF);
+            if (chkWelcomeEmail.Checked)
+            {
+                if (sendEmail(email, "Welcome to Mgobhozi Funeral Services",
+                    $"Dear {firstName} {lastName},\n\nYour staff account has been created successfully. Your username is: {txtUsername.Text.Trim()}\n\nPlease contact HR if you have any questions.",
+                    "Add"))
+                {
+                    MessageBox.Show("A welcome email has been sent to the staff member.", "Email Sent",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Failed to send welcome email to the staff member.", "Email Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
             clearForm();
 
             MessageBox.Show("Staff member added successfully!",
@@ -526,12 +537,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!PasswordHelper.Verify(txtPassword.Text.Trim(), encryptedPasswordOriginal))
+            string passwordToSave;
+
+            if (PasswordHelper.Verify(txtPassword.Text.Trim(), encryptedPasswordOriginal))
             {
-                string encryptedPassword = PasswordHelper.Encrypt(txtPassword.Text);
-                txtPassword.Text = encryptedPassword;
+                passwordToSave = encryptedPasswordOriginal;
             }
-            if(cmbStatus.SelectedItem.ToString() == "Terminated" || cmbStatus.SelectedItem.ToString() == "Retired")
+            else
+            {
+                passwordToSave = PasswordHelper.Encrypt(txtPassword.Text.Trim());
+            }
+
+            if (cmbStatus.SelectedItem.ToString() == "Terminated" || cmbStatus.SelectedItem.ToString() == "Retired")
             {
                 chkActive.Checked = false;
             }
@@ -552,11 +569,48 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 staffId);
 
             staffTableAdapter1.Fill(dSet1.STAFF);
-
+            if(sendEmail(txtEmail.Text.Trim(), "Staff Update Notification",
+                $"Dear {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()},\n\nYour staff details have been updated. If you did not request this change, please contact HR immediately.",
+                "Update"))
+            {
+                MessageBox.Show("An email notification has been sent to the staff member.", "Email Sent",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }else
+            {
+                MessageBox.Show("Failed to send email notification to the staff member.", "Email Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             MessageBox.Show("Staff member updated successfully!", "Success",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+        public bool sendEmail(string toEmail, string subject, string body, string type)
+        {
 
+            if(type == "Add")
+            {
+                staffTableAdapter1.FillByIDNumber(dSet1.STAFF,maskID.Text);
+                EmailService.SendStaffAddedEmail(
+                  txtEmail.Text.Trim(),
+                  txtFirstName.Text.Trim() + " " + txtLastName.Text.Trim(),
+                  dSet1.STAFF.Rows[0][0].ToString(),
+                  cmbRole.SelectedItem.ToString(),
+                  "password not specified");
+                return true;
+            }
+            else if(type == "Update")
+            {
+                EmailService.SendStaffUpdatedEmail(
+                  txtEmail.Text.Trim(),
+                  txtFirstName.Text.Trim() + " " + txtLastName.Text.Trim(),
+                  dSet1.STAFF.Rows[0][0].ToString(),
+                  cmbStatus.SelectedItem.ToString());
+                return true;
+            }
+            else
+            {
+                   return false;
+            }
+        }
         private void btnBack_Click(object sender, EventArgs e)
         {
             if (mode == "Update")

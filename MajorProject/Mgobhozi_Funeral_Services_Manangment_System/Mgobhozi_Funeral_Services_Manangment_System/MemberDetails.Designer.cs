@@ -41,6 +41,8 @@
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.dependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.DEPENDENTTableAdapter();
             this.beneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.BENEFICIARYTableAdapter();
+            this.memberbeneficiaryTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERBENEFICIARYTableAdapter();
+            this.memberdependentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERDEPENDENTTableAdapter();
             this.pnlHeader.SuspendLayout();
             this.pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -371,6 +373,14 @@
             // 
             this.beneficiaryTableAdapter1.ClearBeforeFill = true;
             // 
+            // memberbeneficiaryTableAdapter1
+            // 
+            this.memberbeneficiaryTableAdapter1.ClearBeforeFill = true;
+            // 
+            // memberdependentTableAdapter1
+            // 
+            this.memberdependentTableAdapter1.ClearBeforeFill = true;
+            // 
             // MemberDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -428,5 +438,7 @@
         private DSetTableAdapters.DEPENDENTTableAdapter dependentTableAdapter1;
         private DSetTableAdapters.BENEFICIARYTableAdapter beneficiaryTableAdapter1;
         private System.Windows.Forms.Button btnDelete;
+        private DSetTableAdapters.MEMBERBENEFICIARYTableAdapter memberbeneficiaryTableAdapter1;
+        private DSetTableAdapters.MEMBERDEPENDENTTableAdapter memberdependentTableAdapter1;
     }
 }
