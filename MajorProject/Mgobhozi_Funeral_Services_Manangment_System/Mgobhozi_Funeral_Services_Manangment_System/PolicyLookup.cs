@@ -151,7 +151,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblMemberEmailVal.Text = string.IsNullOrEmpty(email) ? "-" : email;
             lblMemberIDNumVal.Text = string.IsNullOrEmpty(idNumber) ? "-" : idNumber;
 
-            if (isDeceased)
+            if (!isDeceased)
             {
                 lblLifeStatusVal.Text = "Deceased";
                 lblLifeStatusVal.ForeColor = COL_FAIL;
@@ -291,7 +291,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private bool CheckMemberAlive(bool isDeceased)
         {
-            bool pass = !isDeceased;
+            bool pass = isDeceased;
             string msg = pass
                 ? "Member Life Status - Alive"
                 : "Member Life Status - member is already marked Deceased. Policy is closed.";

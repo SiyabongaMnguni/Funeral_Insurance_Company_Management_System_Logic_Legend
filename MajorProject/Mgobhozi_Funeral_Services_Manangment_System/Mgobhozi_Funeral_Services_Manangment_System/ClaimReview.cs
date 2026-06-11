@@ -211,7 +211,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     + "- Member Name: " + _memberName + "\n"
                     + "- Date of Death: " + _dateOfDeath.ToString("yyyy-MM-dd") + "\n"
                     + "- Amount Claimed: R " + _amountClaimed.ToString("N2") + "\n\n"
-                    + "We will keep you updated on the status of your claim.\n\n"
                     + "Best regards,\n"
                     + "Mgobhozi Funeral Services ");
                 return true;

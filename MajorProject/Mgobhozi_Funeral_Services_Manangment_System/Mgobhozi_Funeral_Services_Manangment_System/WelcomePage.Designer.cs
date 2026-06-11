@@ -233,8 +233,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.lblFooterText.Name = "lblFooterText";
             this.lblFooterText.Size = new System.Drawing.Size(1134, 33);
             this.lblFooterText.TabIndex = 0;
-            this.lblFooterText.Text = "© 2024 Mgobhozi Funeral Services  |  All Rights Reserved  |  Serving Families wit" +
-    "h Dignity & Compassion";
+            this.lblFooterText.Text = "© 2026 Mgobhozi Funeral Services  |  All Rights Reserved  |  Serving Families wit" +
+    "h Dignity and  Compassion  |  Powered by LOGIC LEGENDS";
             this.lblFooterText.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // WelcomePage

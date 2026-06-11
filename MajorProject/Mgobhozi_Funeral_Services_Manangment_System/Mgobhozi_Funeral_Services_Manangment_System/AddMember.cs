@@ -20,8 +20,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         public AddMember(string type)
         {
-            _mode = type;
             InitializeComponent();
+            _mode = type;
+            if (_mode == "Member")
+            {
+                cmbLifeStatus.Items.Add("Alive");
+                cmbMembershipStatus.Items.Add("Active");
+            }
+            else
+            {
+                cmbLifeStatus.Items.AddRange(new object[] { "Alive", "Deceased" });
+                cmbMembershipStatus.Items.AddRange(new object[] { "Active", "Inactive", "Suspended" });
+            }
+            
             this.Resize += (s, e) => PositionRightButtons();
         }
 
@@ -38,8 +49,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = false;
                 btnNext.Visible = true;
                 btnEditPolicy.Visible = false;
-                cmbLifeStatus.Items.Add("Alive");
-                cmbMembershipStatus.Items.Add("Active");
+           
             }
             else
             {
@@ -48,15 +58,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnEditDependent.Visible = true;
                 btnSave.Visible = true;
                 btnNext.Visible = false;
-                //cmbLifeStatus.Items.Add("Alive");
-                //cmbLifeStatus.Items.Add("Deceased");
-                cmbLifeStatus.Items.AddRange(new object[] { "Alive", "Deceased" });
-                cmbMembershipStatus.Items.AddRange(new object[] { "Active", "Inactive", "Suspended" });
+                txtFirstName.ReadOnly = true;
+                txtLastName.ReadOnly = true;
+                maskID.ReadOnly= true;
+
             }
 
             PositionRightButtons();
 
-            // Wire up ID auto-fill on each keystroke after the mask is full
+         
             maskID.TextChanged += MaskID_TextChanged;
         }
 
@@ -75,10 +85,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return raw.Length == 13 ? raw : null;
         }
 
-        /// <summary>
-        /// Parses YYMMDD from the first 6 digits of a South-African ID and
-        /// returns the full DateTime (century-corrected), or null on failure.
-        /// </summary>
+      
         private static DateTime? ParseDOBFromID(string id13)
         {
             if (id13 == null || id13.Length < 6) return null;
@@ -367,20 +374,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
             }
 
-            // ── Date of Birth standalone check (catches edge-cases) ──────────
             if (dtpDOB.Value.Date > DateTime.Today)
                 Flag(dtpDOB, "Date of Birth cannot be in the future.");
 
-            // ── Gender, Marital, Employment ───────────────────────────────────
+       
             if (cmbGender.SelectedIndex < 0) Flag(cmbGender, "Select a gender.");
             if (cmbMaritalStatus.SelectedIndex < 0) Flag(cmbMaritalStatus, "Select marital status.");
             if (cmbEmploymentStatus.SelectedIndex < 0) Flag(cmbEmploymentStatus, "Select employment status.");
 
-            // ── Phone ─────────────────────────────────────────────────────────
+       
             if (!IsValidSAPhoneNumber(maskPhone.Text, out string phoneReason))
                 Flag(maskPhone, phoneReason);
 
-            // Alternative phone is optional, but validate if something was entered
             string altTrimmed = maskAltPhone.Text.Replace(" ", "").Replace("_", "");
             if (altTrimmed.Length > 0 && altTrimmed.Any(c => c != '0'))  // not empty/all-zeros placeholder
             {
@@ -453,7 +458,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         int.Parse(txtStreetNumber.Text.Trim()),
                         int.Parse(txtHouseNo.Text.Trim()),
                         maskID.Text.Trim(),
-                        cmbLifeStatus.SelectedItem.ToString() == "Alive" ? false : true,
+                        cmbLifeStatus.SelectedItem.ToString() == "Alive" ? true : false,
                         dtpDOB.Value.ToString("yyyy-MM-dd"),
                         txtStreetName.Text.Trim(),
                         cmbGender.Text.Trim(),
@@ -560,9 +565,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             bool success = await SaveNewMember();
             if (success)
             {
-                ClearForm();
-                MessageBox.Show("Member details saved successfully.", "Saved",
+               
+                if (sendUpdateNotification())
+                {
+              
+                    MessageBox.Show("Member details updated and notification sent successfully.");
+                }
+                else
+                {
+                    MessageBox.Show("Member details updated, but failed to send notification.", "Partial Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                    MessageBox.Show("Member details saved successfully.", "Saved",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearForm();
                 this.Close();
             }
         }
@@ -590,7 +606,27 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnClear_Click(object sender, EventArgs e) => ClearForm();
 
       
-
+        private bool sendUpdateNotification()
+        {
+            try
+            {
+                notificationTableAdapter1.CreateNotification(
+                    id,
+                    "Member Details Updated",
+                    DateTime.Now,
+                    $"Member {txtFirstName.Text} {txtLastName.Text} has updated their details.",
+                    StaffSession.Current.StaffID,
+                    "Email", "Profile Update", "Delivered");
+                EmailService.SendMemberUpdatedEmail(txtEmail.Text.Trim(), txtFirstName.Text, DateTime.Now.ToString());
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to send update notification:\n{ex.Message}",
+                    "Notification Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
         public void LoadMemberData(DataGridViewRow row)
         {
             if (row == null)
@@ -611,9 +647,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             maskPhone.Text = row.Cells[3].Value?.ToString() ?? "";
             maskAltPhone.Text = row.Cells[23].Value?.ToString() ?? "";
             txtEmail.Text = row.Cells[4].Value?.ToString() ?? "";
-            cmbMembershipStatus.Text = row.Cells[22].Value?.ToString() ?? "";
-            bool deceased = Convert.ToBoolean(row.Cells[13].Value);
-            cmbLifeStatus.Text = deceased ? "Deceased" : "Alive";
+
+            cmbMembershipStatus.Text = Convert.ToString(row.Cells[22].Value) ?? "";
+            //cmbMembershipStatus.Text = row.Cells[22].Value?.ToString() ?? "";
+            bool deceased = row.Cells[13].Value != DBNull.Value && row.Cells[13].Value != null
+            && Convert.ToBoolean(row.Cells[13].Value);
+            //bool deceased = Convert.ToBoolean(row.Cells[13].Value);
+            var cell = row.Cells[13] as DataGridViewCheckBoxCell;
+            bool isDeceased = cell?.Value is bool b && b;
+
+            string lifeStatus = !isDeceased ? "Deceased" : "Alive";
+            int lifeIdx = cmbLifeStatus.Items.IndexOf(lifeStatus);
+            cmbLifeStatus.SelectedIndex = lifeIdx >= 0 ? lifeIdx : 0;
+
+
             dtpDJoined.Value = (DateTime)row.Cells[5].Value;
             comboProvince.Text = row.Cells[8].Value?.ToString() ?? "";
             txtCity.Text = row.Cells[20].Value?.ToString() ?? "";

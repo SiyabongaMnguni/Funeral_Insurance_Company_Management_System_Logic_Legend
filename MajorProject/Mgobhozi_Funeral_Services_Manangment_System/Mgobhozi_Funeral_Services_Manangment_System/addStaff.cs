@@ -380,6 +380,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbStatus.Items.Add("Terminated");
                 cmbStatus.Items.Add("Retired");
                 chkWelcomeEmail.Visible = false;
+                txtLastName.ReadOnly = true;
+                txtFirstName.ReadOnly = true;
+                maskID.ReadOnly = true;
 
             }
             else if (mode == "Add")
@@ -427,7 +430,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void btnAddStaff_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-
+            if(!IsUsernameUnique(txtUsername.Text.Trim()))
+            {
+                errorProvider1.SetError(txtUsername, "This username is already taken. Please choose another.");
+                MessageBox.Show("The username you entered is already in use. Please choose a different username.", "Duplicate Username",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             string isactive = chkActive.Checked ? "Active" : "Inactive";
 
             string encryptedPassword = PasswordHelper.Encrypt(txtPassword.Text);
@@ -519,7 +528,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
+        private bool IsUsernameUnique(string username)
+        {
+            staffTableAdapter1.FillByCredintials(dSet1.STAFF, username);
+            return dSet1.STAFF.Rows.Count == 0;
+        }
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
@@ -559,7 +572,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 txtFirstName.Text.Trim(),
                 txtLastName.Text.Trim(),
                 txtUsername.Text.Trim(),
-                txtPassword.Text,                             
+                passwordToSave,                             
                 maskPhone.Text,
                 txtEmail.Text.Trim().ToLowerInvariant(),      
                 dtpDateEmployed.Value.ToString("yyyy-MM-dd"),  
@@ -603,7 +616,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                   txtEmail.Text.Trim(),
                   txtFirstName.Text.Trim() + " " + txtLastName.Text.Trim(),
                   dSet1.STAFF.Rows[0][0].ToString(),
-                  cmbStatus.SelectedItem.ToString());
+                  DateTime.Now.ToString("yyyy-MM-dd"));
                 return true;
             }
             else

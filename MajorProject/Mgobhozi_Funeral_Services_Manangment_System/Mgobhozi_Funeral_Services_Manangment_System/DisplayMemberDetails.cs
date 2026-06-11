@@ -243,13 +243,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+            if (!Convert.ToBoolean(dataGridView1.SelectedRows[0].Cells["LifeStatus"].Value))
+            {
+               MessageBox.Show("Cannot return a member marked as deceased.",
+                    "Deceased Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-            DialogResult confirm = MessageBox.Show(
+                DialogResult confirm = MessageBox.Show(
                 "Are you sure you want to return the selected member?\nThis action cannot be undone.",
                 "Confirm Return", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (confirm == DialogResult.Yes)
             {
+                
                 memberTableAdapter1.updateMembershipStatus(
                     "Active",
                     int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));

@@ -21,11 +21,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.type = type;
             this.MemberID = MemberID;
             InitializeComponent();
+            maskedId.TextChanged += maskedId_TextChanged;
         }
 
         private void AddDependent_Load(object sender, EventArgs e)
         {
-       
+
             currentIndex = 0;
 
             if (type == "Dependent")
@@ -38,6 +39,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpDOD.Visible = false;
                 btnViewPrev.Visible = false;
                 btnViewNext.Visible = false;
+                dtpDOD.Visible = false;
+                dtpUpdate.Visible = false;
+                label5.Visible = false;
+                label6.Visible = false;
                 loadSelectedMemberDetails(MemberID);
                 cmbLifeStatus.Items.Add("Alive");
                 cmbStatus.Items.Add("Active");
@@ -52,8 +57,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = true;
                 btnViewPrev.Visible = true;
                 btnViewNext.Visible = true;
-                cmbStatus.Items.AddRange(new string[] { "Active", "Inactive" } );
-                cmbLifeStatus.Items.AddRange (new string[] { "Alive", "Deceased" });
+                maskedId.ReadOnly = true;
+                txtName.ReadOnly = true;
+                txtSurname.ReadOnly = true;
+                cmbStatus.Items.AddRange(new string[] { "Active", "Inactive" });
+                cmbLifeStatus.Items.AddRange(new string[] { "Alive", "Deceased" });
                 this.WindowState = FormWindowState.Maximized;
 
                 loadSelectedMemberDetails(MemberID);
@@ -142,6 +150,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             dtpCoverd.Value = DateTime.Today;
             dtpDOD.Value = DateTime.Today;
             errorProvider1.Clear();
+            txtName.ReadOnly = false;
+            txtSurname.ReadOnly = false;
+            maskedId.ReadOnly = false;
+            btnSave.Enabled = true;
         }
 
         public void SetMemberDetails(string details)
@@ -163,7 +175,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpDOB.Value.ToString("yyyy-MM-dd"),
                 idNumber,
                 phoneNumber,
-                cmbLifeStatus.Text = "Alive", 
+                cmbLifeStatus.Text = "Alive",
                 isActive,
                 cmbGender.Text.Trim()
             );
@@ -187,12 +199,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 string idNumber = maskedId.Text;
                 string phoneNumber = maskPHONE.Text;
                 int DependentID = (int)dependentTableAdapter1.getDependentID(idNumber);
-                if(DependentID>0)
-                dependentTableAdapter1.UpdateDependent(txtName.Text, txtSurname.Text, txtRelationship.Text, dtpDOB.Value.ToString("yyyy-MM-dd"), idNumber,
-                    phoneNumber, cmbLifeStatus.SelectedItem.ToString(), isActive, cmbGender.SelectedItem.ToString(), DependentID);
+                if (DependentID > 0)
+                    dependentTableAdapter1.UpdateDependent(txtName.Text, txtSurname.Text, txtRelationship.Text, dtpDOB.Value.ToString("yyyy-MM-dd"), idNumber,
+                        phoneNumber, cmbLifeStatus.SelectedItem.ToString(), isActive, cmbGender.SelectedItem.ToString(), DependentID);
+                if (sendDependentupdateNtification())
+                {
+                    MessageBox.Show("Update notification sent to member's email.",
+                         "Notification Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Failed to send update notification.",
+                        "Notification Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
                 MessageBox.Show("Dependent updated successfully!",
-                 "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-             
+             "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             }
             catch (Exception ex)
             {
@@ -228,7 +250,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             catch (Exception ex) { ShowError(ex); }
         }
-
+        private bool sendDependentupdateNtification()
+        {
+            try
+            {
+                string memberName = lblMemberDetails.Text;
+                string dependentName = $"{txtName.Text} {txtSurname.Text}";
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
+                string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
+                EmailService.SendDependentUpdatedEmail(toEmail, memberName, txtName.Text, DateTime.Now.ToString("yyyy-MM-dd"));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to send update notification:\n\n" + ex.Message,
+                    "Notification Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
@@ -242,14 +281,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-               
+
                 if (SaveDependent())
                 {
                     MessageBox.Show("Dependent saved successfully!",
                         "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ClearForm();
                     this.Close();
-                }if(type == "EditDepenedent")
+                }
+                if (type == "EditDepenedent")
                 {
                     cmbStatus.Items.Add("Inactive");
                     cmbLifeStatus.Items.Add("Deceased");
@@ -386,7 +426,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             dtpDOB.Value = row[4] != DBNull.Value ? Convert.ToDateTime(row[4]) : DateTime.Today;
             dtpCoverd.Value = row[10] != DBNull.Value ? Convert.ToDateTime(row[10]) : DateTime.Today;
-            dtpDOD.Value = row[9] != DBNull.Value ? Convert.ToDateTime(row[9]) : DateTime.Today;
+            if(cmbLifeStatus.Text != "Deceased")
+            {
+                dtpDOD.Visible = false;
+                label5.Visible = false;
+                btnSave.Enabled = true;
+
+            }
+            else
+            {
+                dtpDOD.Value = row[9] != DBNull.Value ? Convert.ToDateTime(row[9]) : DateTime.Today;
+                label5.Visible = true;
+                dtpDOD.Visible = true;
+                btnSave.Enabled=false;
+            }
+               
             dtpUpdate.Value = row[13] != DBNull.Value ? Convert.ToDateTime(row[13]) : DateTime.Today;
 
             lblNavigation.Text = $"Record {index + 1} of {dependentDataTable.Rows.Count}";
@@ -463,5 +517,44 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "How to Register a Dependent",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void maskedId_TextChanged(object sender, EventArgs e)
+        {
+            string id = maskedId.Text.Replace(" ", "").Replace("_", "").Trim();
+
+            if (id.Length != 13 || !long.TryParse(id, out _))
+                return;
+
+            // Extract Date of Birth (YYMMDD)
+            string yy = id.Substring(0, 2);
+            string mm = id.Substring(2, 2);
+            string dd = id.Substring(4, 2);
+
+            if (int.TryParse(yy, out int year) && int.TryParse(mm, out int month) && int.TryParse(dd, out int day))
+            {
+                int currentYear = DateTime.Now.Year % 100;
+                int century = (year <= currentYear) ? 2000 : 1900;
+                int fullYear = century + year;
+
+                if (month >= 1 && month <= 12 && day >= 1 && day <= 31)
+                {
+                    try
+                    {
+                        dtpDOB.Value = new DateTime(fullYear, month, day);
+                    }
+                    catch
+                    {
+                        // Invalid date (e.g. Feb 30) - ignore
+                    }
+                }
+            }
+
+            // Extract Gender (digits 7-10, gender code)
+            string genderDigits = id.Substring(6, 4);
+            if (int.TryParse(genderDigits, out int genderCode))
+            {
+                cmbGender.Text = genderCode < 5000 ? "Female" : "Male";
+            }
+        }
     }
-}
+    }

@@ -21,6 +21,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.type = type;
             this.memberID = ID;
             InitializeComponent();
+            if (type == "Beneficiary")
+            {
+                cmbBeneficiaryStatus.Items.Add("Active");
+                cmbLifeStatus.Items.Add("Alive");
+            }
+            else
+            {
+                cmbBeneficiaryStatus.Items.Add("Active");
+                cmbBeneficiaryStatus.Items.Add("Inactive");
+                cmbLifeStatus.Items.Add("Alive");
+                cmbLifeStatus.Items.Add("Deceased");
+            }
+
+                
         }
 
   
@@ -41,8 +55,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnViewPrev.Visible = false;
 
                     SetMemberLabel();
-                    cmbBeneficiaryStatus.Items.Add("Active");   
-                    cmbLifeStatus.Items.Add("Alive");
+                   
                 }
                 else if (type == "EditBeneficiary")
                 {
@@ -55,11 +68,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 
                     btnAddMore.Visible = validateNumBen();
-                    cmbBeneficiaryStatus.Items.Add("Active");
-                    cmbBeneficiaryStatus.Items.Add("Inactive");
-                    cmbLifeStatus.Items.Add("Alive");
-                    cmbLifeStatus.Items.Add("Deceased");
-                    
+                   
+                    maskID.ReadOnly=true;
+                    txtFirstName.ReadOnly=true;
+                    txtLastName.ReadOnly=true;
                     loadSelectedMemberDetails(memberID);
                     LoadBeneficiaryTable();
                 }
@@ -99,6 +111,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         ClearForm();
                         return;   
                     }
+                    if (sendemail())
+                    {
+                        MessageBox.Show("Confirmation email sent successfully!", "Email Sent",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to send confirmation email.", "Email Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    MessageBox.Show("Beneficiary registration complete. Returning to member details.", "Done",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 AskAboutDependents();
                
@@ -127,21 +151,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                 
-                //beneficiaryTableAdapter1.UpdateBeneficiary(
-                //    txtFirstName.Text.Trim(),
-                //    txtLastName.Text.Trim(),
-                //    CleanDigits(maskPhone.Text),
-                //    txtEmail.Text.Trim().ToLower(),
-                //    cmbGender.SelectedItem.ToString(),
-                //    dtpDoB.Value.ToString("yyyy-MM-dd"),
-                //    CleanDigits(maskID.Text),
-                //    txtRelationship.Text.Trim(),
-                //    altPhone,
-                //    cmbBeneficiaryStatus.SelectedItem.ToString(),
-                //    txtResidence.Text.Trim(),
-                //    cmbLifeStatus.SelectedItem.ToString(),
-                //    benID);
                 if(cmbBeneficiaryStatus.SelectedItem == null || cmbLifeStatus.SelectedItem == null)
                 {
                     MessageBox.Show("Please select valid options for Beneficiary Status and Life Status.",
@@ -161,11 +170,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     cmbLifeStatus.SelectedItem.ToString(),
                     benID
                     );
-
-                MessageBox.Show("Beneficiary updated successfully!", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if(!sendBeneficaryUpdateEmail())
+                {
+                    MessageBox.Show("Failed to send update confirmation email.", "Email Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Update confirmation email sent successfully!", "Email Sent",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                    MessageBox.Show("Beneficiary updated successfully!", "Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
                
-
                 btnAddMore.Visible = validateNumBen();
             }
             catch (Exception ex)
@@ -174,8 +191,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private bool sendBeneficaryUpdateEmail()
+        {
+            try
+            {
+                if (memberID <= 0) return false;
+                policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
+                string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
+                string idNumber = dSet1.MEMBER.Rows[0][12].ToString();
+                EmailService.SendBeneficiaryUpdatedEmail(toEmail, lblMemberDetails.Text,txtFirstName.Text + " "+ txtLastName.Text, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error sending update confirmation email:\n\n" + ex.Message,
+                    "Email Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
 
-      
         private void btnAddMore_Click(object sender, EventArgs e)
         {
           
@@ -305,7 +340,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 var row = dSet1.MEMBER[0];
                 lblMemberDetails.Text =
-                    "Linked Member: " + row.FirstName + " " + row.LastName +
+                     row.FirstName + " " + row.LastName +
                     " | ID Number: " + row.IDNumber;
             }
             else
@@ -350,11 +385,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 int benIdx = cmbBeneficiaryStatus.Items.IndexOf(benStatus);
                 cmbBeneficiaryStatus.SelectedIndex = benIdx >= 0 ? benIdx : 0;
 
-                string lifeStatus = row[13] != DBNull.Value ? row[13].ToString() : "Alive";
-                int lifeIdx = cmbLifeStatus.Items.IndexOf(lifeStatus == "Alive" ? "Alive" : "Deceased");
-                cmbLifeStatus.SelectedIndex = lifeIdx >= 0 ? lifeIdx : 0;
+                bool lifeStatus = row[13] != DBNull.Value && Convert.ToBoolean(row[13]);
 
-           
+                string lifeStatusText = row[13] != DBNull.Value ? row[13].ToString() : "Alive";
+
+                int idx = cmbLifeStatus.Items.IndexOf(lifeStatusText);
+                cmbLifeStatus.SelectedIndex = idx >= 0 ? idx : 0;
+
+                if (lifeStatusText == "Alive")
+                {
+                    btnSave.Enabled = true;
+                }
+                else
+                {
+                    btnSave.Enabled = false;
+                }
+
                 if (dSet1.MEMBERBENEFICIARY.Count > 0)
                 {
                     bool isPrimary = dSet1.MEMBERBENEFICIARY[0].IsPrimaryBeneficiary == true;
@@ -362,8 +408,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     cmbPriority.SelectedIndex = priIdx >= 0 ? priIdx : 0;
                 }
 
-                lblMemberDetails.Text = $"Record {index + 1} of {beneficiaryTable.Rows.Count}  |  "
-                    + txtFirstName.Text + " " + txtLastName.Text;
             }
             catch (Exception ex)
             {
@@ -403,21 +447,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (memberID <= 0) return false;
                 policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
-             
-                
+                string idNumber = dSet1.MEMBER.Rows[0][12].ToString();
                 string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
-                string subject = "Member Registration Confirmation";
-                string body = $"Dear {lblMemberDetails.Text},\n\n" +
-                              "You have been successfully under the Policy.\n\n" +
-                              "PolicyDetails:\n" +
-                                $"Policy Name: {dSet1.POLICY.Rows[0][1]}\n" +
-                                 $"Policy Number: {dSet1.POLICY.Rows[0][0]}\n" +
-                                 $"Standard Cover Amount: R{dSet1.POLICY.Rows[0][3]}\n" +
-                                 $"Premium Amount: R{dSet1.POLICY.Rows[0][9]}\n\n" +
-                              "Note that you registerd without dependets coverd under the policy.\n\n" +
-                              "Thank you for choosing Mgobhozi Funeral Services.\n\n" +
-                              "Best regards,\nMgobhozi Team";
-                EmailService.SendWelcomeEmail(toEmail, subject, body);
+                EmailService.SendWelcomeEmail(toEmail, lblMemberDetails.Text, idNumber);
                 return true;
             }
             catch (Exception ex)
@@ -436,18 +468,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             else
             {
-                if (sendemail())
-                {
-                    MessageBox.Show("Confirmation email sent successfully!", "Email Sent",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("Failed to send confirmation email.", "Email Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                MessageBox.Show("Beneficiary registration complete. Returning to member details.", "Done",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+               
                 this.Close();
             }
         }
@@ -467,6 +488,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             cmbBeneficiaryStatus.Text = "Active";
             cmbLifeStatus.Text="Alive";
             dtpDoB.Value = DateTime.Now;
+            txtLastName.ReadOnly = false;
+            txtFirstName.ReadOnly = false;
+            maskID.ReadOnly = false;
+            btnSave.Enabled = true;
             errorProvider1.Clear();
         }
 

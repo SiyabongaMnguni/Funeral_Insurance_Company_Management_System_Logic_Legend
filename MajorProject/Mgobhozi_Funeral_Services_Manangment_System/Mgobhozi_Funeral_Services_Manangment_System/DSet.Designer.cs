@@ -16873,7 +16873,7 @@ VALUES        (@MemberID,@DependentID,@RelationshipToMember, GETDATE(), NULL,@De
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        public virtual global::System.Nullable<int> getNumDependent(int MemberID) {
+        public virtual object getNumDependent(int MemberID) {
             global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[4];
             command.Parameters[0].Value = ((int)(MemberID));
             global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
@@ -16892,10 +16892,10 @@ VALUES        (@MemberID,@DependentID,@RelationshipToMember, GETDATE(), NULL,@De
             }
             if (((returnValue == null) 
                         || (returnValue.GetType() == typeof(global::System.DBNull)))) {
-                return new global::System.Nullable<int>();
+                return null;
             }
             else {
-                return new global::System.Nullable<int>(((int)(returnValue)));
+                return ((object)(returnValue));
             }
         }
         

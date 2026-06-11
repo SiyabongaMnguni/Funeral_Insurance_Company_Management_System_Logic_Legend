@@ -769,84 +769,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 int lastRow = dSet1.CLAIM.Rows.Count - 1;
                 int newClaimID = (int)dSet1.CLAIM.Rows[lastRow][0];
                 newClaimIdentity = newClaimID.ToString();
-                //if (_claimType == "MemberDeath")
-                //{
-                //    beneficiaryTableAdapter1.FillByBeneficiaryID(dSet1.BENEFICIARY, benID);
-
-                //    var claimReview = new ClaimReview(
-                //        newClaimID,
-                //        Convert.ToInt32(dSet1.CLAIM.Rows[lastRow][1]),
-                //        _memberID, _memberName, _claimType,
-                //        dSet1.BENEFICIARY.Rows[0][1].ToString(),
-                //        dSet1.BENEFICIARY.Rows[0][7].ToString(),
-                //        dSet1.BENEFICIARY.Rows[0][4].ToString(),
-                //        decimal.Parse(txtAmountClaimed.Text.Trim()),
-                //        _coverAmount,
-                //        txtDeathCertNumber.Text.Trim(),
-                //        dtpDateOfDeath.Value,
-                //        cmbCauseOfDeath.SelectedItem.ToString());
-                //    if (SendClaimSubmissionEmail("hlongwanemhlonishwa21@gmail.com", dSet1.BENEFICIARY.Rows[0][1].ToString(), newClaimID))
-                //    {
-                //        MessageBox.Show(
-                //            "Claim SUBMITTED successfully and email notification sent to CLAIMENT.\n\nProceeding to claim review.",
-                //            "Claim Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    }
-                //    else
-                //    {
-                //        MessageBox.Show(
-                //            "Claim SUBMITTED successfully but failed to send email notification to CLAIMANT.\n\nProceeding to claim review.",
-                //            "Claim Saved with Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                //    }
-
-                //    NavigationHelper.OpenInMdiKeepParent(claimReview);
-                //    this.Close();
-                //}
-                //else
-                //{
-                //    memberTableAdapter1.FillBySID(dSet1.MEMBER, _memberID);
-                //    var claimReview = new ClaimReview(
-                //       newClaimID,
-                //       Convert.ToInt32(dSet1.CLAIM.Rows[lastRow][1]),
-                //      benID, dSet1.DEPENDENT.Rows[0][1].ToString(), _claimType,
-                //       _memberName,
-                //       dSet1.MEMBER.Rows[0][12].ToString(),
-                //       dSet1.MEMBER.Rows[0][4].ToString(),
-                //       decimal.Parse(txtAmountClaimed.Text.Trim()),
-                //       _coverAmount,
-                //       txtDeathCertNumber.Text.Trim(),
-                //       dtpDateOfDeath.Value,
-                //       cmbCauseOfDeath.SelectedItem.ToString());
-                //    if (SendClaimSubmissionEmail("hlongwanemhlonishwa21@gmail.com", dSet1.BENEFICIARY.Rows[0][1].ToString(), newClaimID))
-                //    {
-                //        MessageBox.Show(
-                //            "Claim SUBMITTED successfully and email notification sent to CLAIMENT.\n\nProceeding to claim review.",
-                //            "Claim Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    }
-                //    else
-                //    {
-                //        MessageBox.Show(
-                //            "Claim SUBMITTED successfully but failed to send email notification to CLAIMANT.\n\nProceeding to claim review.",
-                //            "Claim Saved with Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                //    }
-
-                //    NavigationHelper.OpenInMdiKeepParent(claimReview);
-                //    this.Close();
-
-                //}
+           
                 if (_claimType == "MemberDeath")
                 {
-                    // ── Beneficiary claims on behalf of dead member ──────────────────
+                  
                     beneficiaryTableAdapter1.FillByBeneficiaryID(dSet1.BENEFICIARY, benID);
 
                     string benFirstName = dSet1.BENEFICIARY.Rows[0][1].ToString();
-                    string benPhone = dSet1.BENEFICIARY.Rows[0][7].ToString();
-                    string benIDNumber = dSet1.BENEFICIARY.Rows[0][4].ToString();
+                    string benPhone = dSet1.BENEFICIARY.Rows[0][9].ToString();
+                    string benIDNumber = dSet1.BENEFICIARY.Rows[0][7].ToString();
+                    string benEmail = dSet1.BENEFICIARY.Rows[0][4].ToString();
 
                     var claimReview = new ClaimReview(
                         newClaimID,
                         Convert.ToInt32(dSet1.CLAIM.Rows[lastRow][1]),
                         _memberID, _memberName, _claimType,
-                        benFirstName,   // claimant = beneficiary
+                        benFirstName,   
                         benPhone,
                         benIDNumber,
                         decimal.Parse(txtAmountClaimed.Text.Trim()),
@@ -855,7 +793,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         dtpDateOfDeath.Value,
                         cmbCauseOfDeath.SelectedItem.ToString());
 
-                    if (SendClaimSubmissionEmail("hlongwanemhlonishwa21@gmail.com", benFirstName, newClaimID))
+                    if (SendClaimSubmissionEmail(benEmail, benFirstName, newClaimID))
+                        
                         MessageBox.Show("Claim SUBMITTED successfully and email sent to beneficiary.\n\nProceeding to claim review.",
                             "Claim Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     else
@@ -872,8 +811,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                     string memberPhone = dSet1.MEMBER.Rows[0][12].ToString();
                     string memberIDNumber = dSet1.MEMBER.Rows[0][4].ToString();
+                    string email = dSet1.MEMBER.Rows[0][4].ToString();
 
-                    // benID here is the DependentID — get dependent name for display
                     dependentTableAdapter1.FillByDependentID(dSet1.DEPENDENT, benID);
                     string depFirstName = dSet1.DEPENDENT.Rows.Count > 0
                                               ? dSet1.DEPENDENT.Rows[0][1].ToString()
@@ -882,11 +821,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     var claimReview = new ClaimReview(
                         newClaimID,
                         Convert.ToInt32(dSet1.CLAIM.Rows[lastRow][1]),
-                        _memberID,      // 👈 member is the claimant ID
-                        _memberName,    // 👈 member is the claimant name (acts as beneficiary)
+                        _memberID,    
+                        _memberName,    
                         _claimType,
-                        depFirstName,   // 👈 deceased = dependent
-                        memberPhone,    // 👈 member's phone
+                        _memberName, 
+                        memberPhone,   
                         memberIDNumber, 
                         decimal.Parse(txtAmountClaimed.Text.Trim()),
                         _coverAmount,
@@ -894,8 +833,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         dtpDateOfDeath.Value,
                         cmbCauseOfDeath.SelectedItem.ToString(), Convert.ToInt32(dSet1.DEPENDENT.Rows[0][0]));
                     
-                    // 👇 Email goes to member — they are the claimant
-                    if (SendClaimSubmissionEmail("hlongwanemhlonishwa21@gmail.com", _memberName, newClaimID))
+                
+                    if (SendClaimSubmissionEmail(email, _memberName, newClaimID))
+
                         MessageBox.Show("Claim SUBMITTED successfully and email sent to member.\n\nProceeding to claim review.",
                             "Claim Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     else
@@ -939,9 +879,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             return true;
         }
-        // ────────────────────────────────────────────────────────────────────
-        // Detailed validation summary shown in the Proceed warning popup
-        // ────────────────────────────────────────────────────────────────────
+     
         private string GetValidationSummary()
         {
             var sb = new StringBuilder();
