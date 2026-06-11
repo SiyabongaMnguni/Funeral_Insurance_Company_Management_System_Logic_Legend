@@ -491,6 +491,18 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (!confirmed) return;
 
                 memberTableAdapter1.updateMembershipStatus("Inactive", memberID);
+              
+                try
+                {
+                    policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
+                    policyTableAdapter1.TeminatePolicy("Inactive", Convert.ToInt32(dSet1.POLICY.Rows[0][0]));
+                }
+                catch (Exception ex)
+                {
+                   MessageBox.Show("Error terminating policy since there is no policy linked to this member:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                
                 LoadData();
                 MessageBox.Show("Member \"" + memberName + "\" archived successfully.",
                     "Archived", MessageBoxButtons.OK, MessageBoxIcon.Information);

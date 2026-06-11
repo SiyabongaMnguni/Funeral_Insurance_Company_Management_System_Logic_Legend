@@ -10,10 +10,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class LoginForm : Form
     {
-     
+        private int failedAttempts = 0;
+        private Timer lockoutTimer;
+        private int lockoutSecondsRemaining = 60;
+
         public LoginForm()
         {
             InitializeComponent();
+            lockoutTimer = new Timer();
+            lockoutTimer.Interval = 1000; // 1 second
+            lockoutTimer.Tick += LockoutTimer_Tick;
             ApplyStyling();
             LoadImages();
         }
@@ -101,9 +107,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return isValid;
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Login Button
-        // ─────────────────────────────────────────────────────────────
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!validateForm()) return;
@@ -113,16 +117,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 staffTableAdapter1.FillByCredintials(
                     dSet1.STAFF,
                     txtUsername.Text.Trim());
-                
 
                 if (dSet1.STAFF.Rows.Count > 0)
                 {
                     string enterdPass = txtPassword.Text.Trim();
-                    
                     DataRow staff = dSet1.STAFF.Rows[0];
                     string fromDatabase = staff[6].ToString();
+
                     if (PasswordHelper.Verify(enterdPass, fromDatabase))
                     {
+                        failedAttempts = 0; 
+
                         StaffSession.Current.StaffID = Convert.ToInt32(staff["StaffID"]);
                         StaffSession.Current.BranchID = Convert.ToInt32(staff["BranchID"]);
                         StaffSession.Current.Role = staff["Role"].ToString();
@@ -142,6 +147,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         StaffSession.Current.DateEmployed = staff["DateEmployed"] == DBNull.Value
                             ? (DateTime?)null
                             : Convert.ToDateTime(staff["DateEmployed"]);
+
                         staffTableAdapter1.UpdateDate(StaffSession.Current.StaffID);
 
                         this.DialogResult = DialogResult.OK;
@@ -149,10 +155,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     }
                     else
                     {
-                        ShowError("Incorrect Password please wriet the corect pasword !!");
-                        txtPassword.Clear();
-                        txtPassword.Focus();
-                    }                     
+                        HandleFailedAttempt(staff);
+                    }
                 }
                 else
                 {
@@ -166,7 +170,59 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 ShowError($"Login error: {ex.Message}");
             }
         }
+        private void HandleFailedAttempt(DataRow staff)
+        {
+            failedAttempts++;
 
+            if (failedAttempts >= 3)
+            {
+                string staffEmail = staff["EmailAddress"].ToString();
+                string staffName = staff["StaffName"].ToString();
+                string username = staff["Username"].ToString();
+
+                EmailService.SendSuspiciousLoginEmail(staffEmail, staffName, username, DateTime.Now);
+
+                ShowError("Too many failed attempts. Account locked for 60 seconds. " +
+                           "A security alert has been sent to the account email.");
+
+                StartLockout();
+            }
+            else
+            {
+                ShowError($"Incorrect Password. {3 - failedAttempts} attempt(s) remaining.");
+                txtPassword.Clear();
+                txtPassword.Focus();
+            }
+        }
+
+        private void StartLockout()
+        {
+            lockoutSecondsRemaining = 60;
+            txtUsername.Enabled = false;
+            txtPassword.Enabled = false;
+            btnLogin.Enabled = false;
+            btnLogin.Text = $"Locked ({lockoutSecondsRemaining}s)";
+            lockoutTimer.Start();
+        }
+
+        private void LockoutTimer_Tick(object sender, EventArgs e)
+        {
+            lockoutSecondsRemaining--;
+            btnLogin.Text = $"Locked ({lockoutSecondsRemaining}s)";
+
+            if (lockoutSecondsRemaining <= 0)
+            {
+                lockoutTimer.Stop();
+                txtUsername.Enabled = true;
+                txtPassword.Enabled = true;
+                btnLogin.Enabled = true;
+                btnLogin.Text = "Login";
+                failedAttempts = 0;
+                txtUsername.Clear();
+                txtPassword.Clear();
+                txtUsername.Focus();
+            }
+        }
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
@@ -217,6 +273,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             StaffSession.Current.Clear();
             Application.Restart();
+        }
+        private void LoginForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            lockoutTimer?.Stop();
+            lockoutTimer?.Dispose();
         }
     }
 }

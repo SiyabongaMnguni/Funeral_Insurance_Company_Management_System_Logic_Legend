@@ -21,6 +21,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.type = type;
             this.memberID = ID;
             InitializeComponent();
+            maskID.TextChanged += maskID_TextChanged;
             if (type == "Beneficiary")
             {
                 cmbBeneficiaryStatus.Items.Add("Active");
@@ -533,7 +534,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return true;
         }
 
- 
+        private void maskID_TextChanged(object sender, EventArgs e)
+        {
+            string idNumber = CleanDigits(maskID.Text);
+
+            if (idNumber.Length != 13) return;
+
+            if (TryParseDobFromId(idNumber, out DateTime idDob))
+            {
+                dtpDoB.Value = idDob;
+
+                int genderSeq = int.Parse(idNumber.Substring(6, 4));
+                string expectedGender = genderSeq >= 5000 ? "Male" : "Female";
+
+                int genderIdx = cmbGender.Items.IndexOf(expectedGender);
+                if (genderIdx >= 0)
+                    cmbGender.SelectedIndex = genderIdx;
+            }
+        }
         private bool validateForm()
         {
             errorProvider1.Clear();
@@ -618,7 +636,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
             }
 
-      
+            
             if (!IsValidSAPhone(maskPhone.Text, out string phoneReason))
             {
                 isValid = false;

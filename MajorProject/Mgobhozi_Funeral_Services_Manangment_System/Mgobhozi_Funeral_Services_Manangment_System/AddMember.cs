@@ -125,20 +125,29 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return total % 10 == 0;
         }
 
-       
+
         private void MaskID_TextChanged(object sender, EventArgs e)
         {
             string raw = GetRawID();
-            if (raw == null) return;                    
+            if (raw == null) return;
 
             if (!Regex.IsMatch(raw, @"^\d{13}$")) return;
 
             DateTime? dob = ParseDOBFromID(raw);
             if (dob.HasValue)
             {
-                dtpDOB.Value = dob.Value;              
-                errorProvider1.SetError(maskID, ""); 
+                dtpDOB.Value = dob.Value;
+                errorProvider1.SetError(maskID, "");
             }
+
+            int genderSeq = int.Parse(raw.Substring(6, 4));
+            string expectedGender = genderSeq >= 5000 ? "Male" : "Female";
+
+            int genderIdx = cmbGender.Items.IndexOf(expectedGender);
+            if (genderIdx >= 0)
+                cmbGender.SelectedIndex = genderIdx;
+            else
+                cmbGender.Text = expectedGender;
         }
 
         private void comboProvince_SelectedIndexChanged(object sender, EventArgs e)

@@ -117,7 +117,26 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
-
+        public static bool SendSuspiciousLoginEmail(string toEmail, string staffName, string username, DateTime attemptTime)
+        {
+            string subject = "Security Alert: Suspicious Login Attempts";
+            string content = Header("Security Notification")
+                + $@"<div style='padding:24px;'>
+            {Greeting(staffName)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                We detected multiple failed login attempts using your account
+                credentials on the Mgobhozi Funeral Services Management System.
+            </p>
+            {InfoBox("Username", username)}
+            {InfoBox("Time", attemptTime.ToString("yyyy-MM-dd HH:mm:ss"))}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                If this was not you, please contact your system administrator
+                or manager immediately.
+            </p>
+            {Regards()}
+        </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
         public static bool SendMemberUpdatedEmail(string toEmail, string memberName, string updatedDate)
         {
             string subject = "Your Membership Details Have Been Updated";

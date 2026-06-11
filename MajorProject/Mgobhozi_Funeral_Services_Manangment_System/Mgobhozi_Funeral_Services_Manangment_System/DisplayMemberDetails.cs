@@ -260,11 +260,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 memberTableAdapter1.updateMembershipStatus(
                     "Active",
                     int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
-
-                memberTableAdapter1.FillByStatus(dSet1.MEMBER);
-
                 MessageBox.Show("Member returned successfully.", "Return Member",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                   MessageBoxButtons.OK, MessageBoxIcon.Information);
+                try
+                {
+                    policyTableAdapter1.FillPolicyByID(dSet1.POLICY, int.Parse(dataGridView1.SelectedRows[0].Cells[0].Value.ToString()));
+                    policyTableAdapter1.TeminatePolicy("Active",
+                        Convert.ToInt32(dSet1.POLICY.Rows[0][0]));
+                    memberTableAdapter1.FillByStatus(dSet1.MEMBER);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error updating policy linked to member since it is not available:\n\n" + ex.Message,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+               
+
+               
             }
         }
 
