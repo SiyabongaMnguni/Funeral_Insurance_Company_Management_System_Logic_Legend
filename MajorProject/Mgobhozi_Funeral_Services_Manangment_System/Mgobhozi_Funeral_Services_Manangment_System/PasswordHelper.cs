@@ -7,9 +7,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public static class PasswordHelper
     {
-       
-        private static readonly byte[] Key = Encoding.UTF8.GetBytes("MgobhoziF$Key#2026!SecureKey@XYZ");
-        private static readonly byte[] IV = Encoding.UTF8.GetBytes("Mgobhozi@IV#2026");
+
+        private static readonly byte[] Key = Encoding.UTF8.GetBytes(System.Configuration.ConfigurationManager.AppSettings["AESKey"]);
+        private static readonly byte[] IV = Encoding.UTF8.GetBytes(System.Configuration.ConfigurationManager.AppSettings["AESIV"]);
 
         public static string Encrypt(string plainText)
         {

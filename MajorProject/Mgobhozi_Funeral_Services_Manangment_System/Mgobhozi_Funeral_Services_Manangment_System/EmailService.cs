@@ -9,7 +9,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {
         private const string SenderEmail = "mnguninhlakanipho482@gmail.com";
         private const string SenderName = "Mgobhozi Funeral Services";
-        private const string SendGridKey = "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";
+        private static readonly string SendGridKey = System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
 
         public static bool SendEmail(string toEmail, string subject, string body)
         {
