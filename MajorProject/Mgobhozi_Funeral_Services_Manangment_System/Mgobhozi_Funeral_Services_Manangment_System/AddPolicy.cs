@@ -205,7 +205,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private string RealValue(TextBox tb)
             => tb.ForeColor == PlaceholderCol ? string.Empty : tb.Text.Trim();
 
-        // ── Wire events ───────────────────────────────────────────────────────
         private void WireEvents()
         {
             btnSave.MouseEnter += (s, e) => btnSave.BackColor = Color.FromArgb(26, 122, 224);

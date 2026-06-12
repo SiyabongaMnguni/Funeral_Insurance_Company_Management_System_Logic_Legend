@@ -44,8 +44,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     lblType.Text = "Active Members";
 
                     btnDel.Visible = true;
-                    btnShowDependents.Visible = true;
+                    btnShowDependents.Visible = false;
                     btnShowMembers.Visible = false;
+                    btnShowBeneficiaries.Visible = false;
                     btnDeleted.Visible = true;
                     btnDel.Visible = true;
                     txtId.Visible = false;
@@ -777,6 +778,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
             MessageBox.Show(info, "Member Management",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
