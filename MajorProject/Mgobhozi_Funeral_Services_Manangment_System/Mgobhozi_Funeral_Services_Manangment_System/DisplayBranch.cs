@@ -12,7 +12,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private static readonly Color DangerRed = Color.FromArgb(192, 57, 43);
 
         private bool _searchHasPlaceholder = true;
-        private const string SearchHint = "Search by name, manager, province...";
+        private const string SearchHint = "Search by branch name...";
         private string mode;
 
         public DisplayBranch(string mode)
@@ -26,7 +26,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void DisplayBranch_Load(object sender, EventArgs e)
         {
             this.Dock = DockStyle.Fill;
-            dgvBranches.DataError += (s, args) => args.Cancel = true;
+            //dgvBranches.DataError += (s, args) => args.Cancel = true;
+            dgvBranches.DataError += (s, args) =>
+            {
+                MessageBox.Show($"Grid error: {args.Exception.Message}\nColumn: {args.ColumnIndex}, Row: {args.RowIndex}");
+                args.Cancel = true;
+            };
 
             if (mode == "Delete")
             {
@@ -84,23 +89,43 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
      
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
+            //if (_searchHasPlaceholder) return;
+
+            //string filter = txtSearch.Text.Trim();
+
+            //if (string.IsNullOrEmpty(filter))
+            //{
+            //    branchTableAdapter1.Fill(dSet.BRANCH);
+            //    dgvBranches.DataSource = dSet.BRANCH;
+            //    UpdateRecordCount(dSet.BRANCH.Rows.Count);
+            //    SetStatus("Showing all branches.");
+            //    return;
+            //}
+
+            //branchTableAdapter1.FillByBranchName(dSet.BRANCH, filter + "%");
+            //dgvBranches.DataSource = dSet.BRANCH;
+            //UpdateRecordCount(dSet.BRANCH.Rows.Count);
+            //SetStatus(dSet.BRANCH.Rows.Count + " record(s) match your search.");
             if (_searchHasPlaceholder) return;
 
-            string filter = txtSearch.Text.Trim();
+            string filter = txtSearch.Text.Trim().Replace("'", "''"); // escape single quotes
 
             if (string.IsNullOrEmpty(filter))
             {
-                branchTableAdapter1.Fill(dSet.BRANCH);
                 dgvBranches.DataSource = dSet.BRANCH;
                 UpdateRecordCount(dSet.BRANCH.Rows.Count);
                 SetStatus("Showing all branches.");
                 return;
             }
 
-            branchTableAdapter1.FillByBranchName(dSet.BRANCH, filter + "%");
-            dgvBranches.DataSource = dSet.BRANCH;
-            UpdateRecordCount(dSet.BRANCH.Rows.Count);
-            SetStatus(dSet.BRANCH.Rows.Count + " record(s) match your search.");
+            DataView view = new DataView(dSet.BRANCH);
+            view.RowFilter = string.Format(
+                "BranchName LIKE '%{0}%' OR ManagerName LIKE '%{0}%' OR Province LIKE '%{0}%'",
+                filter);
+
+            dgvBranches.DataSource = view;
+            UpdateRecordCount(view.Count);
+            SetStatus(view.Count + " record(s) match your search.");
         }
 
      
@@ -264,7 +289,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            NavigationHelper.OpenInMdi(new Menu());
+           this.Close();
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
