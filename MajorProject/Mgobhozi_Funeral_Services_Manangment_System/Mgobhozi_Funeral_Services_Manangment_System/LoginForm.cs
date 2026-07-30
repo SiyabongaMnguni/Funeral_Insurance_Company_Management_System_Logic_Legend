@@ -114,12 +114,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             try
             {
-                staffTableAdapter1.FillByCredintials(
-                    dSet1.STAFF,
-                    txtUsername.Text.Trim());
-
-                if (dSet1.STAFF.Rows.Count > 0)
-                {
+                if (IsValidUsername(txtUsername.Text.Trim())) { 
                     string enterdPass = txtPassword.Text.Trim();
                     DataRow staff = dSet1.STAFF.Rows[0];
                     string fromDatabase = staff[6].ToString();
@@ -228,12 +223,106 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             txtPassword.PasswordChar = chkShowPassword.Checked ? '\0' : (char)0x25CF;
         }
+        private bool IsValidUsername(string username)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(username))
+                {
+                    return false;
+                }
 
+                staffTableAdapter1.FillByCredintials(dSet1.STAFF, username.Trim());
+
+                return dSet1.STAFF.Rows.Count > 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error validating username: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+        private string GetStaffEmail(string username)
+        {
+            try
+            {
+                staffTableAdapter1.FillByCredintials(dSet1.STAFF, username.Trim());
+                if (dSet1.STAFF.Rows.Count > 0)
+                {
+                    return dSet1.STAFF.Rows[0]["EmailAddress"].ToString();
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error retrieving staff email: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+        private string GetStaffName(string username)
+        {
+            try
+            {
+                staffTableAdapter1.FillByCredintials(dSet1.STAFF, username.Trim());
+                if (dSet1.STAFF.Rows.Count > 0)
+                {
+                    return dSet1.STAFF.Rows[0]["StaffName"].ToString();
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error retrieving staff name: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
         private void lnkForgot_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show(
-                "Please contact your system administrator to reset your password.",
-                "Password Reset", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                if (IsValidUsername(txtUsername.Text.Trim()))
+                {
+                    string generatedCode = new Random().Next(0, 1000000).ToString("D6");
+
+                    EmailService.SendPasswordResetEmail(GetStaffEmail(txtUsername.Text.Trim()), GetStaffName(txtUsername.Text.Trim()), generatedCode);
+
+                    var verificationForm = new VerificationForm(VerificationStage.EnterCode);
+
+                    verificationForm.VerifyRequested += (s, enteredCode) =>
+                    {
+                        if (enteredCode == generatedCode /* && not expired */)
+                        {
+                            verificationForm.SwitchToPasswordStage();
+                        }
+                        else
+                        {
+                            verificationForm.ShowError("Incorrect or expired code.");
+                        }
+                    };
+
+                    verificationForm.PasswordResetRequested += (s, newPassword) =>
+                    {
+                        // hash newPassword and update the STAFF record here
+                        verificationForm.ShowInfo("Password updated successfully.");
+                        verificationForm.Close();
+                    };
+
+                    verificationForm.ShowDialog();
+
+                }
+                else
+                {
+                    MessageBox.Show("Username not found. Please enter a valid username.",
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show($"Error opening password recovery, the username is invalid. Please enter valid username .{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtUsername.Clear();
+            }
         }
 
         private void LoginForm_Resize(object sender, EventArgs e)

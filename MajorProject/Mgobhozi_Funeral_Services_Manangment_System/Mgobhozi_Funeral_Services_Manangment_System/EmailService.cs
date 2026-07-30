@@ -364,5 +364,28 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
+        public static bool SendPasswordResetEmail(
+        string toEmail, string staffName, string resetCode)
+        {
+            string subject = "Password Reset Verification Code";
+            string content = Header("Password Reset Request")
+                + $@"<div style='padding:24px;'>
+            {Greeting(staffName)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                We received a request to reset your password for the
+                Mgobhozi Funeral Services Management System. Use the
+                verification code below to proceed.
+            </p>
+            {InfoBox("Verification Code", resetCode)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
+                This code will expire shortly. If you did not request a
+                password reset, please ignore this email or contact your
+                system administrator immediately.
+            </p>
+            {Regards()}
+        </div>";
+            return SendEmail(toEmail, subject, Body(content));
+        }
     }
+
 }
