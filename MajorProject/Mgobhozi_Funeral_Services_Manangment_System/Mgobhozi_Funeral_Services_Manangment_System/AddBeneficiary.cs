@@ -450,7 +450,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
                 string idNumber = dSet1.MEMBER.Rows[0][12].ToString();
                 string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
-                EmailService.SendWelcomeEmail(toEmail, lblMemberDetails.Text, idNumber);
+                string policyNumber = dSet1.POLICY.Rows[0][0].ToString();
+                policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, (int)dSet1.POLICY.Rows[0][2]);
+                string policyName = dSet1.POLICYTYPE.Rows[0][1].ToString();
+                string startDate = dSet1.POLICY.Rows[0][5].ToString();
+                EmailService.SendWelcomeEmail(toEmail, lblMemberDetails.Text, policyNumber,policyName,startDate);
                 return true;
             }
             catch (Exception ex)

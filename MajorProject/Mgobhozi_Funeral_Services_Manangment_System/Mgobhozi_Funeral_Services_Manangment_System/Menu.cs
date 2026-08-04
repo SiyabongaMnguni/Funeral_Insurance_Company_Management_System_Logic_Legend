@@ -173,7 +173,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void aRCHIVEToolStripMenuItem4_Click(object sender, EventArgs e)
             => PrepareForm(new PolicyTypeDetails("Delete"));
 
-        // ── Reports ───────────────────────────────────────────────────────────
+       
         private void rEPORTSToolStripMenuItem_Click(object sender, EventArgs e)
             => PrepareForm(new Reports());
 

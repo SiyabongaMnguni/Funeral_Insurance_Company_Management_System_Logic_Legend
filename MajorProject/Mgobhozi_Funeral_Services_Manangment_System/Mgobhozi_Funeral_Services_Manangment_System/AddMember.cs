@@ -734,15 +734,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
   
-        private async void button1_Click(object sender, EventArgs e)
-        {
-            bool emailSent = await Task.Run(() =>
-                EmailService.SendWelcomeEmail("222034874@stu.ukzn.ac.za", "Lungani", "0556765432178"));
-
-            MessageBox.Show(
-                $"Test Results:\n\n{(emailSent ? "✅ Email sent" : "❌ Email failed")}",
-                "Communication Test", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
+  
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -795,5 +787,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private void grpContact_Enter(object sender, EventArgs e) { }
         private void grpAddress_Enter(object sender, EventArgs e) { }
         private void label5_Click(object sender, EventArgs e) { }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                EmailService.DebugCheckKey();
+
+                EmailService.SendWelcomeEmail("hlongwanemhlonishwa21@gmail.com", "Nhlakanipho Mnguni", "POL123456", "Standard Plan", DateTime.Now.ToString("yyyy-MM-dd"));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error occurred: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }
