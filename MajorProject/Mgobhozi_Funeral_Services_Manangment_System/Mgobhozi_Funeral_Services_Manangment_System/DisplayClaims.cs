@@ -251,5 +251,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "Claims Management",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnReview_Click(object sender, EventArgs e)
+        {
+         
+        }
+      
     }
 }
