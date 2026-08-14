@@ -16,6 +16,7 @@
         private void InitializeComponent()
         {
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlToolbar = new System.Windows.Forms.Panel();
@@ -34,7 +35,6 @@
             this.lblRecordCount = new System.Windows.Forms.Label();
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
-            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.pnlHeader.SuspendLayout();
             this.pnlToolbar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPolicyTypes)).BeginInit();
@@ -56,6 +56,19 @@
             this.pnlHeader.Size = new System.Drawing.Size(845, 52);
             this.pnlHeader.TabIndex = 0;
             // 
+            // linkLabel1
+            // 
+            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.LinkColor = System.Drawing.Color.White;
+            this.linkLabel1.Location = new System.Drawing.Point(769, 20);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(35, 13);
+            this.linkLabel1.TabIndex = 2;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Help?";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
             // lblSubtitle
             // 
             this.lblSubtitle.AutoSize = true;
@@ -64,7 +77,7 @@
             this.lblSubtitle.Location = new System.Drawing.Point(15, 31);
             this.lblSubtitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(161, 15);
+            this.lblSubtitle.Size = new System.Drawing.Size(163, 15);
             this.lblSubtitle.TabIndex = 0;
             this.lblSubtitle.Text = "POLICY TYPE MANAGEMENT";
             // 
@@ -267,6 +280,7 @@
             this.dgvPolicyTypes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPolicyTypes.Size = new System.Drawing.Size(845, 399);
             this.dgvPolicyTypes.TabIndex = 2;
+            this.dgvPolicyTypes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPolicyTypes_CellContentClick);
             this.dgvPolicyTypes.SelectionChanged += new System.EventHandler(this.dgvPolicyTypes_SelectionChanged);
             // 
             // pnlStatus
@@ -314,19 +328,6 @@
             // 
             this.dSet1.DataSetName = "DSet";
             this.dSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // linkLabel1
-            // 
-            this.linkLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.linkLabel1.AutoSize = true;
-            this.linkLabel1.LinkColor = System.Drawing.Color.White;
-            this.linkLabel1.Location = new System.Drawing.Point(769, 20);
-            this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(35, 13);
-            this.linkLabel1.TabIndex = 2;
-            this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "Help?";
-            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // PolicyTypeDetails
             // 

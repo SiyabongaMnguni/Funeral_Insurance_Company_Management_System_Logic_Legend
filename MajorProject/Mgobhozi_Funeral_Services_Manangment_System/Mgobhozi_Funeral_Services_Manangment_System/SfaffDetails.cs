@@ -27,10 +27,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.Dock = DockStyle.Fill;
             this.sTAFFTableAdapter.Fill(this.dSet.STAFF);
             this.Text = "Mgobhozi Funeral Services \u2013 Staff Details";
-
+           // dgvStaff.DataSource = dSet.STAFF;
             SetButtonBorders();
             cmbFilterBranch.SelectedIndex = 0;
             ApplyGridStyling();
+          
+            //dgvStaff.Columns["StaffID"].Visible = false;
+            //dgvStaff.Columns["BranchID"].Visible = false;
+            //dgvStaff.Columns["Username"].Visible = false;
+            //dgvStaff.Columns["Password"].Visible = false;
+            //dgvStaff.Columns["UpdatedAt"].Visible = false;
+            //dgvStaff.Columns["IDNumber"].Visible = false;
+            //dgvStaff.Columns["IsActive"].Visible = false;
+            //dgvStaff.Columns["EmploymentStatus"].Visible = false;
+          
         }
 
         private void SetButtonBorders()

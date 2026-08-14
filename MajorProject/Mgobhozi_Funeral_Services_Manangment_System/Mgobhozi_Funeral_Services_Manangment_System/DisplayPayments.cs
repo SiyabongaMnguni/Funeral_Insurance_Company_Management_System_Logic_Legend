@@ -41,6 +41,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
             paymentTableAdapter1.Fill(dSet1.PAYMENT);
             dgvPayments.DataSource = dSet1.PAYMENT;
+            dgvPayments.Columns["PaymentID"].Visible = false;
+            dgvPayments.Columns["PolicyNumber"].Visible = false;
+            dgvPayments.Columns["StaffID"].Visible = false;
+            dgvPayments.Columns["MemberID"].Visible = false;
+            dgvPayments.Columns["CapturedBy"].Visible = false;
+            dgvPayments.Columns["CreatedAt"].Visible = false;
+            dgvPayments.Columns["UpdatedAt"].Visible = false;
+            dgvPayments.Columns["PaymentPeriod"].Visible = false;
+            dgvPayments.Columns["BalanceAmount"].Visible=false;
         }
 
         //private void TryLoadLogo()

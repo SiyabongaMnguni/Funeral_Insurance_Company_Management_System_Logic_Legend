@@ -48,6 +48,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             policytypeTableAdapter1.Fill(dSet1.POLICYTYPE);
             dgvPolicyTypes.DataSource = dSet1.POLICYTYPE;
+            dgvPolicyTypes.Columns["PolicyTypeID"].Visible = false;
+            dgvPolicyTypes.Columns["CreatedAt"].Visible = false;
+       
+
             ConfigureColumns();
             UpdateRecordCount(dgvPolicyTypes.Rows.Count);
             SetStatus("Policy types loaded successfully.");
@@ -296,6 +300,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
             MessageBox.Show(info, "Policy Type Management",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void dgvPolicyTypes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

@@ -65,7 +65,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
 			memberTableAdapter1.FillByActive(dSet1.MEMBER);
 			dataGridView1.DataSource = dSet1.MEMBER;
-		}
+            dataGridView1.Columns["DateJoined"].Visible = false;
+            dataGridView1.Columns["Income"].Visible = false;
+            dataGridView1.Columns["CreditScore"].Visible = false;
+            dataGridView1.Columns["StreetNumber"].Visible = false;
+            dataGridView1.Columns["HouseNumber"].Visible = false;
+            dataGridView1.Columns["MaritalStatus"].Visible = false;
+            dataGridView1.Columns["Province"].Visible = false;
+            dataGridView1.Columns["StreetName"].Visible = false;
+            dataGridView1.Columns["DateUpdated"].Visible = false;
+            dataGridView1.Columns["MemberID"].Visible = false;
+            dataGridView1.Columns["MembershipStatus"].Visible = false;
+            dataGridView1.Columns["Occupation"].Visible = false;
+            dataGridView1.Columns["LifeStatus"].Visible = false;
+            dataGridView1.Columns["DeathCertificateNumber"].Visible = false;
+            dataGridView1.Columns["PostalCode"].Visible = false;
+            dataGridView1.Columns["AlternativePhoneNumber"].Visible = false;
+        }
 
       
         private void StyleGrid()
