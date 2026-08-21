@@ -60,8 +60,9 @@
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(557, 90);
+            this.pnlHeader.Size = new System.Drawing.Size(418, 73);
             this.pnlHeader.TabIndex = 1;
             // 
             // lblSubtitle
@@ -70,9 +71,10 @@
             this.lblSubtitle.BackColor = System.Drawing.Color.Transparent;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(155)))), ((int)(((byte)(213)))));
-            this.lblSubtitle.Location = new System.Drawing.Point(30, 54);
+            this.lblSubtitle.Location = new System.Drawing.Point(22, 44);
+            this.lblSubtitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(216, 23);
+            this.lblSubtitle.Size = new System.Drawing.Size(175, 19);
             this.lblSubtitle.TabIndex = 0;
             this.lblSubtitle.Text = "Password Reset Verification";
             // 
@@ -82,9 +84,10 @@
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(28, 16);
+            this.lblTitle.Location = new System.Drawing.Point(21, 13);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(362, 37);
+            this.lblTitle.Size = new System.Drawing.Size(291, 30);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Mgobhozi Funeral Services";
             // 
@@ -101,9 +104,10 @@
             this.pnlContent.Controls.Add(this.txtCode);
             this.pnlContent.Controls.Add(this.lblCode);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlContent.Location = new System.Drawing.Point(0, 90);
+            this.pnlContent.Location = new System.Drawing.Point(0, 73);
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(557, 270);
+            this.pnlContent.Size = new System.Drawing.Size(418, 219);
             this.pnlContent.TabIndex = 0;
             // 
             // lblMessage
@@ -111,10 +115,11 @@
             this.lblMessage.AutoSize = true;
             this.lblMessage.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblMessage.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblMessage.Location = new System.Drawing.Point(135, 235);
-            this.lblMessage.MaximumSize = new System.Drawing.Size(320, 0);
+            this.lblMessage.Location = new System.Drawing.Point(101, 191);
+            this.lblMessage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMessage.MaximumSize = new System.Drawing.Size(240, 0);
             this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(0, 20);
+            this.lblMessage.Size = new System.Drawing.Size(0, 15);
             this.lblMessage.TabIndex = 0;
             // 
             // btnSubmit
@@ -124,9 +129,10 @@
             this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSubmit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnSubmit.ForeColor = System.Drawing.Color.White;
-            this.btnSubmit.Location = new System.Drawing.Point(130, 175);
+            this.btnSubmit.Location = new System.Drawing.Point(101, 142);
+            this.btnSubmit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSubmit.Name = "btnSubmit";
-            this.btnSubmit.Size = new System.Drawing.Size(160, 38);
+            this.btnSubmit.Size = new System.Drawing.Size(120, 31);
             this.btnSubmit.TabIndex = 1;
             this.btnSubmit.Text = "Reset Password";
             this.btnSubmit.UseVisualStyleBackColor = false;
@@ -136,9 +142,10 @@
             // txtConfirmPassword
             // 
             this.txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.txtConfirmPassword.Location = new System.Drawing.Point(130, 135);
+            this.txtConfirmPassword.Location = new System.Drawing.Point(101, 109);
+            this.txtConfirmPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new System.Drawing.Size(300, 34);
+            this.txtConfirmPassword.Size = new System.Drawing.Size(226, 29);
             this.txtConfirmPassword.TabIndex = 2;
             this.txtConfirmPassword.UseSystemPasswordChar = true;
             this.txtConfirmPassword.Visible = false;
@@ -148,9 +155,10 @@
             this.lblConfirmPassword.AutoSize = true;
             this.lblConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblConfirmPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
-            this.lblConfirmPassword.Location = new System.Drawing.Point(135, 107);
+            this.lblConfirmPassword.Location = new System.Drawing.Point(101, 87);
+            this.lblConfirmPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblConfirmPassword.Name = "lblConfirmPassword";
-            this.lblConfirmPassword.Size = new System.Drawing.Size(146, 23);
+            this.lblConfirmPassword.Size = new System.Drawing.Size(120, 19);
             this.lblConfirmPassword.TabIndex = 3;
             this.lblConfirmPassword.Text = "Confirm Password";
             this.lblConfirmPassword.Visible = false;
@@ -158,9 +166,10 @@
             // txtNewPassword
             // 
             this.txtNewPassword.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.txtNewPassword.Location = new System.Drawing.Point(135, 63);
+            this.txtNewPassword.Location = new System.Drawing.Point(101, 51);
+            this.txtNewPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtNewPassword.Name = "txtNewPassword";
-            this.txtNewPassword.Size = new System.Drawing.Size(300, 34);
+            this.txtNewPassword.Size = new System.Drawing.Size(226, 29);
             this.txtNewPassword.TabIndex = 4;
             this.txtNewPassword.UseSystemPasswordChar = true;
             this.txtNewPassword.Visible = false;
@@ -170,9 +179,10 @@
             this.lblNewPassword.AutoSize = true;
             this.lblNewPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblNewPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
-            this.lblNewPassword.Location = new System.Drawing.Point(135, 35);
+            this.lblNewPassword.Location = new System.Drawing.Point(101, 28);
+            this.lblNewPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNewPassword.Name = "lblNewPassword";
-            this.lblNewPassword.Size = new System.Drawing.Size(119, 23);
+            this.lblNewPassword.Size = new System.Drawing.Size(98, 19);
             this.lblNewPassword.TabIndex = 5;
             this.lblNewPassword.Text = "New Password";
             this.lblNewPassword.Visible = false;
@@ -184,9 +194,10 @@
             this.btnVerify.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnVerify.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnVerify.ForeColor = System.Drawing.Color.White;
-            this.btnVerify.Location = new System.Drawing.Point(135, 107);
+            this.btnVerify.Location = new System.Drawing.Point(101, 87);
+            this.btnVerify.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnVerify.Name = "btnVerify";
-            this.btnVerify.Size = new System.Drawing.Size(140, 38);
+            this.btnVerify.Size = new System.Drawing.Size(105, 31);
             this.btnVerify.TabIndex = 6;
             this.btnVerify.Text = "Verify Code";
             this.btnVerify.UseVisualStyleBackColor = false;
@@ -196,10 +207,11 @@
             // 
             this.txtCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCode.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.txtCode.Location = new System.Drawing.Point(135, 63);
+            this.txtCode.Location = new System.Drawing.Point(101, 51);
+            this.txtCode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtCode.MaxLength = 6;
             this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(300, 34);
+            this.txtCode.Size = new System.Drawing.Size(226, 29);
             this.txtCode.TabIndex = 7;
             // 
             // lblCode
@@ -207,21 +219,23 @@
             this.lblCode.AutoSize = true;
             this.lblCode.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblCode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(27)))), ((int)(((byte)(42)))));
-            this.lblCode.Location = new System.Drawing.Point(135, 35);
+            this.lblCode.Location = new System.Drawing.Point(101, 28);
+            this.lblCode.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCode.Name = "lblCode";
-            this.lblCode.Size = new System.Drawing.Size(185, 23);
+            this.lblCode.Size = new System.Drawing.Size(148, 19);
             this.lblCode.TabIndex = 8;
             this.lblCode.Text = "Enter Verification Code";
             // 
             // VerificationForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(557, 360);
+            this.ClientSize = new System.Drawing.Size(418, 292);
             this.Controls.Add(this.pnlContent);
             this.Controls.Add(this.pnlHeader);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "VerificationForm";

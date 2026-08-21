@@ -13,6 +13,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int failedAttempts = 0;
         private Timer lockoutTimer;
         private int lockoutSecondsRemaining = 60;
+        private int tempStaffID = 0;
 
         public LoginForm()
         {
@@ -250,6 +251,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 staffTableAdapter1.FillByCredintials(dSet1.STAFF, username.Trim());
                 if (dSet1.STAFF.Rows.Count > 0)
                 {
+                    tempStaffID = Convert.ToInt32(dSet1.STAFF.Rows[0]["StaffID"]);
                     return dSet1.STAFF.Rows[0]["EmailAddress"].ToString();
                 }
                 return null;
@@ -305,7 +307,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                     verificationForm.PasswordResetRequested += (s, newPassword) =>
                     {
-                        // hash newPassword and update the STAFF record here
+                        //hash newPassword and update the STAFF record here
+                        string encryptedPass = PasswordHelper.Encrypt(newPassword.Trim());
+                        staffTableAdapter1.UpdatePassword(encryptedPass, tempStaffID);
                         verificationForm.ShowInfo("Password updated successfully.");
                         verificationForm.Close();
                     };

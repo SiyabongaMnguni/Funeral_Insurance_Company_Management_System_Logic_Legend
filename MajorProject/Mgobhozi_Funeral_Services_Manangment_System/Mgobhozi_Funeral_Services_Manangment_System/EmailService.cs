@@ -7,7 +7,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public static class EmailService
     {
-        private const string SenderEmail = "hlongwanemhlonishwa21@gmail.com App.config file nad chenged ";
+        private const string SenderEmail = "hlongwanemhlonishwa21@gmail.com";
         private const string SenderName = "Mgobhozi Funeral Services";
         private static readonly string SendGridKey = System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
         public static void DebugCheckKey()
