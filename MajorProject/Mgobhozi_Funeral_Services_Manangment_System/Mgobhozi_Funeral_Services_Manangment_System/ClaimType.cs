@@ -216,5 +216,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "Select Claim Type — Step 3 of 5",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

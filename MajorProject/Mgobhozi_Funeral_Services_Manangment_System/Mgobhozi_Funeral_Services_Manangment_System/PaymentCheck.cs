@@ -400,5 +400,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "Payment Status",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void grpSummary_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

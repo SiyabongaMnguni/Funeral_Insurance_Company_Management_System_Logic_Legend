@@ -644,5 +644,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             MessageBox.Show(info, "Claim Eligibility Check",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
