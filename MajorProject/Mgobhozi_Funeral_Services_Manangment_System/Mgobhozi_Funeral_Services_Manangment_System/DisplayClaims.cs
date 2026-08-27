@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
@@ -254,8 +255,119 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnReview_Click(object sender, EventArgs e)
         {
-         
+            if (dgvClaims.CurrentRow == null)
+            {
+                MessageBox.Show("Please select the claim you want to process!!");
+                return;
+            }
+
+            int claimId = Convert.ToInt32(dgvClaims.CurrentRow.Cells[0].Value);
+
+            try
+            {
+                // ── 1. Load the CLAIM row itself ──────────────────────────────
+                claimTableAdapter1.FillByClaimID(dSet1.CLAIM, claimId);
+                if (dSet1.CLAIM.Rows.Count == 0)
+                {
+                    MessageBox.Show("Could not load this claim record.");
+                    return;
+                }
+
+                var claimRow = dSet1.CLAIM[0];
+                int policyNumber = claimRow.PolicyNumber;
+                int beneficiaryOrDependentId = claimRow.BeneficiaryID; // stores either a BeneficiaryID or a DependentID
+                decimal amountClaimed = claimRow.AmountClaimed;
+                decimal coverAmount = claimRow.BaseAmount;
+                string certNumber = claimRow.DearthCertificateNumber;
+                DateTime dateOfDeath = claimRow.DateOfDearth;
+                string causeOfDeath = claimRow.IsCauseOfDeathNull() ? "" : claimRow.CauseOfDeath;
+
+                // ── 2. Load the policy → member ───────────────────────────────
+                policyTableAdapter1.FillByPolicyID(dSet1.POLICY, policyNumber);
+                if (dSet1.POLICY.Rows.Count == 0)
+                {
+                    MessageBox.Show("Could not load the policy linked to this claim.");
+                    return;
+                }
+                int memberID = dSet1.POLICY[0].MemberID;
+
+                memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
+                if (dSet1.MEMBER.Rows.Count == 0)
+                {
+                    MessageBox.Show("Could not load the member linked to this claim.");
+                    return;
+                }
+                var mem = dSet1.MEMBER[0];
+                string memberName = mem.FirstName + " " + mem.LastName;
+
+                // ── 3. Work out whether this is a Beneficiary (Member Death) ──
+                //      or Dependent (Dependent Death) claim, and pull claimant details
+                string claimType;
+                string claimantName;
+                string claimantIDNumber;
+                string claimantEmail;
+                int dependentID = 0;
+
+                memberbeneficiaryTableAdapter1.FillByMemberID(dSet1.MEMBERBENEFICIARY, memberID);
+                bool isBeneficiary = false;
+                foreach (var mb in dSet1.MEMBERBENEFICIARY)
+                {
+                    if (mb.BeneficiaryID == beneficiaryOrDependentId)
+                    {
+                        isBeneficiary = true;
+                        break;
+                    }
+                }
+
+                if (isBeneficiary)
+                {
+                    claimType = "MemberDeath";
+
+                    beneficiaryTableAdapter1.FillByBeneficiaryID(dSet1.BENEFICIARY, beneficiaryOrDependentId);
+                    var ben = dSet1.BENEFICIARY[0];
+
+                    claimantName = ben.FirstName + " " + ben.LastName;
+                    claimantIDNumber = ben.IDNumber;
+                    claimantEmail = ben.IsEmailAddressNull() ? "" : ben.EmailAddress;
+                }
+                else
+                {
+                    claimType = "DependentDeath";
+
+                    dependentTableAdapter1.FillByDependentID(dSet1.DEPENDENT, beneficiaryOrDependentId);
+                    var dep = dSet1.DEPENDENT[0];
+
+                    claimantName = dep.FirstName + " " + dep.LastName;
+                    claimantIDNumber = dep.IDNumber;
+                    claimantEmail = mem.IsEmailAddressNull() ? "" : mem.EmailAddress; // dependent has no email — use member's
+                    dependentID = beneficiaryOrDependentId;
+                }
+
+                // ── 4. Open the review screen ──────────────────────────────────
+                var claimReview = new ClaimReview(
+                    claimId,
+                    policyNumber,
+                    memberID,
+                    memberName,
+                    claimType,
+                    claimantName,
+                    claimantIDNumber,
+                    claimantEmail,
+                    amountClaimed,
+                    coverAmount,
+                    certNumber,
+                    dateOfDeath,
+                    causeOfDeath,
+                    dependentID
+                );
+
+                NavigationHelper.OpenInMdiKeepParent(claimReview);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading claim for review:\n" + ex.Message,
+                    "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-      
     }
 }
