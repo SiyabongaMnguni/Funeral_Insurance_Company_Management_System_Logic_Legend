@@ -450,20 +450,51 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnViewNext_Click(object sender, EventArgs e)
         {
-            if (currentIndex < dependentDataTable.Rows.Count - 1)
+            try
             {
-                currentIndex++;
-                LoadDependentData(currentIndex);
+                if(dependentDataTable == null || dependentDataTable.Rows.Count == 0)
+                {
+                    MessageBox.Show("No dependents are loaded to browse.",
+                        "Navigation Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (currentIndex < dependentDataTable.Rows.Count - 1)
+                {
+                    currentIndex++;
+                    LoadDependentData(currentIndex);
+                }
+
             }
+            catch(Exception ex)
+            {
+               MessageBox.Show("Error navigating to next dependent:\n\n" + ex.Message,
+                    "Navigation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            
         }
 
         private void btnViewPrev_Click(object sender, EventArgs e)
         {
-            if (currentIndex > 0)
+            try
             {
-                currentIndex--;
-                LoadDependentData(currentIndex);
+              if(dependentDataTable == null || dependentDataTable.Rows.Count == 0)
+                {
+                    MessageBox.Show("No dependents are loaded to browse.",
+                        "Navigation Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+              if (currentIndex > 0)
+                {
+                    currentIndex--;
+                    LoadDependentData(currentIndex);
+                }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error navigating to previous dependent:\n\n" + ex.Message,
+                    "Navigation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+           
         }
 
         private void btnClear_Click(object sender, EventArgs e) => ClearForm();

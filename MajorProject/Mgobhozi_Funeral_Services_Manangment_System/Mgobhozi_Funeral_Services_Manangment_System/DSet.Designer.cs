@@ -14160,10 +14160,10 @@ SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Inc
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[11];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = @"SELECT MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, Gender, 
-                  MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated
-FROM     MEMBER
-WHERE  (MembershipStatus = 'Active')";
+            this._commandCollection[0].CommandText = @"SELECT        MemberID, FirstName, LastName, PhoneNumber, EmailAddress, DateJoined, Income, CreditScore, Province, Surburb, StreetNumber, HouseNumber, IDNumber, LifeStatus, DateOfBirth, DeathCertificateNumber, StreetName, 
+                         Gender, MaritalStatus, Occupation, City, PostalCode, MembershipStatus, AlternativePhoneNumber, DateUpdated
+FROM            MEMBER
+WHERE        (MembershipStatus = 'Active') AND (LifeStatus = 1)";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
@@ -14176,12 +14176,7 @@ WHERE  (MembershipStatus = 'Active')";
             this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MemberID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "MemberID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[3].Connection = this.Connection;
-            this._commandCollection[3].CommandText = @"SELECT        AlternativePhoneNumber, City, CreditScore, DateJoined, DateOfBirth, DateUpdated, DeathCertificateNumber, EmailAddress, FirstName, Gender, HouseNumber, IDNumber, Income, LastName, LifeStatus, MaritalStatus, 
-                         MemberID, MembershipStatus, Occupation, PhoneNumber, PostalCode, Province, StreetName, StreetNumber, Surburb, Username, Password
-FROM            MEMBER
-WHERE        (MembershipStatus = 'Inactive') OR
-                         (MembershipStatus = 'Suspended') OR
-                         (MembershipStatus = 'Cancelled')";
+            this._commandCollection[3].CommandText = @"SELECT AlternativePhoneNumber, City, CreditScore, DateJoined, DateOfBirth, DateUpdated, DeathCertificateNumber, EmailAddress, FirstName, Gender, HouseNumber, IDNumber, Income, LastName, LifeStatus, MaritalStatus, MemberID, MembershipStatus, Occupation, PhoneNumber, PostalCode, Province, StreetName, StreetNumber, Surburb FROM MEMBER WHERE (MembershipStatus = 'Inactive') OR (MembershipStatus = 'Suspended') OR (MembershipStatus = 'Cancelled')";
             this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[4] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[4].Connection = this.Connection;
