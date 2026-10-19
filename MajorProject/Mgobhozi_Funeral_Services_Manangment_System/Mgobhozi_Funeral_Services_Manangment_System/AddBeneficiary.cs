@@ -86,7 +86,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnDone_Click(object sender, EventArgs e)
         {
-           
             if (!validateBen()) return;
             if (!validateForm()) return;
 
@@ -97,24 +96,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("Beneficiary added successfully!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-               
-                bool stillHasRoom = validateNumBen();
-
-                if (stillHasRoom)
+             
+                int benCount = (int)memberbeneficiaryTableAdapter1.countBeneficiary(memberID);
+                if (benCount == 1)
                 {
-                   
-                    DialogResult addAnother = MessageBox.Show(
-                        "Would you like to add another beneficiary?",
-                        "Add Another", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                    if (addAnother == DialogResult.Yes)
-                    {
-                        ClearForm();
-                        return;   
-                    }
                     if (sendemail())
                     {
-                        MessageBox.Show("Confirmation email sent successfully!", "Email Sent",
+                        MessageBox.Show("Confirmation email with the member card sent successfully!", "Email Sent",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
@@ -122,11 +110,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         MessageBox.Show("Failed to send confirmation email.", "Email Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
+                }
+
+                if (validateNumBen()) 
+                {
+                    DialogResult addAnother = MessageBox.Show(
+                        "Would you like to add another beneficiary?",
+                        "Add Another", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                    if (addAnother == DialogResult.Yes)
+                    {
+                        ClearForm();
+                        return;
+                    }
+
                     MessageBox.Show("Beneficiary registration complete. Returning to member details.", "Done",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 AskAboutDependents();
-               
             }
             catch (Exception ex)
             {
@@ -135,7 +136,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-       
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!validateForm()) return;
@@ -448,14 +448,30 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (memberID <= 0) return false;
                 policyTableAdapter1.FillPolicyByID(dSet1.POLICY, memberID);
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, memberID);
-                string idNumber = dSet1.MEMBER.Rows[0][12].ToString();
+
                 string toEmail = dSet1.MEMBER.Rows[0][4].ToString();
                 string policyNumber = dSet1.POLICY.Rows[0][0].ToString();
                 policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, (int)dSet1.POLICY.Rows[0][2]);
                 string policyName = dSet1.POLICYTYPE.Rows[0][1].ToString();
                 string startDate = dSet1.POLICY.Rows[0][5].ToString();
-                EmailService.SendWelcomeEmail(toEmail, lblMemberDetails.Text, policyNumber,policyName,startDate);
-                return true;
+
+                var member = dSet1.MEMBER[0];
+                string memberFullName = member.FirstName + " " + member.LastName;
+
+                // Build the member card. If that fails, the welcome email still goes out without it.
+                byte[] cardPng = null;
+                try
+                {
+                    cardPng = MemberCardGenerator.CreatePng(int.Parse(policyNumber), memberFullName, policyName);
+                }
+                catch (Exception cardEx)
+                {
+                    MessageBox.Show("The member card could not be created, so the welcome email will be sent without it:\n\n"
+                        + cardEx.Message, "Member Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+
+                // Greet by name only (lblMemberDetails.Text also contains the ID number)
+                return EmailService.SendWelcomeEmail(toEmail, memberFullName, policyNumber, policyName, startDate, cardPng);
             }
             catch (Exception ex)
             {

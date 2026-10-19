@@ -1,5 +1,7 @@
 ﻿using MgobhoziFuneralServices;
 using System;
+using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -8,16 +10,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public partial class AddPayment : Form
     {
-     
+
         private const decimal PenaltyRate = 0.05m;
         private MemberStatusView _statusPanel = null;
-        
+
         private string _selectedPolicyNumber = "";
         private decimal _premiumAmount = 0m;
         private string _mode;
         private int currentPayID;
 
- 
+
         public AddPayment(string mode)
         {
             InitializeComponent();
@@ -27,12 +29,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void AddPayment_Load(object sender, EventArgs e)
         {
-            
+
             ConfigureFormForMode();
             InitialiseDropdowns();
             InitialiseDates();
             GenerateIdentifiers();
-         
+
             this.BeginInvoke(new Action(() =>
             {
                 CenterGroupBox();
@@ -43,16 +45,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             SetFormEnabled(false);
             this.FormClosed += (s, ev) =>
-             {
+            {
                 if (_statusPanel != null && !_statusPanel.IsDisposed)
-                   _statusPanel.Close();
-           };
+                    _statusPanel.Close();
+            };
         }
         private void CenterGroupBox()
         {
             groupBox1.Left = (this.ClientSize.Width - groupBox1.Width) / 2;
-            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2-70;
-      
+            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2 - 70;
+
         }
 
         private void ConfigureFormForMode()
@@ -65,10 +67,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnClear.Visible = true;
                     btnCancelUpdate.Visible = false;
                     btnSearch.Visible = true;
+                    btnScan.Visible = true;
                     txtPolicyNumber.ReadOnly = false;
                     break;
 
-                
+
 
                 case "View":
                     lblSubTitle.Text = "View payment details.";
@@ -76,14 +79,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     btnClear.Visible = false;
                     btnCancelUpdate.Visible = false;
                     btnSearch.Visible = false;
+                    btnScan.Visible = false;
                     txtPolicyNumber.ReadOnly = true;
                     txtPolicyNumber.Text = "Policy number will appear here";
                     break;
             }
         }
 
-     
-     
+
+
         private void InitialiseDropdowns()
         {
             cmbPaymentMethod.Items.AddRange(
@@ -99,7 +103,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             dtpPaymentDate.Value = DateTime.Today;
 
-            
+
             dtpDueDate.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
 
             dtpPaymentPeriod.Value = DateTime.Today;
@@ -111,7 +115,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPaymentReferenceNumber.Text = GenerateReferenceNumber();
         }
 
-  
+
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string input = txtPolicyNumber.Text.Trim();
@@ -134,34 +138,90 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
+        // ── Scan a member card ───────────────────────────────────────────────
+        // The QR code holds a POLICY number, but this form looks members up by
+        // MEMBER ID. So the scan first finds the member, then loads that exact policy.
+        private void btnScan_Click(object sender, EventArgs e)
+        {
+            int? policyNumber = QrScanForm.Scan(this);
+            if (policyNumber == null) return;   // cancelled, or no camera
+
+            try
+            {
+                int? memberId = FindMemberIdByPolicyNumber(policyNumber.Value);
+                if (memberId == null)
+                {
+                    MessageBox.Show("No policy was found for this card. Please check the card or search manually.",
+                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                txtPolicyNumber.Text = memberId.Value.ToString();
+                SimulateMemberFound(memberId.Value.ToString(), policyNumber.Value);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not look up the scanned card:\n\n" + ex.Message,
+                    "Scan Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private int? FindMemberIdByPolicyNumber(int policyNumber)
+        {
+            using (var conn = new SqlConnection(policyTableAdapter1.Connection.ConnectionString))
+            using (var cmd = new SqlCommand("SELECT MemberID FROM POLICY WHERE PolicyNumber = @PolicyNumber", conn))
+            {
+                cmd.Parameters.Add("@PolicyNumber", SqlDbType.Int).Value = policyNumber;
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+                return (result == null || result == DBNull.Value) ? (int?)null : Convert.ToInt32(result);
+            }
+        }
+
         int MemberID;
         /// <summary>
-        /// Temporary placeholder — populates the member card with dummy data
-        /// so the full form flow can be tested without a database connection.
-        /// Replace the body of this method with a real DB call when ready.
+        /// Looks up a member's policy. Normally uses the first policy row. After a card scan,
+        /// wantedPolicyNumber makes it use the exact policy that is on the card.
         /// </summary>
         /// 
-        private void SimulateMemberFound(string idInput)
+        private void SimulateMemberFound(string idInput, int? wantedPolicyNumber = null)
         {
             policyTableAdapter1.FillPolicyByID(dSet1.POLICY, Convert.ToInt32(idInput));
-            if (dSet1.POLICY.Rows.Count > 0 && dSet1.POLICY.Rows[0][4].ToString()=="Active")
+
+            DataRow policyRow = null;
+            if (dSet1.POLICY.Rows.Count > 0)
             {
-                MemberID = Convert.ToInt32(dSet1.POLICY.Rows[0][1]);
+                if (wantedPolicyNumber.HasValue)
+                {
+                    foreach (DataRow r in dSet1.POLICY.Rows)
+                    {
+                        if (Convert.ToInt32(r[0]) == wantedPolicyNumber.Value) { policyRow = r; break; }
+                    }
+                }
+                else
+                {
+                    policyRow = dSet1.POLICY.Rows[0];
+                }
+            }
+
+            if (policyRow != null && policyRow[4].ToString() == "Active")
+            {
+                MemberID = Convert.ToInt32(policyRow[1]);
                 memberTableAdapter1.FillBySID(dSet1.MEMBER, MemberID);
                 string firstName = dSet1.MEMBER.Rows[0][1].ToString();
                 string lastName = dSet1.MEMBER.Rows[0][2].ToString();
                 string memberID = dSet1.MEMBER.Rows[0][0].ToString();
-                string policyNum = dSet1.POLICY.Rows[0][0].ToString();
-                decimal premium = Convert.ToDecimal(dSet1.POLICY.Rows[0][9]);
-                policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, Convert.ToInt32(dSet1.POLICY.Rows[0][2]));
+                string policyNum = policyRow[0].ToString();
+                decimal premium = Convert.ToDecimal(policyRow[9]);
+                policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, Convert.ToInt32(policyRow[2]));
                 string policyType = dSet1.POLICYTYPE.Rows[0][1].ToString();
-                string policyStatus = dSet1.POLICY.Rows[0][4].ToString();
+                string policyStatus = policyRow[4].ToString();
                 PopulateMemberCard(firstName, lastName, memberID,
                                    policyNum, policyType, policyStatus, premium);
             }
-            else if (dSet1.POLICY.Rows.Count > 0 && dSet1.POLICY.Rows[0][4].ToString() != "Active")
+            else if (policyRow != null)
             {
-                MessageBox.Show("The policy associated with this ID is not active. Please check the ID and try again.", "Inactive Policy", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
+                MessageBox.Show("The policy associated with this ID is not active (status: " + policyRow[4] + "). Please check the ID and try again.", "Inactive Policy", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
             }
             else
             {
@@ -191,7 +251,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             txtPremiumAmount.Text = _premiumAmount.ToString("N2");
             txtStaffID.Text = StaffSession.Current.StaffID.ToString();
 
-           
+
             GenerateIdentifiers();
 
             SetFormEnabled(true);
@@ -223,13 +283,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             if (btnClear.Visible)
                 btnClear.Enabled = enabled;
-                btnClear.Visible = enabled;
+            btnClear.Visible = enabled;
         }
 
 
         private void RecalculateStatusAndPenalty()
         {
-         
+
             bool isLate = DateTime.Today > dtpDueDate.Value.Date;
 
             decimal penalty = (isLate && _premiumAmount > 0)
@@ -246,12 +306,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             decimal totalDue = _premiumAmount + penalty;
 
-         
+
             txtAmountPaid.Text = totalDue.ToString("N2");
             txtAmountPaid.ReadOnly = true;
             txtAmountPaid.BackColor = Color.FromArgb(235, 245, 255);
 
-         
+
             string status = isLate ? "Overdue" : "Paid";
 
             int idx = cmbPaymentStatus.Items.IndexOf(status);
@@ -260,14 +320,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void txtAmountPaid_TextChanged(object sender, EventArgs e)
             => RecalculateStatusAndPenalty();
-        bool sync=false;
+        bool sync = false;
         private void dtpPaymentDate_ValueChanged(object sender, EventArgs e)
             => RecalculateStatusAndPenalty();
 
         private void dtpDueDate_ValueChanged(object sender, EventArgs e)
         {
             RecalculateStatusAndPenalty();
-            if (sync) {
+            if (sync)
+            {
                 return;
             }
             sync = true;
@@ -280,7 +341,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (!ValidateForm()) return;
 
-           
+
             int idx = cmbPaymentStatus.Items.IndexOf("Paid");
             if (idx >= 0) cmbPaymentStatus.SelectedIndex = idx;
 
@@ -292,7 +353,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbPaymentMethod.SelectedItem.ToString(),
                 txtPaymentReferenceNumber.Text,
                 Convert.ToInt32(txtReceiptNumber.Text),
-                "Paid",   
+                "Paid",
                 Convert.ToDecimal(txtPremiumAmount.Text),
                 0,
                 DateTime.Now.ToString("yyyy-MM-dd"),
@@ -302,7 +363,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 dtpPaymentPeriod.Value.ToString("yyyy-MM"));
             if (sendEmailNotification(dSet1.MEMBER.Rows[0][4].ToString(), "Payment Received", "Thank you for your payment."))
             {
-               MessageBox.Show("Email notification sent successfully.", "Email Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Email notification sent successfully.", "Email Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
@@ -334,8 +395,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-                EmailService.SendPaymentReceivedEmail(dSet1.MEMBER.Rows[0][4].ToString(), dSet1.MEMBER.Rows[0][1]+ " "+dSet1.MEMBER.Rows[0][2], txtAmountPaid.Text,dtpPaymentDate.Value.ToString("yyyy-MM-dd"), txtPaymentReferenceNumber.Text);
-                return true;    
+                EmailService.SendPaymentReceivedEmail(dSet1.MEMBER.Rows[0][4].ToString(), dSet1.MEMBER.Rows[0][1] + " " + dSet1.MEMBER.Rows[0][2], txtAmountPaid.Text, dtpPaymentDate.Value.ToString("yyyy-MM-dd"), txtPaymentReferenceNumber.Text);
+                return true;
             }
             catch (Exception ex)
             {
@@ -374,14 +435,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 errorProvider1.SetError(cmbPaymentStatus, "Please select a Payment Status.");
             }
 
-          
+
             if (dtpPaymentDate.Value.Date > DateTime.Today)
             {
                 isValid = false;
                 errorProvider1.SetError(dtpPaymentDate, "Payment Date cannot be in the future.");
             }
 
-          
+
             if (dtpPaymentPeriod.Value.Year > dtpPaymentDate.Value.Year ||
                (dtpPaymentPeriod.Value.Year == dtpPaymentDate.Value.Year &&
                 dtpPaymentPeriod.Value.Month > dtpPaymentDate.Value.Month))
@@ -427,7 +488,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             => "MGO-PAY-" + DateTime.Now.ToString("yyyyMMdd") + "-"
                + new Random().Next(1000, 9999);
 
-     
+
         private void picAvatar_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -440,13 +501,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 g.FillEllipse(w, 18, 8, 22, 22);
 
             using (SolidBrush w = new SolidBrush(Color.White))
-                g.FillEllipse(w, 8, 34, 43, 30);   
+                g.FillEllipse(w, 8, 34, 43, 30);
 
             using (SolidBrush bg = new SolidBrush(Color.FromArgb(21, 101, 192)))
                 g.FillRectangle(bg, 0, 56, 60, 10);
         }
 
-      
+
         private static void ShowWarning(string message)
             => MessageBox.Show(message, "Validation",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -468,12 +529,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (dSet1.PAYMENT.Rows.Count > 0)
             {
                 string currentID = dSet1.PAYMENT.Rows[0][3].ToString();
-                txtAmountPaid.Text = dSet1.PAYMENT.Rows [0][4].ToString();
+                txtAmountPaid.Text = dSet1.PAYMENT.Rows[0][4].ToString();
                 SimulateMemberFound(currentID);
 
             }
         }
-        
+
 
         private void pnlBody_Paint(object sender, PaintEventArgs e)
         {
@@ -492,7 +553,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             Form mdiParent = this.MdiParent;
             if (mdiParent == null) return;
 
-        
+
             System.Windows.Forms.MdiClient mdiClient = null;
             foreach (Control c in mdiParent.Controls)
             {
@@ -507,12 +568,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             int totalW = mdiClient.ClientSize.Width;
             int totalH = mdiClient.ClientSize.Height;
 
-  
+
             this.WindowState = FormWindowState.Normal;
             this.Location = new System.Drawing.Point(0, 0);
             this.Size = new System.Drawing.Size(totalW / 2, totalH);
 
-        
+
             _statusPanel = new MemberStatusView(MemberID);
             _statusPanel.MdiParent = mdiParent;
             _statusPanel.WindowState = FormWindowState.Normal;
@@ -547,7 +608,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             if (sync) return;
             sync = true;
-            dtpDueDate.Value = dtpPaymentPeriod.Value; 
+            dtpDueDate.Value = dtpPaymentPeriod.Value;
             sync = false;
         }
 
@@ -569,7 +630,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         "MEMBER LOOKUP\n" +
         "──────────────\n" +
         "• Member ID *              — Enter the member's ID and click Search\n" +
-        "                             Member name and status will appear below\n\n" +
+        "                             Member name and status will appear below\n" +
+        "• Scan card                — Scan the member's card instead of typing\n\n" +
         "PAYMENT INFORMATION\n" +
         "────────────────────\n" +
         "• Amount Paid (R) *        — Actual amount paid by the member (≥ 0)\n" +

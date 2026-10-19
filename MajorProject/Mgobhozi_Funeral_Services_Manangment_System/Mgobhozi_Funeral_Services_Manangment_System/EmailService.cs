@@ -7,7 +7,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public static class EmailService
     {
-        private const string SenderEmail = "hlongwanemhlonishwa21@gmail.com";
+        private const string SenderEmail = "lungeloemmanuel9@gmail.com";
         private const string SenderName = "Mgobhozi Funeral Services";
         private static readonly string SendGridKey = System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
         public static void DebugCheckKey()
@@ -23,6 +23,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
         public static bool SendEmail(string toEmail, string subject, string body)
         {
+            return SendEmail(toEmail, subject, body, null, null);
+        }
+
+        public static bool SendEmail(string toEmail, string subject, string body, byte[] attachment, string attachmentName)
+        {
             try
             {
                 var client = new SendGridClient(SendGridKey);
@@ -32,6 +37,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 msg.AddTo(new EmailAddress(toEmail));
                 msg.SetSubject(subject);
                 msg.AddContent("text/html", body);
+
+                if (attachment != null && attachment.Length > 0)
+                {
+                    msg.AddAttachment(attachmentName ?? "attachment.png",
+                        Convert.ToBase64String(attachment), "image/png", "attachment");
+                }
 
                 var response = client.SendEmailAsync(msg).Result;
 
@@ -108,47 +119,59 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             <p style='font-family:Segoe UI,Arial,sans-serif;'>Kind regards,<br/>
             <strong>Mgobhozi Funeral Services Team</strong></p>";
 
-        public static bool SendWelcomeEmail(string toEmail, string memberName, string policyNumber, string policy, string dateJoined)
+        public static bool SendWelcomeEmail(string toEmail, string memberName, string policyNumber,
+     string policy, string dateJoined, byte[] cardPng = null)
         {
             string subject = "Welcome to Mgobhozi Funeral Services";
+
+            string cardNote = cardPng == null ? "" : @"
+        <p style='font-family:Segoe UI,Arial,sans-serif;'>
+            Your <strong>member card</strong> is attached to this email. Save the image on
+            your phone and show it at the branch when you make a payment or an enquiry.
+            Please keep it private and do not share it with anyone.
+        </p>";
+
             string content = Header("Member Registration Confirmation")
                 + $@"<div style='padding:24px;'>
-            {Greeting(memberName)}
-            <p style='font-family:Segoe UI,Arial,sans-serif;'>
-                Welcome to <strong>Mgobhozi Funeral Services</strong>.
-                Your membership has been successfully registered. Below are your
-                policy details — please keep this email for your records.
-            </p>
+    {Greeting(memberName)}
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        Welcome to <strong>Mgobhozi Funeral Services</strong>.
+        Your membership has been successfully registered. Below are your
+        policy details — please keep this email for your records.
+    </p>
 
-            {InfoBox("Policy Number", policyNumber)}
-            {InfoBox("Policy Type", policy)}
-            {InfoBox("Date Joined", dateJoined)}
+    {InfoBox("Policy Number", policyNumber)}
+    {InfoBox("Policy Type", policy)}
+    {InfoBox("Date Joined", dateJoined)}
 
-            <p style='font-family:Segoe UI,Arial,sans-serif;'>
-                <strong>What you need to know:</strong>
-            </p>
-            <ul style='font-family:Segoe UI,Arial,sans-serif; line-height:1.6;'>
-                <li>Your policy number is required for any claim, payment query, or
-                    correspondence with us — please quote it every time.</li>
-                <li>There is usually a waiting period of 6 months before claims can be made on a
-                    new policy. Contact your branch to confirm the waiting period
-                    that applies to your policy type.</li>
-                <li>Keep your monthly premiums up to date — a lapsed policy may
-                    affect your cover and any claim submitted.</li>
-                <li>Make sure your nominated beneficiaries and their contact
-                    details are correct and up to date at your branch.</li>
-                <li>Keep your ID document, proof of address, and this confirmation
-                    email somewhere safe — they'll be needed when a claim is filed.</li>
-            </ul>
+    {cardNote}
 
-            <p style='font-family:Segoe UI,Arial,sans-serif;'>
-                If any of your details are incorrect, or if you have questions about
-                your cover, premiums, or how to claim, please contact your nearest
-                branch as soon as possible.
-            </p>
-            {Regards()}
-        </div>";
-            return SendEmail(toEmail, subject, Body(content));
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        <strong>What you need to know:</strong>
+    </p>
+    <ul style='font-family:Segoe UI,Arial,sans-serif; line-height:1.6;'>
+        <li>Your policy number is required for any claim, payment query, or
+            correspondence with us — please quote it every time.</li>
+        <li>There is usually a waiting period of 6 months before claims can be made on a
+            new policy. Contact your branch to confirm the waiting period
+            that applies to your policy type.</li>
+        <li>Keep your monthly premiums up to date — a lapsed policy may
+            affect your cover and any claim submitted.</li>
+        <li>Make sure your nominated beneficiaries and their contact
+            details are correct and up to date at your branch.</li>
+        <li>Keep your ID document, proof of address, and this confirmation
+            email somewhere safe — they'll be needed when a claim is filed.</li>
+    </ul>
+
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        If any of your details are incorrect, or if you have questions about
+        your cover, premiums, or how to claim, please contact your nearest
+        branch as soon as possible.
+    </p>
+    {Regards()}
+</div>";
+
+            return SendEmail(toEmail, subject, Body(content), cardPng, "MemberCard-" + policyNumber + ".png");
         }
         public static bool SendSuspiciousLoginEmail(string toEmail, string staffName, string username, DateTime attemptTime)
         {
