@@ -919,6 +919,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.policytypeTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.POLICYTYPETableAdapter();
             this.paymentTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.PAYMENTTableAdapter();
             this.claimTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.CLAIMTableAdapter();
+            this.btnScan = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlBody.SuspendLayout();
             this.grpEligibility.SuspendLayout();
@@ -1406,6 +1407,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             this.grpSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpSearch.BackColor = System.Drawing.Color.White;
+            this.grpSearch.Controls.Add(this.btnScan);
             this.grpSearch.Controls.Add(this.lblPolicyNo);
             this.grpSearch.Controls.Add(this.txtPolicyNumber);
             this.grpSearch.Controls.Add(this.lblOr);
@@ -1614,6 +1616,24 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             // 
             this.claimTableAdapter1.ClearBeforeFill = true;
             // 
+            // btnScan
+            // 
+            this.btnScan.BackColor = System.Drawing.Color.Blue;
+            this.btnScan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnScan.FlatAppearance.BorderSize = 0;
+            this.btnScan.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(38)))), ((int)(((byte)(71)))));
+            this.btnScan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(33)))), ((int)(((byte)(62)))));
+            this.btnScan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnScan.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnScan.ForeColor = System.Drawing.Color.White;
+            this.btnScan.Location = new System.Drawing.Point(759, 43);
+            this.btnScan.Name = "btnScan";
+            this.btnScan.Size = new System.Drawing.Size(81, 34);
+            this.btnScan.TabIndex = 4;
+            this.btnScan.Text = "SCAN";
+            this.btnScan.UseVisualStyleBackColor = false;
+            this.btnScan.Click += new System.EventHandler(this.btnScan_Click);
+            // 
             // PolicyLookup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -1709,5 +1729,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private DSetTableAdapters.PAYMENTTableAdapter paymentTableAdapter1;
         private DSetTableAdapters.CLAIMTableAdapter claimTableAdapter1;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Button btnScan;
     }
 }
