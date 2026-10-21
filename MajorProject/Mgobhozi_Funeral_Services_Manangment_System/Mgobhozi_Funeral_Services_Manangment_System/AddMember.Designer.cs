@@ -68,6 +68,7 @@
             this.cmbLifeStatus = new System.Windows.Forms.ComboBox();
             this.lblDateJoined = new System.Windows.Forms.Label();
             this.grpAddress = new System.Windows.Forms.GroupBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -96,7 +97,7 @@
             this.dSet1 = new Mgobhozi_Funeral_Services_Manangment_System.DSet();
             this.memberTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.MEMBERTableAdapter();
             this.notificationTableAdapter1 = new Mgobhozi_Funeral_Services_Manangment_System.DSetTableAdapters.NOTIFICATIONTableAdapter();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnGenerateCard = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlStatusBar.SuspendLayout();
@@ -111,6 +112,7 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(20)))), ((int)(((byte)(50)))));
+            this.pnlHeader.Controls.Add(this.btnGenerateCard);
             this.pnlHeader.Controls.Add(this.linkLabel1);
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -805,6 +807,16 @@
             this.grpAddress.Text = "*";
             this.grpAddress.Enter += new System.EventHandler(this.grpAddress_Enter);
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(436, 392);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 24;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // label14
             // 
             this.label14.AutoSize = true;
@@ -1084,15 +1096,20 @@
             // 
             this.notificationTableAdapter1.ClearBeforeFill = true;
             // 
-            // button1
+            // btnGenerateCard
             // 
-            this.button1.Location = new System.Drawing.Point(436, 392);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 24;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.btnGenerateCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(100)))), ((int)(((byte)(60)))));
+            this.btnGenerateCard.FlatAppearance.BorderSize = 0;
+            this.btnGenerateCard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGenerateCard.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnGenerateCard.ForeColor = System.Drawing.Color.White;
+            this.btnGenerateCard.Location = new System.Drawing.Point(1110, 12);
+            this.btnGenerateCard.Name = "btnGenerateCard";
+            this.btnGenerateCard.Size = new System.Drawing.Size(83, 42);
+            this.btnGenerateCard.TabIndex = 7;
+            this.btnGenerateCard.Text = "Generate Card";
+            this.btnGenerateCard.UseVisualStyleBackColor = false;
+            this.btnGenerateCard.Click += new System.EventHandler(this.btnGenerateCard_Click);
             // 
             // AddMember
             // 
@@ -1214,5 +1231,6 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnGenerateCard;
     }
 }

@@ -200,6 +200,7 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="EmailService.cs" />
+    <Compile Include="MemberCardForm1.cs" />
     <Compile Include="MemberCardGenerator.cs" />
     <Compile Include="MemberDetails.cs">
       <SubType>Form</SubType>

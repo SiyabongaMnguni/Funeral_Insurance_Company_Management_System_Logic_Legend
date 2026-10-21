@@ -12,10 +12,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     /// <summary>
     /// Webcam scanner for the member card QR code. Reusable from any form:
     ///
-    ///     int? policyNumber = QrScanForm.Scan(this);
-    ///     if (policyNumber == null) return;   // cancelled or no camera
+    ///     QrScanResult scan = QrScanForm.Scan(this);
+    ///     if (scan == null) return;   // cancelled or no camera
     ///
-    /// Only a QR code issued by the web portal (valid signature) is accepted.
+    ///     if (scan.Kind == QrKind.Member) { /* scan.Number is the member ID */ }
+    ///     else                            { /* older card: scan.Number is a policy number */ }
+    ///
+    /// Only a QR code issued by Mgobhozi (valid signature) is accepted.
     /// The form is built in code and every graphic is drawn with GDI+, so there
     /// is no designer file and no image files to add to the project.
     /// </summary>
@@ -67,8 +70,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private int _scanDir = 1;
         private DateTime _statusResetAt = DateTime.MinValue;
 
-        /// <summary>The verified policy number once a valid card has been scanned.</summary>
-        public int PolicyNumber { get; private set; }
+        /// <summary>What the verified card contained, once a valid card has been scanned.</summary>
+        public QrScanResult Scanned { get; private set; }
 
         public QrScanForm()
         {
@@ -181,14 +184,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         /// <summary>
-        /// Opens the scanner. Returns the verified policy number, or null if the
+        /// Opens the scanner. Returns what the verified card contained, or null if the
         /// user cancelled or no camera could be used.
         /// </summary>
-        public static int? Scan(IWin32Window owner)
+        public static QrScanResult Scan(IWin32Window owner)
         {
             using (var form = new QrScanForm())
             {
-                return form.ShowDialog(owner) == DialogResult.OK ? (int?)form.PolicyNumber : null;
+                return form.ShowDialog(owner) == DialogResult.OK ? form.Scanned : null;
             }
         }
 
@@ -209,7 +212,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (_devices.Count == 0)
             {
                 _placeholderText = "No camera detected";
-                SetStatus("No camera found. Connect a webcam, or type the policy number instead.", StatusKind.Error);
+                SetStatus("No camera found. Connect a webcam, or type the number instead.", StatusKind.Error);
                 cmbCamera.Enabled = false;
                 picPreview.Invalidate();
                 return;
@@ -264,11 +267,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 if (result != null)
                 {
-                    int policyNumber;
-                    if (QrPayload.TryParse(result.Text, out policyNumber))
+                    QrScanResult scanned;
+                    if (QrPayload.TryParse(result.Text, out scanned))
                     {
                         _done = true;
-                        PolicyNumber = policyNumber;
+                        Scanned = scanned;
                         SafeInvoke(() =>
                         {
                             DialogResult = DialogResult.OK;
@@ -531,19 +534,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
             path.CloseFigure();
             return path;
-        }
-
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // QrScanForm
-            // 
-            this.ClientSize = new System.Drawing.Size(284, 261);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Name = "QrScanForm";
-            this.ResumeLayout(false);
-
         }
     }
 }

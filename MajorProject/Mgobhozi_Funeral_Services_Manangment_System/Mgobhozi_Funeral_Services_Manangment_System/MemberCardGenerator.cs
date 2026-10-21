@@ -9,15 +9,16 @@ using System.IO;
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     /// <summary>
-    /// Draws the member card image: name, plan, policy number and the signed QR code.
+    /// Draws the member card image: name, member number and the signed QR code.
+    /// The card holds the member ID, so it keeps working when the member changes plan.
     /// Everything happens on the staff PC, so no member data goes to an outside service.
     ///
-    ///     using (Bitmap card = MemberCardGenerator.Create(policyNumber, "Sipho Dlamini", "Standard Family Cover"))
+    ///     using (Bitmap card = MemberCardGenerator.Create(memberId, "Sipho Dlamini"))
     ///         card.Save(path, ImageFormat.Png);
     ///
     /// or, to attach to an email without saving a file:
     ///
-    ///     byte[] png = MemberCardGenerator.CreatePng(policyNumber, name, plan);
+    ///     byte[] png = MemberCardGenerator.CreatePng(memberId, name);
     /// </summary>
     public static class MemberCardGenerator
     {
@@ -28,7 +29,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private const int CardWidth = 640;
         private const int CardHeight = 360;
 
-        public static Bitmap Create(int policyNumber, string memberName, string planName)
+        public static Bitmap Create(int memberId, string memberName)
         {
             var card = new Bitmap(CardWidth, CardHeight);
 
@@ -53,24 +54,23 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 using (var grey = new SolidBrush(GreyText))
                 using (var labelFont = new Font("Segoe UI", 9))
                 using (var nameFont = new Font("Segoe UI", 18, FontStyle.Bold))
-                using (var planFont = new Font("Segoe UI", 12))
+                using (var noteFont = new Font("Segoe UI", 10))
                 using (var numberFont = new Font("Consolas", 26, FontStyle.Bold))
                 using (var fmt = new StringFormat { Trimming = StringTrimming.EllipsisCharacter })
                 {
                     var nameBox = new RectangleF(24, 100, 340, 36);
-                    var planBox = new RectangleF(24, 140, 340, 24);
 
                     g.DrawString("MEMBER", labelFont, grey, 24, 84);
                     g.DrawString(memberName ?? "", nameFont, dark, nameBox, fmt);
-                    g.DrawString(planName ?? "", planFont, grey, planBox, fmt);
+                    g.DrawString("Valid for any plan you hold with us.", noteFont, grey, 24, 142);
 
-                    g.DrawString("POLICY NUMBER", labelFont, grey, 24, 200);
-                    g.DrawString(policyNumber.ToString(), numberFont, dark, 22, 218);
+                    g.DrawString("MEMBER NUMBER", labelFont, grey, 24, 200);
+                    g.DrawString(memberId.ToString(), numberFont, dark, 22, 218);
                 }
 
-                // QR code (right side). The plain number above is the fallback if a scan fails.
+                // QR code (right side). The plain number on the left is the fallback if a scan fails.
                 using (var generator = new QRCodeGenerator())
-                using (QRCodeData data = generator.CreateQrCode(QrPayload.Build(policyNumber), QRCodeGenerator.ECCLevel.Q))
+                using (QRCodeData data = generator.CreateQrCode(QrPayload.BuildMember(memberId), QRCodeGenerator.ECCLevel.Q))
                 using (var qr = new QRCode(data))
                 using (Bitmap qrBitmap = qr.GetGraphic(10, Color.Black, Color.White, true))
                 {
@@ -90,9 +90,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return card;
         }
 
-        public static byte[] CreatePng(int policyNumber, string memberName, string planName)
+        public static byte[] CreatePng(int memberId, string memberName)
         {
-            using (Bitmap card = Create(policyNumber, memberName, planName))
+            using (Bitmap card = Create(memberId, memberName))
             using (var ms = new MemoryStream())
             {
                 card.Save(ms, ImageFormat.Png);

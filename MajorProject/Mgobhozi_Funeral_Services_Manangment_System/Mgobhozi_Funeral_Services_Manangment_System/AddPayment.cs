@@ -139,25 +139,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ── Scan a member card ───────────────────────────────────────────────
-        // The QR code holds a POLICY number, but this form looks members up by
-        // MEMBER ID. So the scan first finds the member, then loads that exact policy.
+        // Current cards hold the MEMBER ID, which is what this form searches by.
+        // Older cards hold a policy number, so for those the member is found first
+        // and that exact policy is loaded.
         private void btnScan_Click(object sender, EventArgs e)
         {
-            int? policyNumber = QrScanForm.Scan(this);
-            if (policyNumber == null) return;   // cancelled, or no camera
+            QrScanResult scan = QrScanForm.Scan(this);
+            if (scan == null) return;   // cancelled, or no camera
 
             try
             {
-                int? memberId = FindMemberIdByPolicyNumber(policyNumber.Value);
-                if (memberId == null)
+                int memberId;
+                int? wantedPolicy = null;
+
+                if (scan.Kind == QrKind.Member)
                 {
-                    MessageBox.Show("No policy was found for this card. Please check the card or search manually.",
-                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
+                    memberId = scan.Number;
+                }
+                else
+                {
+                    int? found = FindMemberIdByPolicyNumber(scan.Number);
+                    if (found == null)
+                    {
+                        MessageBox.Show("No policy was found for this card. Please check the card or search manually.",
+                            "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    memberId = found.Value;
+                    wantedPolicy = scan.Number;
                 }
 
-                txtPolicyNumber.Text = memberId.Value.ToString();
-                SimulateMemberFound(memberId.Value.ToString(), policyNumber.Value);
+                txtPolicyNumber.Text = memberId.ToString();
+                SimulateMemberFound(memberId.ToString(), wantedPolicy);
             }
             catch (Exception ex)
             {
@@ -179,9 +192,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         int MemberID;
+
         /// <summary>
-        /// Looks up a member's policy. Normally uses the first policy row. After a card scan,
-        /// wantedPolicyNumber makes it use the exact policy that is on the card.
+        /// Looks up a member's policy. It uses the member's current Active policy (the one with
+        /// the latest start date), so a Scheduled policy from a plan change is never picked by mistake.
+        /// wantedPolicyNumber is only used for older cards that hold a policy number.
         /// </summary>
         /// 
         private void SimulateMemberFound(string idInput, int? wantedPolicyNumber = null)
@@ -189,19 +204,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             policyTableAdapter1.FillPolicyByID(dSet1.POLICY, Convert.ToInt32(idInput));
 
             DataRow policyRow = null;
-            if (dSet1.POLICY.Rows.Count > 0)
+            if (wantedPolicyNumber.HasValue)
             {
-                if (wantedPolicyNumber.HasValue)
+                foreach (DataRow r in dSet1.POLICY.Rows)
                 {
-                    foreach (DataRow r in dSet1.POLICY.Rows)
-                    {
-                        if (Convert.ToInt32(r[0]) == wantedPolicyNumber.Value) { policyRow = r; break; }
-                    }
+                    if (Convert.ToInt32(r[0]) == wantedPolicyNumber.Value) { policyRow = r; break; }
                 }
-                else
-                {
-                    policyRow = dSet1.POLICY.Rows[0];
-                }
+            }
+            else
+            {
+                policyRow = PickCurrentPolicy(dSet1.POLICY);
             }
 
             if (policyRow != null && policyRow[4].ToString() == "Active")
@@ -228,6 +240,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBox.Show("No policy found for the given ID. Please try again.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
             }
 
+        }
+
+        // The Active policy with the latest start date; if there is none, the first row
+        // (so the "not active" message can still show its status). Null if there are no rows.
+        private static DataRow PickCurrentPolicy(DataTable policies)
+        {
+            DataRow best = null;
+            foreach (DataRow r in policies.Rows)
+            {
+                if (r[4].ToString() != "Active") continue;
+                if (best == null || Convert.ToDateTime(r[5]) > Convert.ToDateTime(best[5])) best = r;
+            }
+            if (best != null) return best;
+            return policies.Rows.Count > 0 ? policies.Rows[0] : null;
         }
 
         private void PopulateMemberCard(

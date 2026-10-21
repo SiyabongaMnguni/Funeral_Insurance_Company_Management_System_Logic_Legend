@@ -13,10 +13,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly string _mode;
         private int id;
 
-      
+
         private const int MIN_AGE = 18;
-        private const int MAX_AGE_STANDARD = 65;   
-        private const int MAX_AGE_EXTENDED = 74;   
+        private const int MAX_AGE_STANDARD = 65;
+        private const int MAX_AGE_EXTENDED = 74;
 
         public AddMember(string type)
         {
@@ -32,7 +32,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 cmbLifeStatus.Items.AddRange(new object[] { "Alive", "Deceased" });
                 cmbMembershipStatus.Items.AddRange(new object[] { "Active", "Inactive", "Suspended" });
             }
-            
+
             this.Resize += (s, e) => PositionRightButtons();
         }
 
@@ -49,7 +49,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnSave.Visible = false;
                 btnNext.Visible = true;
                 btnEditPolicy.Visible = false;
-           
+                btnGenerateCard.Visible = false;
+
             }
             else
             {
@@ -60,13 +61,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 btnNext.Visible = false;
                 txtFirstName.ReadOnly = true;
                 txtLastName.ReadOnly = true;
-                maskID.ReadOnly= true;
+                maskID.ReadOnly = true;
+                btnGenerateCard.Visible = true;
 
             }
 
             PositionRightButtons();
 
-         
+
             maskID.TextChanged += MaskID_TextChanged;
         }
 
@@ -78,14 +80,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (btnSave.Visible) btnSave.Location = new Point(rightEdge - btnSave.Width, top);
         }
 
-       
+
         private string GetRawID()
         {
             string raw = maskID.Text.Replace(" ", "").Replace("_", "");
             return raw.Length == 13 ? raw : null;
         }
 
-      
+
         private static DateTime? ParseDOBFromID(string id13)
         {
             if (id13 == null || id13.Length < 6) return null;
@@ -94,7 +96,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!int.TryParse(id13.Substring(2, 2), out int mm)) return null;
             if (!int.TryParse(id13.Substring(4, 2), out int dd)) return null;
 
-          
+
             int century = (yy <= DateTime.Now.Year % 100) ? 2000 : 1900;
             int fullYear = century + yy;
 
@@ -108,14 +110,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-        
+
         private static bool LuhnCheck(string id13)
         {
             int total = 0;
             for (int i = 0; i < 13; i++)
             {
                 int digit = id13[i] - '0';
-                if (i % 2 == 1)          
+                if (i % 2 == 1)
                 {
                     digit *= 2;
                     if (digit > 9) digit -= 9;
@@ -247,7 +249,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
- 
+
             if (Regex.IsMatch(digits, @"^(\d)\1{9}$"))
             {
                 reason = "Phone number cannot be all the same digit (e.g. 0000000000).";
@@ -266,19 +268,19 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return false;
             }
 
-           
+
             int prefix2 = int.Parse(digits.Substring(1, 1));
-         
+
             if (digits.StartsWith("00"))
             {
                 reason = "Invalid phone prefix — '00' is not a valid SA number start.";
                 return false;
             }
 
-            return true;   
+            return true;
         }
 
-     
+
         private static bool IsValidName(string name, out string reason)
         {
             reason = "";
@@ -319,7 +321,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (first == null) first = c;
             }
 
-         
+
             if (!IsValidName(txtFirstName.Text, out string fnReason))
                 Flag(txtFirstName, fnReason);
 
@@ -346,7 +348,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
                 else
                 {
-                 
+
                     DateTime pickerDOB = dtpDOB.Value.Date;
                     if (parsedDOB.Value.Date != pickerDOB)
                     {
@@ -357,7 +359,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     }
                     else
                     {
-                     
+
                         int age = CalculateAge(parsedDOB.Value);
 
                         if (age < MIN_AGE)
@@ -372,13 +374,13 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                         }
                         else if (age > MAX_AGE_STANDARD)
                         {
-                      
+
                             errorProvider1.SetError(maskID,
                                 $"Member is {age} years old (standard limit is {MAX_AGE_STANDARD}). " +
                                 $"Only extended-cover plans (up to age {MAX_AGE_EXTENDED}) are available.");
-                            
+
                         }
-                        
+
                     }
                 }
             }
@@ -386,12 +388,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (dtpDOB.Value.Date > DateTime.Today)
                 Flag(dtpDOB, "Date of Birth cannot be in the future.");
 
-       
+
             if (cmbGender.SelectedIndex < 0) Flag(cmbGender, "Select a gender.");
             if (cmbMaritalStatus.SelectedIndex < 0) Flag(cmbMaritalStatus, "Select marital status.");
             if (cmbEmploymentStatus.SelectedIndex < 0) Flag(cmbEmploymentStatus, "Select employment status.");
 
-       
+
             if (!IsValidSAPhoneNumber(maskPhone.Text, out string phoneReason))
                 Flag(maskPhone, phoneReason);
 
@@ -400,21 +402,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             {
                 if (!IsValidSAPhoneNumber(maskAltPhone.Text, out string altReason))
                     errorProvider1.SetError(maskAltPhone, altReason);
-               
+
             }
 
-      
+
             if (string.IsNullOrWhiteSpace(txtEmail.Text) ||
                 !Regex.IsMatch(txtEmail.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
             {
                 Flag(txtEmail, "Enter a valid email address (e.g. name@example.com).");
             }
 
-        
+
             if (cmbMembershipStatus.SelectedIndex < 0) Flag(cmbMembershipStatus, "Select membership status.");
             if (cmbLifeStatus.SelectedIndex < 0) Flag(cmbLifeStatus, "Select life status.");
 
-          
+
             if (comboProvince.SelectedIndex < 0) Flag(comboProvince, "Select a province.");
             if (string.IsNullOrEmpty(cmbSuburb.Text)) Flag(cmbSuburb, "Select a suburb.");
 
@@ -433,7 +435,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             if (!Regex.IsMatch(txtPostalCode.Text.Trim(), @"^\d{4}$"))
                 Flag(txtPostalCode, "Postal code must be exactly 4 digits.");
 
-           
+
             if (!decimal.TryParse(txtIncome.Text.Trim(), out decimal income) || income < 0)
                 Flag(txtIncome, "Enter a valid monthly income (e.g. 5000.00).");
 
@@ -444,8 +446,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return isValid;
         }
 
-      
-        
+
+
         private async Task<bool> SaveNewMember()
         {
             try
@@ -509,12 +511,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             }
         }
 
-   
+
 
         private async void btnNext_Click(object sender, EventArgs e)
         {
             if (!ValidateForm()) return;
-            if(isAvailableID() == false)
+            if (isAvailableID() == false)
             {
                 MessageBox.Show("The ID Number entered is already registered to another member. Please use a different ID Number.", "Duplicate ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 maskID.Focus();
@@ -574,10 +576,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             bool success = await SaveNewMember();
             if (success)
             {
-               
+
                 if (sendUpdateNotification())
                 {
-              
+
                     MessageBox.Show("Member details updated and notification sent successfully.");
                 }
                 else
@@ -585,8 +587,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     MessageBox.Show("Member details updated, but failed to send notification.", "Partial Success",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
-                    MessageBox.Show("Member details saved successfully.", "Saved",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Member details saved successfully.", "Saved",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearForm();
                 this.Close();
             }
@@ -614,7 +616,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         private void btnClear_Click(object sender, EventArgs e) => ClearForm();
 
-      
+
         private bool sendUpdateNotification()
         {
             try
@@ -733,8 +735,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             errorProvider1.Clear();
         }
 
-  
-  
+
+
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -782,7 +784,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-     
+
         private void lblTitle_Click(object sender, EventArgs e) { }
         private void grpContact_Enter(object sender, EventArgs e) { }
         private void grpAddress_Enter(object sender, EventArgs e) { }
@@ -799,6 +801,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             catch (Exception ex)
             {
                 MessageBox.Show($"Error occurred: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnGenerateCard_Click(object sender, EventArgs e)
+        {
+            try
+            {
+             
+             MemberCardForm1.ShowCard(this,id, txtFirstName.Text + "  " + txtLastName.Text, txtEmail.Text);
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error generating member card: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

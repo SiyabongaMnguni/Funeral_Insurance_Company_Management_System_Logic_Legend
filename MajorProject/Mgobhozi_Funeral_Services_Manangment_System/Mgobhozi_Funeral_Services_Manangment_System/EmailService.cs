@@ -10,6 +10,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private const string SenderEmail = "lungeloemmanuel9@gmail.com";
         private const string SenderName = "Mgobhozi Funeral Services";
         private static readonly string SendGridKey = System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
+
         public static void DebugCheckKey()
         {
             if (string.IsNullOrEmpty(SendGridKey))
@@ -21,6 +22,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 System.Windows.Forms.MessageBox.Show("Key starts with: " + SendGridKey.Substring(0, Math.Min(10, SendGridKey.Length)));
             }
         }
+
         public static bool SendEmail(string toEmail, string subject, string body)
         {
             return SendEmail(toEmail, subject, body, null, null);
@@ -119,6 +121,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             <p style='font-family:Segoe UI,Arial,sans-serif;'>Kind regards,<br/>
             <strong>Mgobhozi Funeral Services Team</strong></p>";
 
+        // ---------------------------------------------------------------------
+        // WELCOME EMAIL (card optional, unchanged behaviour)
+        // ---------------------------------------------------------------------
         public static bool SendWelcomeEmail(string toEmail, string memberName, string policyNumber,
      string policy, string dateJoined, byte[] cardPng = null)
         {
@@ -171,8 +176,87 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     {Regards()}
 </div>";
 
-            return SendEmail(toEmail, subject, Body(content), cardPng, "MemberCard-" + policyNumber + ".png");
+            return SendEmail(toEmail, subject, Body(content), cardPng, "MemberCard.png");
         }
+
+        // ---------------------------------------------------------------------
+        // NEW: Standalone "here is your member card" email
+        // Use this for: lost card, re-issue, first-issue to an existing member,
+        // or any time staff press "Email to member" on MemberCardForm.
+        // ---------------------------------------------------------------------
+        public static bool SendMemberCardEmail(string toEmail, string memberName, byte[] cardPng)
+        {
+            if (cardPng == null || cardPng.Length == 0)
+            {
+                System.Windows.Forms.MessageBox.Show(
+                    "No card image was supplied, so the email was not sent.",
+                    "Email Error",
+                    System.Windows.Forms.MessageBoxButtons.OK,
+                    System.Windows.Forms.MessageBoxIcon.Warning);
+                return false;
+            }
+
+            string subject = "Your Member Card — Mgobhozi Funeral Services";
+
+            string content = Header("Member Card")
+                + $@"<div style='padding:24px;'>
+    {Greeting(memberName)}
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        Please find your <strong>member card</strong> attached to this email.
+        Save the image on your phone and show it at the branch when you
+        make a payment, an enquiry, or a claim.
+    </p>
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        <strong>Keep it private.</strong> Do not share this card with anyone.
+        If you believe someone else has a copy, contact your nearest branch
+        so we can cancel it and issue a new one.
+    </p>
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        If you did not request this card, or you are not the member named in
+        the attachment, please ignore this email and contact your branch.
+    </p>
+    {Regards()}
+</div>";
+
+            return SendEmail(toEmail, subject, Body(content), cardPng, "MemberCard.png");
+        }
+
+        // ---------------------------------------------------------------------
+        // NEW: Lost / stolen card re-issue confirmation (no attachment)
+        // Use when a member reports a lost card BEFORE you send the new one.
+        // ---------------------------------------------------------------------
+        public static bool SendLostCardReportedEmail(string toEmail, string memberName,
+            string memberId, string reportedDate)
+        {
+            string subject = "Lost Member Card Reported — Mgobhozi Funeral Services";
+
+            string content = Header("Lost Card Report")
+                + $@"<div style='padding:24px;'>
+    {Greeting(memberName)}
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        We have recorded that your member card was reported lost or stolen.
+        The old card is now <strong>cancelled</strong> and can no longer be
+        used at any branch.
+    </p>
+    {InfoBox("Member Number", memberId)}
+    {InfoBox("Date Reported", reportedDate)}
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        A replacement card will be sent to you separately. When it arrives,
+        destroy or delete any copy of the old card you still have.
+    </p>
+    <p style='font-family:Segoe UI,Arial,sans-serif;'>
+        If you did not report a lost card, please contact your nearest
+        branch immediately.
+    </p>
+    {Regards()}
+</div>";
+
+            return SendEmail(toEmail, subject, Body(content));
+        }
+
+        // ---------------------------------------------------------------------
+        // Existing notification emails (unchanged)
+        // ---------------------------------------------------------------------
         public static bool SendSuspiciousLoginEmail(string toEmail, string staffName, string username, DateTime attemptTime)
         {
             string subject = "Security Alert: Suspicious Login Attempts";
@@ -193,6 +277,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
+
         public static bool SendMemberUpdatedEmail(string toEmail, string memberName, string updatedDate)
         {
             string subject = "Your Membership Details Have Been Updated";
@@ -371,15 +456,16 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
+
         public static bool SendStaffAddedEmail(
-        string toEmail, string staffName,
-        string staffID, string role, string tempPassword)
-            {
-                string subject = "Welcome to Mgobhozi Funeral Services — Staff Account Created";
-                string content = Header("Staff Account Registration")
-                    + $@"<div style='padding:24px;'>
-                {Greeting(staffName)}
-                <p style='font-family:Segoe UI,Arial,sans-serif;'>
+            string toEmail, string staffName,
+            string staffID, string role, string tempPassword)
+        {
+            string subject = "Welcome to Mgobhozi Funeral Services — Staff Account Created";
+            string content = Header("Staff Account Registration")
+                + $@"<div style='padding:24px;'>
+            {Greeting(staffName)}
+            <p style='font-family:Segoe UI,Arial,sans-serif;'>
                 Your staff account has been successfully created on the
                 Mgobhozi Funeral Services Management System.
                 Please find your login details below.
@@ -420,8 +506,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         </div>";
             return SendEmail(toEmail, subject, Body(content));
         }
+
         public static bool SendPasswordResetEmail(
-        string toEmail, string staffName, string resetCode)
+            string toEmail, string staffName, string resetCode)
         {
             string subject = "Password Reset Verification Code";
             string content = Header("Password Reset Request")
@@ -443,5 +530,4 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
     }
-
 }

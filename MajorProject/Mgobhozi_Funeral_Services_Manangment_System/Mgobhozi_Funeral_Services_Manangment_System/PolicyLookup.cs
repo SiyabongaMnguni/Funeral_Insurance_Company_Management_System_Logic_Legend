@@ -39,21 +39,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ────────────────────────────────────────────────────────────────────
-        // Scan a member card (QR) — fills the policy number and runs the same
-        // search a typed lookup would, so every eligibility check still applies.
+        // Scan a member card (QR) and run the same eligibility checks a typed
+        // lookup would. Current cards hold the member ID, so the member's current
+        // Active policy is loaded. Older cards hold a policy number, so they work
+        // exactly like typing that number.
         // ────────────────────────────────────────────────────────────────────
         private void btnScan_Click(object sender, EventArgs e)
         {
-            int? policyNumber = QrScanForm.Scan(this);
-            if (policyNumber == null) return; // cancelled, no camera, or not a valid card
+            QrScanResult scan = QrScanForm.Scan(this);
+            if (scan == null) return; // cancelled, no camera, or not a valid card
 
             // Start from a clean form so nothing from the previous lookup lingers
             btnClear_Click_1(null, EventArgs.Empty);
 
-            txtPolicyNumber.Text = policyNumber.Value.ToString();
-            txtPolicyNumber.ForeColor = Color.FromArgb(30, 40, 60); // undo the grey placeholder colour
+            if (scan.Kind == QrKind.Policy)
+            {
+                // Older card: same as typing the policy number
+                txtPolicyNumber.Text = scan.Number.ToString();
+                txtPolicyNumber.ForeColor = Color.FromArgb(30, 40, 60); // undo the grey placeholder colour
+                btnSearch_Click_1(null, EventArgs.Empty);
+                return;
+            }
 
-            btnSearch_Click_1(null, EventArgs.Empty);
+            // Current card: the member ID, so load that member's current Active policy
+            errorProvider1.Clear();
+            _policyLoaded = false;
+            btnProceed.Enabled = false;
+            ResetResultPanels();
+            ResetAllCheckLabels();
+
+            dSet1.POLICY.Clear(); // otherwise a failed lookup keeps showing the last policy
+            policyTableAdapter1.FillPolicyByID(dSet1.POLICY, scan.Number);
+            ShowLoadedPolicy("member " + scan.Number);
         }
 
         // ────────────────────────────────────────────────────────────────────
@@ -121,13 +138,20 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 }
             }
 
+            ShowLoadedPolicy(hasPolicyInput ? rawPolicy : rawID);
+        }
+
+        // Shared by the typed search and the card scan: takes whatever policies were just
+        // loaded into dSet1.POLICY, picks the right one, shows it and runs the checks.
+        private void ShowLoadedPolicy(string searchValue)
+        {
             if (dSet1.POLICY.Count == 0)
             {
-                ShowNotFound(hasPolicyInput ? rawPolicy : rawID);
+                ShowNotFound(searchValue);
                 return;
             }
 
-            var pol = dSet1.POLICY[0];
+            var pol = PickCurrentPolicy();
             policytypeTableAdapter1.FillByID(dSet1.POLICYTYPE, pol.PolicyTypeID);
             memberTableAdapter1.FillBySID(dSet1.MEMBER, pol.MemberID);
 
@@ -159,6 +183,25 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 mem.LifeStatus,
                 hasOverdue,
                 hasOpenClaim);
+        }
+
+        // The member's Active policy with the latest start date. If none is Active, the first
+        // row, so the checks can still show why it is not eligible. A Scheduled policy from a
+        // plan change is therefore never picked by mistake.
+        private DSet.POLICYRow PickCurrentPolicy()
+        {
+            DSet.POLICYRow best = null;
+            foreach (DSet.POLICYRow r in dSet1.POLICY.Rows)
+            {
+                if (r.IsStatusNull() || !r.Status.Equals("Active", StringComparison.OrdinalIgnoreCase)) continue;
+                if (best == null || StartOf(r) > StartOf(best)) best = r;
+            }
+            return best ?? dSet1.POLICY[0];
+        }
+
+        private static DateTime StartOf(DSet.POLICYRow r)
+        {
+            return r.IsStartDateNull() ? DateTime.MinValue : r.StartDate;
         }
 
         // LifeStatus is stored as a bit: true = alive, false = deceased.

@@ -462,7 +462,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 byte[] cardPng = null;
                 try
                 {
-                    cardPng = MemberCardGenerator.CreatePng(int.Parse(policyNumber), memberFullName, policyName);
+                    cardPng = MemberCardGenerator.CreatePng(memberID, memberFullName);
                 }
                 catch (Exception cardEx)
                 {
