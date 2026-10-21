@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Data.SqlClient; // ADDED for Database check
+using System.Configuration;  // ADDED for Connection String
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -61,7 +63,46 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 return;
             }
 
-            // Current card: the member ID, so load that member's current Active policy
+            // ────────────────────────────────────────────────────────────────
+            // NEW: Verify Card Version for Member Cards
+            // ────────────────────────────────────────────────────────────────
+            int dbCardVersion = 1;
+            try
+            {
+                string connString = ConfigurationManager.ConnectionStrings["Mgobhozi_Funeral_Services_Manangment_System.Properties.Settings.ConnectionString"].ConnectionString;
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT CardVersion FROM MEMBER WHERE MemberId = @Id", conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", scan.Number);
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            dbCardVersion = Convert.ToInt32(result);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database error verifying card: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return; // Stop the scan if we can't verify
+            }
+
+            if (scan.CardVersion != dbCardVersion)
+            {
+                MessageBox.Show(
+                    "This card is expired or has been replaced (Lost/Stolen).\n\n" +
+                    "Please ask the member to download their latest card from the website, or re-issue it.",
+                    "Invalid Card Version",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return; // REJECT THE SCAN
+            }
+            // ────────────────────────────────────────────────────────────────
+
+            // Current card verified: the member ID, so load that member's current Active policy
             errorProvider1.Clear();
             _policyLoaded = false;
             btnProceed.Enabled = false;

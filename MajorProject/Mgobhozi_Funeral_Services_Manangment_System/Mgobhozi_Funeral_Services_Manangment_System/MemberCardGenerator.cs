@@ -13,12 +13,12 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     /// The card holds the member ID, so it keeps working when the member changes plan.
     /// Everything happens on the staff PC, so no member data goes to an outside service.
     ///
-    ///     using (Bitmap card = MemberCardGenerator.Create(memberId, "Sipho Dlamini"))
+    ///     using (Bitmap card = MemberCardGenerator.Create(memberId, "Sipho Dlamini", 1))
     ///         card.Save(path, ImageFormat.Png);
     ///
     /// or, to attach to an email without saving a file:
     ///
-    ///     byte[] png = MemberCardGenerator.CreatePng(memberId, name);
+    ///     byte[] png = MemberCardGenerator.CreatePng(memberId, name, 1);
     /// </summary>
     public static class MemberCardGenerator
     {
@@ -29,7 +29,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private const int CardWidth = 640;
         private const int CardHeight = 360;
 
-        public static Bitmap Create(int memberId, string memberName)
+        // 1. ADDED int cardVersion PARAMETER
+        public static Bitmap Create(int memberId, string memberName, int cardVersion)
         {
             var card = new Bitmap(CardWidth, CardHeight);
 
@@ -70,7 +71,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
                 // QR code (right side). The plain number on the left is the fallback if a scan fails.
                 using (var generator = new QRCodeGenerator())
-                using (QRCodeData data = generator.CreateQrCode(QrPayload.BuildMember(memberId), QRCodeGenerator.ECCLevel.Q))
+                // 2. PASSED cardVersion TO BuildMember
+                using (QRCodeData data = generator.CreateQrCode(QrPayload.BuildMember(memberId, cardVersion), QRCodeGenerator.ECCLevel.Q))
                 using (var qr = new QRCode(data))
                 using (Bitmap qrBitmap = qr.GetGraphic(10, Color.Black, Color.White, true))
                 {
@@ -90,9 +92,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return card;
         }
 
-        public static byte[] CreatePng(int memberId, string memberName)
+        // 3. ADDED int cardVersion PARAMETER
+        public static byte[] CreatePng(int memberId, string memberName, int cardVersion)
         {
-            using (Bitmap card = Create(memberId, memberName))
+            using (Bitmap card = Create(memberId, memberName, cardVersion))
             using (var ms = new MemoryStream())
             {
                 card.Save(ms, ImageFormat.Png);

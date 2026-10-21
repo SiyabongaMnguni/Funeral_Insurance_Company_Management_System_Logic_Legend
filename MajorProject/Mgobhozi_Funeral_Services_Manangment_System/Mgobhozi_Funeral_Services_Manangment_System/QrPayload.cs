@@ -19,17 +19,21 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         public QrKind Kind { get; private set; }
         public int Number { get; private set; }
 
-        public QrScanResult(QrKind kind, int number)
+        // NEW: Added CardVersion
+        public int CardVersion { get; private set; }
+
+        public QrScanResult(QrKind kind, int number, int cardVersion = 0)
         {
             Kind = kind;
             Number = number;
+            CardVersion = cardVersion;
         }
     }
 
     /// <summary>
     /// Member card QR payload.
     ///
-    ///   Current cards:  MGOB|M|memberId|signature
+    ///   Current cards:  MGOB|M|memberId|cardVersion|signature
     ///   Older cards:    MGOB|policyNumber|signature   (still accepted)
     ///
     /// The signature is an HMAC of the data using QrSecret, so the desktop app can reject
@@ -57,9 +61,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         /// <summary>Builds the text that goes into a member's QR code.</summary>
-        public static string BuildMember(int memberId)
+        public static string BuildMember(int memberId, int cardVersion)
         {
-            return Prefix + "|" + MemberTag + "|" + memberId + "|" + Sign(MemberTag + "|" + memberId);
+            // NEW: We now include the cardVersion in the data and the signature
+            string dataToSign = MemberTag + "|" + memberId + "|" + cardVersion;
+            return Prefix + "|" + dataToSign + "|" + Sign(dataToSign);
         }
 
         /// <summary>
@@ -74,16 +80,22 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             string[] parts = text.Trim().Split('|');
             if (parts.Length < 3 || parts[0] != Prefix) return false;
 
-            // Current card: MGOB|M|memberId|signature
-            if (parts.Length == 4 && parts[1] == MemberTag)
+            // Current card: MGOB|M|memberId|cardVersion|signature
+            // Note: parts.Length is now 5 because of the added version
+            if (parts.Length == 5 && parts[1] == MemberTag)
             {
                 int memberId;
-                if (!int.TryParse(parts[2], out memberId) || memberId <= 0) return false;
+                int cardVersion;
 
-                if (!string.Equals(parts[3], Sign(MemberTag + "|" + memberId), StringComparison.OrdinalIgnoreCase))
+                if (!int.TryParse(parts[2], out memberId) || memberId <= 0) return false;
+                if (!int.TryParse(parts[3], out cardVersion) || cardVersion <= 0) return false;
+
+                string dataToVerify = MemberTag + "|" + memberId + "|" + cardVersion;
+
+                if (!string.Equals(parts[4], Sign(dataToVerify), StringComparison.OrdinalIgnoreCase))
                     return false;
 
-                result = new QrScanResult(QrKind.Member, memberId);
+                result = new QrScanResult(QrKind.Member, memberId, cardVersion);
                 return true;
             }
 
@@ -96,7 +108,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (!string.Equals(parts[2], Sign(policyNumber.ToString()), StringComparison.OrdinalIgnoreCase))
                     return false;
 
-                result = new QrScanResult(QrKind.Policy, policyNumber);
+                result = new QrScanResult(QrKind.Policy, policyNumber, 0); // Version 0 for old cards
                 return true;
             }
 

@@ -15,8 +15,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
     ///     QrScanResult scan = QrScanForm.Scan(this);
     ///     if (scan == null) return;   // cancelled or no camera
     ///
-    ///     if (scan.Kind == QrKind.Member) { /* scan.Number is the member ID */ }
-    ///     else                            { /* older card: scan.Number is a policy number */ }
+    ///     if (scan.Kind == QrKind.Member) 
+    ///     { 
+    ///         // scan.Number is the member ID
+    ///         // scan.CardVersion is the version printed on the card
+    ///     }
     ///
     /// Only a QR code issued by Mgobhozi (valid signature) is accepted.
     /// The form is built in code and every graphic is drawn with GDI+, so there

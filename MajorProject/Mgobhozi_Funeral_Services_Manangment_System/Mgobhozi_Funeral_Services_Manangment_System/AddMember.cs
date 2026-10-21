@@ -809,9 +809,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-             
-             MemberCardForm1.ShowCard(this,id, txtFirstName.Text + "  " + txtLastName.Text, txtEmail.Text);
-
+                // Since this button is on the "Edit" form, the member is already saved.
+                // MemberCardForm1 will automatically fetch their latest CardVersion from the database.
+                MemberCardForm1.ShowCard(this, id, txtFirstName.Text + " " + txtLastName.Text, txtEmail.Text);
             }
             catch (Exception ex)
             {

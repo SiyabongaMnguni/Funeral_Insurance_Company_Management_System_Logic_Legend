@@ -155,6 +155,38 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 if (scan.Kind == QrKind.Member)
                 {
                     memberId = scan.Number;
+
+                    // ────────────────────────────────────────────────────────
+                    // NEW: Verify Card Version for Member Cards
+                    // ────────────────────────────────────────────────────────
+                    int dbCardVersion = 1;
+                    string connString = Properties.Settings.Default.ConnectionString;
+
+                    using (SqlConnection conn = new SqlConnection(connString))
+                    {
+                        conn.Open();
+                        using (SqlCommand cmd = new SqlCommand("SELECT CardVersion FROM MEMBER WHERE MemberId = @Id", conn))
+                        {
+                            cmd.Parameters.AddWithValue("@Id", memberId);
+                            object result = cmd.ExecuteScalar();
+                            if (result != null && result != DBNull.Value)
+                            {
+                                dbCardVersion = Convert.ToInt32(result);
+                            }
+                        }
+                    }
+
+                    if (scan.CardVersion != dbCardVersion)
+                    {
+                        MessageBox.Show(
+                            "This card is expired or has been replaced (Lost/Stolen).\n\n" +
+                            "Please ask the member to download their latest card from the website, or re-issue it.",
+                            "Invalid Card Version",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return; // REJECT THE SCAN
+                    }
+                    // ────────────────────────────────────────────────────────
                 }
                 else
                 {

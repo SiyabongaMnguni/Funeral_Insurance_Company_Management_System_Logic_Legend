@@ -458,11 +458,28 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 var member = dSet1.MEMBER[0];
                 string memberFullName = member.FirstName + " " + member.LastName;
 
+                // Fetch the CardVersion using standard SQL (bypasses the DataSet)
+                int cardVersion = 1; // Default fallback
+                using (System.Data.SqlClient.SqlConnection conn = new System.Data.SqlClient.SqlConnection(Properties.Settings.Default.ConnectionString))
+                {
+                    conn.Open();
+                    using (System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand("SELECT CardVersion FROM MEMBER WHERE MemberId = @Id", conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", memberID);
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            cardVersion = Convert.ToInt32(result);
+                        }
+                    }
+                }
+
                 // Build the member card. If that fails, the welcome email still goes out without it.
                 byte[] cardPng = null;
                 try
                 {
-                    cardPng = MemberCardGenerator.CreatePng(memberID, memberFullName);
+                    // UPDATED: Pass the cardVersion
+                    cardPng = MemberCardGenerator.CreatePng(memberID, memberFullName, cardVersion);
                 }
                 catch (Exception cardEx)
                 {

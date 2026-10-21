@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Drawing.Printing;
@@ -11,14 +8,6 @@ using System.Windows.Forms;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
-    /// <summary>
-    /// Shows a member's card and lets staff email it, save it as an image, or print it.
-    /// For members who never received a card, or who lost theirs. From any form:
-    ///
-    ///     MemberCardForm1.ShowCard(this, memberId, "Sipho Dlamini", "sipho@example.com");
-    ///
-    /// Built in code, so there is no designer file to add.
-    /// </summary>
     public class MemberCardForm1 : Form
     {
         private static readonly Color Navy = Color.FromArgb(10, 31, 61);
@@ -31,6 +20,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly int _memberId;
         private readonly string _memberName;
         private readonly string _email;
+        private int _cardVersion = 1;
         private Bitmap _card;
 
         private readonly Panel pnlHeader = new Panel();
@@ -38,6 +28,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         private readonly Label lblSubtitle = new Label();
         private readonly PictureBox picCard = new PictureBox();
         private readonly Label lblStatus = new Label();
+        private readonly Button btnReissue = new Button(); // NEW BUTTON
         private readonly Button btnEmail = new Button();
         private readonly Button btnSave = new Button();
         private readonly Button btnPrint = new Button();
@@ -84,7 +75,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Controls.Add(lblSubtitle);
 
-            // Card preview (the card image is 640 x 360, shown at 80%)
+            // Card preview
             picCard.SetBounds(24, 100, 512, 288);
             picCard.SizeMode = PictureBoxSizeMode.Zoom;
             picCard.BorderStyle = BorderStyle.FixedSingle;
@@ -96,11 +87,17 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblStatus.TextAlign = ContentAlignment.MiddleLeft;
             lblStatus.ForeColor = Navy;
 
-            StyleButton(btnEmail, "Email to member", 24, 140, true);
-            StyleButton(btnSave, "Save image", 176, 120, false);
-            StyleButton(btnPrint, "Print", 308, 100, false);
-            StyleButton(btnClose, "Close", 436, 100, false);
+            // Buttons
+            StyleButton(btnReissue, "Re-issue (Bump Version)", 24, 170, false);
+            btnReissue.ForeColor = Fail;
+            btnReissue.FlatAppearance.BorderColor = Fail;
 
+            StyleButton(btnEmail, "Email", 204, 70, true);
+            StyleButton(btnSave, "Save", 284, 70, false);
+            StyleButton(btnPrint, "Print", 364, 70, false);
+            StyleButton(btnClose, "Close", 444, 92, false);
+
+            btnReissue.Click += BtnReissue_Click;
             btnEmail.Click += BtnEmail_Click;
             btnSave.Click += BtnSave_Click;
             btnPrint.Click += BtnPrint_Click;
@@ -109,10 +106,72 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             Controls.AddRange(new Control[]
             {
-                pnlHeader, picCard, lblStatus, btnEmail, btnSave, btnPrint, btnClose
+                pnlHeader, picCard, lblStatus, btnReissue, btnEmail, btnSave, btnPrint, btnClose
             });
 
+            FetchCardVersion();
             BuildCard();
+        }
+
+        private void FetchCardVersion()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(Properties.Settings.Default.ConnectionString))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT CardVersion FROM MEMBER WHERE MemberId = @Id", conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", _memberId);
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            _cardVersion = Convert.ToInt32(result);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SetStatus("Warning: Could not verify card version. " + ex.Message, true);
+            }
+        }
+
+        // NEW: Method to increment the version in the DB
+        private void BtnReissue_Click(object sender, EventArgs e)
+        {
+            var confirm = MessageBox.Show(
+                "Are you sure you want to re-issue this card?\n\n" +
+                "This will invalidate any previously printed or emailed cards for this member.",
+                "Re-issue Card", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes) return;
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(Properties.Settings.Default.ConnectionString))
+                {
+                    conn.Open();
+                    // Increment the version by 1 (handle NULLs safely)
+                    string sql = "UPDATE MEMBER SET CardVersion = ISNULL(CardVersion, 1) + 1 WHERE MemberId = @Id";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", _memberId);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                // Refresh the version and redraw the card
+                FetchCardVersion();
+                if (_card != null) _card.Dispose();
+                BuildCard();
+
+                SetStatus("Card successfully re-issued. Version updated to " + _cardVersion + ".", false);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to re-issue card: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void StyleButton(Button b, string text, int x, int width, bool primary)
@@ -121,7 +180,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             b.SetBounds(x, 440, width, 40);
             b.FlatStyle = FlatStyle.Flat;
             b.Cursor = Cursors.Hand;
-            b.Font = new Font("Segoe UI", 10f);
+            b.Font = new Font("Segoe UI", 9f); // Slightly smaller font for the tight space
 
             if (primary)
             {
@@ -144,9 +203,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-                _card = MemberCardGenerator.Create(_memberId, _memberName);
+                _card = MemberCardGenerator.Create(_memberId, _memberName, _cardVersion);
                 picCard.Image = _card;
-                SetStatus("Check the member's identity before you hand over or send the card.", false);
+                SetStatus("Check identity before handing over. Current Version: " + _cardVersion, false);
             }
             catch (Exception ex)
             {
@@ -163,10 +222,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             lblStatus.ForeColor = error ? Fail : Navy;
         }
 
-        // ------------------------------------------------------------------
-        // CHANGED: now calls EmailService.SendMemberCardEmail(...)
-        // which is the standalone "here is your member card" email.
-        // ------------------------------------------------------------------
         private void BtnEmail_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(_email))
@@ -181,7 +236,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                 SetStatus("Sending...", false);
                 Refresh();
 
-                byte[] png = MemberCardGenerator.CreatePng(_memberId, _memberName);
+                byte[] png = MemberCardGenerator.CreatePng(_memberId, _memberName, _cardVersion);
                 bool sent = EmailService.SendMemberCardEmail(_email, _memberName, png);
 
                 if (sent)
@@ -206,7 +261,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             using (var dlg = new SaveFileDialog())
             {
                 dlg.Filter = "PNG image (*.png)|*.png";
-                dlg.FileName = "MemberCard-" + _memberId + ".png";
+                dlg.FileName = "MemberCard-" + _memberId + "-v" + _cardVersion + ".png"; // Added version to filename
 
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
@@ -233,7 +288,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     doc.DocumentName = "Member card " + _memberId;
                     doc.PrintPage += (s, ev) =>
                     {
-                        // 4.5 inch wide card (units are 1/100 inch), at the top-left margin
                         var area = new Rectangle(ev.MarginBounds.Left, ev.MarginBounds.Top, 450, 253);
                         ev.Graphics.DrawImage(_card, area);
                         ev.HasMorePages = false;
