@@ -1,25 +1,32 @@
 ﻿using System;
 using System.Net;
-using SendGrid;
-using SendGrid.Helpers.Mail;
+using System.Net.Http;
+using System.Text;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public static class EmailService
     {
-        private const string SenderEmail = "lungeloemmanuel9@gmail.com";
+        // Must exactly match a sender you verified in Brevo
+        // (Brevo > Senders, Domains & Dedicated IPs)
+        private const string SenderEmail = "mnguninhlakanipho482@gmail.com";
         private const string SenderName = "Mgobhozi Funeral Services";
-        private static readonly string SendGridKey = System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
+        private static readonly string BrevoKey =
+            System.Configuration.ConfigurationManager.AppSettings["SendGridKey"];
+
+        private static readonly HttpClient Http = new HttpClient();
 
         public static void DebugCheckKey()
         {
-            if (string.IsNullOrEmpty(SendGridKey))
+            if (string.IsNullOrEmpty(BrevoKey))
             {
-                System.Windows.Forms.MessageBox.Show("SendGridKey is NULL or EMPTY — App.config isn't being read.");
+                System.Windows.Forms.MessageBox.Show("BrevoKey is NULL or EMPTY — App.config isn't being read.");
             }
             else
             {
-                System.Windows.Forms.MessageBox.Show("Key starts with: " + SendGridKey.Substring(0, Math.Min(10, SendGridKey.Length)));
+                System.Windows.Forms.MessageBox.Show("Key starts with: " + BrevoKey.Substring(0, Math.Min(10, BrevoKey.Length)));
             }
         }
 
@@ -32,49 +39,66 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             try
             {
-                var client = new SendGridClient(SendGridKey);
-                var msg = new SendGridMessage();
+                if (string.IsNullOrEmpty(BrevoKey))
+                {
+                    ShowError("BrevoKey is NULL or EMPTY — App.config isn't being read.");
+                    return false;
+                }
 
-                msg.SetFrom(new EmailAddress(SenderEmail, SenderName));
-                msg.AddTo(new EmailAddress(toEmail));
-                msg.SetSubject(subject);
-                msg.AddContent("text/html", body);
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+
+                var payload = new JObject
+                {
+                    ["sender"] = new JObject
+                    {
+                        ["name"] = SenderName,
+                        ["email"] = SenderEmail
+                    },
+                    ["to"] = new JArray(new JObject { ["email"] = toEmail }),
+                    ["subject"] = subject,
+                    ["htmlContent"] = body
+                };
 
                 if (attachment != null && attachment.Length > 0)
                 {
-                    msg.AddAttachment(attachmentName ?? "attachment.png",
-                        Convert.ToBase64String(attachment), "image/png", "attachment");
+                    payload["attachment"] = new JArray(new JObject
+                    {
+                        ["name"] = attachmentName ?? "attachment.png",
+                        ["content"] = Convert.ToBase64String(attachment)
+                    });
                 }
 
-                var response = client.SendEmailAsync(msg).Result;
+                var request = new HttpRequestMessage(HttpMethod.Post, "https://api.brevo.com/v3/smtp/email");
+                request.Headers.Add("api-key", BrevoKey);
+                request.Headers.Add("accept", "application/json");
+                request.Content = new StringContent(payload.ToString(Formatting.None), Encoding.UTF8, "application/json");
 
-                if (response.StatusCode == HttpStatusCode.Accepted ||
+                var response = Http.SendAsync(request).ConfigureAwait(false).GetAwaiter().GetResult();
+
+                if (response.StatusCode == HttpStatusCode.Created ||
                     response.StatusCode == HttpStatusCode.OK)
                 {
                     return true;
                 }
-                else
-                {
-                    string respBody = response.Body.ReadAsStringAsync().Result;
-                    System.Windows.Forms.MessageBox.Show(
-                        "SendGrid Error:\n\nStatus: " + response.StatusCode +
-                        "\nDetail: " + respBody,
-                        "Email Error",
-                        System.Windows.Forms.MessageBoxButtons.OK,
-                        System.Windows.Forms.MessageBoxIcon.Error);
-                    return false;
-                }
+
+                string respBody = response.Content.ReadAsStringAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+                ShowError("Brevo Error:\n\nStatus: " + response.StatusCode + "\nDetail: " + respBody);
+                return false;
             }
             catch (Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show(
-                    "Email Error:\n\n" + ex.Message +
-                    (ex.InnerException != null ? "\n\nInner: " + ex.InnerException.Message : ""),
-                    "Email Error",
-                    System.Windows.Forms.MessageBoxButtons.OK,
-                    System.Windows.Forms.MessageBoxIcon.Error);
+                ShowError("Email Error:\n\n" + ex.Message +
+                    (ex.InnerException != null ? "\n\nInner: " + ex.InnerException.Message : ""));
                 return false;
             }
+        }
+
+        private static void ShowError(string message)
+        {
+            System.Windows.Forms.MessageBox.Show(
+                message, "Email Error",
+                System.Windows.Forms.MessageBoxButtons.OK,
+                System.Windows.Forms.MessageBoxIcon.Error);
         }
 
         private static string Header(string subtitle) => $@"
@@ -180,8 +204,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ---------------------------------------------------------------------
-        // NEW: Standalone "here is your member card" email
-        // Use this for: lost card, re-issue, first-issue to an existing member,
+        // Standalone "here is your member card" email
+        // Use for: lost card, re-issue, first-issue to an existing member,
         // or any time staff press "Email to member" on MemberCardForm.
         // ---------------------------------------------------------------------
         public static bool SendMemberCardEmail(string toEmail, string memberName, byte[] cardPng)
@@ -222,7 +246,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         // ---------------------------------------------------------------------
-        // NEW: Lost / stolen card re-issue confirmation (no attachment)
+        // Lost / stolen card re-issue confirmation (no attachment)
         // Use when a member reports a lost card BEFORE you send the new one.
         // ---------------------------------------------------------------------
         public static bool SendLostCardReportedEmail(string toEmail, string memberName,
@@ -254,9 +278,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
             return SendEmail(toEmail, subject, Body(content));
         }
 
-        // ---------------------------------------------------------------------
-        // Existing notification emails (unchanged)
-        // ---------------------------------------------------------------------
+      
         public static bool SendSuspiciousLoginEmail(string toEmail, string staffName, string username, DateTime attemptTime)
         {
             string subject = "Security Alert: Suspicious Login Attempts";
