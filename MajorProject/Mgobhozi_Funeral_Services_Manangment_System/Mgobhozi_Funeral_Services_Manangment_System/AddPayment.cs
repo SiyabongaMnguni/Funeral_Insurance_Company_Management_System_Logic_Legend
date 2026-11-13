@@ -274,8 +274,6 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         }
 
-        // The Active policy with the latest start date; if there is none, the first row
-        // (so the "not active" message can still show its status). Null if there are no rows.
         private static DataRow PickCurrentPolicy(DataTable policies)
         {
             DataRow best = null;
