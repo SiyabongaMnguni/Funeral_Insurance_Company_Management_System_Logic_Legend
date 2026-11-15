@@ -268,7 +268,8 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
             try
             {
-                claimTableAdapter1.UpdateClaimStatus(FinalStatus, _claimID);
+                DateTime dateTime = DateTime.Now.AddDays(3);
+                claimTableAdapter1.UpdateClaimStatus(FinalStatus,dateTime.ToString(), _claimID);
 
                 if (_claimType == "MemberDeath")
                 {
@@ -333,6 +334,11 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
        "Clicking Submit sets ClaimStatus to '" + FinalStatus + "' and finalises the outcome shown above.";
             MessageBox.Show(info, "How to Review a Claim",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnBack_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -12140,10 +12140,11 @@ VALUES        (@PolicyNumber,@StaffID, GEDATE(),@ClaimStatus,@DearthCertificateN
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PayoutMethod", global::System.Data.SqlDbType.VarChar, 20, global::System.Data.ParameterDirection.Input, 0, 0, "PayoutMethod", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[6] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[6].Connection = this.Connection;
-            this._commandCollection[6].CommandText = "UPDATE       CLAIM\r\nSET                ClaimStatus = @ClaimStatus\r\nWHERE        (" +
-                "ClaimID = @Original_ClaimID); \r\n";
+            this._commandCollection[6].CommandText = "UPDATE       CLAIM\r\nSET                ClaimStatus = @ClaimStatus, PayoutDate = @" +
+                "PayDate\r\nWHERE        (ClaimID = @Original_ClaimID);  \r\n";
             this._commandCollection[6].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ClaimStatus", global::System.Data.SqlDbType.VarChar, 50, global::System.Data.ParameterDirection.Input, 0, 0, "ClaimStatus", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@PayDate", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "PayoutDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[6].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ClaimID", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "ClaimID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
@@ -12732,7 +12733,7 @@ VALUES        (@PolicyNumber,@StaffID, GEDATE(),@ClaimStatus,@DearthCertificateN
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, false)]
-        public virtual int UpdateClaimStatus(string ClaimStatus, int Original_ClaimID) {
+        public virtual int UpdateClaimStatus(string ClaimStatus, string PayDate, int Original_ClaimID) {
             global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[6];
             if ((ClaimStatus == null)) {
                 throw new global::System.ArgumentNullException("ClaimStatus");
@@ -12740,7 +12741,13 @@ VALUES        (@PolicyNumber,@StaffID, GEDATE(),@ClaimStatus,@DearthCertificateN
             else {
                 command.Parameters[0].Value = ((string)(ClaimStatus));
             }
-            command.Parameters[1].Value = ((int)(Original_ClaimID));
+            if ((PayDate == null)) {
+                command.Parameters[1].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[1].Value = ((string)(PayDate));
+            }
+            command.Parameters[2].Value = ((int)(Original_ClaimID));
             global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
             if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {

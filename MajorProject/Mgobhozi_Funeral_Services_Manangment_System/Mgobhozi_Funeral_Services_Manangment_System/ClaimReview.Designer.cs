@@ -708,6 +708,7 @@
             this.btnBack.TabIndex = 1;
             this.btnBack.Text = "< Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click_1);
             // 
             // btnSubmit
             // 
@@ -720,7 +721,7 @@
             this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSubmit.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSubmit.ForeColor = System.Drawing.Color.White;
-            this.btnSubmit.Location = new System.Drawing.Point(970, 14);
+            this.btnSubmit.Location = new System.Drawing.Point(964, 13);
             this.btnSubmit.Name = "btnSubmit";
             this.btnSubmit.Size = new System.Drawing.Size(130, 34);
             this.btnSubmit.TabIndex = 2;
