@@ -112,7 +112,7 @@
             this.linkLabel1.LinkColor = System.Drawing.Color.White;
             this.linkLabel1.Location = new System.Drawing.Point(1004, 28);
             this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(37, 15);
+            this.linkLabel1.Size = new System.Drawing.Size(48, 20);
             this.linkLabel1.TabIndex = 2;
             this.linkLabel1.TabStop = true;
             this.linkLabel1.Text = "Help?";
@@ -540,7 +540,8 @@
             this.lblClaimantPhoneLbl.Name = "lblClaimantPhoneLbl";
             this.lblClaimantPhoneLbl.Size = new System.Drawing.Size(160, 16);
             this.lblClaimantPhoneLbl.TabIndex = 6;
-            this.lblClaimantPhoneLbl.Text = "Phone Number";
+            this.lblClaimantPhoneLbl.Text = "Email";
+            this.lblClaimantPhoneLbl.Click += new System.EventHandler(this.lblClaimantPhoneLbl_Click);
             // 
             // lblClaimantPhoneVal
             // 
@@ -772,7 +773,7 @@
             // 
             // ClaimReview
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.ClientSize = new System.Drawing.Size(1112, 920);

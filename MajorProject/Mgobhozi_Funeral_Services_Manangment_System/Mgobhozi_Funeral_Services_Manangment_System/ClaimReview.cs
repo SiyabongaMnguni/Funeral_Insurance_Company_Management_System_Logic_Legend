@@ -340,5 +340,10 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         {
             this.Close();
         }
+
+        private void lblClaimantPhoneLbl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -225,14 +225,14 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 
         int MemberID;
 
-        /// <summary>
-        /// Looks up a member's policy. It uses the member's current Active policy (the one with
-        /// the latest start date), so a Scheduled policy from a plan change is never picked by mistake.
-        /// wantedPolicyNumber is only used for older cards that hold a policy number.
-        /// </summary>
-        /// 
+    
         private void SimulateMemberFound(string idInput, int? wantedPolicyNumber = null)
         {
+            if (!int.TryParse( idInput, out int number))
+            {
+                MessageBox.Show("Please enter a valid member ID.");
+                return;
+            }
             policyTableAdapter1.FillPolicyByID(dSet1.POLICY, Convert.ToInt32(idInput));
 
             DataRow policyRow = null;

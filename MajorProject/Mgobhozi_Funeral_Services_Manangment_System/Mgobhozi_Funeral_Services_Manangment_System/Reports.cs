@@ -435,7 +435,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     SELECT s8.BranchID, SUM(pay8.AmountPaid) AS TotalRevenue
                     FROM dbo.PAYMENT pay8
                     JOIN dbo.STAFF s8 ON s8.StaffID = pay8.StaffID
-                    WHERE pay8.PaymentStatus = 'Payed'
+                    WHERE pay8.PaymentStatus = 'Paid'
                     GROUP BY s8.BranchID
                 ) pay_sum ON pay_sum.BranchID = b.BranchID
                 LEFT JOIN (
@@ -589,7 +589,7 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
                     d.DateOfBirth                              AS [Date of Birth],
                     d.LifeStatus                               AS [Life Status],
                     md.DependentCoverAmount                    AS [Cover Amount (R)],
-                    md.IsActive                                AS [Active],
+                     
                     md.AddedDate                               AS [Date Added],
                     m.FirstName+' '+m.LastName                 AS [Member]
                 FROM dbo.DEPENDENT d
@@ -791,5 +791,15 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
         }
 
         private static string EscSql(string val) => val?.Replace("'", "''") ?? "";
+
+        private void dgvResults_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void pnlMetrics_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
