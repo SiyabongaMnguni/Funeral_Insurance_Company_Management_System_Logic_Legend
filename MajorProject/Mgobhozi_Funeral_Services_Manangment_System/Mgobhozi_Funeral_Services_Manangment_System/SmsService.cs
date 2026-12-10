@@ -10,12 +10,9 @@ namespace Mgobhozi_Funeral_Services_Manangment_System
 {
     public class SmsService
     {
-        private const string ACCOUNT_SID = "AC68e3c5fbb17b36b5166ac48c54467794";
-        private const string AUTH_TOKEN = "2d6a6b741484cf55a8fde263717e6b6f";
-        private const string FROM_NUMBER = "+27631277826";
+     
 
-        private static string API_URL =>
-            $"https://api.twilio.com/2010-04-01/Accounts/{ACCOUNT_SID}/Messages.json";
+ 
 
         public static async Task<bool> SendMemberAddedSmsAsync(
             string cellNumber, string firstName, string lastName,
